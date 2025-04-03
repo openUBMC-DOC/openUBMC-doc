@@ -1,0 +1,27 @@
+@use './mixin.scss' as *;
+
+.o-dlg-body {
+  @include respond-to('<=laptop') {
+    font-size: var(--o-font_size-tip1);
+    line-height: var(--o-line_height-tip1);
+  }
+}
+.center-dialog {
+  .o-dlg-body-content {
+    text-align: center;
+  }
+  .o-dlg-footer {
+    justify-content: center;
+    display: flex;
+  }
+}
+
+.small-dialog {
+  .o-dlg-body {
+    width: 386px;
+    flex-basis: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}

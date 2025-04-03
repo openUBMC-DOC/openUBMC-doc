@@ -1,0 +1,170 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.4 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="26.0.4">
+  <diagram id="C5RBs43oDa-KdzZeNtuy" name="Page-1">
+    <mxGraphModel dx="1562" dy="917" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="WIyWlLk6GJQsqaUBKTNV-1" parent="WIyWlLk6GJQsqaUBKTNV-0" />
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-1" target="ICoyyuWahTFIPwBhEcbr-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-19" value="IPMI" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry x="-0.4833" y="10" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="679" y="220" />
+            </Array>
+            <mxPoint as="offset" />
+            <mxPoint x="679" y="220" as="sourcePoint" />
+            <mxPoint x="799" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-1" value="结合业务TOPO和组件配置，&lt;br&gt;建立PCIe槽位和CPU资源的对应关系" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="120" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-2" value="计算RootBDF，完成PCIeAddrInfo对象&lt;br&gt;slot+socket_id+device的属性设置" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="200" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-34" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-3" target="ICoyyuWahTFIPwBhEcbr-4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-3" value="PCIeDevice (Segment, &lt;br&gt;SocketID, Bus, Device, Function)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="440" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-4" target="ICoyyuWahTFIPwBhEcbr-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-37" value="IPMI" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="ICoyyuWahTFIPwBhEcbr-36" vertex="1" connectable="0">
+          <mxGeometry x="-0.0773" y="2" relative="1" as="geometry">
+            <mxPoint x="-25" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-4" value="根据deviceBDF向&lt;br&gt;pmu查询PCIe设备四元组" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="520" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-39" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-5" target="ICoyyuWahTFIPwBhEcbr-8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-5" value="BMC将四元组信息设置到PCIe连接器&lt;br&gt;属性， 出发子发现加载PCIe设备的CSR" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="600" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-7" target="ICoyyuWahTFIPwBhEcbr-1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-7" value="BMC启动" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="520" y="40" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-8" value="结束" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="440" y="680" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-20" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-9" target="ICoyyuWahTFIPwBhEcbr-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-9" value="BIOS启动后通过IPMI向BMC&lt;br&gt;捞取PCIe，为每个PCIe槽位分配BDF" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="800" y="200" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-10" target="ICoyyuWahTFIPwBhEcbr-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1480" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-10" value="上报全F的BDF" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="1360" y="390.01" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-11" target="ICoyyuWahTFIPwBhEcbr-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="900" y="460" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="920" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-11" value="上报BDF给BMC (slot+deviceBDF)" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="800" y="390.01" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-12" target="ICoyyuWahTFIPwBhEcbr-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-12" value="上报预留的BDF" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="1080" y="390.01" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-13" target="ICoyyuWahTFIPwBhEcbr-5" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-13" value="IMU根据BMC的deviceBDF&lt;br&gt;返回当前槽位上插的四元组信息" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;glass=0;strokeWidth=1;shadow=0;fontFamily=msyh;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="800" y="520" width="240" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-15" target="ICoyyuWahTFIPwBhEcbr-16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-22" value="否" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="ICoyyuWahTFIPwBhEcbr-21" vertex="1" connectable="0">
+          <mxGeometry x="0.1299" y="3" relative="1" as="geometry">
+            <mxPoint x="-4" y="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-25" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-15" target="ICoyyuWahTFIPwBhEcbr-11" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920.0344827586209" y="359.9952216748768" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-27" value="是" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="ICoyyuWahTFIPwBhEcbr-25" vertex="1" connectable="0">
+          <mxGeometry x="-0.6257" relative="1" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-15" value="槽位是否在位" style="rhombus;whiteSpace=wrap;html=1;shadow=0;fontFamily=msyh;fontSize=10.5;align=center;strokeWidth=1;spacing=6;spacingTop=-4;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="850" y="280" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-16" target="ICoyyuWahTFIPwBhEcbr-12" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1231.034482758621" y="359.9952216748768" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-28" value="是" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="ICoyyuWahTFIPwBhEcbr-23" vertex="1" connectable="0">
+          <mxGeometry x="-0.6809" y="2" relative="1" as="geometry">
+            <mxPoint x="-2" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" source="ICoyyuWahTFIPwBhEcbr-16" target="ICoyyuWahTFIPwBhEcbr-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-29" value="否" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="ICoyyuWahTFIPwBhEcbr-24" vertex="1" connectable="0">
+          <mxGeometry x="-0.1585" relative="1" as="geometry">
+            <mxPoint x="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-16" value="支持热插拔" style="rhombus;whiteSpace=wrap;html=1;shadow=0;fontFamily=msyh;fontSize=10.5;align=center;strokeWidth=1;spacing=6;spacingTop=-4;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="1130" y="280" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-40" value="BMC" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="630" y="40" width="50" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-42" value="带内BIOS" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" vertex="1">
+          <mxGeometry x="795" y="40" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ICoyyuWahTFIPwBhEcbr-43" value="" style="edgeStyle=none;orthogonalLoop=1;jettySize=auto;html=1;rounded=0;dashed=1;endArrow=none;endFill=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" edge="1">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="740" y="720" as="sourcePoint" />
+            <mxPoint x="740" as="targetPoint" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2qp2-VUQ_U1o3NoQY28-0" value="" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontFamily=msyh;fontSize=10.5;" parent="WIyWlLk6GJQsqaUBKTNV-1" target="ICoyyuWahTFIPwBhEcbr-1" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="320" y="140" as="sourcePoint" />
+            <mxPoint x="810" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="q2qp2-VUQ_U1o3NoQY28-1" value="&lt;font&gt;详见拓扑建立&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=msyh;fontSize=10.5;" parent="q2qp2-VUQ_U1o3NoQY28-0" vertex="1" connectable="0">
+          <mxGeometry x="-0.0867" y="-2" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

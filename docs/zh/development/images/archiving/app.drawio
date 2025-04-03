@@ -1,0 +1,124 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.4 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="26.0.4">
+  <diagram id="0xkChBbDvKNCYJq2yI72" name="第 1 页">
+    <mxGraphModel dx="757" dy="682" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" source="gXjNeQc1JjjLcgGlrzFa-2" target="gXjNeQc1JjjLcgGlrzFa-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-2" value="硬件自描述" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;fontFamily=微软雅黑;fillColor=#E0E2E6;" parent="1" vertex="1">
+          <mxGeometry x="100" y="472.5" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" source="gXjNeQc1JjjLcgGlrzFa-3" target="gXjNeQc1JjjLcgGlrzFa-5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-3" value="南向&lt;div&gt;硬件接口层&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;fontFamily=微软雅黑;" parent="1" vertex="1">
+          <mxGeometry x="100" y="405" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" source="gXjNeQc1JjjLcgGlrzFa-5" target="gXjNeQc1JjjLcgGlrzFa-7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-5" value="管理应用" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="100" y="330" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-7" value="北向管理接口" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#EDEFF2;" parent="1" vertex="1">
+          <mxGeometry x="100" y="260" width="70" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-9" value="&lt;b&gt;软件自适配&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;fontColor=#5377FB;horizontal=1;" parent="1" vertex="1">
+          <mxGeometry x="75" y="405" width="20" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-10" value="&lt;b&gt;灵活扩展定制&lt;/b&gt;" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;fontColor=#5377FB;horizontal=1;" parent="1" vertex="1">
+          <mxGeometry x="75" y="258.75" width="20" height="111.25" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-11" value="&lt;b&gt;BMC微组件架构&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=top;fontFamily=微软雅黑;fontSize=10.5;fontColor=#5377FB;fillColor=default;" parent="1" vertex="1">
+          <mxGeometry x="180" y="240" width="400" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-12" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;fillColor=#F8F8F8;" parent="1" vertex="1">
+          <mxGeometry x="190" y="260" width="320" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-13" value="Redfish" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#EDEFF2;" parent="1" vertex="1">
+          <mxGeometry x="200" y="270" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-14" value="IPMI" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#EDEFF2;" parent="1" vertex="1">
+          <mxGeometry x="280" y="270" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-15" value="SNMP" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#EDEFF2;" parent="1" vertex="1">
+          <mxGeometry x="365" y="270" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-16" value="Web" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#EDEFF2;" parent="1" vertex="1">
+          <mxGeometry x="444" y="270" width="56" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-17" value="&lt;font&gt;定制组件&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;fillColor=default;textDirection=vertical-lr;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="520" y="260" width="50" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-18" value="&lt;font&gt;扩展组件&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;fillColor=default;textDirection=vertical-lr;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="520" y="370" width="50" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-19" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;fillColor=#F8F8F8;" parent="1" vertex="1">
+          <mxGeometry x="190" y="315" width="320" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-20" value="" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=middle;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;fillColor=#F8F8F8;" parent="1" vertex="1">
+          <mxGeometry x="190" y="410" width="320" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-21" value="发现识别" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;" parent="1" vertex="1">
+          <mxGeometry x="200" y="413.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-22" value="硬件检测" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;" parent="1" vertex="1">
+          <mxGeometry x="280" y="413.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-23" value="固件升级" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;" parent="1" vertex="1">
+          <mxGeometry x="365" y="413.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-24" value="配置" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;" parent="1" vertex="1">
+          <mxGeometry x="442" y="413.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-25" value="用户管理" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="200" y="326.25" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-26" value="网络管理" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="200" y="370" width="60" height="31.25" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-27" value="传感器" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="270" y="326.25" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-28" value="BIOS管理" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="270" y="368.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-29" value="存储管理" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="444" y="326.25" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-31" value="电子标签" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="375" y="326.25" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-33" value="&lt;b&gt;自描述EEPROM+标准化接口&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=default;align=center;verticalAlign=top;fontFamily=微软雅黑;fontSize=10.5;fontColor=#5377FB;fillColor=default;" parent="1" vertex="1">
+          <mxGeometry x="180" y="460" width="400" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-34" value="基础板" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#E0E2E6;" parent="1" vertex="1">
+          <mxGeometry x="200" y="480" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-35" value="IO组件" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#E0E2E6;" parent="1" vertex="1">
+          <mxGeometry x="290" y="480" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-36" value="存储组件" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#E0E2E6;" parent="1" vertex="1">
+          <mxGeometry x="380" y="480" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-37" value="供电组件" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;fillColor=#E0E2E6;" parent="1" vertex="1">
+          <mxGeometry x="510" y="480" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-41" value="......" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" vertex="1">
+          <mxGeometry x="320" y="326.25" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-42" value="......" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" vertex="1">
+          <mxGeometry x="354" y="368.75" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-43" value="设备管理" style="whiteSpace=wrap;html=1;rounded=0;fontSize=10.5;fontFamily=微软雅黑;gradientColor=#EDEFF2;gradientDirection=radial;" parent="1" vertex="1">
+          <mxGeometry x="444" y="368.75" width="60" height="32.5" as="geometry" />
+        </mxCell>
+        <mxCell id="gXjNeQc1JjjLcgGlrzFa-44" value="......" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;fontColor=default;" parent="1" vertex="1">
+          <mxGeometry x="444" y="482.5" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

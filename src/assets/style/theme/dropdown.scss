@@ -1,0 +1,11 @@
+@use './mixin.scss' as *;
+
+.o-dropdown-list {
+  --dropdown-list-radius: var(--o-radius-s);
+  --dropdown-list-padding: 6px;
+  .o-dropdown-item {
+    --dropdown-item-padding: 6px 12px;
+    --dropdown-item-justify: flex-start;
+    --dropdown-item-color-hover: var(--o-color-primary1);
+  }
+}

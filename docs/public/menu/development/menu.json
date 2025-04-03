@@ -1,0 +1,593 @@
+[
+  {
+    "id": "quick_start",
+    "label": {
+      "zh": "快速入门",
+      "en": "Quick Start"
+    },
+    "children": [
+      {
+        "id": "explore_openubmc",
+        "label": {
+          "zh": "探索openUBMC",
+          "en": "Explore OpenUBMC"
+        }
+      },
+      {
+        "id": "prepare_environment",
+        "label": {
+          "zh": "环境准备",
+          "en": "Environment Setup"
+        },
+        "children": [
+          {
+            "id": "env_introduction",
+            "label": {
+              "zh": "环境准备简介",
+              "en": "Introduction"
+            }
+        },
+          {
+              "id": "ubuntu_env",
+              "label": {
+                "zh": "Ubuntu开发环境搭建",
+                "en": "Ubuntu development environment setup"
+              }
+          },
+          {
+            "id": "windows_env",
+            "label": {
+              "zh": "Windows开发环境搭建",
+              "en": "Windows development environment setup"
+            }
+          },
+          {
+            "id": "docker_env",
+            "label": {
+              "zh": "docker开发环境搭建",
+              "en": "docker development environment setup"
+            }
+          }
+        ]
+      },
+      {
+        "id": "build_your_own_bmc",
+        "label": {
+          "zh": "构建你的BMC",
+          "en": "Build Your Own BMC"
+        }
+      },
+      {
+        "id": "create_an_app",
+        "label": {
+          "zh": "新增一个组件",
+          "en": "Create a new App"
+        }
+      },
+      {
+        "id": "extend_bmc_api",
+        "label": {
+          "zh": "扩展对外接口",
+          "en": "Extend public api"
+        }
+      },
+      {
+        "id": "integrate_a_device",
+        "label": {
+          "zh": "适配一款硬件",
+          "en": "Integrate a device"
+        }
+      }
+    ]
+  },
+  {
+    "id": "develop_guide",
+    "label": {
+      "zh": "开发指南",
+      "en": "Develop guide"
+    },
+    "children": [
+      {
+        "id": "introduction",
+        "label": {
+          "zh": "简介",
+          "en": "Introduction"
+        }
+      },
+      {
+        "id": "app_development",
+        "label": {
+          "zh": "组件开发",
+          "en": "App development"
+        },
+        "children": [
+          {
+            "id": "introduction",
+            "label": {
+              "zh": "简介",
+              "en": "Introduction"
+            }
+          },
+          {
+            "id": "app_creation",
+            "label": {
+              "zh": "组件的创建和使用",
+              "en": "Application Creation"
+            }
+          },
+          {
+            "id": "coding",
+            "label": {
+              "zh": "组件的开发和代码编写",
+              "en": "Application Coding and Development"
+            }
+          },
+          {
+            "id": "lua_guide",
+            "label": {
+              "zh": "Lua开发指南",
+              "en": "Lua Development Guide"
+            }
+          },
+          {
+            "id": "skynet_guide",
+            "label": {
+              "zh": "Skynet开发指南",
+              "en": "Skynet Development Guide"
+            }
+          },
+          {
+            "id": "testing",
+            "label": {
+              "zh": "组件的独立测试",
+              "en": "Unit and Integration Test"
+            }
+          },
+          {
+            "id": "build_process",
+            "label": {
+              "zh": "组件的构建与发布",
+              "en": "Application Build Process"
+            }
+          }
+        ]
+      },
+      {
+        "id": "product_development",
+        "label": {
+          "zh": "产品开发",
+          "en": "Product Development"
+        },
+        "children": [
+          {
+            "id": "introduction",
+            "label": {
+              "zh": "简介",
+              "en": "Introduction"
+            }
+          },
+          {
+            "id": "build",
+            "label": {
+              "zh": "构建策略",
+              "en": "Build strategy"
+            }
+          },
+          {
+            "id": "product_build",
+            "label": {
+              "zh": "产品构建",
+              "en": "Product build"
+            }
+          },
+          {
+            "id": "add_new_product",
+            "label": {
+              "zh": "新增产品",
+              "en": "Add new product"
+            }
+          }
+        ]
+      },
+      {
+        "id": "feature_development",
+        "label": {
+          "zh": "特性开发",
+          "en": "Product Development"
+        },
+        "children": [
+          {
+            "id": "webui_user guide",
+            "label": {
+              "zh": "WebUI用户指南",
+              "en": "Web UI User Guide"
+            }
+          },
+          {
+            "id": "board_integration",
+            "label": {
+              "zh": "板卡适配",
+              "en": "Board Integration"
+            }
+          },
+          {
+            "id": "interface_customization",
+            "label": {
+              "zh": "接口定制",
+              "en": "Interface Customization"
+            }
+          },
+          {
+            "id": "sensor",
+            "label": {
+              "zh": "传感器定制与开发",
+              "en": "IPMI Sensor Development"
+            }
+          },
+          {
+            "id": "event",
+            "label": {
+              "zh": "事件定制与开发",
+              "en": "Event Development"
+            }
+          },
+          {
+            "id": "pcie_configuration",
+            "label": {
+              "zh": "PCIe配置",
+              "en": "pcie configuration"
+            }
+          },
+          {
+            "id": "MDS_plugin",
+            "label": {
+              "zh": "MDS模型插件机制",
+              "en": "MDS plugin"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "design_reference",
+    "label": {
+      "zh": "参考指南"
+    },
+    "children": [
+      {
+        "id": "introduction",
+        "label": {
+          "zh": "简介",
+          "en": "Introduction"
+        }
+      },
+      {
+        "id": "architecture",
+        "label": {
+          "zh": "openUBMC架构简介",
+          "en": "Architecture"
+        }
+      },
+      {
+        "id": "key_feature",
+        "label": {
+          "zh": "关键特性",
+          "en": "Key feature"
+        },
+        "children": [
+          {
+            "id": "MDS",
+            "label": {
+              "zh": "MDS",
+              "en": "MDS"
+            }
+          },
+          {
+            "id": "CSR",
+            "label": {
+              "zh": "硬件自描述文件(CSR)",
+              "en": "Component Self-description Source(CSR)"
+            }
+          },
+          {
+            "id": "code_generation",
+            "label": {
+              "zh": "代码自动生成",
+              "en": "Code Generator"
+            }
+          },
+          {
+            "id": "lua_sdk",
+            "label": {
+              "zh": "Lua开发框架",
+              "en": "Lua SDK"
+            }
+          },
+          {
+            "id": "orm_obj_mgmt_guide",
+            "label": {
+              "zh": "ORM对象管理框架使用指南",
+              "en": "ORM Object Management Guide"
+            }
+          },
+          {
+            "id": "app_startup",
+            "label": {
+              "zh": "组件启动配置",
+              "en": "Application Startup"
+            }
+          },
+          {
+            "id": "interface_mapping",
+            "label": {
+              "zh": "接口映射配置",
+              "en": "Interface Mapping Config"
+            }
+          },
+          {
+            "id": "sensor",
+            "label": {
+              "zh": "IPMI Sensor & SEL",
+              "en": "IPMI Sensor & SEL"
+            }
+          },
+          {
+            "id": "hardware_discovery",
+            "label": {
+              "zh": "硬件自发现",
+              "en": "Hardware Discovery"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tool_guide",
+    "label": {
+      "zh": "工具指南",
+      "en": "Tool Guide"
+    },
+    "children": [
+      {
+        "id": "introduction",
+        "label": {
+          "zh": "简介",
+          "en": "Introduction"
+        }
+      },
+      {
+        "id": "bmc_studio_tool",
+        "label": {
+          "zh": "BMC Studio用户指南",
+          "en": "BMC Studio User Guide"
+        }
+      },
+      {
+        "id": "cli_tool",
+        "label": {
+          "zh": "BMC Studio CLI(bingo)",
+          "en": "BMC Studio CLI(bingo)"
+        }
+      }
+
+    ]
+  },
+  {
+    "id": "api",
+    "label": {
+      "zh": "API文档",
+      "en": "API"
+    },
+    "children": [
+      {
+        "id": "SDK",
+        "label": {
+          "zh": "openUBMC SDK",
+          "en": "openUBMC SDK"
+        }
+      },
+      {
+        "id": "bios",
+        "label": {
+          "zh": "bios",
+          "en": "bios"
+        }
+      },
+      {
+        "id": "chassis",
+        "label": {
+          "zh": "chassis",
+          "en": "chassis"
+        }
+      },
+      {
+        "id": "fructrl",
+        "label": {
+          "zh": "fructrl",
+          "en": "fructrl"
+        }
+      },
+      {
+        "id": "frudata",
+        "label": {
+          "zh": "frudata",
+          "en": "frudata"
+        }
+      },
+      {
+        "id": "general_hardware",
+        "label": {
+          "zh": "general_hardware",
+          "en": "general_hardware"
+        }
+      },
+      {
+        "id": "hica",
+        "label": {
+          "zh": "hica",
+          "en": "hica"
+        }
+      },
+      {
+        "id": "lsw",
+        "label": {
+          "zh": "lsw",
+          "en": "lsw"
+        }
+      },
+      {
+        "id": "manufacture",
+        "label": {
+          "zh": "manufacture",
+          "en": "manufacture"
+        }
+      },
+      {
+        "id": "mdb_interface",
+        "label": {
+          "zh": "mdb_interface",
+          "en": "mdb_interface"
+        }
+      },
+      {
+        "id": "network_adapter",
+        "label": {
+          "zh": "network_adapter",
+          "en": "network_adapter"
+        }
+      },
+      {
+        "id": "pcie_device",
+        "label": {
+          "zh": "pcie_device",
+          "en": "pcie_device"
+        }
+      },
+      {
+        "id": "power_mgmt",
+        "label": {
+          "zh": "power_mgmt",
+          "en": "power_mgmt"
+        }
+      },
+      {
+        "id": "profile_schema",
+        "label": {
+          "zh": "profile_schema",
+          "en": "profile_schema"
+        }
+      },
+      {
+        "id": "rack_mgmt",
+        "label": {
+          "zh": "rack_mgmt",
+          "en": "rack_mgmt"
+        }
+      },
+      {
+        "id": "rackmount",
+        "label": {
+          "zh": "rackmount",
+          "en": "rackmount"
+        }
+      },
+      {
+        "id": "rootfs_user",
+        "label": {
+          "zh": "rootfs_user",
+          "en": "rootfs_user"
+        }
+      },
+      {
+        "id": "sensor",
+        "label": {
+          "zh": "sensor",
+          "en": "sensor"
+        }
+      },
+      {
+        "id": "storage",
+        "label": {
+          "zh": "storage",
+          "en": "storage"
+        }
+      },
+      {
+        "id": "thermal_mgmt",
+        "label": {
+          "zh": "thermal_mgmt",
+          "en": "thermal_mgmt"
+        }
+      },
+      {
+        "id": "user",
+        "label": {
+          "zh": "user",
+          "en": "user"
+        }
+      }
+    ]
+  },
+  {
+    "id": "glossary",
+    "label": {
+      "zh": "术语表",
+      "en": "Glossary"
+    }
+  },
+  {
+    "id": "test_guide",
+    "label": {
+      "zh": "测试指南",
+      "en": "Test Guide"
+    },
+    "children": [
+      {
+        "id": "feature_case_guide",
+        "label": {
+          "zh": "特性测试方案指导",
+          "en": "Feature Case Guide"
+        }
+      },
+      {
+        "id": "case_guide",
+        "label": {
+          "zh": "测试用例设计指导",
+          "en": "Case Guide"
+        }
+      },
+      {
+        "id": "ensemble_guide",
+        "label": {
+          "zh": "总体测试策略指导",
+          "en": "Feature Case Template"
+        }
+      }
+    ]
+  },
+  {
+    "id": "faq",
+    "label": {
+      "zh": "常见问题",
+      "en": "FAQ"
+    },
+    "children": [
+      {
+        "id": "general",
+        "label": {
+          "zh": "通用",
+          "en": "General"
+        }
+      },
+      {
+        "id": "build_project",
+        "label": {
+          "zh": "构建工程",
+          "en": "Build project"
+        }
+      }
+    ]
+  }
+]

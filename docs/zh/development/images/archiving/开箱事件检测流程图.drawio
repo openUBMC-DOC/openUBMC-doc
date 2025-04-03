@@ -1,0 +1,113 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="26.0.6">
+  <diagram name="第 1 页" id="kGRS1V8KDWnt6fzbh4Nv">
+    <mxGraphModel dx="2066" dy="1151" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-1" target="crDeqNlJGgIrPibvk2Yr-2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-1" value="update_chassis_instursion_status" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="100" y="240" width="220" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-2" target="crDeqNlJGgIrPibvk2Yr-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-2" value="获取下电开箱事件命令字" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="150" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-3" target="crDeqNlJGgIrPibvk2Yr-6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-3" value="下电开箱事件&lt;div&gt;命令字&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;是否为1&lt;/span&gt;&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="140" y="460" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-6" target="crDeqNlJGgIrPibvk2Yr-9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-6" value="开箱标志位为1&lt;div&gt;清除开箱检测标志&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="150" y="584.5" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-8" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="200" y="540" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-9" target="crDeqNlJGgIrPibvk2Yr-10" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-9" value="获取上电开箱事件命令字" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="150" y="700" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-10" target="crDeqNlJGgIrPibvk2Yr-13" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-10" value="获取机箱盖实时状态" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="150" y="810" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-13" target="crDeqNlJGgIrPibvk2Yr-15" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-13" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="550" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="350" y="380" />
+              <mxPoint x="350" y="550" />
+              <mxPoint x="450" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-13" value="开箱事件命令字&lt;div&gt;是否从0变1&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="380" y="345" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-15" target="crDeqNlJGgIrPibvk2Yr-19" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-15" value="记录开箱操作日志，上报开箱事件" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="390" y="465" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-17" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="430" y="420" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-19" target="crDeqNlJGgIrPibvk2Yr-23" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-19" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="800" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="360" y="633" />
+              <mxPoint x="360" y="800" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-19" value="开箱事件命令字为1，&lt;div&gt;机箱盖实时状态为0&lt;/div&gt;" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="370" y="585" width="160" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-22" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="330" y="420" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-23" target="crDeqNlJGgIrPibvk2Yr-26" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-23" value="记录关箱操作日志，清除开箱检测标志" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="390" y="720" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-25" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="430" y="680" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="crDeqNlJGgIrPibvk2Yr-26" target="crDeqNlJGgIrPibvk2Yr-30" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-26" value="持久化开箱事件命令字" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="385" y="830" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-30" value="结束" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="385" y="920" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="crDeqNlJGgIrPibvk2Yr-33" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="340" y="660" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

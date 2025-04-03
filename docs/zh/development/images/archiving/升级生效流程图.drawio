@@ -1,0 +1,205 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0" version="26.0.6">
+  <diagram name="第 1 页" id="NJgzUGdyJNXoX5fcDptI">
+    <mxGraphModel dx="2893" dy="1151" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--1" target="iWqEbEJoG2xnb-rRmuO--2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--1" value="升级" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="190" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--2" target="iWqEbEJoG2xnb-rRmuO--3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--2" target="iWqEbEJoG2xnb-rRmuO--20" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--2" value="是否装备升级" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="195" y="440" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--3" target="iWqEbEJoG2xnb-rRmuO--8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--3" target="iWqEbEJoG2xnb-rRmuO--11" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--3" value="是否为补丁包" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="70" y="525" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--5" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="130" y="440" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--8" value="升级失败" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="-70" y="640" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--10" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="-10" y="525" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--11" target="iWqEbEJoG2xnb-rRmuO--14" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--11" value="强制下电os" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="65" y="640" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--13" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="110" y="593" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--14" target="iWqEbEJoG2xnb-rRmuO--16" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--14" value="解析升级包" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="65" y="750" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--16" target="iWqEbEJoG2xnb-rRmuO--18" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--16" value="通过spi链路将升级包内容刷新到flash" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="65" y="850" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--18" target="iWqEbEJoG2xnb-rRmuO--39" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--18" value="上电os" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="65" y="950" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--20" target="iWqEbEJoG2xnb-rRmuO--25" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--20" target="iWqEbEJoG2xnb-rRmuO--42" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--20" value="是否无感升级" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="369" y="525" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--22" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="305" y="440" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--23" value="升级失败" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="230" y="850" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--25" target="iWqEbEJoG2xnb-rRmuO--23" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--25" target="iWqEbEJoG2xnb-rRmuO--30" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--25" value="是否为补丁包" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="369" y="620" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--27" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="369" y="585" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--29" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="245" y="670" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--30" target="iWqEbEJoG2xnb-rRmuO--23" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--30" target="iWqEbEJoG2xnb-rRmuO--35" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--30" value="os是否启动" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="369" y="720" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--32" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="369" y="680" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--34" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="300" y="720" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--35" target="iWqEbEJoG2xnb-rRmuO--37" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--35" value="解析升级包" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="364" y="850" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--37" target="iWqEbEJoG2xnb-rRmuO--39" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--37" value="通过ipmb链路将升级包内容刷新到flash" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="364" y="950" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--39" value="升级成功" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="230" y="1080" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--42" target="iWqEbEJoG2xnb-rRmuO--45" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--42" target="iWqEbEJoG2xnb-rRmuO--51" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--42" value="os是否上电" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="550" y="620" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--44" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="510" y="530" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--45" target="iWqEbEJoG2xnb-rRmuO--47" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--45" value="解析升级包" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="545" y="720" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--47" target="iWqEbEJoG2xnb-rRmuO--39" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="605" y="1110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--47" value="通过spi链路将升级包内容刷新到flash" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="545" y="850" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--50" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="560" y="680" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--51" target="iWqEbEJoG2xnb-rRmuO--39" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="1110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--51" value="缓存bios升级包，待下电生效" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="700" y="720" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--53" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="680" y="620" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--55" target="iWqEbEJoG2xnb-rRmuO--56" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--55" value="下电，触发生效" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="970" y="350" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--56" target="iWqEbEJoG2xnb-rRmuO--58" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="485" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" source="iWqEbEJoG2xnb-rRmuO--56" target="iWqEbEJoG2xnb-rRmuO--61" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--56" value="是否有缓存bios升级包" style="rhombus;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="960" y="450" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--58" value="执行bios升级" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="840" y="550" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--60" value="是" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="890" y="456" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--61" value="无动作" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="1121" y="550" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="iWqEbEJoG2xnb-rRmuO--63" value="否" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=微软雅黑;fontSize=10.5;" parent="1" vertex="1">
+          <mxGeometry x="1110" y="456" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

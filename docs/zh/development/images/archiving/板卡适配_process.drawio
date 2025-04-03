@@ -1,0 +1,63 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.4 Chrome/128.0.6613.186 Electron/32.2.5 Safari/537.36" version="26.0.4">
+  <diagram name="第 1 页" id="UeGlcFtt56Ft6sa6o0kv">
+    <mxGraphModel dx="2074" dy="1204" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="0BWm5O63mwQB27GSOFg9-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-1" target="0BWm5O63mwQB27GSOFg9-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-1" value="获取App和对象映射关系" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="60" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-2" target="0BWm5O63mwQB27GSOFg9-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-2" value="找到root.sr" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="160" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-3" target="0BWm5O63mwQB27GSOFg9-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-3" value="生成链路拓扑和对象资源" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="260" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-4" target="0BWm5O63mwQB27GSOFg9-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-4" value="创建下级组件" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="360" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-5" target="0BWm5O63mwQB27GSOFg9-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10.5;fontFamily=msyh;" edge="1" parent="1" source="0BWm5O63mwQB27GSOFg9-5" target="0BWm5O63mwQB27GSOFg9-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="490" />
+              <mxPoint x="230" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-5" value="获取下级组件CSR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="460" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-6" value="根据映射关系分发对象数据" style="rounded=0;whiteSpace=wrap;html=1;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="280" y="560" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-14" value="生成链路" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="354" y="225" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-15" value="组件id：bom_boardid_auxid_position" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="330" y="327" width="240" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-16" value="按组件类型分别从Flash或Eeprom获取" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="335" y="428" width="230" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="0BWm5O63mwQB27GSOFg9-18" value="循环" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=10.5;fontFamily=msyh;" vertex="1" parent="1">
+          <mxGeometry x="184" y="360" width="60" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

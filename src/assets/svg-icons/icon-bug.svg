@@ -1,0 +1,61 @@
+<svg width="128.000000" height="184.000000" viewBox="0 0 128 184" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<filter id="filter_369_22444_dd" x="0.000000" y="0.000000" width="128.000000" height="184.000000" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+			<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+			<feOffset dx="0" dy="10"/>
+			<feGaussianBlur stdDeviation="13.3333"/>
+			<feComposite in2="hardAlpha" operator="out" k2="-1" k3="1"/>
+			<feColorMatrix type="matrix" values="0 0 0 0 0.070588 0 0 0 0 0.078431 0 0 0 0 0.090196 0 0 0 0.078 0"/>
+			<feBlend mode="normal" in2="BackgroundImageFix" result="effect_dropShadow_1"/>
+			<feBlend mode="normal" in="SourceGraphic" in2="effect_dropShadow_1" result="shape"/>
+		</filter>
+		<filter id="filter_369_22446_dd" x="32.273438" y="30.814697" width="102.329346" height="104.211914" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+			<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+			<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+			<feOffset dx="-2.33" dy="3.82"/>
+			<feGaussianBlur stdDeviation="3.33333"/>
+			<feComposite in2="hardAlpha" operator="out" k2="-1" k3="1"/>
+			<feColorMatrix type="matrix" values="0 0 0 0 0.29412 0 0 0 0 0.29412 0 0 0 0 0.9098 0 0 0 0.039 0"/>
+			<feBlend mode="normal" in2="BackgroundImageFix" result="effect_dropShadow_1"/>
+			<feBlend mode="normal" in="SourceGraphic" in2="effect_dropShadow_1" result="shape"/>
+			<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+			<feOffset dx="0.5" dy="0.5"/>
+			<feGaussianBlur stdDeviation="0"/>
+			<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+			<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.8 0"/>
+			<feBlend mode="normal" in2="shape" result="effect_innerShadow_2"/>
+		</filter>
+		<linearGradient x1="64.000000" y1="30.000000" x2="64.000000" y2="134.000000" id="paint_linear_369_22445_0" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#418CFF"/>
+			<stop offset="1.000000" stop-color="#8585FF"/>
+		</linearGradient>
+		<linearGradient x1="53.797676" y1="64.928146" x2="99.126122" y2="109.894684" id="paint_linear_369_22446_0" gradientUnits="userSpaceOnUse">
+			<stop stop-color="#E0E8F3" stop-opacity="0.403922"/>
+			<stop offset="0.364153" stop-color="#FFFFFF" stop-opacity="0.658824"/>
+			<stop offset="1.000000" stop-color="#E0E8F3" stop-opacity="0.603922"/>
+		</linearGradient>
+	</defs>
+	<mask id="mask369_22444" mask-type="alpha" maskUnits="userSpaceOnUse" x="40.000000" y="30.000000" width="48.000000" height="104.000000">
+		<g filter="url(#filter_369_22444_dd)">
+			<rect id="蒙版" x="40.000000" y="30.000000" rx="4.000000" width="48.000000" height="104.000000" fill="#FFFFFF" fill-opacity="1.000000"/>
+			<rect id="蒙版" x="40.500000" y="30.500000" rx="4.000000" width="47.000000" height="103.000000" stroke="#979797" stroke-opacity="0" stroke-width="1.000000"/>
+		</g>
+	</mask>
+	<g filter="url(#filter_369_22444_dd)">
+		<rect id="蒙版" x="40.000000" y="30.000000" rx="4.000000" width="48.000000" height="104.000000" fill="#FFFFFF" fill-opacity="1.000000"/>
+		<rect id="蒙版" x="40.500000" y="30.500000" rx="4.000000" width="47.000000" height="103.000000" stroke="#979797" stroke-opacity="0" stroke-width="1.000000"/>
+	</g>
+	<g mask="url(#mask369_22444)">
+		<rect id="蒙版" x="40.000000" y="30.000000" rx="4.000000" width="48.000000" height="104.000000" fill="url(#paint_linear_369_22445_0)" fill-opacity="1.000000"/>
+	</g>
+	<g mask="url(#mask369_22444)">
+		<g opacity="0.200000" filter="url(#filter_369_22446_dd)">
+			<path id="形状结合" d="M94.5657 39.4363C90.8459 35.884 84.7271 36.251 80.8958 40.2561C77.0645 44.261 76.97 50.3889 80.6848 53.9463C84.3997 57.5037 90.5186 57.1445 94.3545 53.144C96.1997 51.2197 97.259 48.6934 97.2986 46.1218C97.3381 43.5503 96.355 41.145 94.5657 39.4363ZM124.656 69.6633C127.793 72.6721 127.674 77.8884 124.389 81.3145C121.104 84.7405 115.896 85.0786 112.759 82.0696C109.621 79.0608 109.74 73.8445 113.026 70.4185C116.311 66.9924 121.518 66.6543 124.656 69.6633ZM84.1221 50.3274C82.2544 48.5366 82.3047 45.4531 84.2346 43.4404C86.1646 41.4277 89.2432 41.248 91.1111 43.0391C92.9788 44.8301 92.9282 47.9136 90.9983 49.9263C89.0684 51.9387 85.9897 52.1184 84.1221 50.3274ZM64.7891 58.1946L54.3481 69.0828C41.9326 82.0305 41.2444 102.113 53.0679 113.451C64.9573 124.844 84.707 123.532 97.1848 110.52L107.806 99.4436C111.105 96.0032 111.232 90.771 108.089 87.7576C104.947 84.7441 99.7246 85.0903 96.4253 88.5308L85.8044 99.6069C82.9658 102.569 79.1641 104.372 75.2441 104.616C71.3242 104.86 67.6113 103.523 64.9312 100.904C59.4121 95.4941 59.8171 86.1604 65.6697 80.0571L76.1694 69.1074C79.4685 65.6667 79.5955 60.4348 76.4529 57.4214C73.3103 54.4077 68.0881 54.7539 64.7891 58.1946Z" clip-rule="evenodd" fill="#FFFFFF" fill-opacity="0.000000" fill-rule="evenodd"/>
+			<path id="形状结合" d="M94.5657 39.4363C90.8459 35.884 84.7271 36.251 80.8958 40.2561C77.0645 44.261 76.97 50.3889 80.6848 53.9463C84.3997 57.5037 90.5186 57.1445 94.3545 53.144C96.1997 51.2197 97.259 48.6934 97.2986 46.1218C97.3381 43.5503 96.355 41.145 94.5657 39.4363ZM124.656 69.6633C127.793 72.6721 127.674 77.8884 124.389 81.3145C121.104 84.7405 115.896 85.0786 112.759 82.0696C109.621 79.0608 109.74 73.8445 113.026 70.4185C116.311 66.9924 121.518 66.6543 124.656 69.6633ZM84.1221 50.3274C82.2544 48.5366 82.3047 45.4531 84.2346 43.4404C86.1646 41.4277 89.2432 41.248 91.1111 43.0391C92.9788 44.8301 92.9282 47.9136 90.9983 49.9263C89.0684 51.9387 85.9897 52.1184 84.1221 50.3274ZM64.7891 58.1946L54.3481 69.0828C41.9326 82.0305 41.2444 102.113 53.0679 113.451C64.9573 124.844 84.707 123.532 97.1848 110.52L107.806 99.4436C111.105 96.0032 111.232 90.771 108.089 87.7576C104.947 84.7441 99.7246 85.0903 96.4253 88.5308L85.8044 99.6069C82.9658 102.569 79.1641 104.372 75.2441 104.616C71.3242 104.86 67.6113 103.523 64.9312 100.904C59.4121 95.4941 59.8171 86.1604 65.6697 80.0571L76.1694 69.1074C79.4685 65.6667 79.5955 60.4348 76.4529 57.4214C73.3103 54.4077 68.0881 54.7539 64.7891 58.1946Z" clip-rule="evenodd" fill="url(#paint_linear_369_22446_0)" fill-opacity="1.000000" fill-rule="evenodd"/>
+		</g>
+	</g>
+</svg>

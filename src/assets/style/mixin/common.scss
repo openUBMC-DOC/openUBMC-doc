@@ -1,0 +1,41 @@
+@use './screen.scss' as *;
+
+@mixin in-dark {
+  [data-o-theme='dark'] {
+    @content;
+  }
+}
+@mixin in-dark {
+  [data-o-theme='dark'] {
+    @content;
+  }
+}
+
+@mixin img-in-dark {
+  filter: brightness(80%) grayscale(20%) contrast(1.2);
+}
+
+@mixin scrollbar {
+  &::-webkit-scrollbar-track {
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 3px;
+  }
+}
+
+@mixin text-truncate($line-clamp: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-all;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $line-clamp;
+}
+

@@ -1,0 +1,239 @@
+<script setup lang="ts">
+import { computed, onMounted, ref, watch } from 'vue';
+import dayjs from 'dayjs';
+import type { DocMenuConfigT } from '@/@types/type-doc-menu.ts';
+import { useLocale } from '@/composables/useLocale.ts';
+import { ODropdown, ODropdownItem, OIcon, OIconChevronDown, OIconChevronRight, OPagination } from '@opensig/opendesign';
+import AppEmpty from '@/components/AppEmpty.vue';
+import { searchDocsApi } from '@/api/api-search.ts';
+import { useData, useRouter } from 'vitepress';
+import ResultContent from '@/components/search/ResultContent.vue';
+import { useSearchingStore } from '@/stores/common.ts';
+import { storeToRefs } from 'pinia';
+import { useMenuStore } from '@/stores/menu.ts';
+
+const searchStore = useSearchingStore();
+const { keyword } = storeToRefs(searchStore);
+const menuStore = useMenuStore();
+const { categoryMap } = storeToRefs(menuStore);
+// -------------------- 路径处理 --------------------
+const { locale } = useLocale();
+const getBreadcrumb = (path: string) => {
+  const find = docsMenuList.value.find((item) => item.path === `/${path}`);
+  return find?.labels || [];
+};
+const handleMenus = () => {
+  const leafNodes: any[] = [];
+  const traverse = (node: DocMenuConfigT, path: string = '', labels: string[] = []) => {
+    const currentLabel = [...labels, node.label];
+    const currentPath = `${path}/${node.id}`;
+    if (!node.children) {
+      leafNodes.push({
+        labels: currentLabel,
+        path: currentPath,
+      });
+    } else {
+      node.children.forEach((child) => {
+        traverse(child, currentPath, currentLabel);
+      });
+    }
+  };
+  Object.values(categoryMap.value).forEach((item) => {
+    item.config.forEach((child) => {
+      traverse(child, item.base);
+    });
+  });
+  return leafNodes;
+};
+
+const docsMenuList = computed(() => {
+  return handleMenus();
+});
+// -------------------- 搜索 --------------------
+const list = ref([]); // 搜索结果
+const type = ref('最相关性降序排列'); // 排序方式
+const typeOptions = ref(['最相关性降序排列', '最新时间降序排列']); // 排序方式
+const current = ref(1); // 当前页
+const size = ref(10); // 每页条数
+const total = ref(110);
+const changePage = ({ page, pageSize }: { page: number; pageSize: number }) => {
+  current.value = page;
+  size.value = pageSize;
+  getResult();
+};
+const { page } = useData();
+const params = computed(() => {
+  const filePath = page.value.filePath;
+  const docsType = filePath.split('/')[1];
+  return {
+    keyword: keyword.value,
+    lang: locale.value,
+    page: current.value,
+    pageSize: size.value,
+    type: 'docs',
+    filter: [{ docsType }],
+  };
+});
+
+watch(
+  () => params.value,
+  () => {
+    getResult();
+  },
+  { deep: true }
+);
+
+const getResult = async () => {
+  try {
+    searchStore.setIsLoading(true);
+    const res = await searchDocsApi(params.value);
+    list.value = res.records || [];
+    total.value = res.count || 0;
+  } finally {
+    searchStore.setIsLoading(false);
+  }
+};
+
+onMounted(() => {
+  getResult();
+});
+
+const router = useRouter();
+const toDetail = (path: string) => {
+  searchStore.setIsSearching(false);
+  searchStore.setKeyword('');
+  router.go('/' + path);
+};
+</script>
+
+<template>
+  <div class="search-result">
+    <div class="search-header">
+      <div class="search-title">搜索结果</div>
+      <div class="search-sort">
+        <ODropdown trigger="hover">
+          <span>{{ type }}</span>
+          <OIcon>
+            <OIconChevronDown></OIconChevronDown>
+          </OIcon>
+          <template #dropdown>
+            <ODropdownItem v-for="t in typeOptions" :key="t" :value="t">{{ t }}</ODropdownItem>
+          </template>
+        </ODropdown>
+      </div>
+    </div>
+    <template v-if="list.length">
+      <div class="search-total">找到“{{ total }}”个结果</div>
+      <div>
+        <div class="search-result-item" v-for="(item, idx) in list" :key="idx" @click="toDetail(item.path)">
+          <div class="item-title highlight-wrapper" v-dompurify-html="item.title"></div>
+          <div class="item-content">
+            <ResultContent :content="item.textContent" />
+          </div>
+          <div class="item-desc">
+            <div class="desc-path">
+              <span>来自：</span>
+              <template v-for="(t, tIdx) in getBreadcrumb(item.path)" :key="tIdx">
+                <OIcon v-if="tIdx !== 0">
+                  <OIconChevronRight></OIconChevronRight>
+                </OIcon>
+                <span>{{ t }}</span>
+              </template>
+            </div>
+            <div class="desc-update" v-show="item.date">
+              <span>更新时间：</span>
+              <span>{{ dayjs(item.date).format('YYYY/MM/DD') }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <OPagination :page="current" :pageSize="size" :total="total" @change="changePage" :pageSizes="[10, 20, 50]"></OPagination>
+    </template>
+    <div class="search-empty" v-else>
+      <AppEmpty>
+        <template #description>未找到相关内容，请尝试其他搜索词</template>
+      </AppEmpty>
+    </div>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.search-result {
+  min-height: calc(var(--layout-content-min-height) - 204px);
+  @include tip1;
+
+  .o-icon {
+    font-size: 16px;
+  }
+
+  .search-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .search-title {
+      @include h1;
+      font-weight: 500;
+      color: var(--o-color-info1);
+    }
+
+    .search-sort .o-dropdown {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      .o-icon {
+        margin-left: var(--o-gap-2);
+      }
+    }
+  }
+
+  .search-total {
+    margin-top: var(--o-gap-2);
+    margin-bottom: var(--o-gap-8);
+    color: var(--o-color-info3);
+  }
+
+  .search-result-item {
+    cursor: pointer;
+
+    & + .search-result-item {
+      margin-top: var(--o-gap-6);
+    }
+
+    .item-title {
+      @include text2;
+      font-weight: 500;
+    }
+
+    .item-content {
+      margin-top: var(--o-gap-3);
+    }
+
+    .item-desc {
+      margin-top: var(--o-gap-2);
+      color: var(--o-color-info3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      @include tip2;
+
+      & > div {
+        display: flex;
+        align-items: center;
+        column-gap: var(--o-gap-2);
+      }
+    }
+  }
+
+  .o-pagination {
+    margin-top: var(--o-gap-4);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .search-empty {
+    padding-top: 252px;
+  }
+}
+</style>

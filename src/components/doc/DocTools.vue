@@ -1,0 +1,203 @@
+<script setup lang="ts">
+import { OIcon, useMessage } from '@opensig/opendesign';
+import DocFeedback from '@/components/doc/DocFeedback.vue';
+import IconFeedback from '~icons/app/icon-feedback.svg';
+import IconShare from '~icons/app/icon-share.svg';
+import IconDownload from '~icons/app/icon-download.svg';
+import { useScreen } from '@/composables/useScreen.ts';
+import { computed, ref } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useLoginStore } from '@/stores/login.ts';
+import showMsg from '@/utils/showMsg.ts';
+import { useDialogStore } from '@/stores/common.ts';
+
+const props = defineProps<{
+  title?: string;
+}>();
+const loginStore = useLoginStore();
+const dialogStore = useDialogStore();
+const { isPhone } = useScreen();
+const { isLogin } = storeToRefs(loginStore);
+// -------------------- 下载html --------------------
+const downloadDoc2 = async () => {
+  // 获取所有外部样式表
+  const stylesheets = Array.from(document.styleSheets);
+  // 创建页面副本
+  const clone = document.documentElement.cloneNode(true);
+  // 处理样式表
+  const stylePromises = stylesheets.map(async stylesheet => {
+    try {
+      if (stylesheet.href) {
+        const response = await fetch(stylesheet.href);
+        const css = await response.text();
+        const style = document.createElement('style');
+        style.textContent = css;
+        return style;
+      }
+    } catch (error) {
+      console.warn('无法加载样式表:', stylesheet.href, error);
+      return null;
+    }
+  });
+
+  // 等待所有资源加载完成
+  const loadedStyles = (await Promise.all(stylePromises)).filter(style => style);
+  // 移除原有的外部资源引用
+  clone.querySelectorAll('link[rel="stylesheet"]').forEach(link => link.remove());
+  clone.querySelectorAll('script[src]').forEach(script => script.remove());
+
+  // 移除不需要的dom
+  clone.querySelector('.app-header').remove();
+  clone.querySelector('.layout-doc-aside').remove();
+  clone.querySelector('.aside-mask').remove();
+  clone.querySelector('.breadcrumb').remove();
+  clone.querySelector('.doc-header-right').remove();
+  clone.querySelector('.doc-footer').remove();
+  clone.querySelector('.doc-anchor').remove();
+  clone.querySelector('.floating-btn-layout').remove();
+  clone.querySelector('.o-scrollbar').remove();
+
+
+  // 添加内联的样式和脚本
+  const head = clone.querySelector('head');
+  loadedStyles.forEach(style => head.appendChild(style));
+
+
+  // 覆盖样式
+  const bgContentEle = document.querySelector('.markdown-content');
+  const bgStyleEle = window.getComputedStyle(bgContentEle);
+  const style = document.createElement('style');
+  style.setAttribute('type', 'text/css');
+  style.textContent = `
+  .layout-doc-content {
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  .layout-main {
+    padding: 32px !important;
+  }
+  .layout-doc-content {
+    width: 100% !important;
+    max-width: 1200px !important;
+  }
+  .markdown-content {
+    background-image: ${bgStyleEle.backgroundImage} !important;
+  }
+  button.copy {
+    display: none !important;
+  }
+  `
+  head.appendChild(style);
+
+  // 处理img
+
+  const imgs = clone.querySelectorAll('img');
+  imgs.forEach(img => {
+    img.src = img.src;
+  });
+
+  // 处理a标签
+  const links = clone.querySelectorAll('a');
+  links.forEach(a => {
+    if (!a.href.startsWith(location.href)) {
+      a.href = a.href;
+    }
+  });
+
+  // 处理link icon 标签
+  const link = clone.querySelector('link[rel="icon"]');
+  if (link) {
+    link.href = link.href;
+  }
+
+  // 创建下载链接
+  const html = clone.outerHTML;
+  const blob = new Blob([html], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${props.title || 'saved-page'}.html`;
+
+  // 触发下载
+  document.body.appendChild(a);
+  a.click();
+
+  // 清理
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// -------------------- 分享 --------------------
+const message = useMessage();
+const share = () => {
+  navigator.clipboard.writeText(location.href);
+  if (isPhone.value) {
+    showMsg('复制成功');
+  } else {
+    message.success({
+      content: '复制成功',
+    })
+  }
+};
+
+// -------------------- 收藏 --------------------
+const isCollected = ref(false); // 是否收藏
+const collectText = computed(() => (isCollected.value ? '取消收藏' : '收藏'));
+const collect = () => {
+  if (!isLogin.value) {
+    dialogStore.setLoginVisible(true);
+  } else {
+    setTimeout(() => {
+      isCollected.value = !isCollected.value;
+    }, 600);
+  }
+};
+</script>
+
+<template>
+  <div class="doc-tools">
+    <DocFeedback>
+      <OIcon class="feedback-icon">
+        <IconFeedback />
+      </OIcon>
+    </DocFeedback>
+    <OIcon @click="downloadDoc2" class="">
+      <IconDownload />
+    </OIcon>
+    <!--                <OPopover>-->
+    <!--                  <template #target>-->
+    <!--                    <OIcon @click="collect" class="hidden-item">-->
+    <!--                      <IconCollected v-if="isCollected" />-->
+    <!--                      <IconCollect v-else />-->
+    <!--                    </OIcon>-->
+    <!--                  </template>-->
+    <!--                  {{ collectText }}-->
+    <!--                </OPopover>-->
+    <OIcon @click="share">
+      <IconShare />
+    </OIcon>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.doc-tools {
+  display: flex;
+  column-gap: 16px;
+  align-items: center;
+  .o-icon {
+    font-size: 24px;
+    cursor: pointer;
+    height: 24px;
+    color: var(--o-color-info2);
+    @include hover {
+      color: var(--o-color-ubmc);
+    };
+  }
+  :deep(.o-icon) {
+    path {
+      fill: currentColor;
+    }
+  }
+}
+
+</style>

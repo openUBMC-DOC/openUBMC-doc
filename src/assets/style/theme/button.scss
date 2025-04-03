@@ -1,0 +1,13 @@
+@use './mixin.scss' as *;
+
+.o-btn + .o-btn {
+  margin-left: var(--o-gap-4);
+}
+
+.o-btn-text.text-btn {
+  --btn-min-width: 0;
+  background-color: transparent !important;
+  padding-left: 0;
+  padding-right: 0;
+  transition: color var(--o-duration-s) var(--o-easing-standard);
+}

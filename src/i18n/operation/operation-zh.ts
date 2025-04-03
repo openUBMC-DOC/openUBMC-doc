@@ -1,0 +1,16 @@
+export default {
+  bindSuccessMessage: '绑定成功',
+  bindFailedMessage: '绑定失败',
+  updateSuccessMessage: '修改成功',
+  updateFailedMessage: '修改失败',
+  deleteSuccessMessage: '删除成功',
+  deleteFailedMessage: '删除失败',
+  deleteMultipleSuccessMessage: '批量删除成功',
+  deleteMultipleFailedMessage: '批量删除失败',
+  markReadMultipleSuccessMessage: '批量标为已读成功',
+  markReadMultipleFailedMessage: '批量标为已读失败',
+  markReadSuccessMessage: '标为已读成功',
+  markReadFailedMessage: '标为已读失败',
+  copySuccessMessage: '复制成功',
+  copyFailedMessage: '复制失败',
+};
