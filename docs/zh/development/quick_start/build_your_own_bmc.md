@@ -1,5 +1,5 @@
 ---
-date: 2025/2/19
+date: 2025/4/8
 title: 构建你的BMC
 ---
 ---
@@ -21,47 +21,16 @@ flowchart LR
 
 # 获取manifest
 
-> manifest是openUBMC中对产品的配置集，用于定义一款BMC产品具体使用的组件版本、三方库依赖关系、定制化构建脚本等。<br>具体请参考[《产品构建》](../develop_guide/product_development/product_build.md)
+> manifest是openUBMC中对产品的配置集，用于定义一款BMC产品具体使用的组件版本、三方库依赖关系、定制化构建脚本等。<br>
+> 具体请参考[《产品构建》](../develop_guide/product_development/product_build.md)
 
-<!-- TODO 获取manifest方法 -->
+如果已经获取manifest，可以跳过此步骤。
 
-<!--  (**待优化，伙伴docker不需要，社区docker需要**) -->
-
-1. Git设置
-
-    可选择HTTPS或SSH协议进行git配置，下面以SSH协议为例说明Git配置，用户个人具体配置请参照gitcode clone部分的提示。如果选用docker开发，请进入到容器内部配置git。如果是基于源码的安装，在安装过程中已经完成了git配置，因此可以跳过本小节。
-
-    - Git配置
-        ```bash
-        git config --global user.email community@public.openubmc.cn
-        git config --global user.name "openubmc"
-        ```
-    
-    - 生成并查看RSA密钥
-        ```bash
-        ssh-keygen -t rsa -b 2048 -C community@public.openubmc.cn
-        cat ~/.ssh/id_rsa.pub
-        ```
-
-    - 配置RSA密钥到SSH Key中
-        复制上述cat查看的文件内容，在gitcode个人配置-安全设置-SSH公钥页面选择添加SSH公钥，设置一个名称并粘贴公钥内容，完成新建SSH公钥。详情请参考[gitcode添加密钥](https://docs.gitcode.com/docs/help/home/user_center/security_management/ssh)。
-    <!--  (**待优化，伙伴docker不需要，社区docker需要**) -->
-
-2. Conan设置(可选)
-    [《环境准备》](./prepare_environment/docker_env.md#container内部署远程conan服务)章节中，社区为开发者提供了公用的Conan账户，如果您想添加新的Conan账户，可参照如下的方式。
-    ```bash
-    conan remote add openUBMC <url> false
-    conan user <new_username> -p=<password> -r openUBMC
-    ```
-
-3. 拉取manifest代码仓
-    完成Git配置后，就可以通过git clone的方式获取manifest代码。如果您使用的是Docker开发，请在执行git clone之前确保您已进入docker开发环境。
-
-    执行git clone获取manifest代码
-    ```bash
-    cd /home/workspace
-    git clone git@gitcode.com:openUBMC/manifest.git
-    ```
+拉取manifest代码仓
+执行git clone获取manifest代码
+```shell
+git clone git@gitcode.com:openUBMC/manifest.git
+```
 
 # 整包构建
 
@@ -74,14 +43,61 @@ bingo build
 查看manifest/output文件夹下存在rootfs_openUBMC.hpm即为整包构建成功。
 
 
-<!-- ### Ubuntu 开发环境 -->
+# 整包测试
 
-<!-- ```bash
-cd manifest
-bingo build -r openUBMC
-``` -->
+## 仿真运行
 
-<!-- # 整包测试 -->
+openUBMC社区支持使用Qemu模拟BMC运行环境，减少对整机的依赖。
+
+### 仿真包构建
+
+在构建出包阶段，需要单独构建qmeu固件包。
+
+```shell
+cd /home/workspace/manifest/build
+bingo build -q
+```
+
+通过查看`manifest/output/packet/inner`文件夹下存在`openUBMC_qemu_default.cpio.gz`和`zImage_openUBMC`即为构建成功。
+
+```shell
+> ls /home/workspace/manifest/output/packet/inner
+openUBMC_qemu_default.cpio.gz zImage_openUBMC
+```
+
+### 仿真环境启动
+
+openUBMC提供了python脚本，方便启动环境。
+
+```shell
+cd /home/workspace/manifest/build/works/packet/qemu_shells
+python3 VEmake_1711.py -w 1711 -d /home/workspace/manifest -b openUBMC -q /home/workspace/manifest/temp/qemu
+```
+
+![image](../images/emulation/仿真环境拉起.png) 
+
+qemu启动后，会自动进入仿真BMC的串口环境及打印，和真实环境操作一致，这时可以通过串口登录BMC系统。
+![image](../images/emulation/仿真串口日志.png)
+
+仿真环境初始化完毕后，可以通过任意方式访问BMC：
+
+- web登录形式：https://ip:10443
+- ssh登录方式：ssh Administrator@ip -p 10022
+    ![image](../images/emulation/仿真ssh登录.png)
+- telnet登录方式：telnet ip 10023
+    ![image](../images/emulation/仿真telnet登录.png)
+
+
+仿真各端口映射：
+|ssh|web|ipmi|snmp|telnet|
+|--|--|--|--|--|
+|10022|10443|10623|10161|10023|
+
+### 仿真环境退出
+ 
+摁下`ctrl + a`后松开按键，再次摁下`x`即可推出qemu串口打印进程。
+
+
 
 <!-- TODO：添加升级流程 -->
 
