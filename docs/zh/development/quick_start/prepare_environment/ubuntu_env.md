@@ -29,16 +29,21 @@ git config --global url."git@gitcode.com:".insteadof "https://gitcode.com/"
 ```
 
 # 开发者环境准备
-1. 拉取manifest仓代码到本地工作空间
+1. 拉取manifest仓代码到本地工作空间。
     ```shell
     mkdir workspace
     cd workspace
     git clone git@gitcode.com:openUBMC/manifest.git
     ```
 
-2. 进入manifest代码仓目录，并执行开发者环境初始化脚本。
+2. 之后，开发者需前往[openUBMC社区软件应用中心](https://openubmc.cn/easysoftware/bmcsdk)下载bmcsdk，并将下载的bmcsdk文件存放在manifest代码仓目录下。然后，执行脚本文件进行环境初始化。
     ```shell
     cd manifest
-    python3 init.py -u <openUBMC社区用户名> -p <openUBMC社区用户密码>
+    python3 init.py -path ./bmc_sdk.zip
+    ```
+
+3. 上述步骤执行成功后，开发者需通过登录openUBMC的远程Conan仓，用于在构建时获取所需的组件。
+    ```shell
+    conan user <openUBMC社区用户名> -p <openUBMC社区用户密码> -r openubmc_dev
     ```
 > 至此，你已使用openUBMC的初始化脚本完成了环境搭建，可以在后续的章节中使用该环境进行开发。
