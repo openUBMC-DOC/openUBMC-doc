@@ -102,7 +102,7 @@ Skynet是一个轻量级游戏服务框架，openUBMC使用Skynet实现组件间
 
 openUBMC提供地一站式开发平台
 
-### bingo
+## bingo
 
 BMCStudio提供的命令行工具。可用于执行构建等命令。
 

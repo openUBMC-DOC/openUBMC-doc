@@ -4,13 +4,13 @@ title: 接口定制
 ---
 ---
 Interface，用户接口层，处于BMC架构层次的最上层，属于直接与用户交互的模块。提供对外的接口，涉及的主要有`Redfish、Web-Rest、CLI、SNMP、IPMI`接口。
-# 1. Redfish、Web-Rest、CLI、SNMP接口定制
+# Redfish、Web-Rest、CLI、SNMP接口定制
 当前openUBMC接口使用接口映射配置实现，通过配置json文件的方式实现接口，框架解析配置，将接口请求转发到资源协作接口，拼装返回对应格式的数据。该方案有效减少代码开发量，大大提高开发效率。
 
 下面以Redfish接口的配置为例说明如何进行接口定制，更多的配置需求可以参考[《接口映射配置》](../../design_reference/key_feature/interface_mapping.md)。
-## 1.1 配置文件位置
+## 配置文件位置
 使用接口映射配置定制接口的的配置文件统一放在rackmount代码仓，根据接口类型不同`（Redfish、Web-Rest、CLI、SNMP）`，配置文件位于`interface_config`目录下不同的接口的文件夹中的`mapping_config`目录下，本例示范的Redfish接口配置文件在`rackmount/interface_config/redfish/mapping_config`中。实际环境上配置文件的路径为`/opt/bmc/apps/redfish/interface_config/mapping_config`。
-## 1.2 配置示例
+## 配置示例
 如下接口配置其文件路径为`rackmount/interface_config/redfish/mapping_config/AccountService/AccountLockout.json`将实现一个Redfish接口用于查询系统的登录失败锁定(失败次数)和锁定时长(分钟)
 ``` json
 {
@@ -51,7 +51,7 @@ Interface，用户接口层，处于BMC架构层次的最上层，属于直接�
     ]
 }
 ```
-## 1.3 字段说明 
+## 字段说明 
 - Resources
 接口映射配置的通用字段, Uri配置对象数组
 - Uri
@@ -68,7 +68,7 @@ Uri所对应的接口配置，由于存在多种Type的请求(支持`GET、PATCH
 - ProcessingFlow
 数据来源，资源协作接口数据映射配置，`Type`字段表示映射类型，当前支持`Property/Method/List/Task/Paging`。`Path`字段表示具体资源协作接口中的对象。`Interface`字段表示具体对象的接口。`Destination`表示返回值配置
 
-## 1.4 接口测试
+## 接口测试
 可以使用`curl`进行Redfish接口的访问和调试，可在Ubuntu环境中运行`sudo apt-get install curl`进行`curl`的安装
 对于如上配置示例中新增的接口，可以使用如下命令验证其配置
 ```shell
@@ -79,18 +79,18 @@ Uri所对应的接口配置，由于存在多种Type的请求(支持`GET、PATCH
 ```shell
 {"AccountLockoutThreshold": 5, "AccountLockoutDuration": 5}
 ```
-# 2. IPMI接口定制
-## 2.1 配置文件位置
+# IPMI接口定制
+## 配置文件位置
 OpenUBMC的IPMI接口在各个业务组件内配置实现并实现资源协作接口对象创建。
 
-## 2.2 配置示例
+## 配置示例
 IPMI接口的开发流程为如下三个步骤
 1. 配置业务组件仓的`mds/ipmi.json`文件
 2. 自动代码生成 `bingo gen`
 3. 编写并注册回调函数
 
 如下的示例将新增接口实现与上述返回Redfish接口相似的功能，返回系统的登录失败锁定次数和锁定时长
-### 2.2.1 配置`mds/ipmi.json`文件
+### 配置`mds/ipmi.json`文件
 在`mds/ipmi.json`文件中`“cmd"`字段中新增内容
 ``` json
 {
@@ -145,11 +145,11 @@ IPMI接口的开发流程为如下三个步骤
 }
 
 ```
-### 2.2.2 自动代码生成
+### 自动代码生成
 在组件仓目录下运行`bingo gen`, 会在组件仓的`gen/*{app_name}*/ipmi`下`ipmi_message.lua`和`ipmi.lua`两个文件中新增内容，并生成一个名字与接口名称对应的文件，在此例中新增了文件`GetAccountDuration.lua`
 
 
-### 2.2.3 编写并注册回调函数
+### 编写并注册回调函数
 为实现回调函数对如下文件新增内容：
 - `user/src/lualib/interface/ipmi/account_service_ipmi.lua`文件中新增回调函数
 ```lua
@@ -184,7 +184,7 @@ function app:register_ipmi_methods()
         return self.account_service_ipmi:get_account_duration(req, ctx)
     end)
 ```
-## 2.4 接口测试
+## 接口测试
 通常使用`ipmitool`进行IPMI命令的输入, 可在Ubuntu环境中运行`sudo apt install ipmitool`进行`ipmitool`的安装
 
 **IPMI命令格式**

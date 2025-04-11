@@ -43,7 +43,7 @@ openUBMC依赖具体的开发环境设置，进行开发环境搭建请参考[�
 了解openUBMC的设计理念，并开始openUBMC之旅，请参考[《构建你的BMC》](./build_your_own_bmc.md)。
 
 
-## 已经对openUBMC有一定的了解？
+# 已经对openUBMC有一定的了解？
 
 [《开发指南》](../develop_guide/introduction.md)中提供了细化的场景文档供参考和学习，请根据具体的业务场景进行选择性阅读。
 
