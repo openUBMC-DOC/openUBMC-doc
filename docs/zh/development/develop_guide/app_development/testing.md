@@ -159,7 +159,7 @@ UT是针对接口层面的测试用例，其测试代码位于组件仓的`test/
     -- 导入被测模块
     local calculator = require 'operation'
     -- 导入LuaUnit框架
-    local lu = require 'luanit'
+    local lu = require 'luaunit'
 
     -- 编写测试用例
     test_calculator = {}

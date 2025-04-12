@@ -1691,7 +1691,7 @@ PcieAddrInfo对象承载PCIe设备槽位信息，PCIeDevice的加载是先加载
 
 CpuBoard用于描述Cpu所在的Board的信息，包括设备名称、厂商等
 
-*Board配置样例*
+*CpuBoard配置样例*
 
 ```json
 {
@@ -1736,8 +1736,8 @@ CpuBoard用于描述Cpu所在的Board的信息，包括设备名称、厂商等
 
 解析说明：
 
-1. PcieAddrInfo对象的命名前面的类名只能是PcieAddrInfo，后面的名称xxx可以是数字，也可以为其他，只要确保对象PcieAddrInfo_xxx的命名在整个CSR文件中是全局唯一即可
-2. 在CSR文件配置PcieAddrInfo对象时可以配置上面属性
+1. CpuBoard对象的命名前面的类名只能是CpuBoard，后面的名称xxx可以是数字，也可以为其他，只要确保对象CpuBoard_xxx的命名在整个CSR文件中是全局唯一即可
+2. 在CSR文件配置CpuBoard对象时可以配置上面属性
 
 主要参数说明：
 

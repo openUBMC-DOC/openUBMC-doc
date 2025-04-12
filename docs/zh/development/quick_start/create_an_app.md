@@ -185,8 +185,6 @@ openUBMC
 archive.ini  manifest.yml  permissions.ini  rootfs  update_ext4.cfg  version.xml
 ```
 
-`manifest/build/product/BMC`是当前openUBMC提供的基于鲲鹏泰山200_2280v2机型的产品配置。
-
 `manifest/build/product/BMC/openUBMC/manifest.yml`便是定义产品的基础信息，包括具体包括的组件。
 
 打开`manifest.yml`，在`dependencies:`下面添加`my_app`
