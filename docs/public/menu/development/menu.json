@@ -382,6 +382,66 @@
     ]
   },
   {
+    "id": "test_guide",
+    "label": {
+      "zh": "测试指南",
+      "en": "Test Guide"
+    },
+    "children": [
+      {
+        "id": "introduction",
+        "label": {
+          "zh": "简介",
+          "en": "Introduction"
+        }
+      },
+      {
+        "id": "feature_case_guide",
+        "label": {
+          "zh": "特性测试方案指导",
+          "en": "Feature Case Guide"
+        }
+      },
+      {
+        "id": "case_guide",
+        "label": {
+          "zh": "测试用例设计指导",
+          "en": "Case Guide"
+        }
+      },
+      {
+        "id": "ensemble_guide",
+        "label": {
+          "zh": "总体测试策略指导",
+          "en": "Feature Case Template"
+        }
+      }
+    ]
+  },
+  {
+    "id": "faq",
+    "label": {
+      "zh": "常见问题",
+      "en": "FAQ"
+    },
+    "children": [
+      {
+        "id": "general",
+        "label": {
+          "zh": "通用",
+          "en": "General"
+        }
+      },
+      {
+        "id": "build_project",
+        "label": {
+          "zh": "构建工程",
+          "en": "Build project"
+        }
+      }
+    ]
+  },
+  {
     "id": "api",
     "label": {
       "zh": "API文档",
@@ -543,58 +603,5 @@
       "zh": "术语表",
       "en": "Glossary"
     }
-  },
-  {
-    "id": "test_guide",
-    "label": {
-      "zh": "测试指南",
-      "en": "Test Guide"
-    },
-    "children": [
-      {
-        "id": "feature_case_guide",
-        "label": {
-          "zh": "特性测试方案指导",
-          "en": "Feature Case Guide"
-        }
-      },
-      {
-        "id": "case_guide",
-        "label": {
-          "zh": "测试用例设计指导",
-          "en": "Case Guide"
-        }
-      },
-      {
-        "id": "ensemble_guide",
-        "label": {
-          "zh": "总体测试策略指导",
-          "en": "Feature Case Template"
-        }
-      }
-    ]
-  },
-  {
-    "id": "faq",
-    "label": {
-      "zh": "常见问题",
-      "en": "FAQ"
-    },
-    "children": [
-      {
-        "id": "general",
-        "label": {
-          "zh": "通用",
-          "en": "General"
-        }
-      },
-      {
-        "id": "build_project",
-        "label": {
-          "zh": "构建工程",
-          "en": "Build project"
-        }
-      }
-    ]
   }
 ]

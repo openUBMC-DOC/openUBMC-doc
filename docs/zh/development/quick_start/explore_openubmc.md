@@ -43,10 +43,14 @@ openUBMC依赖具体的开发环境设置，进行开发环境搭建请参考[�
 了解openUBMC的设计理念，并开始openUBMC之旅，请参考[《构建你的BMC》](./build_your_own_bmc.md)。
 
 
-# 已经对openUBMC有一定的了解？
+## 已经对openUBMC有一定的了解？
 
 [《开发指南》](../develop_guide/introduction.md)中提供了细化的场景文档供参考和学习，请根据具体的业务场景进行选择性阅读。
 
 [《参考指南》](../design_reference/introduction.md)中更加深入地介绍了openUBMC特性的设计思路和具体使用细节，适合进阶开发者进行学习和参考，以便更好地利用openUBMC平台创造价值。
+
+[《工具指南》](../tool_guide/introduction.md)中提供了openUBMC社区工具的使用指南，如果需要了解工具的具体使用方法，请在这里进行查询。
+
+[《测试指南》](../test_guide/case_guide.md)中提供了openUBMC社区测试相关方案设计指导，如果需要了解如何编写测试相关方案设计，请在这里查询。
 
 [《API文档》](../api/SDK.md)中拥有全量的内部接口介绍，如果需要查找具体的接口使用方法，请在这里进行查询。
