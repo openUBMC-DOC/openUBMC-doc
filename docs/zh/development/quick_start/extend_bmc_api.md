@@ -6,6 +6,7 @@ title: 扩展对外接口
 
 上篇章节我们学习了如何新增一个组件，并通过资源协作接口将对象和属性接入了openUBMC系统中。然而在部分场景下，我们需要将属性呈现给bmc系统外部的用户。本章节将学习如何通过bmc的对外接口将数据传递出去。
 
+> [!IMPORTANT]
 > 本章的学习需要基于[《新增一个组件》](./create_an_app.md)章节创建的`my_app`，请确保已完成该章节的动作。
 
 # 新增IPMI命令
@@ -16,6 +17,7 @@ IPMI（智能平台管理接口），Intelligent Platform Management Interface �
 
 openUBMC中提供了一套描述IPMI模型的方式，也属于MDS模型的一部分，因此仅需在MDS中定义IPMI命令，便可自动生成IPMI命令的封装解析帮助函数代码。
 
+> [!NOTE]
 > 详细的IPMI模型定义，请参考[《MDS》](../design_reference/key_feature/MDS.md)
 
 打开`mds/ipmi.json`（如果没有该文件，请新建），粘贴下面的代码
@@ -134,8 +136,6 @@ bingo build --stage=rc
 
 构建完成后我们可以通过日志发现，我们构建了一个构建标签为`my_app/0.0.2@openUBMC.release/rc`的版本。我们之前的`my_app/0.0.1@openUBMC.release/rc`版本仍存在，且不受影响。如果需要使用之前的版本，仍可以通过依赖`my_app/0.0.1@openUBMC.release/rc`标签进行使用。
 
-<!-- > 更多关于组件版本管理的最佳实践，请参考 xxxxxxx -->
-
 ## 整包构建
 
 之前的版本我们使用的是`my_app/0.0.1`版本，现在我们需要将版本改至`my_app/0.0.2`，然后再进行整包构建。
@@ -198,11 +198,10 @@ busctl --user tree bmc.kepler.my_app
 
 # redfish接口
 
-<!-- > Redfish介绍：xxxxx -->
-
 openUBMC的SDK已经提供了完备的Redfish协议管理能力，并提供了强大的映射配置器，简化北向接口的适配工作量。
 
-> 接口映射配置：[《接口映射配置》](../design_reference/key_feature/interface_mapping.md)
+> [!NOTE]
+> 具体关于接口映射配置的介绍，请参考[《接口映射配置》](../design_reference/key_feature/interface_mapping.md)
 
 ## 映射配置增加
 

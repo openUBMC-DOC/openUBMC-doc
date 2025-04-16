@@ -6,10 +6,11 @@ title: 新增一个组件
 
 openUBMC提供一套完整的开发平台，用户可以基于这个平台，基于自身的业务诉求进行增量开发。
 
-> 说明：<br>
->
-> 组件(Application)是openUBMC架构中最小的功能集合。每一个组件拥有自己的资源、对外的接口。<br>详细设计请参考[《组件开发》](../develop_guide/app_development/introduction.md)
->
+> [!NOTE]
+> 组件(Application)是openUBMC架构中最小的功能集合。每一个组件拥有自己的资源、对外的接口。<br>
+> 详细设计请参考[《组件开发》](../develop_guide/app_development/introduction.md)
+
+> [!IMPORTANT]
 > 为了保证该章节学习的完整性，请确保您已经完成了[《构建你的BMC》](./build_your_own_bmc.md)
 
 # 新建组件框架
@@ -59,8 +60,8 @@ git init .
 
 ## 新增MDS资源对象定义
 
+> [!NOTE]
 > MDS（Model Description Source）资源模型描述：<br>
->
 > 详细设计请参考[《MDS》](../design_reference/key_feature/MDS.md)
 
 openUBMC系统中，每个组件都拥有自己的业务资源，通过遵循MDS模型定义，openUBMC即可以完成BMC整体资源的建模，统一系统内的交互规范。同时基于相同的模型基础，openUBMC运行框架简化了组件间的交互逻辑，组件开发人员仅需围绕着自身的资源对象进行业务逻辑代码编写。
@@ -89,9 +90,10 @@ openUBMC系统中，每个组件都拥有自己的业务资源，通过遵循MDS
 
 ## 模型代码生成
 
+> [!NOTE]
 > 模型代码生成：<br>
->
-> 基于MDS模型自动生成辅助代码，简化模型创建、管理、对外交互的编写流程。<br>详细设计请参考[《代码自动生成》](../design_reference/key_feature/code_generation.md)
+> 基于MDS模型自动生成辅助代码，简化模型创建、管理、对外交互的编写流程。<br>
+> 详细设计请参考[《代码自动生成》](../design_reference/key_feature/code_generation.md)
 
 `mds/model.json`仅定义了资源对象的含义，但并不能直接使用。因此我们需要通过自动生成代码的方式，将模型转换成实际的代码。
 
@@ -165,6 +167,7 @@ bingo build --stage=rc
 
 从conan远程仓缓存的组件构建包也会存在`/root/.conan/data`中，需要时可以在此处查看。
 
+> [!NOTE]
 > 组件构建以及组件中各文件的介绍，请参考[《BMC Studio CLI (bingo)》](./../tool_guide/cli_tool.md)
 
 # 整包构建
@@ -194,6 +197,7 @@ dependencies:
   - conan: "my_app/0.0.1@openUBMC.release/rc" 
 ```
 
+> [!NOTE]
 > `manifest.yml`的具体含义，以及产品仓的定义。请参考[《产品构建》](../develop_guide/product_development/product_build.md)
 
 添加完成后，我们便可以按照之前的方式进行整包构建。
