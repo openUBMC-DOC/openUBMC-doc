@@ -131,13 +131,13 @@ const navs = computed(() => {
     width: 2em;
     height: 2px;
     border-radius: 2px;
-    background-color: var(--primary-color);
+    background-color: var(--o-color-ubmc);
     transition: opacity var(--o-duration-m2) var(--o-easing-standard);
     opacity: 0;
   }
   &.is-active,
   &.is-selected {
-    color: var(--primary-color);
+    color: var(--o-color-ubmc);
     a {
       color: var(--o-color-info1);
     }
