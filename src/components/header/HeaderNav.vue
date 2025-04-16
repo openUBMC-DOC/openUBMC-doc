@@ -74,8 +74,8 @@ const navs = computed(() => {
         @mouseleave="onMouseLeave"
       >
         <ODropdown trigger="hover" optionPosition="bl" option-wrap-class="navs-dropdown">
-          <div class="info-wrap hover-icon-rotate">
-            <span>{{ item.label }}</span>
+          <div class="info-wrap">
+            <span><span>{{ item.label }}</span></span>
           </div>
           <template #dropdown>
             <div v-for="(childTab, index) in item.children" :key="index" @mouseenter="onMouseEnter(idx)" @mouseleave="onMouseLeave">
@@ -86,8 +86,10 @@ const navs = computed(() => {
                 </div>
               </ODropdownItem>
               <ODropdownItem v-else @click="jumpToPage(childTab.href)">
-                {{ childTab.label }}
-                <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+                <a :href="childTab.href" class="dropdown-link">
+                  {{ childTab.label }}
+                  <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+                </a>
               </ODropdownItem>
             </div>
           </template>
@@ -172,6 +174,12 @@ const navs = computed(() => {
   --dropdown-item-justify: flex-start;
   --dropdown-item-color-hover: #408eff;
 }
+
+.dropdown-link {
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
 .jump-out-icon {
   --icon-size: 16px;
   margin-left: 4px;
@@ -179,13 +187,18 @@ const navs = computed(() => {
 .info-wrap {
   display: flex;
   align-items: center;
-  cursor: pointer;
   height: 100%;
   padding: 0 var(--o-gap-4);
-  .icon {
-    margin-left: 4px;
+  & > span {
+    height: 30px;
+    display: flex;
+    align-items: flex-end;
+    @include respond-to('pad_h') {
+      height: 28px;
+    }
   }
 }
+
 
 .tab-disabled {
   color: var(--o-color-info4);

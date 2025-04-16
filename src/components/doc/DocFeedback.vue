@@ -71,9 +71,13 @@ const clickBtnOutside = () => {
   <el-popover
     :trigger="type === 'select' ? undefined : type"
     :placement="position"
-    :visible="currentVisible"
     popper-class="feedback-popover"
     width="auto"
+    v-bind="{
+      ...(type === 'hover' ? {} : {
+        visible: currentVisible,
+      })
+    }"
   >
     <template #reference>
       <slot v-if="inControl"></slot>

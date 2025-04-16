@@ -12,8 +12,9 @@ defineProps<{ content: string }>();
   @include tip1;
   overflow: hidden;
   position: relative;
+  color: var(--o-color-info2);
   @include respond-to('laptop') {
-    height: 36px;
+    height: 44px;
   }
   @include respond-to('pad_h') {
     height: 36px;
@@ -33,6 +34,14 @@ defineProps<{ content: string }>();
     width: 80px;
     height: 24px;
     background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 50%, #fff 100%);
+
+  }
+}
+@include in-dark {
+  .result-content {
+    &::after {
+      background-image: linear-gradient(90deg, rgba(var(--o-mixedgray-4), 0) 0%, rgba(var(--o-mixedgray-4), 0.75) 50%, rgb(var(--o-mixedgray-4)) 100%);
+    }
   }
 }
 </style>

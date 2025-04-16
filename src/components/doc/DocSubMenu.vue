@@ -47,9 +47,6 @@ const goToPage = (href: string | undefined) => {
   --sub-menu-text-height: 24px;
   &.o-sub-menu-associated-selected {
     --sub-menu-color-selected: var(--o-color-ubmc);
-    :deep(.o-sub-menu-title-content) {
-      color: var(--sub-menu-color-selected) !important;
-    }
   }
 }
 
@@ -66,7 +63,8 @@ const goToPage = (href: string | undefined) => {
 
 .o-menu-item {
   --menu-item-color: var(--o-color-info2);
-
+  --menu-item-bg-color-hover: var(--o-color-control2-light);
+  --menu-item-bg-color-selected: var(--o-color-control3-light);
   @include respond-to('phone') {
     border-radius: 4px;
   }
@@ -74,7 +72,7 @@ const goToPage = (href: string | undefined) => {
     margin-left: 4px;
     padding-left: 7px !important;
     @include text2;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--o-color-info1);
   }
   &.o-menu-item-selected {
@@ -107,6 +105,11 @@ const goToPage = (href: string | undefined) => {
         z-index: 100010;
         border-radius: 4px;
       }
+    }
+  }
+  :deep(.o-sub-menu-title) {
+    &:hover {
+      color: var(--o-color-ubmc);
     }
   }
 }

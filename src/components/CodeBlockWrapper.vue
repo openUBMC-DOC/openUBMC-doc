@@ -26,30 +26,39 @@ const copy = () => {
 
 <style scoped lang="scss">
 .code-block-wrapper {
-  margin-top: var(--o-gap-5);
-  padding-top: var(--o-gap-3);
+  margin: var(--o-gap-2) 0;
+  padding: var(--o-gap-2) 0 0;
   background-color: var(--o-color-fill3);
   border-radius: 4px;
+  position: relative;
   .copy-btn {
+    position: absolute;
+    z-index: 1;
+    top: var(--o-gap-3);
+    right: var(--o-gap-3);
     display: flex;
-    justify-content: flex-end;
-    padding-right: var(--o-gap-4);
-    height: 20px;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    width: 24px;
+    background-color: var(--o-color-fill3);
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity var(--o-duration-s) var(--o-easing-standard);
     .o-icon {
       font-size: 20px;
-      display: none;
       cursor: pointer;
       @include hover {
         color: var(--o-color-ubmc-hover)
       }
       @include respond-to('<=pad_v') {
-        display: block;
+        opacity: 1;
       }
     }
   }
   &:hover {
-    .o-icon {
-      display: block;
+    .copy-btn {
+      opacity: 1;
     }
   }
 }
