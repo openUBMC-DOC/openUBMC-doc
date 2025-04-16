@@ -13,14 +13,15 @@ flowchart LR
   C --> D["适配一款硬件"]
 ```
 
+
 在本篇文档中，你将学习如何构建一个属于自己的bmc软件版本。
 
-> **注意**：<br>
->
+> [!WARNING]
 > 在上手之前，请务必完成[《环境准备》](./prepare_environment/env_introduction.md)章节中的准备工作，避免因为环境配置错误导致无法继续。
 
 # 获取manifest
 
+> [!NOTE]
 > manifest是openUBMC中对产品的配置集，用于定义一款BMC产品具体使用的组件版本、三方库依赖关系、定制化构建脚本等。<br>
 > 具体请参考[《产品构建》](../develop_guide/product_development/product_build.md)
 
