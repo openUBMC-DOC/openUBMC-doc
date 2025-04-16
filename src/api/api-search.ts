@@ -19,19 +19,12 @@ export const searchDocsApi = async (
   page: number;
   keyword: string;
 }> => {
-  const res = await request.post('/api-search/search/docs', params);
+  const res = await request.post('/api-search/search/docs', params, {
+    headers: {
+      source: 'ubmc',
+    },
+  });
   return res.data?.obj || {};
-};
-
-
-/**
- * 相关搜索
- * @param {string} keyword
- * @param {LocaleT} lang
- */
-export const getSuggestApi = async (keyword: string, lang: LocaleT) => {
-  const res = await request.post('/api-search/search/sugg', { keyword, lang });
-  return res?.data?.obj?.suggestList || [];
 };
 
 /**
@@ -40,7 +33,11 @@ export const getSuggestApi = async (keyword: string, lang: LocaleT) => {
  * @param {LocaleT} lang
  */
 export const getSearchWordApi = async (query: string, lang: LocaleT) => {
-  const res = await request.post('/api-search/search/word', { query, lang });
+  const res = await request.post('/api-search/search/word', { query, lang }, {
+    headers: {
+      source: 'ubmc',
+    },
+  });
   return res?.data?.obj?.word || [];
 };
 

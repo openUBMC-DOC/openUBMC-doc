@@ -20,7 +20,7 @@ const toHome = () => {
         <OFigure class="img" :src="src ?? noData" />
       </template>
       <slot name="description">
-        <OButton @click="toHome" color="primary" variant="outline" size="large">
+        <OButton @click="toHome" color="primary" variant="outline" size="large" round="pill">
           {{ $t('common.backHome') }}
         </OButton>
       </slot>

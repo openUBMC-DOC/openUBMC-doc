@@ -18,7 +18,6 @@ const { full, maxHeight = 'auto', maskClose } = props;
 
 
 const clickMask = () => {
-  console.log(maskClose);
   if (maskClose) {
     emits('update:visible', false);
   }

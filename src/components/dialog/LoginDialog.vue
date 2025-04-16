@@ -21,8 +21,8 @@ const toLogin = () => {
     <template #header>登录提示</template>
     <span>请登录后完成该操作</span>
     <template #footer>
-      <OButton size="large" color="primary" variant="solid" @click="toLogin">登录</OButton>
-      <OButton size="large" color="primary" variant="outline" @click="closeDialog">关闭</OButton>
+      <OButton size="large" color="primary" variant="solid" round="pill" @click="toLogin">登录</OButton>
+      <OButton size="large" color="primary" variant="outline" round="pill" @click="closeDialog">关闭</OButton>
     </template>
   </ODialog>
 </template>

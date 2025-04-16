@@ -176,22 +176,22 @@ watch(
 <template>
   <div class="cookie-notice" v-if="cookieStore.isNoticeVisible">
     <div class="cookie-notice-wrapper">
-      <div class="title">{{ t('cookie.title', { communityName: t('common.communityName') }) }}</div>
       <div class="cookie-notice-content">
         <div class="cookie-notice-left">
+          <div class="title">{{ t('cookie.title', { communityName: t('common.communityName') }) }}</div>
           <p class="cookie-desc">
             {{ t('cookie.desc') }}
             <a @click="openWindow('/cookies')">{{ t('cookie.link') }}</a>
           </p>
         </div>
         <div class="cookie-notice-right">
-          <OButton color="primary" @click="acceptAll">
+          <OButton color="primary" @click="acceptAll" round="pill">
             {{ t('cookie.acceptAll') }}
           </OButton>
-          <OButton color="primary" @click="rejectAll">
+          <OButton color="primary" @click="rejectAll" round="pill">
             {{ t('cookie.rejectAll') }}
           </OButton>
-          <OButton color="primary" @click="toggleDlgVisible(true)">
+          <OButton color="primary" @click="toggleDlgVisible(true)" round="pill">
             {{ t('cookie.manage') }}
           </OButton>
         </div>
@@ -236,36 +236,33 @@ watch(
 </template>
 
 <style lang="scss" scoped>
+@import "@/assets/style/grid.scss";
 .cookie-notice {
   position: fixed;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   z-index: 100;
-  width: 100%;
   background-color: rgba(var(--o-mixedgray-1), 0.9);
   box-shadow: var(--o-shadow-1);
   padding: 0 var(--layout-doc-menu-offset-left);
+  display: flex;
+  justify-content: center;
 
   .cookie-notice-wrapper {
-    width: 100%;
-    padding: 16px 40px;
+    width: var(--grid-layout-width);
+    padding: 8px 40px;
     position: relative;
   }
 }
 
 .cookie-notice-content {
-  margin-top: 8px;
   display: flex;
   justify-content: space-between;
   backdrop-filter: blur(5px);
-  .title {
-    font-weight: 500;
-    @include tip1;
-  }
+
 
   @include respond-to('<=pad_v') {
-    padding-top: 16px;
     padding-bottom: 16px;
     flex-direction: column;
     align-items: center;
@@ -280,8 +277,25 @@ watch(
 
 .cookie-notice-left {
   margin-right: 40px;
+  display: flex;
+  align-items: flex-start;
+
+  .title {
+    @include tip1;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-right: 16px;
+    color: var(--o-color-info1);
+  }
+
   @include respond-to('<=pad_v') {
     margin: 0;
+    flex-direction: column;
+    align-items: center;
+    .title {
+      margin-right: 0;
+      margin-bottom: 8px;
+    }
   }
 
   .cookie-title {
@@ -304,17 +318,6 @@ watch(
 .cookie-notice-right {
   display: flex;
   align-items: center;
-
-  @include respond-to('<=pad_v') {
-    width: 100%;
-  }
-
-  @include respond-to('<=pad_v') {
-    margin-top: 16px;
-    flex-direction: column;
-    align-items: center;
-  }
-
   .o-btn {
     @include respond-to('<=pad_v') {
       width: 100%;
@@ -329,12 +332,26 @@ watch(
       margin-top: 12px;
     }
   }
+
+  @include respond-to('<=pad_v') {
+    width: 100%;
+    margin-top: 16px;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    .o-btn {
+      max-width: 110px;
+    }
+    .o-btn + .o-btn {
+      margin-top: 0;
+    }
+  }
 }
 
 .cookie-notice-close {
   position: absolute;
-  top: 12px;
-  right: 4px;
+  top: 4px;
+  right: 12px;
   @include x-svg-hover;
   cursor: pointer;
   color: var(--o-color-info1);

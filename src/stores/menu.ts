@@ -13,7 +13,7 @@ import { DocMenuTree } from '@/utils/tree.ts';
 /**
  * 会议相关信息
  */
-export const useMenuStore =defineStore('menu', () => {
+export const useMenuStore = defineStore('menu', () => {
   const { locale } = useLocale();
   const { page } = useData();
   const route = useRoute();
