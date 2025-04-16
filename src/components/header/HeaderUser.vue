@@ -76,7 +76,7 @@ const { lePadV } = useScreen();
         </OIcon>
       </template>
       <template v-else>
-        <OButton variant="solid" color="primary" round="pill" size="small" @click="login">登录</OButton>
+        <OButton  variant="solid" color="primary" round="pill" size="small" @click="login">登录</OButton>
       </template>
     </template>
 

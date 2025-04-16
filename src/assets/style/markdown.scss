@@ -537,6 +537,9 @@
     }
     &.caution {
       background-color: var(--o-color-danger4-light);
+      .custom-block-title::before {
+        background-image: url('@/assets/category/doc/icon-caution.svg');
+      }
     }
   }
 }
