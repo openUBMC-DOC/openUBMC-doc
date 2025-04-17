@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { ODropdown, ODropdownItem, OIcon } from '@opensig/opendesign';
 import { NAVS } from '@/config/nav.ts';
 import IconOutlink from '~icons/app/icon-outlink.svg';
 import { $t } from '@/i18n';
 import { useMeetingStore } from '@/stores/meeting';
 import { openWindow } from '@/utils/common.ts';
+import { useRoute } from 'vitepress';
 // -------------------- hover事件 --------------------
 const activeIndex = ref(-1);
 const onMouseEnter = (idx: number) => {
@@ -16,6 +17,24 @@ const onMouseLeave = () => {
 };
 // -------------------- 选中事件 --------------------
 const selectedIndex = ref(-1);
+const route = useRoute();
+
+const getSelectedIndex = () => {
+  const path = route.path.split('/').slice(0, 2).join('/')
+  selectedIndex.value  = navs.value.findIndex(nav => {
+    return nav.children?.some(item => {
+      return item.href === path
+    })
+  })
+}
+
+onMounted(() => {
+  getSelectedIndex();
+})
+
+watch(() => route.path, () => {
+  getSelectedIndex();
+})
 
 const jumpToPage = (href: string, checkEmail: boolean = false) => {
   if (href.startsWith('http')) {
@@ -85,8 +104,8 @@ const navs = computed(() => {
                   <span class="disabled-tag">{{ $t('header.notOnline') }}</span>
                 </div>
               </ODropdownItem>
-              <ODropdownItem v-else @click="jumpToPage(childTab.href)">
-                <a :href="childTab.href" class="dropdown-link">
+              <ODropdownItem v-else >
+                <a :href="childTab.href" class="dropdown-link" :target="childTab.jumpOut ? '_blank' : '_self'">
                   {{ childTab.label }}
                   <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
                 </a>
