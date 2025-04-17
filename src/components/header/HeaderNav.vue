@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { ODropdown, ODropdownItem, OIcon } from '@opensig/opendesign';
 import { NAVS } from '@/config/nav.ts';
 import IconOutlink from '~icons/app/icon-outlink.svg';
 import { $t } from '@/i18n';
 import { useMeetingStore } from '@/stores/meeting';
 import { openWindow } from '@/utils/common.ts';
+import { useRoute } from 'vitepress';
 // -------------------- hover事件 --------------------
 const activeIndex = ref(-1);
 const onMouseEnter = (idx: number) => {
@@ -16,6 +17,24 @@ const onMouseLeave = () => {
 };
 // -------------------- 选中事件 --------------------
 const selectedIndex = ref(-1);
+const route = useRoute();
+
+const getSelectedIndex = () => {
+  const path = route.path.split('/').slice(0, 2).join('/')
+  selectedIndex.value  = navs.value.findIndex(nav => {
+    return nav.children?.some(item => {
+      return item.href === path
+    })
+  })
+}
+
+onMounted(() => {
+  getSelectedIndex();
+})
+
+watch(() => route.path, () => {
+  getSelectedIndex();
+})
 
 const jumpToPage = (href: string, checkEmail: boolean = false) => {
   if (href.startsWith('http')) {
@@ -74,8 +93,8 @@ const navs = computed(() => {
         @mouseleave="onMouseLeave"
       >
         <ODropdown trigger="hover" optionPosition="bl" option-wrap-class="navs-dropdown">
-          <div class="info-wrap hover-icon-rotate">
-            <span>{{ item.label }}</span>
+          <div class="info-wrap">
+            <span><span>{{ item.label }}</span></span>
           </div>
           <template #dropdown>
             <div v-for="(childTab, index) in item.children" :key="index" @mouseenter="onMouseEnter(idx)" @mouseleave="onMouseLeave">
@@ -85,9 +104,11 @@ const navs = computed(() => {
                   <span class="disabled-tag">{{ $t('header.notOnline') }}</span>
                 </div>
               </ODropdownItem>
-              <ODropdownItem v-else @click="jumpToPage(childTab.href)">
-                {{ childTab.label }}
-                <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+              <ODropdownItem v-else >
+                <a :href="childTab.href" class="dropdown-link" :target="childTab.jumpOut ? '_blank' : '_self'">
+                  {{ childTab.label }}
+                  <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+                </a>
               </ODropdownItem>
             </div>
           </template>
@@ -129,13 +150,13 @@ const navs = computed(() => {
     width: 2em;
     height: 2px;
     border-radius: 2px;
-    background-color: var(--primary-color);
+    background-color: var(--o-color-ubmc);
     transition: opacity var(--o-duration-m2) var(--o-easing-standard);
     opacity: 0;
   }
   &.is-active,
   &.is-selected {
-    color: var(--primary-color);
+    color: var(--o-color-ubmc);
     a {
       color: var(--o-color-info1);
     }
@@ -172,6 +193,12 @@ const navs = computed(() => {
   --dropdown-item-justify: flex-start;
   --dropdown-item-color-hover: #408eff;
 }
+
+.dropdown-link {
+  color: inherit;
+  display: flex;
+  align-items: center;
+}
 .jump-out-icon {
   --icon-size: 16px;
   margin-left: 4px;
@@ -179,13 +206,18 @@ const navs = computed(() => {
 .info-wrap {
   display: flex;
   align-items: center;
-  cursor: pointer;
   height: 100%;
   padding: 0 var(--o-gap-4);
-  .icon {
-    margin-left: 4px;
+  & > span {
+    height: 30px;
+    display: flex;
+    align-items: flex-end;
+    @include respond-to('pad_h') {
+      height: 28px;
+    }
   }
 }
+
 
 .tab-disabled {
   color: var(--o-color-info4);

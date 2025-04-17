@@ -291,7 +291,7 @@ const { showMobileNav } = storeToRefs(commonStore);
     }
 
     .docs-content {
-      padding-top: var(--o-gap-7);
+      padding-top: var(--o-gap-6);
     }
     .markdown-content-wrapper {
       border-radius: 8px;
@@ -305,6 +305,7 @@ const { showMobileNav } = storeToRefs(commonStore);
         background-position: top 0 right 50%;
         background-repeat: no-repeat;
         background-size: 100% auto;
+        border-radius: 4px;
         @include respond-to('pad_h') {
           padding-top: 16px;
           padding-bottom: 16px;
@@ -333,11 +334,11 @@ const { showMobileNav } = storeToRefs(commonStore);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font-weight: bold;
         color: var(--o-color-info1);
 
         .doc-title {
-          @include h1;
+          @include h2;
+          font-weight: bold;
         }
 
         .doc-update-date {
@@ -388,7 +389,7 @@ const { showMobileNav } = storeToRefs(commonStore);
 
 @include in-dark {
   .layout-doc {
-    .layout-doc .layout-doc-aside:not(.is-closed) .menu-opener {
+    .layout-doc-aside:not(.is-closed) .menu-opener {
       filter: invert(100%);
       .opener-thumb {
         filter: invert(100%);

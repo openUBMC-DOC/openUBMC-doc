@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { OIcon, useMessage } from '@opensig/opendesign';
+import { OIcon, OPopover, useMessage } from '@opensig/opendesign';
 import DocFeedback from '@/components/doc/DocFeedback.vue';
 import IconFeedback from '~icons/app/icon-feedback.svg';
 import IconShare from '~icons/app/icon-share.svg';
@@ -83,11 +83,23 @@ const downloadDoc2 = async () => {
   .markdown-content {
     background-image: ${bgStyleEle.backgroundImage} !important;
   }
-  button.copy {
+  button.copy, .o-popup, .el-popper, o-scrollbar {
     display: none !important;
   }
-  `
+  `;
   head.appendChild(style);
+
+  const script = document.createElement('script');
+  script.textContent = `
+  const btns = document.querySelectorAll('.copy-btn');
+  [...btns].forEach(btn => {
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(btn?.parentElement?.innerText);
+    });
+  });
+  `;
+  const body = clone.querySelector('body');
+  body.appendChild(script);
 
   // 处理img
 
@@ -125,6 +137,9 @@ const downloadDoc2 = async () => {
   // 清理
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+  message.success({
+    content: '下载成功',
+  });
 }
 
 // -------------------- 分享 --------------------
@@ -156,14 +171,19 @@ const collect = () => {
 
 <template>
   <div class="doc-tools">
-    <DocFeedback>
+    <DocFeedback type="hover">
       <OIcon class="feedback-icon">
         <IconFeedback />
       </OIcon>
     </DocFeedback>
-    <OIcon @click="downloadDoc2" class="">
-      <IconDownload />
-    </OIcon>
+    <OPopover trigger="hover">
+      <template #target>
+        <OIcon @click="downloadDoc2" class="">
+          <IconDownload />
+        </OIcon>
+      </template>
+      下载文档
+    </OPopover>
     <!--                <OPopover>-->
     <!--                  <template #target>-->
     <!--                    <OIcon @click="collect" class="hidden-item">-->
@@ -173,9 +193,14 @@ const collect = () => {
     <!--                  </template>-->
     <!--                  {{ collectText }}-->
     <!--                </OPopover>-->
-    <OIcon @click="share">
-      <IconShare />
-    </OIcon>
+    <OPopover trigger="hover">
+      <template #target>
+        <OIcon @click="share">
+          <IconShare />
+        </OIcon>
+      </template>
+      复制链接
+    </OPopover>
   </div>
 </template>
 

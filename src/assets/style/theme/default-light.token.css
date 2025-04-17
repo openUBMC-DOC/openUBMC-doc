@@ -1946,12 +1946,35 @@
  * @group ubmc
  * @description openUBMC主题色
  */
-  --o-ubmc-color: 65, 140, 255;
-  --o-ubmc-color4: 132, 161, 220;
+  --o-ubmc-color: 0, 113, 243;
+  --o-ubmc-color2: 51, 141, 245;
+  --o-ubmc-color3: 0, 84, 230;
+  --o-ubmc-color4: 153, 198, 250;
   /**
    * 先在这里覆盖一下使用蓝色
    */
   --o-color-ubmc: rgb(var(--o-ubmc-color));
+  /**
+   * @name openUBMC主题色hover态
+   * @type color
+   * @group ubmc
+   * @description openUBMC主题色hover态
+   */
+  --o-color-ubmc-hover: rgba(var(--o-ubmc-color2), 1);
+  /**
+   * @name openUBMC主题色激活态
+   * @type color
+   * @group ubmc
+   * @description openUBMC主题色hover态
+   */
+  --o-color-ubmc-focus: rgba(var(--o-ubmc-color3), 1);
+  /**
+   * @name openUBMC主题色禁用态
+   * @type color
+   * @group ubmc
+   * @description openUBMC主题色hover态
+   */
+  --o-color-ubmc-disabled: rgba(var(--o-ubmc-color4), 1);
   /**
    * @name openUBMC主题背景色
    * @type color
@@ -1959,13 +1982,6 @@
    * @description openUBMC主题背景色
    */
   --o-color-ubmc-bg: rgba(247, 248, 250, 1);
-  /**
-   * @name openUBMC主题色hover态
-   * @type color
-   * @group ubmc
-   * @description openUBMC主题色hover态
-   */
-  --o-color-ubmc-hover: rgba(103, 163, 250, 1);
   /**
     * @name openUBMC主题背景色悬浮态
     * @type color
@@ -1980,74 +1996,68 @@
     * @description openUBMC主题背景色悬浮态2
     */
   --o-color-ubmc-bg-hover2: rgba(103, 163, 250, 0.4);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 常规
+   */
+  --o-color-primary1: var(--o-color-ubmc);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 悬浮
+   */
+  --o-color-primary2: var(--o-color-ubmc-hover);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 激活
+   */
+  --o-color-primary3: var(--o-color-ubmc-focus);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 禁用
+   */
+  --o-color-primary4: var(--o-color-ubmc-disabled);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 常规-浅
+   */
+  --o-color-primary1-light: var(--o-color-ubmc);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 悬浮-浅
+   */
+  --o-color-primary2-light: var(--o-color-ubmc-hover);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 激活-浅
+   */
+  --o-color-primary3-light: var(--o-color-ubmc-focus);
+  /**
+   * @name
+   * @type color
+   * @group primary
+   * @description 禁用-浅
+   */
+  --o-color-primary4-light: var(--o-color-ubmc-disabled);
 
-  &,
-  .blue-theme {
-    --primary-color: var(--o-color-ubmc);
-    --primary-color4: rgba(var(--o-ubmc-color4), 1);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 常规
-     */
-    --o-color-primary1: var(--primary-color);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 悬浮
-     */
-    --o-color-primary2: rgb(103, 163, 255);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 激活
-     */
-    --o-color-primary3: rgb(0, 113, 243);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 禁用
-     */
-    --o-color-primary4: rgba(65, 140, 255, 0.4);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 常规-浅
-     */
-    --o-color-primary1-light: var(--primary-color);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 悬浮-浅
-     */
-    --o-color-primary2-light: var(--primary-color);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 激活-浅
-     */
-    --o-color-primary3-light: var(--primary-color);
-    /**
-     * @name
-     * @type color
-     * @group primary
-     * @description 禁用-浅
-     */
-    --o-color-primary4-light: var(--primary-color4);
-
-    /**
-     * @name
-     * @type color
-     * @group control
-     * @description 悬浮，常用于边框
-     */
-    --o-color-control2: rgba(var(--o-ubmc-color), 1);
-  }
+  /**
+   * @name
+   * @type color
+   * @group control
+   * @description 悬浮，常用于边框
+   */
+  --o-color-control2: rgba(var(--o-ubmc-color), 1);
 }

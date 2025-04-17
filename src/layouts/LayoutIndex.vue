@@ -41,7 +41,7 @@ const { lePadV } = useScreen();
 <template>
   <LayoutHeaderMobile v-if="lePadV"></LayoutHeaderMobile>
   <LayoutHeader v-else></LayoutHeader>
-  <OScroller show-type="hover" disabled-x autoUpdateOnScrollSize>
+  <OScroller show-type="hover" disabled-x autoUpdateOnScrollSize >
     <main class="layout-404" v-if="isNotFound">
       <AppEmpty :src="noData"></AppEmpty>
     </main>

@@ -148,7 +148,7 @@ const goToPage = (href: string | undefined) => {
     &.menu-level-1 {
       & > .o-sub-menu-title {
         @include text2;
-        font-weight: 600;
+        font-weight: 500;
         margin-left: 4px;
         padding-top: 9px;
         padding-bottom: 9px;

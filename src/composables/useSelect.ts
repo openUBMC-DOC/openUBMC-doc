@@ -2,27 +2,45 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { inBrowser } from 'vitepress';
 
 const useSelect = (selector: string) => {
-  const start = ref([0, 0]); // 鼠标开始位置
-  const end = ref([0, 0]); // 鼠标结束位置
   const visible = ref(false); // 是否展示菜单
 
-  const x = computed<number>(() => (start.value[0] + end.value[0]) / 2);
+  const selectRect = ref({
+    top: 0,
+    left: 0,
+    width: 0,
+  })
+
+  const x = computed<number>(() => selectRect.value.left + selectRect.value.width / 2);
   const y = computed<number>(() => {
     if (scrollY.value) {
       return scrollY.value;
     }
-    return Math.min(start.value[1], end.value[1]) - 12
+    return selectRect.value.top - 4;
   });
 
-  const mouseDown = (e: MouseEvent) => {
-    start.value = [e.x, e.y];
+  const mouseDown = () => {
     visible.value = false;
   };
-  const mouseUp = (e: MouseEvent) => {
-    end.value = [e.x, e.y];
-    const selectionText = window.getSelection()?.toString();
-    visible.value = !!selectionText?.length && (start.value[0] !== end.value[0] || start.value[1] !== end.value[1]);
+  const mouseUp = () => {
     scrollY.value = 0;
+    const selectionText = window.getSelection()?.toString();
+    if (selectionText?.trim()) {
+      
+      const range = window.getSelection()?.getRangeAt(0);
+      const rect = range?.getBoundingClientRect();
+      if (rect) {
+        selectRect.value = {
+          top: rect.top + window.scrollY,
+          left: rect.left + window.scrollX,
+          width: rect.width,
+        }
+        visible.value = true;
+      } else {
+        visible.value = false;
+      }
+    } else {
+      visible.value = false;
+    }
   };
 
   const scrollTop = ref(0); // 当前已滚动距离

@@ -2,9 +2,9 @@ import { defineConfig } from 'vitepress';
 import { fileURLToPath, URL } from 'node:url';
 import Icons from 'unplugin-icons/vite';
 import { FileSystemIconLoader } from 'unplugin-icons/loaders';
-import hljs from 'highlight.js';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 import markdownItTextualUml from '../src/components/markdownItTextualUml';
+import md from 'markdown-it';
 
 export default withMermaid(
   defineConfig({
@@ -55,9 +55,7 @@ export default withMermaid(
         md.renderer.rules.image = function(tokens, idx, options, env, self) {
           // 原始图片 HTML
           const imgHtml = self.renderToken(tokens, idx, options);
-
-          // 包裹容器（可自定义类名、属性等）
-          return `<ImageWrapper>${imgHtml}</ImageWrapper>`;
+          return `<ImageWrapper>${imgHtml}</ImageWrapper>`
         };
         const defaultRender = md.renderer.rules.fence
 
@@ -65,17 +63,40 @@ export default withMermaid(
           const token = tokens[idx]
           const info = token.info.trim()
           const language = info.split(' ')[0] || 'text'
-
           // 生成默认高亮 HTML
-          const rawHtml = defaultRender(tokens, idx, options, env, self)
-
+          let rawHtml = defaultRender(tokens, idx, options, env, self)
 
           if (['mermaid', 'plantuml', 'ditaa', 'dot'].includes(language)) {
             return `<ImageWrapper>${rawHtml}</ImageWrapper>`;
           }
+          // 仅处理代码块（跳过非代码块内容）
+          const codeContent = token.content;
+          // 提取所有以 # 开头的行
+          const commentLines = codeContent.split('\n').filter(line => line.trim().startsWith('#'));
+          commentLines.forEach(line => {
+            rawHtml = rawHtml.replace(line, `<span class="comment-line">${line}</span>`);
+          })
           // 包裹到自定义组件中
-          return `<CodeBlockWrapper language="${ language }" >${ rawHtml }</CodeBlockWrapper>`
-        }
+          return `<CodeBlockWrapper language="${ language }" >${rawHtml}</CodeBlockWrapper>`
+        };
+
+        // 保存默认的表格渲染函数
+        const defaultTableOpen = md.renderer.rules.table_open || function(tokens, idx, options, env, self) {
+          return self.renderToken(tokens, idx, options);
+        };
+        const defaultTableClose = md.renderer.rules.table_close || function(tokens, idx, options, env, self) {
+          return self.renderToken(tokens, idx, options);
+        };
+
+        // 重写表格开始标签
+        md.renderer.rules.table_open = (tokens, idx, options, env, self) => {
+          return '<div class="md-table">' + defaultTableOpen(tokens, idx, options, env, self);
+        };
+
+        // 重写表格结束标签
+        md.renderer.rules.table_close = (tokens, idx, options, env, self) => {
+          return defaultTableClose(tokens, idx, options, env, self) + '</div>';
+        };
       },
     },
     vite: {

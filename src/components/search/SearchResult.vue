@@ -78,6 +78,7 @@ const params = computed(() => {
 watch(
   () => params.value,
   () => {
+    current.value = 1;
     getResult();
   },
   { deep: true }
@@ -178,6 +179,8 @@ const toDetail = (path: string) => {
     }
 
     .search-sort .o-dropdown {
+      cursor: pointer;
+      color: var(--o-color-info1);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -204,6 +207,13 @@ const toDetail = (path: string) => {
     .item-title {
       @include text2;
       font-weight: 500;
+      color: var(--o-color-info1);
+      @include hover {
+        color: var(--o-color-ubmc-hover);
+        :deep(span) {
+          color: var(--o-color-ubmc-hover);
+        }
+      }
     }
 
     .item-content {

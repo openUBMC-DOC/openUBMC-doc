@@ -5,11 +5,6 @@
     @content;
   }
 }
-@mixin in-dark {
-  [data-o-theme='dark'] {
-    @content;
-  }
-}
 
 @mixin img-in-dark {
   filter: brightness(80%) grayscale(20%) contrast(1.2);

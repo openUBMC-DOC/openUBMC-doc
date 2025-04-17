@@ -22,7 +22,7 @@ body {
 *,
 :after,
 :before {
-  box-sizing: inherit;
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
@@ -40,6 +40,7 @@ a {
   color: var(--o-color-link1);
   text-decoration: none;
   &:hover {
+    text-decoration: none;
     @include respond-to('>phone') {
       color: var(--o-color-link2);
     }
@@ -88,15 +89,15 @@ textarea {
   margin: 0;
 }
 .highlight {
-  color: var(--primary-color);
+  color: var(--o-color-ubmc);
 }
 .highlight-wrapper {
   span {
-    color: var(--primary-color);
+    color: var(--o-color-ubmc);
   }
 }
 
-svg:not(.o-svg-icon) {
+svg:not(.o-svg-icon):not(.dynamic-svg) {
   title {
     display: none;
   }
@@ -107,4 +108,12 @@ svg:not(.o-svg-icon) {
 
 .hidden-item {
   display: none;
+}
+
+.dynamic-svg {
+  max-width: 100%;
+  height: auto;
+  * {
+    box-sizing: content-box;
+  }
 }
