@@ -473,7 +473,7 @@
 
 
     & > *:not(.custom-block-title) {
-      margin-left: 32px;
+      margin-left: 48px;
       margin-bottom: 8px;
       position: relative;
       &::before {
@@ -488,19 +488,19 @@
       }
 
       @include respond-to('laptop') {
-        margin-left: 28px;
+        margin-left: 44px;
       }
 
       @include respond-to('pad_h') {
-        margin-left: 38px;
+        margin-left: 40px;
       }
 
       @include respond-to('pad_v') {
-        margin-left: 20px;
+        margin-left: 38px;
       }
 
       @include respond-to('phone') {
-        margin-left: 16px;
+        margin-left: 36px;
       }
 
       &:last-child {
