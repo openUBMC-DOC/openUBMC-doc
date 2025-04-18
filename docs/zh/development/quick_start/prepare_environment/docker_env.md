@@ -3,11 +3,11 @@ date: 2025/3/29
 title: Docker开发环境搭建
 ---
 ---
-使用openUBMC社区提供的研发Docker镜像，利用Docker强大的能力，开发者可以跳过复杂的开发环境准备工作，直接开展业务开发。我们为不同操作系统的开发者提供了不同的安装docker的教程。
+使用openUBMC社区提供的研发Docker镜像，利用Docker强大的能力，开发者可以跳过复杂的开发环境准备工作，直接开展业务开发。我们为不同操作系统的开发者提供了不同的安装Docker的教程。
 
-1. Mac/Ubuntu Desktop用户安装docker,请参考[安装docker-desktop](#Docker-desktop)
-2. Windows用户安装dokcer，请参考[WSL2安装Ubuntu24.04虚拟使用Docker](#WSL2)
-3. Linux发行版用户安装dockers，请参考[安装Docker-CE](#Docker-CE)
+1. Mac/Ubuntu Desktop用户安装Docker,请参考[安装Docker Desktop](#Docker-desktop)
+2. Windows用户安装Dokcer，请参考[WSL2安装Ubuntu24.04虚拟使用Docker](#WSL2)
+3. Linux发行版用户安装Docker，请参考[安装Docker CE](#Docker-CE)
 
 > Docker Engine安装指南请以官方文档为准[https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)
 
@@ -15,15 +15,15 @@ title: Docker开发环境搭建
 
 ```mermaid
 flowchart LR
-用户 --windows--> 安装WSL+Ubuntu24.04+安装Docker-CE --> 拉取openUBMC镜像
-用户 --Mac/Ubuntu desktop --> 安装docker-desktop --> 拉取openUBMC镜像
-用户 --Linux --> 安装Docker-CE --> 拉取openUBMC镜像
+用户 --windows--> 安装WSL+Ubuntu24.04+安装Docker CE --> 拉取openUBMC镜像
+用户 --Mac/Ubuntu desktop --> 安装Docker Desktop --> 拉取openUBMC镜像
+用户 --Linux --> 安装Docker CE --> 拉取openUBMC镜像
 拉取openUBMC镜像 --> 创建Container实例 --> Container内部署Conan服务 --> 完成
 ```
 
 # Docker安装
-## <span id="Docker-desktop">安装`docker-desktop`(Mac、Ubuntu Desktop用户推荐)</span>
-1. 前往docker官网下载`docker-desktop`最新发行版：[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
+## <span id="Docker-desktop">安装`Docker Desktop`(Mac、Ubuntu Desktop用户推荐)</span>
+1. 前往Docker官网下载`Docker Desktop`最新发行版：[https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
 2. 根据安装程序引导进行安装。
 3. 安装成功后，可以打开自己操作系统的命令行，输入`docker ps`验证docker是否安装成功
 
@@ -34,7 +34,7 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 
 ## <span id="WSL2">WSL2安装`Ubuntu24.04`虚拟机使用`Docker`(Windows用户推荐)</span>
 
-Windows系统也可按上述步骤安装`docker-desktop`使用Docker，但更推荐使用WSL2安装Ubuntu24.04，使用Ubuntu虚拟机安装Docker,以避免Windows存在的文件系统权限问题。WSL 是Windows提供的在同一计算机上同时访问 Windows 和 Linux 的强大功能。 通过适用于 Linux 的 Windows 子系统 (WSL)，开发人员可以安装 Linux 发行版（例如 Ubuntu、OpenSUSE、Kali、Debian、Arch Linux 等），并直接在 Windows 上使用 Linux 应用程序、实用程序和 Bash 命令行工具，不用进行任何修改，也无需承担传统虚拟机或双启动设置的费用。
+Windows系统也可按上述步骤安装`Docker Desktop`使用Docker，但更推荐使用WSL2安装Ubuntu24.04，使用Ubuntu虚拟机安装Docker,以避免Windows存在的文件系统权限问题。WSL 是Windows提供的在同一计算机上同时访问 Windows 和 Linux 的强大功能。 通过适用于 Linux 的 Windows 子系统 (WSL)，开发人员可以安装 Linux 发行版（例如 Ubuntu、OpenSUSE、Kali、Debian、Arch Linux 等），并直接在 Windows 上使用 Linux 应用程序、实用程序和 Bash 命令行工具，不用进行任何修改，也无需承担传统虚拟机或双启动设置的费用。
 
 1. WSL2安装Ubuntu24.04
     ```powershell
@@ -62,11 +62,11 @@ Windows系统也可按上述步骤安装`docker-desktop`使用Docker，但更推
     wsl --shutdown
     wsl
     ```
-至此我们已经在windows上安装了Ubuntu环境，后续请在`WSL-Ubuntu:24.04`虚拟机中参照[安装Docker-CE](#Docker-CE)章节的内容安装Docker-CE。
+至此我们已经在windows上安装了Ubuntu环境，后续请在`WSL-Ubuntu:24.04`虚拟机中参照[安装Docker CE](#Docker-CE)章节的内容安装Docker CE。
 
-## <span id="Docker-CE">安装`Docker-CE`(Ubuntu、其他Linux发行版用户推荐)</span>
+## <span id="Docker-CE">安装`Docker CE`(Ubuntu、其他Linux发行版用户推荐)</span>
 
-`Docker-CE`是Docker在Linux上的版本。大部分Linux发行版本身的镜像仓中并没有直接的安装包，因此需要将Docker的镜像来源添加后才可安装。
+`Docker CE`是Docker在Linux上的版本。大部分Linux发行版本身的镜像仓中并没有直接的安装包，因此需要将Docker的镜像来源添加后才可安装。
 
 此处以Ubuntu amd64架构作为例子，其他Linux发行版请参考Docker官方文档[https://docs.docker.com/engine/install/](https://docs.docker.com/engine/install/)
 
@@ -74,7 +74,7 @@ Windows系统也可按上述步骤安装`docker-desktop`使用Docker，但更推
 
 > 安装流程来源于[https://mirrors.huaweicloud.com/mirrorDetail/5ea14d84b58d16ef329c5c13](https://mirrors.huaweicloud.com/mirrorDetail/5ea14d84b58d16ef329c5c13)
 
-1. 如果之前安装了非docker-ce的Docker引擎，则需要卸载非`docker-ce`的Docker引擎。通常可以通过执行`docker version`来查看是否存在`Server: Docker Engine - Community`字段，若存在则可跳过`docker-ce`的安装。
+1. 如果之前安装了非Docker CE的Docker引擎，则需要卸载非`Docker CE`的Docker引擎。通常可以通过执行`docker version`来查看是否存在`Server: Docker Engine - Community`字段，若存在则可跳过`Docker CE`的安装。
 
     ```bash
     sudo apt-get remove docker docker-engine docker.io
@@ -96,7 +96,7 @@ Windows系统也可按上述步骤安装`docker-desktop`使用Docker，但更推
     sudo add-apt-repository "deb [arch=amd64] https://mirrors.huaweicloud.com/docker-ce/linux/ubuntu $(lsb_release -cs) stable"
     ```
 
-5. 安装`docker-ce`
+5. 安装`Docker CE`
 
     ```bash
     sudo apt-get update
@@ -198,6 +198,6 @@ CONTAINER ID   IMAGE                                                      COMMAN
 openUBMC升级包和组件构建需要依赖已构建的conan制品，这部分制品放置在远程conan服务器中，需要在Container内配置，以连接远程conan服务器  
 ```bash
 conan config init
-conan remote add openubmc_dev "https://devrepo.devcloud.cn-north-4.huaweicloud.com/artgalaxy/api/conan/cn-north-4_ad268a13b93c480087c8a1e4b0fe8b15_conan_1/" false
-conan user cn-north-4_ad268a13b93c480087c8a1e4b0fe8b15_2eb25cae2cfc433298c5b7c5dc24ca34 -p="Sj9^V^l02H" -r openubmc_dev
+conan remote add openubmc_dev "https://conan.openubmc.cn/conan_1/" false -f
+conan user <openUBMC社区用户名> -p <openUBMC社区用户密码> -r openubmc_dev
 ```
