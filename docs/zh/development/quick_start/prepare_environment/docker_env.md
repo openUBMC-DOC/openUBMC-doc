@@ -15,9 +15,9 @@ title: Docker开发环境搭建
 
 ```mermaid
 flowchart LR
-用户 --windows--> 安装WSL+Ubuntu24.04+安装Docker CE --> 拉取openUBMC镜像
-用户 --Mac/Ubuntu desktop --> 安装Docker Desktop --> 拉取openUBMC镜像
-用户 --Linux --> 安装Docker CE --> 拉取openUBMC镜像
+用户 --windows--> wrap1[安装WSL+Ubuntu24.04+安装Docker CE] --> 拉取openUBMC镜像
+用户 --Mac/Ubuntu desktop --> wrap2[安装Docker Desktop] --> 拉取openUBMC镜像
+用户 --Linux --> wrap3[安装Docker CE] --> 拉取openUBMC镜像
 拉取openUBMC镜像 --> 创建Container实例 --> Container内部署Conan服务 --> 完成
 ```
 
