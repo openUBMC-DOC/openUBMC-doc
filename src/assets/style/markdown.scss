@@ -171,6 +171,9 @@
       color: var(--o-color-ubmc-hover);
       text-decoration: none;
     }
+    &:focus {
+      color: var(--o-color-ubmc-focus);
+    }
   }
 
   img {
