@@ -23,13 +23,16 @@ import { GITCODE_URL } from '@/config/url-config';
     --icon-size: 16px;
     margin-left: 4px;
   }
+  :deep(.o-icon) {
+    stroke: transparent;
+  }
   :deep(.code) {
     .o-link-label {
       display: flex;
       align-items: center;
 
       @include hover {
-        color: var(--o-color-ubmc-hover);
+        color: var(--o-color-ubmc);
       }
     }
   }

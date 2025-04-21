@@ -70,14 +70,9 @@ const { lePadV } = useScreen();
   <div class="header-user">
     <!-- 未登录或登录失败 -->
     <template v-if="!token">
-      <template v-if="lePadV">
-        <OIcon @click="login" class="avatar-icon">
-          <IconAvatar></IconAvatar>
-        </OIcon>
-      </template>
-      <template v-else>
-        <OButton  variant="solid" color="primary" round="pill" size="small" @click="login">登录</OButton>
-      </template>
+      <OIcon @click="login" class="avatar-icon">
+        <IconAvatar></IconAvatar>
+      </OIcon>
     </template>
 
     <!-- 已登录 -->
@@ -135,7 +130,6 @@ const { lePadV } = useScreen();
   display: flex;
   align-items: center;
   height: 100%;
-  min-width: 50px;
   visibility: visible;
   opacity: 1;
   transition: opacity 0.15s;
@@ -174,6 +168,10 @@ const { lePadV } = useScreen();
 .avatar-icon {
   font-size: 24px;
   color: var(--o-color-info1);
+  cursor: pointer;
+  @include hover {
+    color: var(--o-color-primary1);
+  }
 }
 .user-avatar {
   width: 32px;
