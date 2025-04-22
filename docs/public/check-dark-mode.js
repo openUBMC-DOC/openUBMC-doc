@@ -11,7 +11,6 @@ function getCookie(key) {
   return null;
 }
 
-console.log(1);
 const e = getCookie('openUBMC-theme-appearance') || 'auto';
 const a = window.matchMedia('(prefers-color-scheme: dark)').matches;
 if (!e || e === 'auto' ? a : e === 'dark') {
