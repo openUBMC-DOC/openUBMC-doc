@@ -1,5 +1,5 @@
 ---
-date: 2025/1/2
+date: 2025/4/22
 title: 事件定制
 ---
 ---
@@ -31,7 +31,7 @@ title: 事件定制
 | OldEventCode  | 旧事件码                                                               |
 | ActionId      | 事件动作<br>`0`: No Action `1`: Power off the host <br>`2`: Restart the host `3`:Power cycle the host            |
 | LifeCycleId   | 事件生命周期                            |
-| ReportChannel | 事件上报通道掩码，是否记录告警(`1`:是 `0`:否)，如果不支持则只会体现在历史记录中，不会出现在当前告警页面，用于支持特殊场景用法，正常情况都取值1即可                                                  |
+| ReportChannel | 事件上报通道掩码，其中bit6表征是否记录到告警(`1`:是 `0`:否)，如果不支持则只会体现在历史记录中，不会出现在当前告警页面，用于支持特殊场景用法，正常情况都取值1即可                                                  |
 | Description   | 事件描述 (**对外展示的事件描述会清除连续空格以及逗号、分号、句号、顿号前的空格**)    |
 | Suggestion    | 事件建议                               |
 | Influence     | 事件影响                          |
@@ -40,42 +40,59 @@ title: 事件定制
 
 ## 配置示例
 
-事件的静态配置需要在csr文件中配置，下面给出配置示例。
+事件的静态配置需要`VPD`中配置，下面给出配置示例。
 
-- 事件定义配置样例
+- [vpd/vendor/event_def.json][1] 事件定义配置
+
+**注意事项**
+ - 添加告警后需要更新版本号，如`1.0.2`
+ - `EventDefinition`与`EventDescription`需要配套，通过`EventKeyId`匹配
+ - 如果描述中需要用到`openUBMC`字段请配置为`{BMC}`，此字段会自动替换
+
     ```json
-    "EventDefinition_Example": {
-        "EventName": "Example",
-        "ReportChannel": 65535,
-        "DeassertFlag": 1,
-        "EventKeyId": "Disk.Example",
-        "EventCode": "0x0200001F",
-        "ActionId": 0,
-        "SeverityId": 0,
-        "EventType": 0,
-        "OldEventCode": "",
-        "LifeCycleId": 1
-    }
+    "Version": "1.0.1",
+    "EventDefinition": [
+        {
+            "EventKeyId": "Disk.DiskCEHardFailure",  -- 如DiskCEHardFailure
+            "EventCode": "0x0200001F",
+            "ReportChannel": 65535,
+            "OldEventCode": "",
+            "EventType": 0,  
+            "LifeCycleId": 1,
+            "DeassertFlag": 1,
+            "SeverityId": 0,
+            "ActionId": 0,
+            "EventName": "DiskCEHardFailure"
+        }
+    ],
+    "EventDescription": [
+            {
+            "EventKeyId": "Disk.DiskCEHardFailure",
+            "Suggestion": {
+                "En": "1. Perform maintenance according to the maintenance plan as soon as possible. Power off the server...",
+                "Zh": "1、尽快安排计划性维护，下电后检查该部件与其插槽是否存在损坏或接触不良现象。@#AB;2、更换该部件并进一步观察。"
+            },
+            "Description": {
+                "En": "The %1 disk %2 health status degradation detected by PFAE.",
+                "Zh": "%1硬盘 %2 健康状态降级。"
+            },
+            "Influence": {
+                "En": "",
+                "Zh": ""
+            },
+            "Cause": {
+                "En": "",
+                "Zh": ""
+            }
+        }
+    ]
     ```
 
-- 事件的中英文描述配置样例
-    ```json
-    "EventDescriptionEn_Example": {
-        "Suggestion": "",
-        "Cause": "",
-        "Description": "event record has reached 90% space capacity.",
-        "Influence": "",
-        "EventKeyId": "BMC.BMCEventSpaceExceedThreshold"
-    }
+- [vendor/Huawei/Server/Kunpeng/openUBMC/event/eventDefList.txt][2] 告警清单
 
-    "EventDescriptionZh_Example": {
-        "EventKeyId": "ExpBoard.ExpBoardStartUpOverTemp",
-        "Suggestion": "1、检查服务器是否同时存在进风口/出风口高温告警。@#AB;2....",
-        "Description": "缓起电路%1温度过高强制系统下电。",
-        "Influence": "导致系统下电。",
-        "Cause": "1、环境温度过高。@#AB;2、进风口/出风口堵塞。@#AB;3、存在空槽位或间隔..."
-    }
-    ```
+此清单表征要从`event_def.json`中加载哪些告警，添加`EventKeyId`即可
+
+`Disk.DiskCEHardFailure`
 
 # 事件的CSR配置
 
@@ -459,3 +476,7 @@ local record = event_obj:AddEvent_PACKED(context.new(), params):unpack()
 # 总结
 
 以上是事件定制的实操流程说明，开发者可以据此配置一个精细化事件告警。
+
+
+  [1]: https://gitcode.com/openUBMC/vpd/blob/main/vendor/event_def.json?init=initTree
+  [2]: https://gitcode.com/openUBMC/vpd/blob/main/vendor/Huawei/Server/Kunpeng/openUBMC/event/eventDefList.txt?init=initTree
