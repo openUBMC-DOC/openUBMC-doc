@@ -65,8 +65,8 @@ export const isValidKey = (key: string | number | symbol, obj: object): key is k
  * 新窗口打开页面
  * @param url
  */
-export const openWindow = (url: string) => {
-  return window.open(url, '_blank', 'noreferrer');
+export const openWindow = (url: string, target = '_blank') => {
+  return window.open(url, target, 'noreferrer');
 };
 
 /**
