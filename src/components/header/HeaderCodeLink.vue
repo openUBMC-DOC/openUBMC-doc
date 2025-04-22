@@ -23,9 +23,6 @@ import { GITCODE_URL } from '@/config/url-config';
     --icon-size: 16px;
     margin-left: 4px;
   }
-  :deep(.o-icon) {
-    stroke: transparent;
-  }
   :deep(.code) {
     .o-link-label {
       display: flex;
@@ -33,17 +30,6 @@ import { GITCODE_URL } from '@/config/url-config';
 
       @include hover {
         color: var(--o-color-ubmc);
-      }
-    }
-  }
-}
-
-@include in-dark {
-  .header-code {
-    :deep(.o-icon) {
-      path {
-        stroke: currentColor;
-        stroke-opacity: 0.5;
       }
     }
   }
