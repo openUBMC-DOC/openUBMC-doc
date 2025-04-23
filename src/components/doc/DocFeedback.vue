@@ -34,7 +34,7 @@ const submitFeedback = (feedbackType: 'pr' | 'issue') => {
     }
   }
   if (feedbackType === 'pr') {
-    openWindow(`${GITCODE_URL}docs/blob/dev${lastBread.value.href}.md`);
+    openWindow(`${GITCODE_URL}docs/blob/main${lastBread.value.href}.md`);
   }
   if (feedbackType === 'issue') {
     openWindow(`${GITCODE_URL}docs/issues/create?labels=docs&title=${lastBread.value?.label || ''}&description=${lastBread.value?.label || ''}`);

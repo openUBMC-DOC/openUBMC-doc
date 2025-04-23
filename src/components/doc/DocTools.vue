@@ -171,11 +171,11 @@ const collect = () => {
 
 <template>
   <div class="doc-tools">
-    <DocFeedback type="hover">
-      <OIcon class="feedback-icon">
-        <IconFeedback />
-      </OIcon>
-    </DocFeedback>
+<!--    <DocFeedback type="hover">-->
+<!--      <OIcon class="feedback-icon">-->
+<!--        <IconFeedback />-->
+<!--      </OIcon>-->
+<!--    </DocFeedback>-->
     <OPopover trigger="hover">
       <template #target>
         <OIcon @click="downloadDoc2" class="">
