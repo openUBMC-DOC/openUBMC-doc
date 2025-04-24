@@ -24,6 +24,19 @@ export const NAVS = [
     label: t('header.development'),
     children: [
       {
+        label: t('header.sig'),
+        href: '/sig',
+      },
+      {
+        label: 'CLA签署',
+        href: 'https://clasign.osinfra.cn/sign/gitee_openubmc-1732941016829438030?lang=zh',
+        jumpOut: true,
+      },
+      {
+        label: t('header.contributionGuide'),
+        href: '/sig/contribution-guide',
+      },
+      {
         label: t('header.releasePlatform'),
         href: getEnvConfig('VITE_RELEASE_PLATFORM_URL'),
         checkPermKey: 'meeting',
@@ -69,17 +82,8 @@ export const NAVS = [
         href: '/organizations',
       },
       {
-        label: t('header.sig'),
-        href: '/sig',
-      },
-      {
         label: t('header.forum'),
         href: getEnvConfig('VITE_FORUM_URL'),
-        jumpOut: true,
-      },
-      {
-        label: 'CLA签署',
-        href: 'https://clasign.osinfra.cn/sign/gitee_openubmc-1732941016829438030',
         jumpOut: true,
       },
     ],

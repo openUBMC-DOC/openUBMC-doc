@@ -118,7 +118,7 @@ const { locale } = useLocale();
       </div>
     </DocFeedback>
     <div class="middle-wrapper">
-      <OPopover position="lt" :visible="popoverVisible" :anchor="false" trigger="none" wrap-class="score-popover">
+      <OPopover position="lt" :visible="popoverVisible" :anchor="false" trigger="hover" wrap-class="score-popover">
         <template #target>
           <div class="slider-btn" @click="popoverVisible = true">
             <OIcon>
@@ -140,12 +140,12 @@ const { locale } = useLocale();
                       tooltip-class="slider-tooltip" />
           </div>
           <div class="slider-btn">
-            <OButton color="primary" variant="text" class="text-btn" @click="submitScores" :loading="loading">提交</OButton>
+            <OButton :disabled="scoreList.every(v => v.value === 0)" color="primary" variant="text" class="text-btn" @click="submitScores" :loading="loading">提交</OButton>
           </div>
         </div>
       </OPopover>
 
-      <OPopover  position="lt" wrap-class="forum-popover" :anchor="false" trigger="click" :offset="12">
+      <OPopover  position="lt" wrap-class="forum-popover" :anchor="false" trigger="hover" :offset="12">
         <template #target>
           <div class="forum-btn" @click="popoverVisible = false">
             <OIcon>

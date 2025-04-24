@@ -16,27 +16,15 @@ import useSelect from '@/composables/useSelect.ts';
 import DocFeedback from '@/components/doc/DocFeedback.vue';
 import LayoutFooter from '@/layouts/LayoutNewFooter.vue';
 import FloatingButton from '@/components/FloatingButton.vue';
-import showMsg from '@/utils/showMsg.ts';
 import SubHeader from '@/components/header/SubHeader.vue';
 import DocTools from '@/components/doc/DocTools.vue';
-import { openWindow, scrollToTop } from '@/utils/common.ts';
-import IconOutlink from '~icons/app/icon-outlink.svg';
+import { scrollToTop } from '@/utils/common.ts';
+import IconOutlink2 from '~icons/app/icon-outlink2.svg';
 import { GITCODE_URL } from '@/config/url-config';
 const commonStore = useCommonStore();
 
 const { lePad, isPhone } = useScreen();
 const { frontmatter, page } = useData();
-// -------------------- 监听copy按钮的点击事件 --------------------
-const message = useMessage();
-
-const popMessage = () => {
-  const text = '复制成功';
-  if (isPhone.value) {
-    showMsg(text);
-  } else {
-    message.success({ content: text });
-  }
-};
 
 // -------------------- 菜单配置 --------------------
 const menuStore = useMenuStore();
@@ -123,7 +111,7 @@ const { showMobileNav } = storeToRefs(commonStore);
                   <ODivider direction="v" />
                   <OLink color="primary" class="doc-gitcode" :href="`${GITCODE_URL}docs/blob/main/docs/${page.filePath}`" target="_blank" rel="noopener noreferrer">
                     <span>在Gitcode上查看源码</span>
-                    <OIcon><IconOutlink></IconOutlink></OIcon>
+                    <OIcon><IconOutlink2></IconOutlink2></OIcon>
                   </OLink>
                 </div>
               </div>

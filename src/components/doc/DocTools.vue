@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { OIcon, OPopover, useMessage } from '@opensig/opendesign';
-import DocFeedback from '@/components/doc/DocFeedback.vue';
-import IconFeedback from '~icons/app/icon-feedback.svg';
-import IconShare from '~icons/app/icon-share.svg';
+import IconShare2 from '~icons/app/icon-share2.svg';
 import IconDownload from '~icons/app/icon-download.svg';
 import { useScreen } from '@/composables/useScreen.ts';
 import { computed, ref } from 'vue';
@@ -171,11 +169,6 @@ const collect = () => {
 
 <template>
   <div class="doc-tools">
-<!--    <DocFeedback type="hover">-->
-<!--      <OIcon class="feedback-icon">-->
-<!--        <IconFeedback />-->
-<!--      </OIcon>-->
-<!--    </DocFeedback>-->
     <OPopover trigger="hover">
       <template #target>
         <OIcon @click="downloadDoc2" class="">
@@ -184,19 +177,10 @@ const collect = () => {
       </template>
       下载文档
     </OPopover>
-    <!--                <OPopover>-->
-    <!--                  <template #target>-->
-    <!--                    <OIcon @click="collect" class="hidden-item">-->
-    <!--                      <IconCollected v-if="isCollected" />-->
-    <!--                      <IconCollect v-else />-->
-    <!--                    </OIcon>-->
-    <!--                  </template>-->
-    <!--                  {{ collectText }}-->
-    <!--                </OPopover>-->
     <OPopover trigger="hover">
       <template #target>
         <OIcon @click="share">
-          <IconShare />
+          <IconShare2 />
         </OIcon>
       </template>
       复制链接

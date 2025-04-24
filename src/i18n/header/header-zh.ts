@@ -9,6 +9,7 @@ export default {
   community: '社区',
   orgStructure: '社区组织',
   sig: 'SIG中心',
+  contributionGuide: '贡献攻略',
   forum: '社区论坛',
   growth: '开发者成长',
   cla: 'CLA签署',
