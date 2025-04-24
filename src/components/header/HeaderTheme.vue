@@ -48,7 +48,7 @@ const changeTheme = () => {
       font-size: 24px;
       color: var(--o-color-info1);
       @include hover {
-        color: var(--o-color-ubmc-hover);
+        color: var(--o-color-ubmc);
       }
     }
   }

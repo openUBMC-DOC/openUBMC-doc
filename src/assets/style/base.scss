@@ -97,7 +97,7 @@ textarea {
   }
 }
 
-svg:not(.o-svg-icon):not(.dynamic-svg) {
+svg:not(.o-svg-icon):not(.dynamic-svg):not(.initial-fill) {
   title {
     display: none;
   }
