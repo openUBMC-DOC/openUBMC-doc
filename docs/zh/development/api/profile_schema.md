@@ -73,7 +73,9 @@ bmc.kepler.MicroComponent.ConfigManage interface -         -               -
 
 * GeneralInfo： [固定字段]通用信息
   
+  * BMCVersion：[固定字段]BMC软件版本信息
   * ProductName：[固定字段]产品名称
+  * ProductUniqueID：[固定字段]产品唯一识别ID
   * ProductSN：[固定字段]产品序列号
   * TimeStamp：[固定字段]时间戳信息
 * Components： [固定字段]全量配置信息
@@ -91,7 +93,9 @@ bmc.kepler.MicroComponent.ConfigManage interface -         -               -
 ```json
 {
     "GeneralInfo": {
+        "BMCVersion"："5.10.00.01",
         "ProductName": "openUBMC 1.0.0",
+        "ProductUniqueID": "0x0207BE00",
         "ProductSN": "xxxxxxxx"
         "TimeStamp": "xxxx-xx-xx xx:xx:xx"
     },
