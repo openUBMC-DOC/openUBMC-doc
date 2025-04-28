@@ -2,6 +2,7 @@
 import { isClient, OAnchor, OAnchorItem } from '@opensig/opendesign';
 import { nextTick, ref, watch } from 'vue';
 import { useRoute } from 'vitepress/client';
+import { useScreen } from '@/composables/useScreen.ts';
 
 interface AnchorDataT {
   id: string;
@@ -71,12 +72,15 @@ watch(
 
 const anchorChanged = (e) => {
   emits('anchor-changed', e);
-}
+};
+
+const { isPhone } = useScreen();
+
 </script>
 
 <template>
   <div class="doc-anchor-content">
-    <OAnchor v-if="anchorData.length" :targetOffset="80" :container="selector" @change="anchorChanged">
+    <OAnchor v-if="anchorData.length" :targetOffset="80 + (isPhone ? 48 : 0)" :container="selector" @change="anchorChanged">
       <div v-for="item in anchorData" :key="item.id" :title="item.id">
         <OAnchorItem :title="item.id" :href="item.href" :key="item.id">
           <div v-for="subItem in item.children" :key="subItem.id" :title="subItem.id">

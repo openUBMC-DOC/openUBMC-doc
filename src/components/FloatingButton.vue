@@ -112,7 +112,7 @@ const { locale } = useLocale();
 </script>
 <template>
   <div class="floating-btn-layout">
-    <DocFeedback position="top-end">
+    <DocFeedback position="left-start" from="floating" type="hover" :anchor="false">
       <div class="feedback-btn">
         <span>文档捉虫</span>
       </div>

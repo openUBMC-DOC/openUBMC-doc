@@ -6,6 +6,12 @@ const { t, locale } = useLocale();
 
 export const NAVS = [
   {
+    id: 'home',
+    label: t('header.home'),
+    href: '/',
+    children: [],
+  },
+  {
     id: 'download',
     label: t('header.download'),
     children: [

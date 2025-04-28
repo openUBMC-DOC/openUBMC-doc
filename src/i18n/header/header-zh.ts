@@ -1,4 +1,5 @@
 export default {
+  home: '首页',
   development: '开发',
   softwareCenter: '软件中心',
   code: '代码仓',
