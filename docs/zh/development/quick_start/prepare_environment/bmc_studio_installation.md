@@ -8,7 +8,7 @@ title: BMC Studio安装指南
 
 # 获取软件
 
-进入[openUBMC应用市场](https://website.openubmc.cn/easysoftware)，在“开发工具”模块下，下载BMC Studio软件包。
+进入[openUBMC应用市场](https://website.openubmc.cn/appstore)，在“开发工具”模块下，下载BMC Studio软件包。
 
 # 环境准备
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue';
 import { Content, inBrowser, useData, useRoute } from 'vitepress';
-import { useMessage, vLoading } from '@opensig/opendesign';
+import { ODivider, OIcon, OLink, useMessage, vLoading } from '@opensig/opendesign';
 import DocBreadCrumb from '@/components/doc/DocBreadCrumb.vue';
 import DocMenu from '@/components/doc/DocMenu.vue';
 import DocSearch from '@/components/doc/DocSearch.vue';
@@ -16,25 +16,15 @@ import useSelect from '@/composables/useSelect.ts';
 import DocFeedback from '@/components/doc/DocFeedback.vue';
 import LayoutFooter from '@/layouts/LayoutNewFooter.vue';
 import FloatingButton from '@/components/FloatingButton.vue';
-import showMsg from '@/utils/showMsg.ts';
 import SubHeader from '@/components/header/SubHeader.vue';
 import DocTools from '@/components/doc/DocTools.vue';
 import { scrollToTop } from '@/utils/common.ts';
+import IconOutlink2 from '~icons/app/icon-outlink2.svg';
+import { GITCODE_URL } from '@/config/url-config';
 const commonStore = useCommonStore();
 
 const { lePad, isPhone } = useScreen();
-const { frontmatter } = useData();
-// -------------------- 监听copy按钮的点击事件 --------------------
-const message = useMessage();
-
-const popMessage = () => {
-  const text = '复制成功';
-  if (isPhone.value) {
-    showMsg(text);
-  } else {
-    message.success({ content: text });
-  }
-};
+const { frontmatter, page } = useData();
 
 // -------------------- 菜单配置 --------------------
 const menuStore = useMenuStore();
@@ -64,27 +54,28 @@ const hashChanged = () => {
       scrollToTop(0, false);
     }
   } else {
-    scrollToTop(0, false)
+    scrollToTop(0, false);
   }
-}
+};
 
 const route = useRoute();
 watch(() => route.path, () => {
-  hashChanged()
-})
+  hashChanged();
+});
 
 const loaded = ref(false);
 
 onMounted(() => {
   loaded.value = true;
   window.addEventListener('hashchange', hashChanged);
-})
+});
 
 onUnmounted(() => {
   window.removeEventListener('hashchange', hashChanged);
-})
+});
 
 const { showMobileNav } = storeToRefs(commonStore);
+
 </script>
 
 <template>
@@ -115,7 +106,14 @@ const { showMobileNav } = storeToRefs(commonStore);
             <div class="doc-header">
               <div class="doc-header-left">
                 <div class="doc-title">{{ computedTitle }}</div>
-                <div class="doc-update-date" v-if="frontmatter.date">更新时间：{{ frontmatter.date }}</div>
+                <div class="doc-desc">
+                  <div class="doc-update-date" v-if="frontmatter.date">更新时间：{{ frontmatter.date }}</div>
+                  <ODivider direction="v" />
+                  <OLink color="primary" class="doc-gitcode" :href="`${GITCODE_URL}docs/blob/main/docs/${page.filePath}`" target="_blank" rel="noopener noreferrer">
+                    <span>在Gitcode上查看源码</span>
+                    <OIcon><IconOutlink2></IconOutlink2></OIcon>
+                  </OLink>
+                </div>
               </div>
               <div class="doc-header-right">
                 <ClientOnly>
@@ -143,7 +141,7 @@ const { showMobileNav } = storeToRefs(commonStore);
           class="select-feedback-placeholder"
         />
       </DocFeedback>
-      <FloatingButton :last-bread="lastBread"/>
+      <FloatingButton :last-bread="lastBread" />
     </ClientOnly>
   </div>
 </template>
@@ -157,6 +155,7 @@ const { showMobileNav } = storeToRefs(commonStore);
   left: 0;
   top: 0;
 }
+
 .o-figure-preview-layer {
   .o-figure-preview-img {
     img {
@@ -174,6 +173,7 @@ const { showMobileNav } = storeToRefs(commonStore);
   display: flex;
   padding-top: var(--layout-doc-padding-top);
   --padding-x: 72px;
+
   .aside-mask {
     background-color: var(--o-color-mask1);
     bottom: 0;
@@ -191,12 +191,14 @@ const { showMobileNav } = storeToRefs(commonStore);
       pointer-events: auto;
     }
   }
+
   .layout-doc-aside {
     width: var(--layout-doc-menu-width);
     position: fixed;
     top: calc(var(--layout-header-height) + var(--layout-doc-padding-top));
     z-index: 35;
     bottom: 0;
+
     &.is-closed {
       transform: translate(-100%);
 
@@ -210,6 +212,7 @@ const { showMobileNav } = storeToRefs(commonStore);
         pointer-events: none;
       }
     }
+
     @include respond-to('<=pad') {
       top: var(--layout-header-height);
       background-color: var(--o-color-fill2);
@@ -225,9 +228,11 @@ const { showMobileNav } = storeToRefs(commonStore);
         margin-bottom: 8px;
       }
     }
+
     &.is-closed + .aside-mask {
       opacity: 0;
     }
+
     &:not(.is-closed) .menu-opener {
       --padding-h: 28px;
       --padding-l: 6px;
@@ -237,10 +242,12 @@ const { showMobileNav } = storeToRefs(commonStore);
       background-position: 50%;
       background-repeat: no-repeat;
       background-size: contain;
+
       .opener-thumb {
         background-color: var(--o-color-ubmc);
       }
     }
+
     .menu-opener {
       --thumb-height: 32px;
       --thumb-width: 3px;
@@ -293,6 +300,7 @@ const { showMobileNav } = storeToRefs(commonStore);
     .docs-content {
       padding-top: var(--o-gap-6);
     }
+
     .markdown-content-wrapper {
       border-radius: 8px;
       background-color: var(--o-color-fill2);
@@ -341,16 +349,36 @@ const { showMobileNav } = storeToRefs(commonStore);
           font-weight: bold;
         }
 
-        .doc-update-date {
+        .doc-desc {
           margin-top: var(--o-gap-2);
+          display: flex;
+          align-items: center;
+          gap: 4px;
           @include tip1;
-          color: var(--o-color-info2);
+
+          .doc-update-date {
+            color: var(--o-color-info2);
+          }
+          .doc-gitcode {
+            cursor: pointer;
+
+          }
+          :deep(.o-link) {
+            .o-link-label {
+              display: flex;
+              align-items: center;
+              gap: 4px;
+            }
+            .o-icon {
+              font-size: 16px;
+            }
+          }
         }
 
         .doc-header-right {
-         @include respond-to('phone') {
-           display: none;
-         }
+          @include respond-to('phone') {
+            display: none;
+          }
         }
       }
 
@@ -359,17 +387,20 @@ const { showMobileNav } = storeToRefs(commonStore);
       }
     }
   }
+
   .doc-anchor {
     width: var(--layout-doc-anchor-width);
     height: calc(var(--layout-content-min-height) - var(--layout-doc-anchor-top) - var(--layout-header-height));
     z-index: 5;
     border-radius: var(--o-radius-m);
   }
+
   .select-feedback-placeholder {
     position: absolute;
     left: var(--x);
     top: var(--y);
   }
+
   @include respond-to('laptop') {
     --padding-x: 56px;
   }
@@ -391,10 +422,12 @@ const { showMobileNav } = storeToRefs(commonStore);
   .layout-doc {
     .layout-doc-aside:not(.is-closed) .menu-opener {
       filter: invert(100%);
+
       .opener-thumb {
         filter: invert(100%);
       }
     }
+
     .layout-doc-content .markdown-content-wrapper .markdown-content {
       background-image: url('@/assets/images/doc-bg_dark.svg');
     }

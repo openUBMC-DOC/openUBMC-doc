@@ -8,12 +8,12 @@ WSL 是Windows提供的在同一计算机上同时访问 Windows 和 Linux 的�
 
 利用WSL安装Ubuntu，即可在Windows环境上进行openUBMC研发。
 
-## 安装wsl+ubuntu
+## 安装WSL+Ubuntu
 
-在Windows环境中安装wsl，推荐参考[如何使用 WSL 在 Windows 上安装 Linux](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+在Windows环境中安装WSL，推荐参考[如何使用 WSL 在 Windows 上安装 Linux](https://learn.microsoft.com/zh-cn/windows/wsl/install)
 ```powershell
 wsl --set-default-version 2
 wsl --install -d Ubuntu-24.04
 ```
-## ubuntu中安装openUBMC
+## Ubuntu中安装openUBMC
 完成Ubuntu-24.04后，剩余的openUBMC的环境搭建可参考[Ubuntu开发环境搭建](./ubuntu_env.md)

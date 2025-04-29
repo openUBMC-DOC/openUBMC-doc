@@ -544,10 +544,18 @@
         background-image: url('@/assets/category/doc/icon-tip.svg');
       }
     }
+
     &.caution {
       background-color: var(--o-color-danger4-light);
       .custom-block-title::before {
         background-image: url('@/assets/category/doc/icon-caution.svg');
+      }
+    }
+
+    &.important {
+      background-color: rgb(245, 228, 247);
+      .custom-block-title::before {
+        background-image: url('@/assets/category/doc/icon-important.svg');
       }
     }
   }

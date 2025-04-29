@@ -3,6 +3,8 @@ date: 2025/4/14
 title: 适配一款硬件
 ---
 ---
+
+> [!IMPORTANT]
 > 为了保证该章节学习的完整性，请确保您已经完成了[《扩展对外接口》](./extend_bmc_api.md)
 
 BMC作为一款服务器带外管理软件，差异性的硬件适配是bmc最常见的业务场景。openUBMC SDK基于自身多年经验，提供了一系列的硬件适配能力，简化硬件适配的开发流程。
@@ -16,7 +18,8 @@ BMC作为一款服务器带外管理软件，差异性的硬件适配是bmc最�
 ## CSR配置
 openUBMC采用一种软件描述性语言描述一个硬件的具体信息，这种描述性语言被称之为Component Self-description Record(CSR)。
 
-> CSR介绍请参考[《硬件自描述文件(CSR)》](../design_reference/key_feature/CSR.md)
+> [!NOTE]
+> 关于CSR的具体介绍，请参考[《硬件自描述文件(CSR)》](../design_reference/key_feature/CSR.md)
 
 首先我们先获取CSR仓库：
 
@@ -105,6 +108,7 @@ git clone git@gitcode.com:openUBMC/vpd.git
 此处我们定义了两个对象，一个是Lm75器件，一个是定期扫描任务`Scanner`，一个是IPMI门限传感器的软件对象。
 我们通过`引用`语法将Scanner和Lm75器件关联起来；通过`同步`语法将Scanner的读值同步至ThresholdSensor的读值。
 
+> [!NOTE]
 > 具体IPMI传感器的配置，请参考[《IPMI Sensor & SEL》](../design_reference/key_feature/sensor.md)
 
 ## 组件构建
@@ -146,9 +150,10 @@ CSR中的对象定义来源于MDS模型，通过实例化MDS类定义，我们�
 
 打开在[《新增一个组件》](./create_an_app.md)中创建的`my_app`组件的`mds/model.json`, 添加下面的模型定义
 
+> [!NOTE]
 > MDS（Model Description Source）资源模型描述：<br>详细设计请参考[《MDS》](../design_reference/key_feature/MDS.md)
 
-```json
+```json{8-10}
 {
     "MyCSRModel": {
         "path": "/bmc/demo/MyCSRModel/${id}",
@@ -171,7 +176,8 @@ CSR中的对象定义来源于MDS模型，通过实例化MDS类定义，我们�
 
 ## CSR对象添加
 
-> 硬件自发现详情请参考[《硬件自发现》](../design_reference/key_feature/hardware_discovery.md)
+> [!NOTE]
+> 关于硬件自发现的具体设计，请参考[《硬件自发现》](../design_reference/key_feature/hardware_discovery.md)
 
 在上述的`usage`的定义中，可以看到`TemperatureCelsius`来源于CSR，因此需要在上述的CSR中定义一个`MyCSRModel`，通过硬件自发现将CSR对象分发给`my_app`。
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ODropdownItem, OIcon, OPopover, useMessage } from '@opensig/opendesign';
+import { ODropdownItem, OIcon, OLink, OPopover, useMessage } from '@opensig/opendesign';
 import { ClickOutside as vClickOutside, ElPopover } from 'element-plus';
 import IconFeedbackShare from '~icons/app/icon-feedback-share.svg';
 import { openWindow } from '@/utils/common.ts';
@@ -16,10 +16,13 @@ const message = useMessage();
 const props = withDefaults(defineProps<{
   type?: 'select' | 'hover' | 'click',
   visible?: boolean,
-  position?: 'top' | 'top-end'
+  position?: 'top' | 'top-end' | 'left-start',
+  from?: string,
+  anchor: boolean,
 }>(), {
   position: 'top',
-  type: 'click'
+  type: 'click',
+  anchor: true,
 });
 
 const submitFeedback = (feedbackType: 'pr' | 'issue') => {
@@ -34,7 +37,7 @@ const submitFeedback = (feedbackType: 'pr' | 'issue') => {
     }
   }
   if (feedbackType === 'pr') {
-    openWindow(`${GITCODE_URL}docs/blob/dev${lastBread.value.href}.md`);
+    openWindow(`${GITCODE_URL}docs/blob/main${lastBread.value.href}.md`);
   }
   if (feedbackType === 'issue') {
     openWindow(`${GITCODE_URL}docs/issues/create?labels=docs&title=${lastBread.value?.label || ''}&description=${lastBread.value?.label || ''}`);
@@ -78,6 +81,7 @@ const clickBtnOutside = () => {
         visible: currentVisible,
       })
     }"
+    :show-arrow="anchor"
   >
     <template #reference>
       <slot v-if="inControl"></slot>
@@ -85,25 +89,23 @@ const clickBtnOutside = () => {
         <slot></slot>
       </div>
     </template>
-    <OPopover position="right" :offset="18">
-      <template #target>
-        <ODropdownItem @click="submitFeedback('pr')">
-          Pull Request反馈&nbsp;
-          <OIcon>
-            <IconFeedbackShare />
-          </OIcon>
-        </ODropdownItem>
-      </template>
-      <div class="popover-content">
-        <span>Pull Request：</span>
-        <span>用于直接提交代码更改，包括改进文档、修复错误等</span>
-      </div>
-    </OPopover>
+    <ODropdownItem @click="submitFeedback('pr')">
+      <OLink color="primary">
+        <span>Pull Request反馈&nbsp;</span>
+        <OIcon>
+          <IconFeedbackShare />
+        </OIcon>
+      </OLink>
+      <div class="item-desc" v-if="from === 'floating'">用于直接修改代码更改，包括改进文档、修复错误等</div>
+    </ODropdownItem>
     <ODropdownItem @click="submitFeedback('issue')">
-      Issue反馈&nbsp;
-      <OIcon>
-        <IconFeedbackShare />
-      </OIcon>
+      <OLink color="primary">
+        <span>Issue反馈&nbsp;</span>
+        <OIcon>
+          <IconFeedbackShare />
+        </OIcon>
+      </OLink>
+      <div class="item-desc" v-if="from === 'floating'">用于提出问题或建议，包括错误报告、功能请求或任务讨论</div>
     </ODropdownItem>
   </el-popover>
 </template>
@@ -116,10 +118,32 @@ const clickBtnOutside = () => {
   .o-dropdown-item {
     justify-content: flex-start;
     padding: 7px 12px;
+    --dropdown-item-color-hover: inherit;
     @include text1;
+    display: block;
 
     svg path {
       fill: currentColor;
+    }
+    .o-icon {
+      @include text1;
+    }
+    .o-link {
+      .o-link-label {
+        display: flex;
+        align-items: center;
+      }
+    }
+    .item-desc {
+      color: var(--o-color-info3);
+      margin-top: 8px;
+      max-width: 236px;
+      @include tip1;
+    }
+    @include hover {
+      .o-link {
+        color: var(--o-color-ubmc-hover);
+      }
     }
   }
 }

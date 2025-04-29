@@ -1,4 +1,5 @@
 export default {
+  home: '首页',
   development: '开发',
   softwareCenter: '软件中心',
   code: '代码仓',
@@ -9,6 +10,7 @@ export default {
   community: '社区',
   orgStructure: '社区组织',
   sig: 'SIG中心',
+  contributionGuide: '贡献攻略',
   forum: '社区论坛',
   growth: '开发者成长',
   cla: 'CLA签署',
@@ -18,7 +20,7 @@ export default {
   support: '支持',
   faq: '常见FAQ',
   feedback: '问题反馈',
-  security: '漏洞公告',
+  security: '漏洞管理',
   search: '搜索API、文档、教程、动态...',
   search2: '搜索',
   recentSearch: '最近搜索',
@@ -28,7 +30,7 @@ export default {
   releasePlatform: '发布平台',
   communityReleases: '社区发行版',
   download: '下载',
-  easysoftware: '应用市场',
+  appstore: '应用市场',
   docs: '文档',
   resourceCenter: '资源中心',
 };

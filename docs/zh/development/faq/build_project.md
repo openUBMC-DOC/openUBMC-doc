@@ -15,10 +15,10 @@ title: 构建工程
 使用的镜像权限不足，mount失败，需要在运行镜像 `docker run`的时候加上`--privileged=true`参数。
 
 # 构建时报错：`No remote 'openubmc_dev' defined in remote`
-请参考[openUBMC社区conan仓使用指导](https://forum.openubmc.cn/t/topic/186)。
+请参考[openUBMC社区conan仓使用指导](https://discuss.openubmc.cn/t/topic/186)。
 
 # 构建时报进程异常退出，报错： `internal compiler error: Killed (program cciplus)`
-请参考[openUBMC构建运行内存不足问题解决说明](https://forum.openubmc.cn/t/topic/239)。
+请参考[openUBMC构建运行内存不足问题解决说明](https://discuss.openubmc.cn/t/topic/239)。
 
 # manifest仓出包失败，报错: 组件 `was not found in remote 'openubmc_dev'`
 1. 原因是conan仓中不存在指定版本的组件，可使用`conan search 'name/*' -r openubmc_dev`获取`openubmc_dev`组件仓已发布的`name`组件版本清单，选择正确的组件版本，如果组件未发布的请发布后使用。
