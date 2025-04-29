@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { isClient, OAnchor, OAnchorItem } from '@opensig/opendesign';
+import { isClient } from '@opensig/opendesign';
 import { nextTick, ref, watch } from 'vue';
 import { useRoute } from 'vitepress/client';
 import { useScreen } from '@/composables/useScreen.ts';
+import OAnchor from '@/components/anchor/OAnchor.vue';
+import OAnchorItem from '@/components/anchor/OAnchorItem.vue';
 
 interface AnchorDataT {
   id: string;
