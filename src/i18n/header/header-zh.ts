@@ -20,7 +20,7 @@ export default {
   support: '支持',
   faq: '常见FAQ',
   feedback: '问题反馈',
-  security: '漏洞公告',
+  security: '漏洞管理',
   search: '搜索API、文档、教程、动态...',
   search2: '搜索',
   recentSearch: '最近搜索',
@@ -30,7 +30,7 @@ export default {
   releasePlatform: '发布平台',
   communityReleases: '社区发行版',
   download: '下载',
-  easysoftware: '应用市场',
+  appstore: '应用市场',
   docs: '文档',
   resourceCenter: '资源中心',
 };

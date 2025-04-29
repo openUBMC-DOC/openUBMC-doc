@@ -20,8 +20,8 @@ export const NAVS = [
         href: '/download',
       },
       {
-        label: t('header.easysoftware'),
-        href: '/easysoftware',
+        label: t('header.appstore'),
+        href: '/appstore',
       },
     ],
   },
@@ -65,15 +65,6 @@ export const NAVS = [
     label: t('header.support'),
     children: [
       {
-        label: t('header.faq'),
-        href: `/docs/${locale.value}${FAQ_DOCS_LINK}`,
-      },
-      {
-        label: t('header.feedback'),
-        href: 'https://gitcode.com/org/openUBMC/issues?state=opened&scope=all&page=1',
-        jumpOut: true,
-      },
-      {
         label: t('header.security'),
         href: '/security',
       },
@@ -103,14 +94,8 @@ export const NAVS = [
         href: '/blog',
       },
       {
-        label: t('header.minisite'),
-        href: '',
-        disabled: true,
-      },
-      {
         label: t('header.news'),
-        href: '',
-        disabled: true,
+        href: '/news',
       },
     ],
   },
