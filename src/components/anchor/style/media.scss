@@ -1,0 +1,8 @@
+@use '@/assets/style/mixin/screen.scss' as *;
+
+@include respond-to('<=laptop') {
+  .o-anchor-item {
+    --anchor-item-link-text-size: var(--o-font_size-tip1);
+    --anchor-item-link-text-height: var(--o-line_height-tip1);
+  }
+}
