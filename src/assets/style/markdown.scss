@@ -553,7 +553,7 @@
     }
 
     &.important {
-      background-color: rgb(245, 228, 247);
+      background-color: rgb(232, 247, 252);
       .custom-block-title::before {
         background-image: url('@/assets/category/doc/icon-important.svg');
       }
@@ -563,6 +563,11 @@
 
 [data-o-theme="dark"] {
   .markdown-body {
+    .custom-block {
+      &.important {
+        background-color: rgb(0, 47, 76);
+      }
+    }
     .vp-code {
       &.shiki {
         span {

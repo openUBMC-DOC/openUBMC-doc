@@ -27,14 +27,14 @@ const copy = () => {
 <style scoped lang="scss">
 .code-block-wrapper {
   margin: var(--o-gap-2) 0;
-  padding: var(--o-gap-2) 0 0;
+  padding: 24px 0 0;
   background-color: var(--o-color-fill3);
   border-radius: 4px;
   position: relative;
   .copy-btn {
     position: absolute;
     z-index: 1;
-    top: var(--o-gap-3);
+    top: var(--o-gap-1);
     right: var(--o-gap-3);
     display: flex;
     align-items: center;
