@@ -20,10 +20,9 @@ const activeMenu = ref(0);
 
 const clickMenu = (idx) => {
   const href = navs.value[idx]?.href;
+  activeMenu.value = idx;
   if (href) {
     location.href = href;
-  } else {
-    activeMenu.value = idx;
   }
 };
 
