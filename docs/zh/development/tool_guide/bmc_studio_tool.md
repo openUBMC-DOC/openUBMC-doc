@@ -51,7 +51,7 @@ BMC Studio分为“开发任务”和“操作模块”两个板块，您可以�
 ## 安装BMC Studio
 
 1. 进入[openUBMC应用市场]()，在“开发工具”模块下，下载BMC Studio软件包。
-2. 在BMC Studio安装包所在文件夹中执行以下命令进行安装。
+2. 在BMC Studio安装包所在文件夹中执行以下命令进行安装。安装过程中弹出交互页面，需要用户同意BMC开放协议，请选择“yes”同意，若选择“no”拒绝BMC开放协议则退出安装过程。
      ```bash
      dpkg -i bmc-studio-x.x.xx.xxxx-beta.deb(其中x.x.xx.xxxx表示BMC Studio的版本号)
      ```
