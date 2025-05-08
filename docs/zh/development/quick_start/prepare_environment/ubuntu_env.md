@@ -36,7 +36,7 @@ git config --global url."git@gitcode.com:".insteadof "https://gitcode.com/"
     git clone git@gitcode.com:openUBMC/manifest.git
     ```
 
-2. 之后，开发者需前往[openUBMC社区软件应用中心](https://openubmc.cn/appstore/bmcsdk)下载bmcsdk，并将下载的bmcsdk文件存放在manifest代码仓目录下。然后，执行脚本文件进行环境初始化。
+2. 之后，开发者需前往[openUBMC社区软件应用中心](https://openubmc.cn/marketplace/bmcsdk)下载bmcsdk，并将下载的bmcsdk文件存放在manifest代码仓目录下。然后，执行脚本文件进行环境初始化。
     ```shell
     cd manifest
     python3 init.py -path ./bmc_sdk.zip

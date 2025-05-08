@@ -30,7 +30,7 @@ export default {
   releasePlatform: '发布平台',
   communityReleases: '社区发行版',
   download: '下载',
-  appstore: '应用市场',
+  marketplace: '应用市场',
   docs: '文档',
   resourceCenter: '资源中心',
 };
