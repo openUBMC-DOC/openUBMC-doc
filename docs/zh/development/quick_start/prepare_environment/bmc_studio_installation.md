@@ -1,5 +1,5 @@
 ---
-date: 2025/04/01
+date: 2025/05/06
 title: BMC Studio安装指南
 ---
 ---
@@ -8,12 +8,16 @@ title: BMC Studio安装指南
 
 # 获取软件
 
-进入[openUBMC应用市场](https://website.openubmc.cn/appstore)，在“开发工具”模块下，下载BMC Studio软件包。
+进入[openUBMC应用市场](https://openubmc.cn/appstore)，在“开发工具”模块下，选择“BMC Studio”，进入BMC Studio下载页面，单击右侧“立即下载”按钮，将BMC Studio软件包下载到本地。
 
 # 环境准备
 
-- 请参考[快速入门](https://website.openubmc.cn/docs/zh/development/quick_start/explore_openubmc.html)中的”环境准备”章节搭建环境。
-- 升级过程中可能需要使用git和bingo工具，请确保本地已安装。
+- BMC Studio需要在Ubuntu24环境上运行，使用前须先搭建环境，具体的搭建方法请参见[环境准备](env_introduction.md)，请用户根据使用的操作系统，参考“环境准备”对应章节进行环境搭建。例如：本地使用Window开发环境，请参考“Windows开发环境搭建”。
+
+     > **说明**：<br>
+     > 如果本地环境已搭建完成，可跳过此操作。<br>
+
+- 操作过程中可能需要使用git和bingo工具，请确保本地已安装。
 - 运行BMC Studio需要安装仓颉工具链，请按照如下方法配置：
      1. 下载[仓颉0.53.13](https://cangjie-lang.cn/download/0.53.13)版本的安装包。
      2. 在Ubuntu内执行以下命令将仓颉安装包移动到/opt目录下。
@@ -37,13 +41,13 @@ title: BMC Studio安装指南
      sudo apt install xdg-utils wslu
      ```
 
-# 安装BMC Studio
+# 运行环境
 
-## 运行环境
+操作系统：Ubuntu24.04。
 
-操作系统：仅支持Ubuntu20.04/24.04。
+# 启动BMC Studio
 
-## BMC Studio启动方法（Ubuntu24.04）
+BMC Studio启动方法如下：
 
 1. 在BMC Studio安装包所在文件夹中执行以下命令进行安装。
      ```bash
@@ -59,8 +63,7 @@ title: BMC Studio安装指南
      sed -i "s@listen 127.0.0.0:@listen @g" /etc/nginx/conf.d/bmc_studio.conf
      service nginx restart
      ```
-
-## GLIBC版本适配（仅在Ubuntu20.04系统下需要运行）
+如果使用Ubuntu20.04系统，请按照以下步骤先适配GLIBC版本，再通过上述方式启动BMC Studio。
 
 1. 在BMC Studio安装包所在文件夹中执行以下命令添加高版本的软件源。
      ```bash
