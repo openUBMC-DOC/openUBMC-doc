@@ -165,11 +165,20 @@
   }
 
   a {
-    color: var(--o-color-ubmc);
-
+    --link-color: var(--o-color-ubmc);
+    color: var(--link-color);
+    --link-underline-x: 100%;
+    background: linear-gradient(0deg, var(--link-color), var(--link-color))
+    no-repeat var(--link-underline-x) bottom;
+    background-size: 0 1px;
+    transition: background-size var(--o-easing-standard) var(--o-duration-m2);
     &:hover {
-      color: var(--o-color-ubmc-hover);
+      background-size: var(--link-underline-x) 1px;
+      background-position-x: left;
       text-decoration: none;
+    }
+    &:focus, &:active {
+      --link-color: var(--o-color-ubmc-focus);
     }
   }
 
@@ -535,10 +544,18 @@
         background-image: url('@/assets/category/doc/icon-tip.svg');
       }
     }
+
     &.caution {
       background-color: var(--o-color-danger4-light);
       .custom-block-title::before {
         background-image: url('@/assets/category/doc/icon-caution.svg');
+      }
+    }
+
+    &.important {
+      background-color: rgb(232, 247, 252);
+      .custom-block-title::before {
+        background-image: url('@/assets/category/doc/icon-important.svg');
       }
     }
   }
@@ -546,6 +563,11 @@
 
 [data-o-theme="dark"] {
   .markdown-body {
+    .custom-block {
+      &.important {
+        background-color: rgb(0, 47, 76);
+      }
+    }
     .vp-code {
       &.shiki {
         span {

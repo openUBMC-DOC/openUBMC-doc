@@ -15,8 +15,12 @@ import { ElSlider } from 'element-plus';
 import IconTop from '~icons/app/icon-top.svg';
 import IconLuntan from '~icons/app/icon-luntan.svg';
 import IconPingfen from '~icons/app/icon-pingfen.svg';
+import IconFeedback from '~icons/app/icon-feedback2.svg';
 import IconQuestion from '~icons/app/icon-question.svg';
 import IconMaodian from '~icons/app/icon-maodian.svg';
+import IconForum from '~icons/app/icon-forum.svg';
+import IconForum2 from '~icons/app/icon-forum2.svg';
+import IconFaq from '~icons/app/icon-faq.svg';
 import { openWindow, scrollToTop } from '@/utils/common.ts';
 import DocFeedback from '@/components/doc/DocFeedback.vue';
 import BottomPopover from '@/components/mobile/BottomPopover.vue';
@@ -103,22 +107,24 @@ const showScore = () => {
 watch(() => [popoverVisible.value, scoreVisible.value], () => {
   scoreList.value.forEach((el) => el.value = 0);
 })
+
+const { locale } = useLocale();
 </script>
 <template>
   <div class="floating-btn-layout">
-    <DocFeedback position="top-end">
+    <DocFeedback position="left-start" from="floating" type="hover" :anchor="false">
       <div class="feedback-btn">
         <span>文档捉虫</span>
       </div>
     </DocFeedback>
     <div class="middle-wrapper">
-      <OPopover position="lt" :visible="popoverVisible" :anchor="false" trigger="none" wrap-class="score-popover">
+      <OPopover position="lt" :visible="popoverVisible" :anchor="false" trigger="hover" wrap-class="score-popover">
         <template #target>
           <div class="slider-btn" @click="popoverVisible = true">
             <OIcon>
-              <IconPingfen />
+              <IconFeedback />
             </OIcon>
-            <span>评分</span>
+<!--            <span>评分</span>-->
 <!--            <span class="current-score">8.8</span>-->
           </div>
         </template>
@@ -134,17 +140,40 @@ watch(() => [popoverVisible.value, scoreVisible.value], () => {
                       tooltip-class="slider-tooltip" />
           </div>
           <div class="slider-btn">
-            <OButton color="primary" variant="text" class="text-btn" @click="submitScores" :loading="loading">提交</OButton>
+            <OButton :disabled="scoreList.every(v => v.value === 0)" color="primary" variant="text" class="text-btn" @click="submitScores" :loading="loading">提交</OButton>
           </div>
         </div>
       </OPopover>
 
-      <div class="forum-btn" @click="goForum">
-        <OIcon>
-          <IconLuntan />
-        </OIcon>
-        <span>论坛</span>
-      </div>
+      <OPopover  position="lt" wrap-class="forum-popover" :anchor="false" trigger="hover" :offset="12">
+        <template #target>
+          <div class="forum-btn" @click="popoverVisible = false">
+            <OIcon>
+              <IconForum />
+            </OIcon>
+          </div>
+        </template>
+        <div class="forum-popover-content">
+          <div class="forum-item" @click="goForum">
+            <OIcon class="forum-item-icon">
+              <IconForum2 />
+            </OIcon>
+            <div class="forum-item-content">
+              <div class="forum-item-title">社区论坛</div>
+              <div class="forum-item-desc">发帖互助解决各类问题</div>
+            </div>
+          </div>
+          <div class="forum-item" @click="openWindow(`/docs/${locale}/development/faq/general.html`, '_self')">
+            <OIcon class="forum-item-icon">
+              <IconFaq />
+            </OIcon>
+            <div class="forum-item-content">
+              <div class="forum-item-title">常见FAQ</div>
+              <div class="forum-item-desc">openUBMC常见问题汇总</div>
+            </div>
+          </div>
+        </div>
+      </OPopover>
     </div>
 
     <div v-show="showBackTop" class="scroll-btn" @click="scrollToTop(0)">
@@ -507,6 +536,56 @@ watch(() => [popoverVisible.value, scoreVisible.value], () => {
       path {
         fill: currentColor;
       }
+    }
+  }
+}
+.forum-popover {
+  .o-popup-body {
+    padding: 24px;
+
+    .forum-item {
+      display: flex;
+      column-gap: var(--o-gap-2);
+      align-items: flex-start;
+      cursor: pointer;
+
+      & + .forum-item {
+        margin-top: var(--o-gap-3);
+      }
+
+      .forum-item-icon {
+        font-size: 24px;
+      }
+
+      .forum-item-content {
+
+        .forum-item-title {
+          @include tip1;
+          color: var(--o-color-info1);
+          font-weight: 500;
+          line-height: 24px !important;
+
+        }
+
+        .forum-item-desc {
+          @include tip2;
+          color: var(--o-color-info2);
+        }
+      }
+
+      &:hover {
+        .forum-item-title {
+          color: var(--o-color-ubmc);
+        }
+      }
+    }
+  }
+
+  .o-icon {
+    color: var(--o-color-info1);
+
+    path {
+      fill: currentColor;
     }
   }
 }

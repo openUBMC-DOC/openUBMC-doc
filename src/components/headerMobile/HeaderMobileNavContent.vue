@@ -9,15 +9,21 @@ import { useScreen } from '@/composables/useScreen.ts';
 import HeaderCodeLink from '@/components/header/HeaderCodeLink.vue';
 import HeaderTheme from '@/components/header/HeaderTheme.vue';
 import { isClient } from '@opensig/opendesign';
+
 const commonStore = useCommonStore();
 import { useMeetingStore } from '@/stores/meeting';
+
 const { showMobileNav } = storeToRefs(commonStore);
 import { $t } from '@/i18n';
 
 const activeMenu = ref(0);
 
 const clickMenu = (idx) => {
+  const href = navs.value[idx]?.href;
   activeMenu.value = idx;
+  if (href) {
+    location.href = href;
+  }
 };
 
 const clickChildTab = (tab) => {
@@ -28,25 +34,29 @@ const clickChildTab = (tab) => {
 };
 
 const { gtPadV } = useScreen();
-watch(gtPadV.value, (val) => {
-  if (val && showMobileNav.value) {
-    commonStore.toggleMobileNav();
-  }
-});
+watch(
+  () => gtPadV.value,
+  (val) => {
+    if (val && showMobileNav.value) {
+      commonStore.toggleMobileNav();
+    }
+  },
+);
+
 // -------------------- 过滤NAVS --------------------
 const meetingStore = useMeetingStore();
 const filterPerm = (navItem: any, permMap: any) => {
   if (navItem.checkPermKey) {
     return permMap[navItem.checkPermKey];
   }
-  return true
-}
+  return true;
+};
 const navs = computed(() => {
   const path = [] as string[];
   let currentNavs = [];
   const permMap = {
     'meeting': meetingStore.hasPerm,
-  }
+  };
   try {
     currentNavs = NAVS.filter(navItem => filterPerm(navItem, permMap)).map(function fn(navItem: any) {
       path.push(navItem.label);
@@ -63,7 +73,7 @@ const navs = computed(() => {
   } catch {
     currentNavs = NAVS;
   }
-  return currentNavs.filter(v => v.children.length);
+  return currentNavs;
 });
 </script>
 
@@ -72,15 +82,18 @@ const navs = computed(() => {
     <div class="shadow"></div>
     <div class="list-wrapper">
       <div class="list-left">
-        <div v-for="(menu, mIdx) in navs" :key="mIdx" :class="['menu-item', mIdx === activeMenu && 'active']" @click="clickMenu(mIdx)">{{ menu.label }}</div>
+        <div v-for="(menu, mIdx) in navs" :key="mIdx" :class="['menu-item', mIdx === activeMenu && 'active']"
+             @click="clickMenu(mIdx)">{{ menu.label }}
+        </div>
         <div class="left-bottom">
           <HeaderCodeLink />
-<!--          <HeaderLang />-->
-          <HeaderTheme v-if="isClient"/>
+          <!--          <HeaderLang />-->
+          <HeaderTheme v-if="isClient" />
         </div>
       </div>
       <div class="list-right">
-        <div v-for="(childTab, idx) in navs[activeMenu]?.children || []" :key="idx" class="list-item" @click="clickChildTab(childTab)">
+        <div v-for="(childTab, idx) in navs[activeMenu]?.children || []" :key="idx" class="list-item"
+             @click="clickChildTab(childTab)">
           <template v-if="childTab.disabled">
             <div class="tab-disabled">
               <span>{{ childTab.label }}</span>
@@ -89,7 +102,9 @@ const navs = computed(() => {
           </template>
           <template v-else @click="redirect(childTab.href)">
             {{ childTab.label }}
-            <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+            <OIcon v-if="childTab.jumpOut" class="jump-out-icon">
+              <IconOutlink />
+            </OIcon>
           </template>
         </div>
       </div>
@@ -106,11 +121,13 @@ const navs = computed(() => {
   right: 0;
   background-color: var(--o-color-fill2);
   z-index: calc(var(--layout-header-z-index) - 1);
+
   .list-wrapper {
     display: flex;
     align-items: stretch;
     height: 100%;
     color: var(--o-color-info1);
+
     .list-left {
       width: 100px;
       height: 100%;
@@ -124,10 +141,12 @@ const navs = computed(() => {
         line-height: 48px;
         text-align: center;
         font-weight: 500;
+
         &.active {
           background-color: var(--o-color-fill2);
         }
       }
+
       .left-bottom {
         margin-top: auto;
         display: flex;
@@ -136,6 +155,7 @@ const navs = computed(() => {
         gap: 24px;
         padding-bottom: 36px;
       }
+
       :deep(.left-bottom) {
         .header-code,
         .header-lang {
@@ -143,17 +163,21 @@ const navs = computed(() => {
         }
       }
     }
+
     .list-right {
       flex-grow: 1;
       padding: 0 12px;
+
       .list-item {
         height: 46px;
         display: flex;
         align-items: center;
+
         .jump-out-icon {
           --icon-size: 16px;
           margin-left: 4px;
         }
+
         .tab-disabled {
           color: var(--o-color-info4);
           display: flex;
@@ -173,6 +197,7 @@ const navs = computed(() => {
             justify-content: center;
           }
         }
+
         & + .list-item {
           border-top: 1px solid var(--o-color-control4);
         }

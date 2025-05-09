@@ -278,6 +278,7 @@ watch(
 .cookie-notice-left {
   margin-right: 40px;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
 
   .title {

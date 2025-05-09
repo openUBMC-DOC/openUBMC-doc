@@ -89,7 +89,7 @@ const clickSearchIcon = () => {
   <div class="header-search" v-out-click="clickOutside">
     <div class="search-panel" :class="{ 'search-success': showPanel }" ref="target">
       <OIcon class="search-icon" @click="clickSearchIcon">
-        <OIconSearch></OIconSearch>
+        <OIconSearch class="input-icon"></OIconSearch>
       </OIcon>
       <OInput
         :placeholder="placeholder"
@@ -104,7 +104,7 @@ const clickSearchIcon = () => {
         clearable
       >
         <template #prefix>
-          <OIcon>
+          <OIcon class="input-icon">
             <IconSearch />
           </OIcon>
         </template>
@@ -161,6 +161,10 @@ const clickSearchIcon = () => {
   }
   .o-input {
     margin-top: calc((var(--layout-header-height) - 32px) / 2);
+    --o-control_size-m: 32px;
+  }
+  .input-icon {
+    font-size: 24px;
   }
   &::after {
     content: '';
@@ -335,10 +339,6 @@ const clickSearchIcon = () => {
       }
       @include respond-to('pad_h') {
         right: 16px;
-        .search-icon {
-          position: relative;
-          top: -2px;
-        }
       }
       .o-input {
         display: none;

@@ -6,6 +6,12 @@ const { t, locale } = useLocale();
 
 export const NAVS = [
   {
+    id: 'home',
+    label: t('header.home'),
+    href: '/',
+    children: [],
+  },
+  {
     id: 'download',
     label: t('header.download'),
     children: [
@@ -14,8 +20,8 @@ export const NAVS = [
         href: '/download',
       },
       {
-        label: t('header.easysoftware'),
-        href: '/easysoftware',
+        label: t('header.marketplace'),
+        href: '/marketplace',
       },
     ],
   },
@@ -23,6 +29,19 @@ export const NAVS = [
     id: 'development',
     label: t('header.development'),
     children: [
+      {
+        label: t('header.sig'),
+        href: '/sig',
+      },
+      {
+        label: 'CLA签署',
+        href: 'https://clasign.osinfra.cn/sign/gitee_openubmc-1732941016829438030?lang=zh',
+        jumpOut: true,
+      },
+      {
+        label: t('header.contributionGuide'),
+        href: '/sig/contribution-guide',
+      },
       {
         label: t('header.releasePlatform'),
         href: getEnvConfig('VITE_RELEASE_PLATFORM_URL'),
@@ -46,15 +65,6 @@ export const NAVS = [
     label: t('header.support'),
     children: [
       {
-        label: t('header.faq'),
-        href: `/docs/${locale.value}${FAQ_DOCS_LINK}`,
-      },
-      {
-        label: t('header.feedback'),
-        href: 'https://gitcode.com/org/openUBMC/issues?state=opened&scope=all&page=1',
-        jumpOut: true,
-      },
-      {
         label: t('header.security'),
         href: '/security',
       },
@@ -69,17 +79,8 @@ export const NAVS = [
         href: '/organizations',
       },
       {
-        label: t('header.sig'),
-        href: '/sig',
-      },
-      {
         label: t('header.forum'),
         href: getEnvConfig('VITE_FORUM_URL'),
-        jumpOut: true,
-      },
-      {
-        label: 'CLA签署',
-        href: 'https://clasign.osinfra.cn/sign/gitee_openubmc-1732941016829438030',
         jumpOut: true,
       },
     ],
@@ -93,14 +94,8 @@ export const NAVS = [
         href: '/blog',
       },
       {
-        label: t('header.minisite'),
-        href: '',
-        disabled: true,
-      },
-      {
         label: t('header.news'),
-        href: '',
-        disabled: true,
+        href: '/news',
       },
     ],
   },

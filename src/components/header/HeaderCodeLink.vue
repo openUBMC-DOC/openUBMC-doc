@@ -29,18 +29,7 @@ import { GITCODE_URL } from '@/config/url-config';
       align-items: center;
 
       @include hover {
-        color: var(--o-color-ubmc-hover);
-      }
-    }
-  }
-}
-
-@include in-dark {
-  .header-code {
-    :deep(.o-icon) {
-      path {
-        stroke: currentColor;
-        stroke-opacity: 0.5;
+        color: var(--o-color-ubmc);
       }
     }
   }

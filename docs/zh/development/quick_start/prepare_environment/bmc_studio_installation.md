@@ -8,7 +8,7 @@ title: BMC Studio安装指南
 
 # 获取软件
 
-进入[openUBMC应用市场](https://website.openubmc.cn/easysoftware)，在“开发工具”模块下，下载BMC Studio软件包。
+进入[openUBMC应用市场](https://website.openubmc.cn/marketplace)，在“开发工具”模块下，下载BMC Studio软件包。
 
 # 环境准备
 
@@ -18,11 +18,11 @@ title: BMC Studio安装指南
      1. 下载[仓颉0.53.13](https://cangjie-lang.cn/download/0.53.13)版本的安装包。
      2. 在Ubuntu内执行以下命令将仓颉安装包移动到/opt目录下。
          ```bash
-         mv cangjie-0.53.13-linux_x64.tar.gz /opt/
+         mv Cangjie-0.53.13-linux_x64.tar.gz /opt/
          ```
      3. 执行以下命令解压安装包。
           ```bash
-          tar -zxf /opt/cangjie-0.53.13-linux_x64.tar.gz -C /opt/
+          tar -zxf /opt/Cangjie-0.53.13-linux_x64.tar.gz -C /opt/
           ```
      4. 执行以下命令设置环境变量。
           ```bash
@@ -34,7 +34,7 @@ title: BMC Studio安装指南
      ```
 - 在WSL环境下运行时，请执行以下命令安装xdg-utils和wslu依赖项
      ```bash
-     sudo apt install xdg-utils wlsu
+     sudo apt install xdg-utils wslu
      ```
 
 # 安装BMC Studio
@@ -64,8 +64,8 @@ title: BMC Studio安装指南
 
 1. 在BMC Studio安装包所在文件夹中执行以下命令添加高版本的软件源。
      ```bash
-     echo "deb http://repo.huaweicloud.com/ubuntu/jammy main" >> /etc/apt/sources.list
-     stuo apt update
+     echo "deb http://repo.huaweicloud.com/ubuntu jammy main" >> /etc/apt/sources.list
+     sudo apt update
      ```
 2. 安装高版本的GLIBC。
      ```bash
@@ -102,10 +102,10 @@ title: BMC Studio安装指南
 
 处理建议：执行以下命令配置环境变量。
 
-     ```bash
-     echo 'export LD_LIBRARY_PATH=/usr/share/bmc_studio/server:$LD_LIBRARY_PATH' >> /etc/profile
-     source /etc/profile
-     ```
+```bash
+echo 'export LD_LIBRARY_PATH=/usr/share/bmc_studio/server:$LD_LIBRARY_PATH' >> /etc/profile
+source /etc/profile
+```
 
 ## 安装完成后，提示找不到libcangjie
 
@@ -117,9 +117,9 @@ title: BMC Studio安装指南
 1. 安装仓颉。
 2. 执行以下命令设置环境变量。
 
-          ```bash
-          source /opt/cangjie/envsetup.sh
-          ```
+     ```bash
+     source /opt/cangjie/envsetup.sh
+     ```
 
 ## 在WSL中启动BMC Studio，无法自动打开浏览器页面
 
@@ -148,7 +148,7 @@ title: BMC Studio安装指南
 
 处理建议：重新配置nginx网络。
 
-     ```bash
-     sed -i "s@listen 127.0.0.0:@listen @g" /etc/nginx/conf.d/bmc_studio.conf
-     service nginx restart
-     ```
+```bash
+sed -i "s@listen 127.0.0.0:@listen @g" /etc/nginx/conf.d/bmc_studio.conf
+service nginx restart
+```
