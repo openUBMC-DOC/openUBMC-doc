@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ODropdownItem, OIcon, OLink, OPopover, useMessage } from '@opensig/opendesign';
+import { ODropdownItem, OIcon, OLink, useMessage } from '@opensig/opendesign';
 import { ClickOutside as vClickOutside, ElPopover } from 'element-plus';
 import IconFeedbackShare from '~icons/app/icon-feedback-share.svg';
 import { openWindow } from '@/utils/common.ts';
@@ -129,7 +129,7 @@ const clickBtnOutside = () => {
       @include text1;
     }
     .o-link {
-      .o-link-label {
+      .o-link-main {
         display: flex;
         align-items: center;
       }

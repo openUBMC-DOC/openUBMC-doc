@@ -10,7 +10,7 @@ const emit = defineEmits(['change-sidebar']);
 defineProps({
   data: {
     type: Object as PropType<DocMenuT>,
-    defalut: () => {},
+    defalut: () => ({}),
   },
   depth: {
     type: Number,

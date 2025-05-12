@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, onMounted, onUnmounted, watch } from 'vue';
 import { Content, inBrowser, useData, useRoute } from 'vitepress';
-import { ODivider, OIcon, OLink, useMessage, vLoading } from '@opensig/opendesign';
+import { ODivider, OIcon, OLink, vLoading } from '@opensig/opendesign';
 import DocBreadCrumb from '@/components/doc/DocBreadCrumb.vue';
 import DocMenu from '@/components/doc/DocMenu.vue';
 import DocSearch from '@/components/doc/DocSearch.vue';
@@ -364,7 +364,7 @@ const { showMobileNav } = storeToRefs(commonStore);
 
           }
           :deep(.o-link) {
-            .o-link-label {
+            .o-link-main {
               display: flex;
               align-items: center;
               gap: 4px;
