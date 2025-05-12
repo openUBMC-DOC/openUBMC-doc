@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { OInput, OIcon, OIconSearch, vOutClick } from '@opensig/opendesign';
 import IconSearch from '~icons/app/icon-search.svg';
 import { getHotSearchApi, getSearchWordApi } from '@/api/api-search.ts';

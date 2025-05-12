@@ -54,6 +54,7 @@ const downloadDoc2 = async () => {
   clone.querySelector('.doc-anchor').remove();
   clone.querySelector('.floating-btn-layout').remove();
   clone.querySelector('.o-scrollbar').remove();
+  clone.querySelector('.sub-header')?.remove();
 
 
   // 添加内联的样式和脚本
@@ -67,12 +68,16 @@ const downloadDoc2 = async () => {
   const style = document.createElement('style');
   style.setAttribute('type', 'text/css');
   style.textContent = `
+  .layout-doc {
+    padding-top: 0 !important;
+  }
   .layout-doc-content {
     margin: 0 auto !important;
     padding: 0 !important;
   }
   .layout-main {
-    padding: 32px !important;
+    padding: ${isPhone.value ? 24 : 32}px !important;
+    width: 100vw !important;
   }
   .layout-doc-content {
     width: 100% !important;
@@ -82,6 +87,9 @@ const downloadDoc2 = async () => {
     background-image: ${bgStyleEle.backgroundImage} !important;
   }
   button.copy, .o-popup, .el-popper, o-scrollbar {
+    display: none !important;
+  }
+  .floating-btn-layout {
     display: none !important;
   }
   `;
