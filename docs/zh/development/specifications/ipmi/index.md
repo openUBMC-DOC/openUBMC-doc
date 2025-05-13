@@ -401,10 +401,257 @@
 |Get Memory HPPR Address|30h|92h|66h||
 
 ## 通用类命令（Cmd：93h）
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Send Trap Event|30h|93h|01h||
+|Get Sensor Name|30h|93h|02h||
+|Get Screen Snapshot|30h|93h|03h||
+|Set Authentication Key|30h|93h|04h||
+|Set IPMC Configuration|30h|93h|05h||
+|Get IPMC Configuration|30h|93h|06h||
+|Set Mgnt Configuration Recover Point|30h|93h|07h||
+|Recover Mgnt Configuration|30h|93h|08h||
+|Get Sensor Max Event Severity|30h|93h|09h||
+|Get Smbios Info|30h|93h|0Ah||
+|Set Web Auth Code|30h|93h|0Bh||
+|Get User Group Configuration|30h|93h|0Ch||
+|Set User Group Configuration|30h|93h|0Dh||
+|Set Fan Speed|30h|93h|0Eh||
+|Set Service Configuration|30h|93h|0Fh||
+|Get Service Configuration|30h|93h|10h||
+|Get Power Statistic|30h|93h|11h||
+|Clear Power Statistic|30h|93h|12h||
+|Set Power Capping Configuration|30h|93h|13h||
+|Get Power Capping Configuration|30h|93h|14h||
+|Set Alert Configuration|30h|93h|15h||
+|Get Alert Configuration|30h|93h|16h||
+|Get Log Entry Size|30h|93h|17h||
+|Get Kinescpe Bits|30h|93h|18h||
+|Set Kinescope Bits|30h|93h|19h||
+|Get Power Supply Info Configuration|30h|93h|1Eh||
+|Get SOL Blackbox Data|30h|93h|1Fh||
+|Get Desired Speed|30h|93h|20h||
+|Get Local User password complexity check Enable|30h|93h|21h||
+|Set Local User password complexity check Enable|30h|93h|22h||
+|Get upgrade ROM SKU number|30h|93h|23h||
+|Set Power Saving Configuration|30h|93h|24h||
+|Get Power Saving Configuration|30h|93h|25h||
+|Get total Temperature|30h|93h|26h||
+|Get Device Info|30h|93h|27h||
+|Get Sensors Info|30h|93h|28h||
+|Set SNMP MIB Configuration|30h|93h|29h||
+|Get SNMP MIB Configuration|30h|93h|2Ah||
+|Set Power Supply Info Configuration|30h|93h|2Dh||
+|Set Access Rule Configuration|30h|93h|2Eh||
+|Get Access Rule Configuration|30h|93h|2Fh||
+|Get BMA State|30h|93h|30h||
+|Get Threshold Sensor Reading|30h|93h|31h||
+|Set Power Supply Info Configuration|30h|93h|32h||
+|Set Raid parameter Command|30h|93h|34h||
+|Set Property Value Common Command|30h|93h|35h||
+|Get Property Value Common Command|30h|93h|36h||
+|Get Property Value For All Object Common Command|30h|93h|38h||
+|Clear Event|30h|93h|39h||
+|Get Hdd Plug Cnt|30h|93h|3Ah||
+|Get Fruid Info|30h|93h|3Bh||
+|Set Device Info|30h|93h|3Ch||
+|Get Storage Configurations|30h|93h|3Dh||
+|Set Storage Configurations|30h|93h|3Eh||
+|Set shied IPMI command|30h|93h|3Fh||
+|Get Device Name|30h|93h|40h||
+|File Effective|30h|93h|41h||
+|Get Raid parameter Command|30h|93h|42h||
+|Get Device Location Name|30h|93h|43h||
+|Set User SNMP V3 privacy password|30h|93h|44h||
+|Set SmartCooling Customized Inlet Environmen Range info|30h|93h|45h||
+|Get SmartCooling Customized Inlet Environmen Range info|30h|93h|46h||
+|Set SmartProvision Deply Info|30h|93h|47h||
+|Get Lisence Info|30h|93h|48h||
+|Set Lisence Info|30h|93h|49h||
+|Set Firmware Firewall|30h|93h|4Ah||
+|Query Black or White List IPMI|30h|93h|4Bh||
+|Get Firmware Firewall|30h|93h|4Ch||
+|Set BoB Channel Type|30h|93h|51h||
+|Get BoB Channel Type|30h|93h|52h||
+|Set Device Action|30h|93h|53h||
+|Get Device Action Result|30h|93h|54h||
+|Get BBU/Power Info|30h|93h|55h||
+|Set BBU/Power Info|30h|93h|56h||
+|File Action|30h|93h|57h||
+|Set System LockDown Status|30h|93h|58h||
+|Get System LockDown Status|30h|93h|59h||
+|Set BMC Configuration|30h|93h|5Ah||
+|Get BMC Configuration|30h|93h|5Bh||
+|BIOS Post Host Restart/Power Off Type|30h|93h|5Ch||
+|Get BusinessPort's BDF and MAC Info|30h|93h|5Eh||
+|Get Lsw Info Parameters|30h|93h|60h||
+|Set Lsw Info Parameters|30h|93h|61h||
+|Get Hdd Power Status|30h|93h|62h||
+|Set Hdd Power Status|30h|93h|63h||
+|Get BMC Auxiliary Firmware Info|30h|93h|65h||
+|Obtaining Device Bit Error Information|30h|93h|66h||
+|Set VNC Configuration|30h|93h|67h||
+|Set Account Interface|30h|93h|68h||
+|File Upload|30h|93h|69h||
+|Set Area Alarm Info|30h|93h|6Ah||
+|Register Product Arbitration Info|30h|93h|6Bh|2Dh|
+|Deregister Product Arbitration Info|30h|93h|6Bh|2Eh|
+|Get Product Arbitration Info|30h|93h|6Bh|2Fh|
+|Set Product CCDB Info|30h|93h|6Bh|30h|
+|Get Product CCDB Info|30h|93h|6Bh|31h|
+|Set Watch Dog Status|30h|93h|6Bh||
+|Check whether the cache package to take effect exists|30h|93h|6Ch||
+|Get Component Fruid By Uid|30h|93h|6Dh||
+|Get Sensor Over Temp Power Off Threshold|30h|93h|6Eh||
+|Get Syslog Server Info|30h|93h|6Fh||
+|Set Syslog Server Info|30h|93h|70h||
+|Set RMCP+ Cipher Suites|30h|93h|71h||
+|Get RMCP+ Cipher Suites|30h|93h|72h||
+|Set Resource Usage Alarm Threshold|30h|93h|73h||
+|Set SNMP Configuration|30h|93h|74h||
+|Get SNMP Configuration|30h|93h|75h||
+|Get Account Service Configuration|30h|93h|76h||
+|Set Account Service Configuration|30h|93h|77h||
+|Ipmi Check Upgrade Channel Health|30h|93h|78h||
+|Get Account Interface|30h|93h|79h||
+|BridgedRequestMessage|30h|93h|7Ah||
+|Screenshot|30h|93h|7Bh||
+|OEM Account|30h|93h|7Ch||
+|Get Valve Information|30h|93h|7Dh||
+|Set Valve Information|30h|93h|7Eh||
+|Set User SNMP V3 authentication algorithm|30h|93h|7Fh||
+|Get authentication algorithm|30h|93h|80h||
+|Set NTP Configuration|30h|93h|81h||
+|Get NTP Configuration|30h|93h|82h||
+|Set LDAP Configuration|30h|93h|83h||
+|Get LDAP Configuration|30h|93h|84h||
+|预留|30h|93h|85h||
+|预留|30h|93h|86h||
+|Get Statistics for Event Subscription Messages|30h|93h|87h||
+|预留|30h|93h|88h||
+|预留|30h|93h|89h||
+|预留|30h|93h|8Ah||
+
 ## SMM和多节点 类命令（Cmd：94h）
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Get Blade Configuration|30h|94h|01h||
+|Get Switch Info Parameters Command|30h|94h|02h||
+|Set Switch Info Parameters Command|30h|94h|03h||
+|Get FCoE Port Map|30h|94h|04h||
+|Upload resource to iMana|30h|94h|05h||
+|Download resource from iMana|30h|94h|06h||
+|Set Chassis Number|30h|94h|07h||
+|Get Chassis Number|30h|94h|08h||
+|Get OEM support|30h|94h|09h||
+|Get span slot mapping|30h|94h|0Ah||
+|Get board license|30h|94h|0Bh||
+|Trigger debug info collection|30h|94h|0Ch||
+|Get SOL Dest Number|30h|94h|0Dh||
+|Get SOL Dest Name|30h|94h|0Eh||
+|Get Power Unit Configuration|30h|94h|0Fh||
+|Set Power Unit Configuration|30h|94h|10h||
+|Set Device GUID|30h|94h|11h||
+|Set EXDisk Power State|30h|94h|13h||
+|Set Firmware Active|30h|94h|14h||
+|Set Capacitance Discharge State|30h|94h|15h||
+|Get Disk Present State|30h|94h|16h||
+|Get Cooling Policy record|30h|94h|17h||
+|Get Master SMM ID|30h|94h|18h||
+|Get Cooling Policy State|30h|94h|19h||
+|Get Port Info Parameters|30h|94h|1Ah||
+|Set Port Info Parameters|30h|94h|1Bh||
+|Get Blade Info Parameters|30h|94h|1Ch||
+|Set Blade Info Parameters|30h|94h|1Dh||
+|Set Blade MEZZ Card Present|30h|94h|1Eh||
+|Set Blade Global Configuration|30h|94h|1Fh||
+|Get KVM Parameter|30h|94h|20h||
+|Set KVM Parameter|30h|94h|21h||
+|Get Stateless Compute Parameter|30h|94h|22h||
+|Set Stateless Compute Parameter|30h|94h|23h||
+|Get Shelf Info|30h|94h|30h||
+|Set Shelf Info|30h|94h|31h||
+|Rearm Events|30h|94h|32h||
+|Receive Event|30h|94h|33h||
+|Get Event Management|30h|94h|34h||
+|Set Event Management|30h|94h|35h||
+|Get Event Entry|30h|94h|37h||
+|Get Current Asserted Event|30h|94h|38h||
+|Get auth token|30h|94h|39h|包括机框SSO和内部redfish会话的token获取|
+|Set BMC Forward|30h|94h|3Ah||
+|SSO User Secondary Authencation Request|30h|94h|3Bh||
+|Get SSO User Secondary Authencation Result|30h|94h|3Ch||
+|Get event descripion|30h|94h|3Dh||
+|Get File Checksum From iMana|30h|94h|3Eh||
+|Destroy SSO Token|30h|94h|3Fh||
+|Get Event Record|30h|94h|40h||
+|Set VNC password|30h|94h|67h||
+|Shelf Device Power State Control|30h|94h|68h||
+|Get Shelf Device Power State|30h|94h|69h||
+|Get Rack Info|30h|94h|6Ah||
+|Set Rack Info|30h|94h|6Bh||
+|Get Chassis Info|30h|94h|6Ch||
+|Set Chassis Info|30h|94h|6Dh||
+|Get System Id|30h|94h|6Eh||
+
 ## SMM和交换类命令（Cmd：95h）
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Get Upgrade Support|30h|95h|01h||
+|Get Upgrade File Size|30h|95h|02h||
+|Set SAS Configuration|30h|95h|03h||
+|Get SAS DiskInfo|30h|95h|04h||
+|Set Expander ready|30h|95h|05h||
+|Get Port Mapping|30h|95h|08h||
+|Get Stacking Status|30h|95h|09h||
+|Set VLAN IP|30h|95h|0Ah||
+|Get VLAN IP|30h|95h|0Bh||
+|Save Configuration|30h|95h|0Ch||
+|Get NIC Map|30h|95h|0Dh||
+|Set NIC Map|30h|95h|0Eh||
+
 ## SMM内部通信类命令（Cmd：96h）
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Set CPLD Register|30h|96h|01h||
+
 ## 其他限制类命令（禁用）
+
 ### 特定主从限制类命令（Cmd：97h，禁用）
-### BIOS限制类命令（Cmd：98h，禁用）
-### 其他限制类命令
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Get Multi-host Parameter|30h|97h|02h|禁用|
+|Get expander mode Command|30h|97h|03h|禁用|
+|Set expander mode Command|30h|97h|04h|禁用|
+|Get partition config Command|30h|97h|05h|禁用|
+|Set partition config Command|30h|97h|06h|禁用|
+|Get Node Configuration|30h|97h|07h|禁用|
+|Set Node Global Configuration|30h|97h|08h|禁用|
+|Set NC collect enable Command|30h|97h|08h|禁用|
+|Get preshared key|30h|97h|09h|禁用|
+|Update preshared key|30h|97h|0Ah|禁用|
+|Set VMA network|30h|97h|0Bh|禁用|
+|Get VMA network|30h|97h|0Ch|禁用|
+|Get Lpar DFT config|30h|97h|0Dh|禁用|
+|Set Lpar DFT config|30h|97h|0Eh|禁用|
+|Get Pcie Switch Upgrade Status|30h|97h|0Fh|禁用|
+|Set ACLost status|30h|97h|15h|禁用|
+|Get ACLost status|30h|97h|16h|禁用|
+|Get bio type|30h|97h|17h|禁用|
+|Get system boot register|30h|97h|A1h|禁用|
+
+### 其他限制类命令（禁用）
+
+|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|:--|:--|:--|:--|:--|
+|Get Components Version Info|30h|15h|--|禁用|
+|Set Info|30h|40h|--|禁用|
+|Get Info|30h|40h|--|禁用|
+|Port Loop Test|30h|B0h|F0h|禁用|
+|Get Energy Information|30h|E2h|00h/10h/30h|禁用|
+|Switch Config|30h|E5h|--|禁用|
