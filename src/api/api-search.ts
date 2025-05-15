@@ -19,7 +19,7 @@ export const searchDocsApi = async (
   page: number;
   keyword: string;
 }> => {
-  const res = await request.post('/api-search/search/docs', params, {
+  const res = await request.post('/api-search/search/docsng', params, {
     headers: {
       source: 'ubmc',
     },
