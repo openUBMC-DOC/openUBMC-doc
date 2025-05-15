@@ -11,6 +11,7 @@ import ResultContent from '@/components/search/ResultContent.vue';
 import { useSearchingStore } from '@/stores/common.ts';
 import { storeToRefs } from 'pinia';
 import { useMenuStore } from '@/stores/menu.ts';
+import { openWindow } from '@/utils/common.ts';
 
 const searchStore = useSearchingStore();
 const { keyword } = storeToRefs(searchStore);
@@ -103,7 +104,11 @@ const router = useRouter();
 const toDetail = (path: string) => {
   searchStore.setIsSearching(false);
   searchStore.setKeyword('');
-  router.go('/' + path);
+  if (path.startsWith('http')) {
+    openWindow(path, '_self');
+  } else {
+    router.go('/' + path);
+  }
 };
 </script>
 
