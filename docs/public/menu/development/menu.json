@@ -84,6 +84,13 @@
           "zh": "适配一款硬件",
           "en": "Integrate a device"
         }
+      },
+      {
+        "id": "upgrade_your_own_bmc",
+        "label": {
+          "zh": "升级你的BMC",
+          "en": "Upgrade Your Own BMC"
+        }
       }
     ]
   },
