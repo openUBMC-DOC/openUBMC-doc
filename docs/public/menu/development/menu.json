@@ -91,6 +91,13 @@
           "zh": "升级你的BMC",
           "en": "Upgrade Your Own BMC"
         }
+      },
+      {
+        "id": "factory_configuration_customization",
+        "label": {
+          "zh": "BMC出厂配置定制",
+          "en": "BMC Factory Configuration Customization"
+        }
       }
     ]
   },
