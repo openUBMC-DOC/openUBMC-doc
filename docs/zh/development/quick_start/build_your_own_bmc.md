@@ -9,6 +9,7 @@ title: 构建你的BMC
 ```mermaid
 flowchart LR
   A["构建你的bmc"] --> B["新增一个组件"]
+  A["构建你的bmc"] --> E["升级你的bmc"]
   B --> C["扩展对外接口"]
   C --> D["适配一款硬件"]
 ```
