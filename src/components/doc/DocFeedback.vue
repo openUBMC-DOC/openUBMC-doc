@@ -7,7 +7,10 @@ import { computed, ref, watch } from 'vue';
 import { GITCODE_URL } from '@/config/url-config';
 import { useMenuStore } from '@/stores/menu.ts';
 import { storeToRefs } from 'pinia';
+import { useSearchingStore } from '@/stores/common.ts';
 
+const searchingStore = useSearchingStore();
+const { isSearching } = storeToRefs(searchingStore);
 
 const menuStore = useMenuStore();
 const { lastBread } = storeToRefs(menuStore);
@@ -78,7 +81,7 @@ const clickBtnOutside = () => {
     width="auto"
     v-bind="{
       ...(type === 'hover' ? {} : {
-        visible: currentVisible,
+        visible: currentVisible && !isSearching,
       })
     }"
     :show-arrow="anchor"
