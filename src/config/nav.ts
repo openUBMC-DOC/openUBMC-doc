@@ -20,8 +20,8 @@ export const NAVS = [
         href: '/download',
       },
       {
-        label: t('header.appstore'),
-        href: '/appstore',
+        label: t('header.marketplace'),
+        href: '/marketplace',
       },
     ],
   },

@@ -11,6 +11,7 @@ import ResultContent from '@/components/search/ResultContent.vue';
 import { useSearchingStore } from '@/stores/common.ts';
 import { storeToRefs } from 'pinia';
 import { useMenuStore } from '@/stores/menu.ts';
+import { openWindow } from '@/utils/common.ts';
 
 const searchStore = useSearchingStore();
 const { keyword } = storeToRefs(searchStore);
@@ -51,8 +52,17 @@ const docsMenuList = computed(() => {
 });
 // -------------------- 搜索 --------------------
 const list = ref([]); // 搜索结果
-const type = ref('最相关性降序排列'); // 排序方式
-const typeOptions = ref(['最相关性降序排列', '最新时间降序排列']); // 排序方式
+const sortableList = [
+  {
+    label: '最相关降序排列',
+    key: 'relation',
+  },
+  {
+    label: '最新时间降序排列',
+    key: 'orderTime',
+  },
+];
+const sortType = ref('relation');
 const current = ref(1); // 当前页
 const size = ref(10); // 每页条数
 const total = ref(110);
@@ -65,7 +75,7 @@ const { page } = useData();
 const params = computed(() => {
   const filePath = page.value.filePath;
   const docsType = filePath.split('/')[1];
-  return {
+  let params = {
     keyword: keyword.value,
     lang: locale.value,
     page: current.value,
@@ -73,8 +83,19 @@ const params = computed(() => {
     type: 'docs',
     filter: [{ docsType }],
   };
+  if (sortType.value === 'orderTime') {
+    params['orderTime'] = 'desc';
+  }
+  return params;
 });
-
+const changeOrderType = (key: string) => {
+  if (sortType.value === key) {
+    return;
+  }
+  sortType.value = key;
+  current.value = 1;
+  getResult();
+};
 watch(
   () => params.value,
   () => {
@@ -103,7 +124,11 @@ const router = useRouter();
 const toDetail = (path: string) => {
   searchStore.setIsSearching(false);
   searchStore.setKeyword('');
-  router.go('/' + path);
+  if (path.startsWith('http')) {
+    openWindow(path, '_self');
+  } else {
+    router.go('/' + path);
+  }
 };
 </script>
 
@@ -113,12 +138,12 @@ const toDetail = (path: string) => {
       <div class="search-title">搜索结果</div>
       <div class="search-sort">
         <ODropdown trigger="hover">
-          <span>{{ type }}</span>
+          <span>{{ sortableList.find((v) => v.key === sortType)?.label || sortType }}</span>
           <OIcon>
             <OIconChevronDown></OIconChevronDown>
           </OIcon>
           <template #dropdown>
-            <ODropdownItem v-for="t in typeOptions" :key="t" :value="t">{{ t }}</ODropdownItem>
+            <ODropdownItem v-for="t in sortableList" :key="t.key" :value="t.key" @click="() => changeOrderType(t.key)">{{ t.label }} </ODropdownItem>
           </template>
         </ODropdown>
       </div>
