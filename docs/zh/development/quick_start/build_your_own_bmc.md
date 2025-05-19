@@ -55,15 +55,14 @@ openUBMC社区支持使用Qemu模拟BMC运行环境，减少对整机的依赖�
 在构建出包阶段，需要单独构建qmeu固件包。
 
 ```shell
-cd /home/workspace/manifest/build
-bingo build -q
+bingo build -sc qemu
 ```
 
-通过查看`manifest/output/packet/inner`文件夹下存在`openUBMC_qemu_default.cpio.gz`和`zImage_openUBMC`即为构建成功。
+通过查看`manifest/output/packet/inner`文件夹下存在`openUBMC_25.00.00.01_qemu.cpio.gz`即为构建成功。
 
 ```shell
 > ls /home/workspace/manifest/output/packet/inner
-openUBMC_qemu_default.cpio.gz zImage_openUBMC
+openUBMC_25.00.00.01_qemu.cpio.gz
 ```
 
 ### 仿真环境启动
@@ -71,8 +70,8 @@ openUBMC_qemu_default.cpio.gz zImage_openUBMC
 openUBMC提供了python脚本，方便启动环境。
 
 ```shell
-cd /home/workspace/manifest/build/works/packet/qemu_shells
-python3 VEmake_1711.py -w 1711 -d /home/workspace/manifest -b openUBMC -q /home/workspace/manifest/temp/qemu
+cd /home/workspace/manifest
+python3 build/works/packet/qemu_shells/vemake_1711.py
 ```
 
 ![image](../images/emulation/仿真环境拉起.png) 
@@ -85,18 +84,14 @@ qemu启动后，会自动进入仿真BMC的串口环境及打印，和真实环�
 - web登录形式：https://ip:10443
 - ssh登录方式：ssh Administrator@ip -p 10022
     ![image](../images/emulation/仿真ssh登录.png)
-- telnet登录方式：telnet ip 10023
-    ![image](../images/emulation/仿真telnet登录.png)
 
 
-仿真各端口映射：
-|ssh|web|ipmi|snmp|telnet|
-|--|--|--|--|--|
-|10022|10443|10623|10161|10023|
+## 仿真环境端口映射：
 
-### 仿真环境退出
- 
-摁下`ctrl + a`后松开按键，再次摁下`x`即可推出qemu串口打印进程。
+|ssh|web|ipmi|snmp|
+|--|--|--|--|
+|10022|10443|10623|10161|
+
 
 
 
