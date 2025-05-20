@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import { OScroller, OInput, OIcon } from '@opensig/opendesign';
+import { OScroller, OInput, OIcon, vOutClick } from '@opensig/opendesign';
 import IconSearch from '~icons/app/icon-search.svg';
 import { useSearchingStore, useSearchHistoryStore } from '@/stores/common.ts';
 import useDebounceFn from '@/composables/useDebounceFn.ts';
@@ -21,7 +21,7 @@ watch(
   () => searchStore.keyword,
   () => {
     searchValue.value = searchStore.keyword;
-  }
+  },
 );
 // -------------------- 回车搜索文档 --------------------
 const searchHistoryStore = useSearchHistoryStore();
@@ -44,7 +44,7 @@ const inputSearch = useDebounceFn(async () => {
   searchData.value = list.map((v) => {
     return {
       ...v,
-      str: v.key.replaceAll(searchValue.value, `<span class="highlight">${searchValue.value}</span>`),
+      str: v.key.replaceAll(searchValue.value, `<span class="highlight">${ searchValue.value }</span>`),
     };
   });
 }, 300);
@@ -54,11 +54,20 @@ const clearInput = () => {
   searchValue.value = '';
   searchStore.setIsSearching(false);
 };
+const clickOutside = () => {
+  showPanel.value = false;
+};
+const focusInput = () => {
+  if (searchValue.value) {
+    showPanel.value = true;
+  }
+}
 </script>
 
 <template>
   <div class="doc-search">
-    <OInput v-model="searchValue" size="large" :placeholder="'在本文档内搜索'" @keyup.enter="enterSearchDoc" @clear="clearInput" clearable @input="inputSearch">
+    <OInput v-model="searchValue" size="large" :placeholder="'在本文档内搜索'" @keyup.enter="enterSearchDoc"
+            @clear="clearInput" clearable @input="inputSearch" v-out-click="clickOutside" @focus="focusInput">
       <template #prefix>
         <OIcon :style="{ fontSize: '24px' }">
           <IconSearch />
@@ -69,7 +78,8 @@ const clearInput = () => {
       <template v-if="showPanel">
         <OScroller class="scroll" showType="always">
           <template v-for="item in searchData" :key="item.key" v-if="searchData.length">
-            <div class="panel-item highlight-wrapper" @click="clickSearchWord(item.key)" v-dompurify-html="item.str"></div>
+            <div class="panel-item highlight-wrapper" @click="clickSearchWord(item.key)"
+                 v-dompurify-html="item.str"></div>
           </template>
           <template v-else>
             <AppEmpty size="small">

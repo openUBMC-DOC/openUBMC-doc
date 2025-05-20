@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@opensig/opendesign':
-        specifier: 0.0.69
-        version: 0.0.69(vue@3.4.38(typescript@5.6.3))
+        specifier: 0.0.75
+        version: 0.0.75(vue@3.4.38(typescript@5.6.3))
       axios:
         specifier: 1.8.2
         version: 1.8.2
@@ -633,10 +633,10 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@opensig/opendesign@0.0.69':
-    resolution: {integrity: sha512-+UkQssWPkGJ/3JLasWp/LA+nueUJDvd1ORLQKn/CVzZSaJK9a+2sPyKTXiVDzEcCjePSpbYidoAODlPsw6D3xQ==}
+  '@opensig/opendesign@0.0.75':
+    resolution: {integrity: sha512-/0pdeb/jnY4KA9Zlwo4EI2EWHlRCvDqrj06E1JzlbcKzhvz6fGT5LkwgLUmG7+VIeobpnS+JP1sK5a6M1EMzFQ==}
     peerDependencies:
-      vue: ^3.1.0
+      vue: ^3.3.0
 
   '@parcel/watcher-android-arm64@2.5.0':
     resolution: {integrity: sha512-qlX4eS28bUcQCdribHkg/herLe+0A9RyYC+mm2PXpncit8z5b3nSqGVzMNR3CmtAOgRutiZ02eIJJgP/b1iEFQ==}
@@ -3517,7 +3517,7 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.17.1
 
-  '@opensig/opendesign@0.0.69(vue@3.4.38(typescript@5.6.3))':
+  '@opensig/opendesign@0.0.75(vue@3.4.38(typescript@5.6.3))':
     dependencies:
       date-fns: 2.30.0
       vue: 3.4.38(typescript@5.6.3)

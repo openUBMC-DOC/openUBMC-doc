@@ -39,7 +39,7 @@
   "dependencies": {
     "markdown-it-mathjax3": "^4.3.2",
     "markdown-it-textual-uml": "^0.17.1",
-    "@opensig/opendesign": "0.0.69",
+    "@opensig/opendesign": "0.0.75",
     "axios": "1.8.2",
     "dayjs": "1.11.13",
     "element-plus": "2.9.4",

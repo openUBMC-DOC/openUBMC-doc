@@ -210,6 +210,7 @@ const navs = computed(() => {
   color: inherit;
   display: flex;
   align-items: center;
+  width: 100%;
 }
 
 .jump-out-icon {
