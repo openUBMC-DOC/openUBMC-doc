@@ -195,7 +195,7 @@ const { lePadV } = useScreen();
   --dropdown-item-padding: 6px 8px;
   .o-icon {
     color: var(--o-color-info3);
-    --icon-size: 16px;
+    --icon-size: 24px;
     margin-right: 8px;
   }
   .message {

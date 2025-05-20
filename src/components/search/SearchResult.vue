@@ -230,6 +230,15 @@ const toDetail = (path: string) => {
       margin-top: var(--o-gap-6);
     }
 
+    @include hover {
+      .item-title {
+        color: var(--o-color-ubmc-hover);
+        :deep(span) {
+          color: var(--o-color-ubmc-hover);
+        }
+      }
+    }
+
     .item-title {
       @include text2;
       font-weight: 500;

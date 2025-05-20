@@ -26,22 +26,6 @@ defineProps<{ content: string }>();
     height: 32px;
   }
 
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 80px;
-    height: 24px;
-    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.75) 50%, #fff 100%);
-
-  }
-}
-@include in-dark {
-  .result-content {
-    &::after {
-      background-image: linear-gradient(90deg, rgba(var(--o-mixedgray-4), 0) 0%, rgba(var(--o-mixedgray-4), 0.75) 50%, rgb(var(--o-mixedgray-4)) 100%);
-    }
-  }
+  @include text-truncate(2);
 }
 </style>
