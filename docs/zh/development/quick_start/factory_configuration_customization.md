@@ -81,7 +81,7 @@ title: BMC出厂配置定制
 ## NTP使能
 - **配置项**：NTP服务使能状态
 - **定制化接口名称**
-    - `BMCSet_NTPEnabledStatus`
+    - `BMCSet_NTPEnableStatus`
 - **说明**：定制NTP服务使能状态
 - **取值**
     - `0`：关闭NTP
@@ -89,7 +89,7 @@ title: BMC出厂配置定制
 ## 通电开机策略
 - **配置项**：通电开机策略
 - **定制化接口名称**
-    - `BMCSet_POWERRESTORE`
+    - `BMCSet_POWERRESTOR`
 - **说明**：定制电源通电开机策略
 - **取值**
     - `poweroff`：保持下电
