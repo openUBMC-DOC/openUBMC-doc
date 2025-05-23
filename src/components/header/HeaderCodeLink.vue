@@ -7,7 +7,7 @@ import { GITCODE_URL } from '@/config/url-config';
 <template>
   <div class="header-code">
     <OLink :href="GITCODE_URL" target="_blank" class="code" rel="noopener noreferrer">
-      代码仓
+      <span>代码仓</span>
       <OIcon><IconOutlink /></OIcon>
     </OLink>
   </div>
@@ -24,7 +24,7 @@ import { GITCODE_URL } from '@/config/url-config';
     margin-left: 4px;
   }
   :deep(.code) {
-    .o-link-label {
+    .o-link-main {
       display: flex;
       align-items: center;
 

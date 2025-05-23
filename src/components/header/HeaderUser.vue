@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { watch } from 'vue';
-import { OButton, ODivider, ODropdown, ODropdownItem, OIcon, OBadge } from '@opensig/opendesign';
+import { ODivider, ODropdown, ODropdownItem, OIcon, OBadge } from '@opensig/opendesign';
 import { login, logout, useStoreData, getUserAuth } from '@/utils/login';
 import IconChevronDown from '~icons/app/icon-chevron-down.svg';
 import IconOverview from '~icons/app/icon-overview.svg';
@@ -195,7 +195,7 @@ const { lePadV } = useScreen();
   --dropdown-item-padding: 6px 8px;
   .o-icon {
     color: var(--o-color-info3);
-    --icon-size: 16px;
+    --icon-size: 24px;
     margin-right: 8px;
   }
   .message {
