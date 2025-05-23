@@ -6,6 +6,7 @@ import IconOutlink from '~icons/app/icon-outlink.svg';
 import { $t } from '@/i18n';
 import { useMeetingStore } from '@/stores/meeting';
 import { useRoute } from 'vitepress';
+import { openWindow } from '@/utils/common.ts';
 // -------------------- hover事件 --------------------
 const activeIndex = ref(-1);
 const onMouseEnter = (idx: number) => {
@@ -71,6 +72,10 @@ const navs = computed(() => {
   }
   return currentNavs;
 });
+
+const jumpToPage = (href: string, target = '_self') => {
+  openWindow(href, target);
+};
 </script>
 
 <template>
@@ -88,7 +93,7 @@ const navs = computed(() => {
         @mouseenter="onMouseEnter(idx)"
         @mouseleave="onMouseLeave"
       >
-        <a class="info-wrap clickable" v-if="!item.children?.length && item.href" :href="item.href">
+        <a class="info-wrap clickable" v-if="!item.children?.length && item.href" @click="jumpToPage(item.href)">
           <span>
             <span>{{ item.label }}</span>
           </span>
