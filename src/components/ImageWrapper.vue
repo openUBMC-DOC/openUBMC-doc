@@ -52,7 +52,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import { isClient, OIcon } from '@opensig/opendesign';
 import IconZoomOut from '~icons/app/icon-zoom-out.svg';
 import IconZoomIn from '~icons/app/icon-zoom-in.svg';

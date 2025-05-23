@@ -20,14 +20,14 @@ const { categoryMap } = storeToRefs(menuStore);
 // -------------------- 路径处理 --------------------
 const { locale } = useLocale();
 const getBreadcrumb = (path: string) => {
-  const find = docsMenuList.value.find((item) => item.path === `/${path}`);
+  const find = docsMenuList.value.find((item) => item.path === `/${ path }`);
   return find?.labels || [];
 };
 const handleMenus = () => {
   const leafNodes: any[] = [];
   const traverse = (node: DocMenuConfigT, path: string = '', labels: string[] = []) => {
     const currentLabel = [...labels, node.label];
-    const currentPath = `${path}/${node.id}`;
+    const currentPath = `${ path }/${ node.id }`;
     if (!node.children) {
       leafNodes.push({
         labels: currentLabel,
@@ -102,7 +102,7 @@ watch(
     current.value = 1;
     getResult();
   },
-  { deep: true }
+  { deep: true },
 );
 
 const getResult = async () => {
@@ -173,7 +173,8 @@ const toDetail = (path: string) => {
           </div>
         </div>
       </div>
-      <OPagination :page="current" :pageSize="size" :total="total" @change="changePage" :pageSizes="[10, 20, 50]"></OPagination>
+      <OPagination :page="current" :pageSize="size" :total="total" @change="changePage"
+                   :pageSizes="[10, 20, 50]"></OPagination>
     </template>
     <div class="search-empty" v-else>
       <AppEmpty>
@@ -229,6 +230,15 @@ const toDetail = (path: string) => {
       margin-top: var(--o-gap-6);
     }
 
+    @include hover {
+      .item-title {
+        color: var(--o-color-ubmc-hover);
+        :deep(span) {
+          color: var(--o-color-ubmc-hover);
+        }
+      }
+    }
+
     .item-title {
       @include text2;
       font-weight: 500;
@@ -268,7 +278,10 @@ const toDetail = (path: string) => {
   }
 
   .search-empty {
-    padding-top: 252px;
+    padding: 220px 0;
+    @include respond-to('<=pad_v') {
+      padding: 120px 0;
+    }
   }
 }
 </style>
