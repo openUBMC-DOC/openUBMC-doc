@@ -132,6 +132,7 @@ const clickBtnOutside = () => {
       @include text1;
     }
     .o-link {
+      display: block;
       .o-link-main {
         display: flex;
         align-items: center;
