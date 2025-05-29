@@ -98,32 +98,29 @@ const jumpToPage = (href: string, target = '_self') => {
             <span>{{ item.label }}</span>
           </span>
         </a>
-        <ODropdown v-else trigger="hover" optionPosition="bl" option-wrap-class="navs-dropdown">
-          <div class="info-wrap">
-            <span>
-              <span>{{ item.label }}</span>
-            </span>
-          </div>
-          <template #dropdown>
-            <div v-for="(childTab, index) in item.children" :key="index" @mouseenter="onMouseEnter(idx)"
-                 @mouseleave="onMouseLeave">
-              <ODropdownItem v-if="childTab.disabled">
-                <div class="tab-disabled">
-                  <span>{{ childTab.label }}</span>
-                  <span class="disabled-tag">{{ $t('header.notOnline') }}</span>
+        <div class="info-wrap" v-else>
+          <span>
+            <span>{{ item.label }}</span>
+          </span>
+          <div class="dropdown-wrapper">
+            <div class="dropdown-body">
+              <div v-for="(childTab, index) in item.children" :key="index" @mouseenter="onMouseEnter(idx)" @mouseleave="onMouseLeave">
+                <div class="dropdown-item" v-if="childTab.disabled">
+                  <div class="tab-disabled">
+                    <span>{{ childTab.label }}</span>
+                    <span class="disabled-tag">{{ $t('header.notOnline') }}</span>
+                  </div>
                 </div>
-              </ODropdownItem>
-              <ODropdownItem v-else>
-                <a :href="childTab.href" class="dropdown-link" :target="childTab.jumpOut ? '_blank' : '_self'">
-                  {{ childTab.label }}
-                  <OIcon v-if="childTab.jumpOut" class="jump-out-icon">
-                    <IconOutlink />
-                  </OIcon>
-                </a>
-              </ODropdownItem>
+                <div class="dropdown-item" v-else >
+                  <a :href="childTab.href" class="dropdown-link" :target="childTab.jumpOut ? '_blank' : '_self'">
+                    {{ childTab.label }}
+                    <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+                  </a>
+                </div>
+              </div>
             </div>
-          </template>
-        </ODropdown>
+          </div>
+        </div>
       </li>
     </ul>
   </nav>
@@ -172,55 +169,14 @@ const jumpToPage = (href: string, target = '_self') => {
   &.is-active,
   &.is-selected {
     color: var(--o-color-primary1);
-
     &::after {
       opacity: 1;
     }
   }
-
   &.is-selected,
   &.is-active {
     font-weight: 500;
   }
-
-  &.nav-contest {
-    display: flex;
-    align-items: center;
-    margin-left: 24px;
-    cursor: default;
-
-    .contest-divider {
-      --o-divider-label-gap: 0 24px 0 0;
-    }
-  }
-}
-
-.o-dropdown {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  cursor: default;
-}
-
-.o-dropdown-item {
-  @include text1;
-  min-width: 124px;
-  white-space: nowrap;
-  --dropdown-item-padding: 6px 12px;
-  --dropdown-item-justify: flex-start;
-  --dropdown-item-color-hover: var(--o-color-primary1);
-}
-
-.dropdown-link {
-  color: inherit;
-  display: flex;
-  align-items: center;
-  width: 100%;
-}
-
-.jump-out-icon {
-  --icon-size: 16px;
-  margin-left: 4px;
 }
 
 .info-wrap {
@@ -229,11 +185,11 @@ const jumpToPage = (href: string, target = '_self') => {
   height: 100%;
   padding: 0 var(--o-gap-4);
   color: var(--o-color-info2);
-
+  word-break: keep-all;
+  position: relative;
   &:hover {
     color: var(--o-color-primary1);
   }
-
   & > span {
     height: 30px;
     display: flex;
@@ -242,12 +198,61 @@ const jumpToPage = (href: string, target = '_self') => {
       height: 28px;
     }
   }
-
   &.clickable {
     cursor: pointer;
   }
+  @include respond-to('pad_h') {
+    padding: 0 var(--o-gap-3);
+  }
+  .dropdown-wrapper {
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 0;
+    display: none;
+    padding-top: 8px;
+    transition: opacity var(--o-duration-s) var(--o-easing-standard);
+    .dropdown-body {
+      padding: 6px;
+      background-color: var(--o-color-control-light);
+      box-shadow: var(--o-shadow-2);
+      border-radius: var(--o-radius-s);
+    }
+    .dropdown-item {
+      @include text1;
+      font-weight: 400;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: var(--o-radius-s);
+      color: var(--o-color-info2);
+      background-color: transparent;
+      transition: background-color var(--o-duration-s) var(--o-easing-standard);
+      cursor: pointer;
+      @include hover {
+        background-color: var(--o-color-control2-light);
+        color: var(--o-color-primary1);
+      }
+    }
+    .dropdown-link {
+      color: inherit;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .jump-out-icon {
+      --icon-size: 16px;
+      margin-left: 4px;
+    }
+  }
 }
-
+.nav-item {
+  @include hover {
+    .dropdown-wrapper {
+      display: block;
+    }
+  }
+}
 
 .tab-disabled {
   color: var(--o-color-info4);
