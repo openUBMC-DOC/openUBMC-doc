@@ -219,6 +219,7 @@ const jumpToPage = (href: string, target = '_self') => {
     }
     .dropdown-item {
       @include text1;
+      font-weight: 400;
       white-space: nowrap;
       display: flex;
       align-items: center;
