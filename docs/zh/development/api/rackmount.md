@@ -480,7 +480,8 @@ IP格式校验，，可用于string数据类型，取值`"127.0.0.1"`符合要�
 
 注：此配置只对框架拦截的错误生效，如错误由业务侧抛出，需要业务侧将敏感信息打码，从源头治理，避免中间过程还出现敏感数据。
 
-## 三、RspBody定义
+## 三、响应体定义
+### 3.1、RspBody定义
 
 响应体的定义做到所见即所得
 假设访问某接口获取到响应体为（假设UserName需要从资源协作接口中获取）：
@@ -515,6 +516,54 @@ IP格式校验，，可用于string数据类型，取值`"127.0.0.1"`符合要�
 ```
 
 `${ProcessingFlow[1]/Destination/UserName}`表示数据需要从别处获取，详细规则请参考[数据引用](#reference "点击跳转")
+
+### 3.2、ActionResponseBody定义
+
+ActionResponseBody用于自定义redfish接口中Actions类型接口的响应体，用法与RspBody相同，相比起RspBody，配置ActionResponseBody后响应体能做到所见即所得。
+ActionResponseBody只能用于Actions类型接口配置，且与RspBody互斥
+配置ActionResponseBody后，对应的schema文件需要配置上相应的actionResponse（actionResponse依据redfish标准规范定义，可参考rackmount仓中GenerateCSR的schema配置）
+
+例如使用ActionResponseBody配置Actions类型redfish接口的响应体
+```json
+"ActionResponseBody": {
+    "CSRString": "${ProcessingFlow[1]/Destination/CSRString}",
+    "Certificate": "${ReqBody/Certificate}"
+}
+```
+其响应体为
+```json
+{
+    "CSRString": "----BEGIN CERTIFICATE REQUEST-----...----END CERTIFICATE REQUEST------",
+    "Certificate": {
+        "@odata.id": "/redfish/v1/Managers/BMC/NetworkProtocol/Https/Certifacates/1"
+    }
+}
+```
+
+使用RspBody配置Actions类型redfish接口的响应体
+```json
+"RspBody": {
+    "CSRString": "${ProcessingFlow[1]/Destination/CSRString}",
+    "Certificate": "${ReqBody/Certificate}"
+}
+```
+其响应体为
+```json
+{
+    "error": {
+        "code": "Base.1.0.GeneralError",
+        "message": "A general error has occurred. See ExtendedInfo for more information.",
+        "@Message.ExtendedInfo": [
+            {
+                "CSRString": "----BEGIN CERTIFICATE REQUEST-----...----END CERTIFICATE REQUEST------",
+                "Certificate": {
+                    "@odata.id": "/redfish/v1/Managers/BMC/NetworkProtocol/Https/Certifacates/1"
+                }
+            }
+        ]
+    }
+}
+```
 
 ## 四、资源协作接口映射配置
 
