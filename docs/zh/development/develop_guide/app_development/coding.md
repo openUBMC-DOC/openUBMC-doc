@@ -16,7 +16,9 @@ openUBMC将资源协作接口和错误引擎统一由`mdb_interface`组件仓管
 # 资源协作接口查看
 
 与`D-Bus`总线进行交互的命令行工具`busctl`，提供了许多管理和控制`D-Bus`总线的功能。使用`busctl`命令，可以查看和控制`D-Bus`总线上的所有对象，接口和方法。因此，开发者可以在支持openUBMC的环境中，使用`busctl`命令查看资源协作接口信息。
-**注意：**若环境中使用的是`stable`或`rc`类型的制品包，则不支持`busctl`命令，只有`dev`类型的制品包才支持`busctl`命令。
+
+> [!NOTE]
+> 若环境中使用的是`build_type`为`release`类型的制品包，则不支持`busctl`命令，需`build_type`指定为`debug`类型构建的制品包才支持上环境使用`busctl`命令。
 
 
 常用`busctl`命令如下：

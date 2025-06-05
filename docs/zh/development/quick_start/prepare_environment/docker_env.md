@@ -199,5 +199,5 @@ openUBMC升级包和组件构建需要依赖已构建的conan制品，这部分�
 ```bash
 conan config init
 conan remote add openubmc_dev "https://conan.openubmc.cn/conan_1/" false -f
-conan user <openUBMC社区用户名> -p <openUBMC社区用户密码> -r openubmc_dev
+conan user <openUBMC社区用户名> -p=<openUBMC社区用户密码> -r openubmc_dev
 ```

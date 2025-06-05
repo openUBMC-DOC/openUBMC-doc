@@ -6,8 +6,8 @@ title: Ubuntu开发环境搭建
 
 在Ubuntu开发环境上搭建openUBMC环境，能够基于openUBMC所提供的工具包以及开源工具进行源码安装。
 
-> **注意**：<br>
-> 部分安装操作依赖`sudo`权限，请使用具备`sudo`权限的用户进行openUBMC安装。
+> [!NOTE]
+> 部分安装操作以及工具命令依赖`sudo`权限，请使用具备`sudo`权限的用户进行openUBMC安装与开发。
 
 # 配置GitCode账户
 
@@ -36,7 +36,7 @@ git config --global url."git@gitcode.com:".insteadof "https://gitcode.com/"
     git clone git@gitcode.com:openUBMC/manifest.git
     ```
 
-2. 之后，开发者需前往[openUBMC社区软件应用中心](https://openubmc.cn/marketplace/bmcsdk)下载bmcsdk，并将下载的bmcsdk文件存放在manifest代码仓目录下。然后，执行脚本文件进行环境初始化。
+2. 之后，开发者需前往[openUBMC社区软件应用中心](https://openubmc.cn/marketplace/bmcsdk)下载bmcsdk，并将下载的bmcsdk文件存放在manifest代码仓目录下。然后，执行脚本文件进行环境初始化（此命令依赖bmcsdk.zip中的hpm_tools、rtos_compiler、sdk，以及lua-format）。
     ```shell
     cd manifest
     python3 init.py -path ./bmc_sdk.zip
