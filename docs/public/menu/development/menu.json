@@ -465,8 +465,8 @@
       {
         "id": "SDK",
         "label": {
-          "zh": "openUBMC SDK",
-          "en": "openUBMC SDK"
+          "zh": "资源协作接口",
+          "en": "MDB Interface"
         }
       },
       {
@@ -523,13 +523,6 @@
         "label": {
           "zh": "manufacture",
           "en": "manufacture"
-        }
-      },
-      {
-        "id": "mdb_interface",
-        "label": {
-          "zh": "mdb_interface",
-          "en": "mdb_interface"
         }
       },
       {
@@ -603,10 +596,10 @@
         }
       },
       {
-        "id": "user",
+        "id": "account",
         "label": {
-          "zh": "user",
-          "en": "user"
+          "zh": "account",
+          "en": "account"
         }
       }
     ]
