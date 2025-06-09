@@ -26,13 +26,13 @@
               "zh": "环境准备简介",
               "en": "Introduction"
             }
-        },
+          },
           {
-              "id": "ubuntu_env",
-              "label": {
-                "zh": "Ubuntu开发环境搭建",
-                "en": "Ubuntu development environment setup"
-              }
+            "id": "ubuntu_env",
+            "label": {
+              "zh": "Ubuntu开发环境搭建",
+              "en": "Ubuntu development environment setup"
+            }
           },
           {
             "id": "windows_env",
@@ -392,7 +392,6 @@
           "en": "BMC Studio CLI(bingo)"
         }
       }
-
     ]
   },
   {
@@ -456,19 +455,51 @@
     ]
   },
   {
+    "id": "specifications",
+    "label": {
+      "zh": "接口规范",
+      "en": "Interface Specification"
+    },
+    "children": [
+      {
+        "id": "SDK",
+        "label": {
+          "zh": "资源协作接口",
+          "en": "MDB Interface"
+        }
+      },
+      {
+        "id": "ipmi",
+        "label": {
+          "zh": "IPMI接口规范",
+          "en": "IPMI"
+        },
+        "children": [
+          {
+            "id": "standard",
+            "label": {
+              "zh": "IPMI 标准命令",
+              "en": "IPMI Standard Command"
+            }
+          },
+          {
+            "id": "oem",
+            "label": {
+              "zh": "IPMI OEM自定义命令",
+              "en": "IPMI OEM Custom Command"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "api",
     "label": {
       "zh": "API文档",
       "en": "API"
     },
     "children": [
-      {
-        "id": "SDK",
-        "label": {
-          "zh": "openUBMC SDK",
-          "en": "openUBMC SDK"
-        }
-      },
       {
         "id": "bios",
         "label": {
@@ -523,13 +554,6 @@
         "label": {
           "zh": "manufacture",
           "en": "manufacture"
-        }
-      },
-      {
-        "id": "mdb_interface",
-        "label": {
-          "zh": "mdb_interface",
-          "en": "mdb_interface"
         }
       },
       {
@@ -603,10 +627,10 @@
         }
       },
       {
-        "id": "user",
+        "id": "account",
         "label": {
-          "zh": "user",
-          "en": "user"
+          "zh": "account",
+          "en": "account"
         }
       }
     ]

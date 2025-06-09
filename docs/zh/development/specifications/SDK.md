@@ -1,6 +1,6 @@
 ---
-date: 2024/12/19
-title: openUBMC SDK
+date: 2025/6/9
+title: 资源协作接口
 ---
 ---
 # bmc.kepler.Accessor
