@@ -36,7 +36,6 @@ const switchMenu = () => {
   isSidebarHidden.value = !isSidebarHidden.value;
 };
 
-
 // -------------------- 搜索 --------------------
 const searchingStore = useSearchingStore();
 const { isSearching, isLoading } = storeToRefs(searchingStore);
@@ -59,9 +58,12 @@ const hashChanged = () => {
 };
 
 const route = useRoute();
-watch(() => route.path, () => {
-  hashChanged();
-});
+watch(
+  () => route.path,
+  () => {
+    hashChanged();
+  }
+);
 
 const loaded = ref(false);
 
@@ -75,7 +77,6 @@ onUnmounted(() => {
 });
 
 const { showMobileNav } = storeToRefs(commonStore);
-
 </script>
 
 <template>
@@ -108,8 +109,14 @@ const { showMobileNav } = storeToRefs(commonStore);
                 <div class="doc-title">{{ computedTitle }}</div>
                 <div class="doc-desc">
                   <div class="doc-update-date" v-if="frontmatter.date">更新时间：{{ frontmatter.date }}</div>
-                  <ODivider direction="v" />
-                  <OLink color="primary" class="doc-gitcode" :href="`${GITCODE_URL}docs/blob/main/docs/${page.filePath}`" target="_blank" rel="noopener noreferrer">
+                  <ODivider direction="v" v-if="frontmatter.date" />
+                  <OLink
+                    color="primary"
+                    class="doc-gitcode"
+                    :href="`${GITCODE_URL}docs/blob/main/docs/${page.filePath}`"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <span>在Gitcode上查看源码</span>
                     <OIcon><IconOutlink2></IconOutlink2></OIcon>
                   </OLink>
@@ -135,9 +142,9 @@ const { showMobileNav } = storeToRefs(commonStore);
       <DocFeedback type="select" v-model:visible="visible">
         <div
           :style="{
-          '--x': x + 'px',
-          '--y': y + 'px',
-        }"
+            '--x': x + 'px',
+            '--y': y + 'px',
+          }"
           class="select-feedback-placeholder"
         />
       </DocFeedback>
@@ -169,6 +176,12 @@ const { showMobileNav } = storeToRefs(commonStore);
 </style>
 
 <style scoped lang="scss">
+.layout-doc-header {
+  display: none;
+  @include respond-to('phone') {
+    display: block;
+  }
+}
 .layout-doc {
   display: flex;
   padding-top: var(--layout-doc-padding-top);
@@ -265,8 +278,9 @@ const { showMobileNav } = storeToRefs(commonStore);
       right: 0;
       top: 50%;
       transform: translate(100%, -50%);
-      transition: background-image 0.2s linear,
-      border-radius 0.5s linear;
+      transition:
+        background-image 0.2s linear,
+        border-radius 0.5s linear;
       z-index: 5;
       @include respond-to('>pad') {
         display: none;
@@ -361,7 +375,6 @@ const { showMobileNav } = storeToRefs(commonStore);
           }
           .doc-gitcode {
             cursor: pointer;
-
           }
           :deep(.o-link) {
             .o-link-main {
@@ -417,7 +430,6 @@ const { showMobileNav } = storeToRefs(commonStore);
 </style>
 
 <style lang="scss">
-
 @include in-dark {
   .layout-doc {
     .layout-doc-aside:not(.is-closed) .menu-opener {
