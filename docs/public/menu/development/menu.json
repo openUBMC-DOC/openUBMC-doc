@@ -395,6 +395,45 @@
     ]
   },
   {
+    "id": "specifications",
+    "label": {
+      "zh": "接口规范",
+      "en": "Interface Specification"
+    },
+    "children": [
+      {
+        "id": "SDK",
+        "label": {
+          "zh": "资源协作接口",
+          "en": "MDB Interface"
+        }
+      },
+      {
+        "id": "ipmi",
+        "label": {
+          "zh": "IPMI接口规范",
+          "en": "IPMI"
+        },
+        "children": [
+          {
+            "id": "standard",
+            "label": {
+              "zh": "IPMI 标准命令",
+              "en": "IPMI Standard Command"
+            }
+          },
+          {
+            "id": "oem",
+            "label": {
+              "zh": "IPMI OEM自定义命令",
+              "en": "IPMI OEM Custom Command"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "api",
     "label": {
       "zh": "API文档",
