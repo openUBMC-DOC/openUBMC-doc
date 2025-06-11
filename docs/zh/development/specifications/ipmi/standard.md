@@ -10,49 +10,54 @@ title: IPMI 标准命令
 |:--|:--|:--|:--|
 |Get Device ID|App 06h|01h||
 |Cold Reset|App 06h|02h||
-|Get Self Test Results|App 06h|04h|
-|Set SCPI Power State|App 06h|06h|
-|Get SCPI Power State|App 06h|07h|
-|Get Device GUID|App 06h|08h|
-|Reset Watchdog Timer|App 06h|22h|
-|Set Watchdog Timer|App 06h|24h|
-|Get Watchdog Timer|App 06h|25h|
-|Set BMC Global Enables|App 06h|2Eh|
-|Get BMC Global Enables|App 06h|2Fh|
-|Clear Message Flags|App 06h|30h|
-|Get Message Flags|App 06h|31h|
-|Get Message|App 06h|33h|
-|Send Message|App 06h|33h|
-|Read Event Message Buffer|App 06h|35h|
-|Get BT Interface Capabilities|App 06h|36h|
-|Get System GUID|App 06h|37h|
-|Get Channel Authentication Capabilities|App 06h|38h|
-|Get Session Chanllenge|App 06h|39h|
-|Activate Session|App 06h|3Ah|
-|Set Session Privilege Level|App 06h|3Bh|
-|Close Session|App 06h|3Ch|
-|Get Session Info|App 06h|3Dh|
-|Set Channel Access|App 06h|40h|
-|Get Channel Access|App 06h|41h|
-|Get Channel Info|App 06h|42h|
-|Set User Access|App 06h|43h|
-|Get User Access|App 06h|44h|
-|Set User Password|App 06h|47h|
-|Activate Payload|App 06h|48h|
-|Deactivate Payload|App 06h|49h|
-|Get Payload Activation Status|App 06h|4Ah|
-|Get Payload Instance Info|App 06h|4Bh|
-|Set User Payload Access|App 06h|4Ch|
-|Get User Payload Access|App 06h|4Dh|
-|Get Channel Payload Support|App 06h|4Eh|
-|Get Channel Payload Version|App 06h|4Fh|
-|Master Write-Read Command|App 06h|52h|
-|Get Channel Cipher Suites|App 06h|54h|
-|Suspeng/Resume Payload Encryption|App 06h|55h|
-|Set Channel Security Keys|App 06h|56h|
-|Get System Interface Capabilities|App 06h|57h|
-|Set System Info Parameters|App 06h|58h|
-|Get System Info Parameters|App 06h|59h|
+|Get Self Test Results|App 06h|04h||
+|Set ACPI Power State|App 06h|06h||
+|Get ACPI Power State|App 06h|07h||
+|Get Device GUID|App 06h|08h||
+|Get NetFn Support|App 06h|09h|ipmitool firewall 使用|
+|Get Command Support|App 06h|0Ah|ipmitool firewall 使用|
+|Get Configurable Commands|App 06h|0Ch|ipmitool firewall 使用|
+|Reset Watchdog Timer|App 06h|22h||
+|Set Watchdog Timer|App 06h|24h||
+|Get Watchdog Timer|App 06h|25h||
+|Set BMC Global Enables|App 06h|2Eh||
+|Get BMC Global Enables|App 06h|2Fh||
+|Clear Message Flags|App 06h|30h||
+|Get Message Flags|App 06h|31h||
+|Get Message|App 06h|33h||
+|Send Message|App 06h|33h||
+|Read Event Message Buffer|App 06h|35h||
+|Get BT Interface Capabilities|App 06h|36h||
+|Get System GUID|App 06h|37h||
+|Get Channel Authentication Capabilities|App 06h|38h||
+|Get Session Challenge|App 06h|39h||
+|Activate Session|App 06h|3Ah||
+|Set Session Privilege Level|App 06h|3Bh||
+|Close Session|App 06h|3Ch||
+|Get Session Info|App 06h|3Dh||
+|Set Channel Access|App 06h|40h||
+|Get Channel Access|App 06h|41h||
+|Get Channel Info|App 06h|42h||
+|Set User Access|App 06h|43h||
+|Get User Access|App 06h|44h||
+|Set User Password|App 06h|47h||
+|Activate Payload|App 06h|48h||
+|Deactivate Payload|App 06h|49h||
+|Get Payload Activation Status|App 06h|4Ah||
+|Get Payload Instance Info|App 06h|4Bh||
+|Set User Payload Access|App 06h|4Ch||
+|Get User Payload Access|App 06h|4Dh||
+|Get Channel Payload Support|App 06h|4Eh||
+|Get Channel Payload Version|App 06h|4Fh||
+|Master Write-Read Command|App 06h|52h||
+|Get Channel Cipher Suites|App 06h|54h||
+|Suspend/Resume Payload Encryption|App 06h|55h||
+|Set Channel Security Keys|App 06h|56h||
+|Get System Interface Capabilities|App 06h|57h||
+|Set System Info Parameters|App 06h|58h||
+|Get System Info Parameters|App 06h|59h||
+|Set Commands Enables|App 06h|60h|ipmitool firewall 使用|
+|Get Commands Enables|App 06h|61h|ipmitool firewall 使用|
 
 # Chassis 类命令（NetFN：00h）
 
