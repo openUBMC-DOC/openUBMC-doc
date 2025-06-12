@@ -386,6 +386,13 @@
         }
       },
       {
+        "id": "flexible_extension_rule_development_guide",
+        "label": {
+          "zh": "灵活扩展规则开发指南",
+          "en": "Flexible Extension Rule Development Guide"
+        }
+      },
+      {
         "id": "cli_tool",
         "label": {
           "zh": "BMC Studio CLI(bingo)",
