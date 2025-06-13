@@ -24,7 +24,7 @@ export default withMermaid(
           rel: 'icon',
           href: '/docs/favicon.ico',
         },
-      ]
+      ],
     ],
     locales: {
       zh: {
@@ -52,19 +52,19 @@ export default withMermaid(
           // 处理双花括号
           return `<code v-pre>${escapedContent}</code>`;
         };
-        md.renderer.rules.image = function(tokens, idx, options, env, self) {
+        md.renderer.rules.image = function (tokens, idx, options, env, self) {
           // 原始图片 HTML
           const imgHtml = self.renderToken(tokens, idx, options);
-          return `<ImageWrapper>${imgHtml}</ImageWrapper>`
+          return `<ImageWrapper>${imgHtml}</ImageWrapper>`;
         };
-        const defaultRender = md.renderer.rules.fence
+        const defaultRender = md.renderer.rules.fence;
 
         md.renderer.rules.fence = (tokens, idx, options, env, self) => {
-          const token = tokens[idx]
-          const info = token.info.trim()
-          const language = info.split(' ')[0] || 'text'
+          const token = tokens[idx];
+          const info = token.info.trim();
+          const language = info.split(' ')[0] || 'text';
           // 生成默认高亮 HTML
-          let rawHtml = defaultRender(tokens, idx, options, env, self)
+          let rawHtml = defaultRender(tokens, idx, options, env, self);
 
           if (['mermaid', 'plantuml', 'ditaa', 'dot'].includes(language)) {
             return `<ImageWrapper>${rawHtml}</ImageWrapper>`;
@@ -72,21 +72,25 @@ export default withMermaid(
           // 仅处理代码块（跳过非代码块内容）
           const codeContent = token.content;
           // 提取所有以 # 开头的行
-          const commentLines = codeContent.split('\n').filter(line => line.trim().startsWith('#'));
-          commentLines.forEach(line => {
+          const commentLines = codeContent.split('\n').filter((line) => line.trim().startsWith('#'));
+          commentLines.forEach((line) => {
             rawHtml = rawHtml.replace(line, `<span class="comment-line">${line}</span>`);
-          })
+          });
           // 包裹到自定义组件中
-          return `<CodeBlockWrapper language="${ language }" >${rawHtml}</CodeBlockWrapper>`
+          return `<CodeBlockWrapper language="${language}" >${rawHtml}</CodeBlockWrapper>`;
         };
 
         // 保存默认的表格渲染函数
-        const defaultTableOpen = md.renderer.rules.table_open || function(tokens, idx, options, env, self) {
-          return self.renderToken(tokens, idx, options);
-        };
-        const defaultTableClose = md.renderer.rules.table_close || function(tokens, idx, options, env, self) {
-          return self.renderToken(tokens, idx, options);
-        };
+        const defaultTableOpen =
+          md.renderer.rules.table_open ||
+          function (tokens, idx, options, env, self) {
+            return self.renderToken(tokens, idx, options);
+          };
+        const defaultTableClose =
+          md.renderer.rules.table_close ||
+          function (tokens, idx, options, env, self) {
+            return self.renderToken(tokens, idx, options);
+          };
 
         // 重写表格开始标签
         md.renderer.rules.table_open = (tokens, idx, options, env, self) => {
@@ -130,7 +134,7 @@ export default withMermaid(
       resolve: {
         alias: {
           '@': fileURLToPath(new URL('../src', import.meta.url)),
-          'debug': 'debug/',
+          debug: 'debug/',
         },
       },
       server: {
@@ -166,8 +170,13 @@ export default withMermaid(
             changeOrigin: true,
             rewrite: (path) => path.replace(/^\/api-dsapi/, ''),
           },
+          '/api-collect/': {
+            target: 'https://collect.test.osinfra.cn/',
+            changeOrigin: true,
+            rewrite: (path) => path.replace(/^\/api-collect/, '/api/'),
+          },
         },
       },
     },
-  }),
+  })
 );

@@ -137,7 +137,7 @@ const responseInterceptorId = request.interceptors.response.use(
     if (config.url) {
       pendingPool.delete(config.url);
     }
-    if (response?.data?.code !== undefined && response?.data?.code !== 200 && config?.showError !== false) {
+    if ([undefined, 200, '200'].every((code) => response?.data?.code !== code) && config?.showError !== false) {
       const msg = useMessage();
       if (config.handleError) {
         config.handleError(response);

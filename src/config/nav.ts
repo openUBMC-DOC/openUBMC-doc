@@ -40,7 +40,7 @@ export const NAVS = [
       },
       {
         label: t('header.contributionGuide'),
-        href: '/sig/contribution-guide',
+        href: '/contribution',
       },
       {
         label: t('header.releasePlatform'),
@@ -63,10 +63,11 @@ export const NAVS = [
   {
     id: 'support',
     label: t('header.support'),
+    keys: ['cve', 'vulnerability-management'],
     children: [
       {
         label: t('header.security'),
-        href: '/security',
+        href: '/security-advisories',
       },
     ],
   },
@@ -91,7 +92,7 @@ export const NAVS = [
     children: [
       {
         label: t('header.blog'),
-        href: '/blog',
+        href: '/blogs',
       },
       {
         label: t('header.news'),
