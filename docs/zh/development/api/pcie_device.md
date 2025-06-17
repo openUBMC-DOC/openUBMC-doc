@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/6/17
 title: pcie_device
 ---
 ---
@@ -141,7 +141,7 @@ title: pcie_device
 
 ## 关键类定义
 
-- 为了知道某个PCIe设备在哪个CPU的哪个SerDes上，引入了一下几个实体器件：
+- 为了知道某个PCIe设备在哪个CPU的哪个SerDes上，引入了以下几个实体器件：
     - PCIeSlot：对应IEU上的两个PCIe槽位，即对应了两个PCIe Connector
     - Riser：插在BCU上的IO扩展器，用来插PCIe设备，有上行和下行两种BusinessConnector对象
     Riser中下行对象的UpstreamResources配置了上行对象的Name

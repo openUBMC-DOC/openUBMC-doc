@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/6/17
 title: Lua开发框架
 ---
 ---
@@ -713,7 +713,7 @@ def get_info_with_ipmi(bus, a, b, c)
     end
 end
 ```
-利用前述的bitstring可以进行编解码，将编码后的结果作为ipmi.request()函数的一部分参数传入，同时在参数中指定实际的NetFn和Cmd，即可实现ipmi命令发送。由于该函数通过调用资源协作接口实现，因此需要传入D-Bus示例
+利用前述的bitstring可以进行编解码，将编码后的结果作为ipmi.request()函数的一部分参数传入，同时在参数中指定实际的NetFn和Cmd，即可实现ipmi命令发送。由于该函数通过调用资源协作接口实现，因此需要传入D-Bus实例。
 
 
 # 错误引擎
