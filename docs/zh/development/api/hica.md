@@ -16,26 +16,33 @@ hica代码仓：主要用于存放拉起子系统进程需要的配置文件和�
 # 配置介绍
 本节主要对几个目录的关键配置和代码进行说明。由于不同服务的配置相差不大，选取alarm服务的配置文件作为样例介绍。
 ``` shell
-├── build                                           #用于存放一些构建打包的脚本
-│   └── customization.py
-├── subsys                                          #存放子系统程序的skynet配置文件及入口代码
-│   └── alarm
-│       ├── config.cfg
-│       ├── secbox.cfg
-│       └── service
-│           └── main.lua
-└── user_conf                                       #存放systemd配置文件，用于定义和管理系统服务，是子系统进程拉起的入口配置
-    └── rootfs
-        └── etc
-            └── systemd
-                └── system
-                    ├── alarm.service
-                    └── multi-user.target.wants     #保存上级目录systemd配置的软连接，用于支持自动拉起systemd配置对应的服务
-                        └── alarm.service -> ../alarm.service
+hica/
+└── build/                                            #用于存放一些构建打包的脚本
+    └── customization.py
+```
+以及 [manifest](https://gitcode.com/openUBMC/manifest) 的配置目录:
+``` shell
+https://gitcode.com/openUBMC/manifest/
+└── build/
+    └── product/
+        └── 产品名/rootfs/
+            ├── etc/
+            |   └── systemd/
+            |       └── system/
+            |           ├── alarm.service
+            |           └── multi-user.target.wants   # 保存上级目录systemd配置的软连接，用于支持自动拉起systemd配置对应的服务
+            |              └── alarm.service -> ../alarm.service/
+            └── opt/bmc/apps/hica/subsys/             # 存放子系统程序的skynet配置文件及入口代码
+                └── alarm/
+                    ├── config.cfg
+                    ├── secbox.cfg
+                    └── service/
+                        └── main.lua
 ```
 
 ##  build/customization.py
-对于需要合并到子系统拉起的组件，需要对组件自带的systemd配置文件进行裁剪，否则可能出现组件被多次拉起的问题，在subsys_startup_components中添加组件名即可完成对组件自带的systemd配置文件的裁剪
+对于需要合并到子系统拉起的组件，需要对组件自带的systemd配置文件进行裁剪，否则可能出现组件被多次拉起的问题，在subsys_startup_components中添加组件名即可完成对组件自带的systemd配置文件的裁剪\
+subsys_startup_components 配置存放在 [manifest](https://gitcode.com/openUBMC/manifest)/build/customization/prototype.py\
 ```python
 subsys_startup_components = [
     # bmc_core components
@@ -63,7 +70,7 @@ subsys_startup_components = [
 ```
 
 ##  skynet配置
-skynet配置文件及入口代码存放在subsys目录下
+skynet配置文件及入口代码存放在 [manifest](https://gitcode.com/openUBMC/manifest)/build/product/对应产品/rootfs/opt/bmc/apps/hica/subsys/子系统名/ 目录下
 
 ### config.cfg
 skynet程序的配置文件，用于初始化Skynet的运行环境，包括设置工作线程数、日志输出、服务地址等关键参数
@@ -109,7 +116,8 @@ dir_com = /bin,/bin,read              # 若涉及/bin目录则需配置read权�
 dir_com = /usr/sbin,/usr/sbin,read       # 若涉及/usr/sbin目录则需配置read权限，比如执行/usr/sbin/sqlite3
 dir_com = /run,/run,read       # systemctl命令需要有对/run目录的访问，该目录有相关信息
 ```
-有业务特殊配置则按照格式dir_*** = /系统目录,/映射目录,权限（read\write）配置,例如soctrl组件usb功能需要使用到/sys/kernel/debug/usb目录，则可配置
+有业务特殊配置则按照格式dir_*** = /系统目录,/映射目录,权限（read\write）配置。\
+例如soctrl组件usb功能需要使用到/sys/kernel/debug/usb目录，则可配置
 ``` conf
 dir_soctrl = /sys/kernel/debug/usb,/sys/kernel/debug/usb,write
 ```
@@ -174,7 +182,7 @@ launch_control.launch_components('bmc_core')
 ```
 
 ## systemd配置
-systemd配置文件用于定义和管理系统服务，是子系统进程拉起的入口配置，存放在user_conf目录下
+systemd配置文件用于定义和管理系统服务，是子系统进程拉起的入口配置，存放在 [manifest](https://gitcode.com/openUBMC/manifest)/build/product/对应产品/rootfs/etc/systemd/system/ 目录下。\
 此处重点介绍一些需要特别关注的配置，更多systemd配置的说明可参考https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
 
 #### Requires
