@@ -15,6 +15,7 @@ export const useUserInfoStore = defineStore('userInfo', {
       photo: '', // 头像
       signedUp: '', // 注册时间
       username: '', // 用户名
+      userId: '',
     };
   },
 });

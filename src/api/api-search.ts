@@ -33,11 +33,15 @@ export const searchDocsApi = async (
  * @param {LocaleT} lang
  */
 export const getSearchWordApi = async (query: string, lang: LocaleT) => {
-  const res = await request.post('/api-search/search/word', { query, lang }, {
-    headers: {
-      source: 'ubmc',
-    },
-  });
+  const res = await request.post(
+    '/api-search/search/word',
+    { query, lang },
+    {
+      headers: {
+        source: 'ubmc',
+      },
+    }
+  );
   return res?.data?.obj?.word || [];
 };
 
@@ -45,5 +49,5 @@ export const getSearchWordApi = async (query: string, lang: LocaleT) => {
  * 获取热门搜索
  */
 export const getHotSearchApi = async (): Promise<string[]> => {
-  return ['组件新增', '板卡适配', '接口映射配置', 'BMCStudio', 'CSR']
+  return ['组件新增', '板卡适配', '接口映射配置', 'BMCStudio', 'CSR'];
 };

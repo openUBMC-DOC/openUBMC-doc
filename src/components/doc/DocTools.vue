@@ -2,20 +2,27 @@
 import { OIcon, OPopover, useMessage } from '@opensig/opendesign';
 import IconShare2 from '~icons/app/icon-share2.svg';
 import IconDownload from '~icons/app/icon-download.svg';
+import IconCollect from '~icons/app/icon-collect.svg';
+import IconCollected from '~icons/app/icon-collected.svg';
+
 import { useScreen } from '@/composables/useScreen.ts';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
-import { useLoginStore } from '@/stores/login.ts';
 import showMsg from '@/utils/showMsg.ts';
-import { useDialogStore } from '@/stores/common.ts';
+import { useCommonStore } from '@/stores/common.ts';
+import { useRoute } from 'vitepress';
+import { useUserInfoStore } from '@/stores/user.ts';
+import { addCollectApi, getCollectStatusApi, removeCollectApi } from '@/api/api-collect.ts';
+import { useMenuStore } from '@/stores/menu.ts';
+import { t } from '@/i18n';
 
 const props = defineProps<{
   title?: string;
 }>();
-const loginStore = useLoginStore();
-const dialogStore = useDialogStore();
+const userInfoStore = useUserInfoStore();
+const commonStore = useCommonStore();
 const { isPhone } = useScreen();
-const { isLogin } = storeToRefs(loginStore);
+const { userId } = storeToRefs(userInfoStore);
 // -------------------- 下载html --------------------
 const downloadDoc2 = async () => {
   // 获取所有外部样式表
@@ -23,7 +30,7 @@ const downloadDoc2 = async () => {
   // 创建页面副本
   const clone = document.documentElement.cloneNode(true);
   // 处理样式表
-  const stylePromises = stylesheets.map(async stylesheet => {
+  const stylePromises = stylesheets.map(async (stylesheet) => {
     try {
       if (stylesheet.href) {
         const response = await fetch(stylesheet.href);
@@ -39,10 +46,10 @@ const downloadDoc2 = async () => {
   });
 
   // 等待所有资源加载完成
-  const loadedStyles = (await Promise.all(stylePromises)).filter(style => style);
+  const loadedStyles = (await Promise.all(stylePromises)).filter((style) => style);
   // 移除原有的外部资源引用
-  clone.querySelectorAll('link[rel="stylesheet"]').forEach(link => link.remove());
-  clone.querySelectorAll('script[src]').forEach(script => script.remove());
+  clone.querySelectorAll('link[rel="stylesheet"]').forEach((link) => link.remove());
+  clone.querySelectorAll('script[src]').forEach((script) => script.remove());
 
   // 移除不需要的dom
   clone.querySelector('.app-header').remove();
@@ -56,11 +63,9 @@ const downloadDoc2 = async () => {
   clone.querySelector('.o-scrollbar').remove();
   clone.querySelector('.sub-header')?.remove();
 
-
   // 添加内联的样式和脚本
   const head = clone.querySelector('head');
-  loadedStyles.forEach(style => head.appendChild(style));
-
+  loadedStyles.forEach((style) => head.appendChild(style));
 
   // 覆盖样式
   const bgContentEle = document.querySelector('.markdown-content');
@@ -110,13 +115,13 @@ const downloadDoc2 = async () => {
   // 处理img
 
   const imgs = clone.querySelectorAll('img');
-  imgs.forEach(img => {
+  imgs.forEach((img) => {
     img.src = img.src;
   });
 
   // 处理a标签
   const links = clone.querySelectorAll('a');
-  links.forEach(a => {
+  links.forEach((a) => {
     if (!a.href.startsWith(location.href)) {
       a.href = a.href;
     }
@@ -146,7 +151,7 @@ const downloadDoc2 = async () => {
   message.success({
     content: '下载成功',
   });
-}
+};
 
 // -------------------- 分享 --------------------
 const message = useMessage();
@@ -157,22 +162,60 @@ const share = () => {
   } else {
     message.success({
       content: '复制成功',
-    })
+    });
   }
 };
 
 // -------------------- 收藏 --------------------
+const route = useRoute();
 const isCollected = ref(false); // 是否收藏
-const collectText = computed(() => (isCollected.value ? '取消收藏' : '收藏'));
-const collect = () => {
-  if (!isLogin.value) {
-    dialogStore.setLoginVisible(true);
+const menuStore = useMenuStore();
+const { breadCrumbParams } = storeToRefs(menuStore);
+const handlePath = (path: string) => {
+  if (path.startsWith('/')) {
+    path = path.slice(1);
+  }
+  if (path.includes('.html')) {
+    return path.slice(0, -5);
+  }
+  return path;
+};
+const collectText = computed(() => (isCollected.value ? '取消收藏' : '收藏文档'));
+const getCollectStatus = async () => {
+  if (!userId.value) {
+    isCollected.value = false;
   } else {
-    setTimeout(() => {
-      isCollected.value = !isCollected.value;
-    }, 600);
+    const res = await getCollectStatusApi({ path: handlePath(route.path), doc_type: 0 });
+    isCollected.value = res?.data?.data || false;
   }
 };
+const toggleDocCollect = async () => {
+  if (!userId.value) {
+    commonStore.setLoginDialogVisible(true);
+  } else {
+    const path = [t('docs.documentCenter'), ...breadCrumbParams.value.map((item) => item.label)].join('/');
+    if (!isCollected.value) {
+      await addCollectApi({ path: handlePath(route.path), article_path: path, doc_type: 0 });
+      message.success({
+        content: '收藏成功',
+      });
+    } else {
+      await removeCollectApi({ path: handlePath(route.path), doc_type: 0 });
+      message.success({
+        content: '已取消收藏',
+      });
+    }
+    isCollected.value = !isCollected.value;
+  }
+};
+
+onMounted(() => {
+  getCollectStatus();
+});
+watch([() => userId.value, () => route.path], () => {
+  isCollected.value = false;
+  getCollectStatus();
+});
 </script>
 
 <template>
@@ -184,6 +227,15 @@ const collect = () => {
         </OIcon>
       </template>
       下载文档
+    </OPopover>
+    <OPopover trigger="hover">
+      <template #target>
+        <OIcon @click="toggleDocCollect" class="">
+          <IconCollect v-if="!isCollected" />
+          <IconCollected v-else />
+        </OIcon>
+      </template>
+      {{ collectText }}
     </OPopover>
     <OPopover trigger="hover">
       <template #target>
@@ -208,13 +260,7 @@ const collect = () => {
     color: var(--o-color-info2);
     @include hover {
       color: var(--o-color-ubmc);
-    };
-  }
-  :deep(.o-icon) {
-    path {
-      fill: currentColor;
     }
   }
 }
-
 </style>

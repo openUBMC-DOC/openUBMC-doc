@@ -98,9 +98,6 @@ textarea {
 }
 
 svg:not(.o-svg-icon):not(.dynamic-svg):not(.initial-fill) {
-  title {
-    display: none;
-  }
   path {
     fill: currentColor;
   }

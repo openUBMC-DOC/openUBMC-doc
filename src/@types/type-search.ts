@@ -23,7 +23,7 @@ export interface SearchResultT {
   h3: string;
   h4: string;
   h5: string;
-  type: 'website'|'docs';
+  type: 'website' | 'docs';
   version: string;
   versionTag: string;
   date: string;

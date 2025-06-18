@@ -98,7 +98,7 @@ const { lePadV } = useScreen();
             </div>
             <ODivider :style="{ '--o-divider-gap': '6px' }" />
             <!-- 个人中心 -->
-            <ODropdownItem id="e2e_headerUser_center" @click="jumpToPage('/personal/meeting')" v-if="meetingStore.hasPerm">
+            <ODropdownItem id="e2e_headerUser_center" @click="jumpToPage('/my/meeting')" v-if="meetingStore.hasPerm">
               <OIcon><IconOverview /></OIcon>
               个人中心
             </ODropdownItem>
@@ -238,14 +238,12 @@ const { lePadV } = useScreen();
   .header-user {
     min-width: auto;
 
-    .o-btn+.o-btn {
+    .o-btn + .o-btn {
       margin-left: 8px;
     }
 
     .user-info {
       min-width: 24px;
-    ;
-
       .info-wrap {
         .user-avatar {
           margin-right: 0;
@@ -264,7 +262,6 @@ const { lePadV } = useScreen();
         .icon {
           display: none;
         }
-
       }
     }
   }
