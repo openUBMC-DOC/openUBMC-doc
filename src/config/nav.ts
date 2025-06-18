@@ -18,10 +18,13 @@ export const NAVS = [
       {
         label: t('header.communityReleases'),
         href: '/download',
+        tagExpire: '2025-08-01',
       },
       {
         label: t('header.marketplace'),
         href: '/marketplace',
+        tag: 'new',
+        tagExpire: '2025-08-01',
       },
     ],
   },

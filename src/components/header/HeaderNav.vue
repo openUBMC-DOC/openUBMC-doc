@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import { ODropdown, ODropdownItem, OIcon } from '@opensig/opendesign';
+import { ODropdown, ODropdownItem, OIcon, OTag } from '@opensig/opendesign';
 import { NAVS } from '@/config/nav.ts';
 import IconOutlink from '~icons/app/icon-outlink.svg';
 import { $t } from '@/i18n';
@@ -21,8 +21,8 @@ const route = useRoute();
 
 const getSelectedIndex = () => {
   const path = route.path.split('/').slice(0, 2).join('/');
-  selectedIndex.value = navs.value.findIndex(nav => {
-    return nav.children?.some(item => {
+  selectedIndex.value = navs.value.findIndex((nav) => {
+    return nav.children?.some((item) => {
       return item.href === path;
     });
   });
@@ -36,7 +36,7 @@ watch(
   () => route.path,
   () => {
     getSelectedIndex();
-  },
+  }
 );
 
 // -------------------- 过滤NAVS --------------------
@@ -52,17 +52,17 @@ const navs = computed(() => {
   const path = [] as string[];
   let currentNavs = [];
   const permMap = {
-    'meeting': meetingStore.hasPerm,
+    meeting: meetingStore.hasPerm,
   };
   try {
-    currentNavs = NAVS.filter(navItem => filterPerm(navItem, permMap)).map(function fn(navItem: any) {
+    currentNavs = NAVS.filter((navItem) => filterPerm(navItem, permMap)).map(function fn(navItem: any) {
       path.push(navItem.label);
       const res = {
         ...navItem,
         _path: [...path],
       };
       if (navItem.children) {
-        res.children = navItem.children.filter(navItem => filterPerm(navItem, permMap)).map(fn);
+        res.children = navItem.children.filter((navItem) => filterPerm(navItem, permMap)).map(fn);
       }
       path.pop();
       return res;
@@ -75,6 +75,11 @@ const navs = computed(() => {
 
 const jumpToPage = (href: string, target = '_self') => {
   openWindow(href, target);
+};
+
+const checkVisible = (date) => {
+  if (!date) return true;
+  return new Date(date).getTime() >= Date.now();
 };
 </script>
 
@@ -111,9 +116,15 @@ const jumpToPage = (href: string, target = '_self') => {
                     <span class="disabled-tag">{{ $t('header.notOnline') }}</span>
                   </div>
                 </div>
-                <div class="dropdown-item" v-else >
-                  <a :href="childTab.href" class="dropdown-link" :target="childTab.jumpOut ? '_blank' : '_self'">
-                    {{ childTab.label }}
+                <div class="dropdown-item" v-else>
+                  <a
+                    :href="childTab.href"
+                    class="dropdown-link"
+                    :target="childTab.jumpOut ? '_blank' : '_self'"
+                    :rel="childTab.jumpOut ? 'noopener noreferrer' : ''"
+                  >
+                    <span>{{ childTab.label }}</span>
+                    <OTag v-if="childTab.tag && checkVisible(childTab.tagExpire)" color="danger" size="small" round="pill">{{ childTab.tag }}</OTag>
                     <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
                   </a>
                 </div>
@@ -125,7 +136,6 @@ const jumpToPage = (href: string, target = '_self') => {
     </ul>
   </nav>
 </template>
-
 
 <style lang="scss" scoped>
 .header-nav {
@@ -239,6 +249,11 @@ const jumpToPage = (href: string, target = '_self') => {
       display: flex;
       align-items: center;
       width: 100%;
+      .o-tag {
+        margin-left: var(--o-gap-2);
+        transform: scale(0.75);
+        transform-origin: left center;
+      }
     }
     .jump-out-icon {
       --icon-size: 16px;
