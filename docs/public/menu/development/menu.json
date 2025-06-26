@@ -583,6 +583,43 @@
     ]
   },
   {
+    "id": "document_develop_guide",
+    "label": {
+      "zh": "文档开发指南",
+      "en": "Document Develop Guide"
+    },
+    "children": [
+      {
+        "id": "Introduction",
+        "label": {
+          "zh": "简介",
+          "en": "Introduction"
+        }
+      },
+      {
+        "id": "directory_structure",
+        "label": {
+          "zh": "文档仓目录结构说明",
+          "en": "Directory Structure"
+        }
+      },
+      {
+        "id": "file_format",
+        "label": {
+          "zh": "目录结构文件格式",
+          "en": "File Format"
+        }
+      },
+      {
+        "id": "documentation_writing_specifications",
+        "label": {
+          "zh": "文档写作规范",
+          "en": "Documentation Writing Specifications"
+        }
+      }
+    ]
+  },
+  {
     "id": "glossary",
     "label": {
       "zh": "术语表",
