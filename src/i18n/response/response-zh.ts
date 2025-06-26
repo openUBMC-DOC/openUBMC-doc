@@ -15,4 +15,5 @@ export default {
   defaultStatusCode: '连接出错，状态码：',
   'Submit too frequently, please try again later': '提交过于频繁，请稍后再试',
   'Parameter contains sensitive words': '反馈内容包含敏感词，请重新输入',
+  'ToRefreshCollectArticles get the empty list': '收藏失败，请稍后再试',
 };

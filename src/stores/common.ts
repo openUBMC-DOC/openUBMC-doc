@@ -63,22 +63,6 @@ export const useSearchingStore = defineStore('isSearching', {
   },
 });
 
-
-/**
- * 全局弹窗
- */
-export const useDialogStore = defineStore('dialog', () => {
-  const loginVisible = ref(false); // 操作未登录弹窗
-
-  const setLoginVisible = (visible: boolean) => {
-    loginVisible.value = visible;
-  };
-  return {
-    loginVisible,
-    setLoginVisible,
-  }
-})
-
 /**
  * 搜索历史
  */
@@ -98,13 +82,12 @@ export const useSearchHistoryStore = defineStore('search', () => {
   };
 
   const clear = () => {
-    searchHistoryStorage.setValue()
+    searchHistoryStorage.setValue();
   };
 
   const list = computed(() => searchHistoryStorage.value.value.slice(0, 6));
 
   return { list, add, remove, clear };
-
 });
 export const useThemeStore = defineStore('theme', () => {
   const theme = ref<'light' | 'dark'>('light');
@@ -155,7 +138,7 @@ export const useCommonStore = defineStore('common', () => {
 
   const toggleBodyScroll = (flag: boolean) => {
     if (!inBrowser) {
-      return
+      return;
     }
     const bodyEl = document.querySelector('body');
     bodyEl?.setAttribute('style', flag ? 'overflow: hidden;' : '');
@@ -166,11 +149,17 @@ export const useCommonStore = defineStore('common', () => {
     showMobileNav.value = !showMobileNav.value;
     toggleBodyScroll(showMobileNav.value);
   };
-
+  // -------------------- 登录弹窗 --------------------
+  const loginDialogVisible = ref(false);
+  const setLoginDialogVisible = (val: boolean) => {
+    loginDialogVisible.value = val;
+  };
   return {
     closeFeedbackTip,
     setCloseFeedbackTip,
     showMobileNav,
     toggleMobileNav,
+    loginDialogVisible,
+    setLoginDialogVisible,
   };
-})
+});
