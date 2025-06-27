@@ -89,7 +89,7 @@ bingo build --stage rc
                     │   └── my_app.service          --Systemd进程启动配置文件
                     └── my_app.service
 ```
-在此组件架构中，不同的文件和目录分别具有不用的功能职责：
+在此组件架构中，不同的文件和目录分别具有不同的功能职责：
 - `CHANGELOG.md`和`README.md`文件分别用于记录修改日志和组件介绍，不参与组件运行。
 - `CMakeLists.txt`、`conanfile.py`是组件的编译、构建脚本，与组件的业务代码无关。更详细的介绍请参考[《组件的构建与发布》](./build_process.md)。
 - `Makefile`是一个可移植的构建系统文件，由`CMake`构建系统通过`CMakeLists.txt`生成。
