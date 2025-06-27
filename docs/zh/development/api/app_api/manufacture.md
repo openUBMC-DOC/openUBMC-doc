@@ -11,7 +11,7 @@ title: manufacture
 
 - dft装备测试项管理、路由分发，以下为装备组件和其他组件配合工作的主要流程（测试序列图）
 
-  ![image-20240105161310414](../images/manufacture/1_测试序列图.png)
+  ![image-20240105161310414](../../images/manufacture/1_测试序列图.png)
 
 - ipmi获取组件版本
     - 用于装备脚本获取板卡的各种版本信息，包括mcu版本、pcb版本、cpld版本、vrd版本、csr版本、bmc版本等，关键目录：
@@ -98,7 +98,7 @@ index 取自 0 - 0x12
 
 第8到后面的字节：测试项描述，可以使用ascll转换工具查看信息
 
-![img](../images/manufacture/4_进制转换结果.png)
+![img](../../images/manufacture/4_进制转换结果.png)
 
 ③启动测试
 
@@ -236,7 +236,7 @@ type == 3 表示ac
 
 - 组件需要实现的接口：
 
-![image-20240108194521392](../images/manufacture/8_接口实现.png)
+![image-20240108194521392](../../images/manufacture/8_接口实现.png)
 
 - 该接口包含以下属性和方法：
 

@@ -68,7 +68,7 @@ title: storage
 
 因为BMC的I2C通信实现方式，因此我们引入插件(plugin)的方式来让存储模块使用在hwproxy管理下的I2C总线，下图描述了其中的关系
 
-![简要描述](../images/storage/1_简要描述.png)
+![简要描述](../../images/storage/1_简要描述.png)
 
 - 控制器对象实现具体的功能时，调用注册好的i2c芯片的PluginRequest方法，并传入插件名、函数名和函数参数，插件名用来寻找是哪个插件
 - 找到对应的插件后，调用插件的run_cmd函数，创建一个Worker虚拟机，后续的操作都在虚拟机中实现，所以Plugin的协程可以先睡觉
@@ -78,7 +78,7 @@ title: storage
 
 下图是具体的信息流图：
 
-![信息流图](../images/storage/2_信息流图.png)
+![信息流图](../../images/storage/2_信息流图.png)
 
 ## 1880及PMC Raid卡代管理介绍
 （1）介绍

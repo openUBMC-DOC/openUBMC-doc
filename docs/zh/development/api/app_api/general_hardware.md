@@ -72,7 +72,7 @@ src目录下SR升级主要代码位置及实现功能如下：
     ```
 
 - SR升级时会遍历环境上的SR升级对象，每个升级对象都会根据UID到升级文件目录下寻找是否有对应的升级文件（UID.sr文件），如果有则启动升级，将升级文件写到对应eeprom中，升级流程图如下：
-  ![image](../images/general_hardware/1_SR升级流程.svg)
+  ![image](../../images/general_hardware/1_SR升级流程.svg)
 
 * 具体升级流程：
 ①为了防止eeprom里的数据被篡改，eeprom配置有写保护，升级前需要关闭写保护 
@@ -102,7 +102,7 @@ src目录下MCU管理主要代码位置及实现功能如下：
 
 - MCU类图：
 
-    ![MCU类图](../images/general_hardware/2_MCU类图.svg)
+    ![MCU类图](../../images/general_hardware/2_MCU类图.svg)
 
     升级主任务流程：
     1、确认升级状态，空闲或升级失败状态表示可升级
@@ -115,7 +115,7 @@ src目录下MCU管理主要代码位置及实现功能如下：
 
 - MCU升级流程图
 
-  ![image](../images/general_hardware/3_MCU升级流程图.png)
+  ![image](../../images/general_hardware/3_MCU升级流程图.png)
 
 #### VRD升级
 
@@ -233,7 +233,7 @@ src目录下dpu卡管理主要代码位置及实现功能如下：
 
 流程图如下：
 
-![image](../images/general_hardware/4_安全模块管理流程图.svg)
+![image](../../images/general_hardware/4_安全模块管理流程图.svg)
 
 - 启动阶段，硬件自发现将包含安全模块对象的数据以ObjectGroup分组上树；general_hardware向ipmi_core注册IPMI命令Report Trusted Module Info，等待BIOS上报安全模块信息
 - general_hardware从硬件自发现获取组件对象信息，对安全模块对象数据恢复持久化属性，无持久化数据时使用默认值，并上资源协作接口
@@ -259,7 +259,7 @@ src目录GPU信息管理主要代码位置及实现功能如下：
 general_hardware管理的是DPU卡在板卡属性上的功能，网卡属性的功能由network_adapter负责。包括的功能主要有：dpu基本属性的更新，mcu、cpld、vrd等逻辑单元的管理，获取MRC日、MCU日志、UEFI日志，串口切换、串口录音，告警上报
 
 - CPLD升级流程图：
-  ![image](../images/general_hardware/5_CPLD升级流程图.png)
+  ![image](../../images/general_hardware/5_CPLD升级流程图.png)
 
 ## GPU管理
 
@@ -279,7 +279,7 @@ src目录GPU信息管理主要代码位置及实现功能如下：
 
 当前GPU管理仅支持smbus_postbox协议（主要是Tesla_T4卡），通过smbus_postbox协议从硬件获取信息，通过IPMI命令从IMU获取相关信息
 
-![image](../images/general_hardware/6_SMBPBI协议实现的基本流程.svg)
+![image](../../images/general_hardware/6_SMBPBI协议实现的基本流程.svg)
 
 SMBPBI协议实现的基本流程如上图。某些命令字（opcode）可能需要先写入数据寄存器，再写入命令寄存器。执行结果可能既需要从数据寄存器取出，又要从另外一个数据寄存器取出。
 

@@ -133,7 +133,7 @@ bios升级流程，如下图所示，
 - 如果是非装备升级，则判断是无感升级，并且是否满足升级包为补丁包、os启动完成，如果满足则通过ipmb通道将升级包内容传到flash；否则升级失败。
 - 如果是普通升级，判断当前os上下电状态，os上电则执行缓存升级包，os下电则通过spi链路将升级包写入flash。
 
-![image](../images/bios/升级生效流程图.svg)
+![image](../../images/bios/升级生效流程图.svg)
 
 代码流程
 
@@ -143,7 +143,7 @@ bios升级流程分为prepare、process、finish阶段.
 - process：此阶段主要是校验升级包、升级模式的合法性，以及将升级包通过spi或者ipmb通道传到flash中。
 - finish：此阶段主要是做一些信息清理动作。
 
-![image](../images/bios/代码流程图.png)
+![image](../../images/bios/代码流程图.png)
 
 其中最关键的是upgrade_executor.lua中的一堆Executor，其是执行升级最关键的流程，Executor列表及作用如下：
 
@@ -172,7 +172,7 @@ bios升级流程分为prepare、process、finish阶段.
 
 - 查询无感升级固件 URI：/redfish/v1/UpdateService/FirmwareInventory/Bios【其中Hotfix表示可以无感升级的固件】
 
-![image](../images/bios/无感升级查询接口.png)
+![image](../../images/bios/无感升级查询接口.png)
 
 
 - 触发无感升级，且可从日志中看到升级成功的打印，以及版本发生变化
@@ -186,7 +186,7 @@ url：/redfish/v1/UpdateService/Actions/UpdateService.SimpleUpdate
 }
 ```
 
-![image](../images/bios/无感升级演示.png)
+![image](../../images/bios/无感升级演示.png)
 
 ## Bios配置导入导出
 
@@ -211,11 +211,11 @@ url：/redfish/v1/UpdateService/Actions/UpdateService.SimpleUpdate
 
 - 数据层：考虑到磁盘读写速度慢的问题，将磁盘数据加载到内存中，提高读写速度。registry_object是对registry.json文件的抽象；setting_object是对currentvalue.json、setting.json的抽象。
 
-![img](../images/bios/3_Bios配置导入导出1.svg)
+![img](../../images/bios/3_Bios配置导入导出1.svg)
 
 - 导入配置涉及2个json文件（registery.json配置标准文件、currentvalue.json当前生效配置），导入的时候首先会根据registery.json文件的Attribute判断导入的配置是否合法，如果不合法则返回报错；然后会根据registery.json的Dependency和currentvalue.json配置，判断当前导入的配置是否满足对应的依赖关系，如果满足则允许导入，否则导入失败。
 
-![img](../images/bios/4_Bios配置导入导出2.svg)
+![img](../../images/bios/4_Bios配置导入导出2.svg)
 
 # 对外接口
 

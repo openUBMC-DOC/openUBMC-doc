@@ -6,7 +6,7 @@ title: thermal_mgmt
 # 功能简介
 
 thermal_mgmt负责散热器件管理，提供散热器件状态监测、调速、异常告警和资产信息收集与展示的功能。
-  ![类图](../images/thermal_mgmt/1_类图.png)
+  ![类图](../../images/thermal_mgmt/1_类图.png)
 
 # 关键特性
 
@@ -16,7 +16,7 @@ thermal_mgmt负责散热器件管理，提供散热器件状态监测、调速�
 
   通过对风扇槽位、转速、是否为双转子的筛选对风速型号进行唯一类别的判断。app启动后每检测到一个风扇就下发一个风扇识别转速，等待一定时间后，采集5次转速，舍去最大值和最小值，取剩余3次的转速计算平均值，平均值是落在哪个FanType的IdentifyRangeLow和IdentifyRangeHigh之间，则风扇类型识别成功
     
-  ![风扇类型识别流程图](../images/thermal_mgmt/风扇类型识别.png)
+  ![风扇类型识别流程图](../../images/thermal_mgmt/风扇类型识别.png)
 
 2. 单双转子识别
 
@@ -58,7 +58,7 @@ thermal_mgmt负责散热器件管理，提供散热器件状态监测、调速�
   1.风扇不在位。
   2.风扇转速偏差大。风扇pwm稳定期间，多次采集的转子转速与预期转速相差超过25%则状态异常。
 
-  ![混插告警检测流程图](../images/thermal_mgmt/混插告警检测.png)
+  ![混插告警检测流程图](../../images/thermal_mgmt/混插告警检测.png)
 
 5. 风扇信息收集与展示
 
