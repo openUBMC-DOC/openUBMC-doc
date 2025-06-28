@@ -448,137 +448,190 @@
     },
     "children": [
       {
-        "id": "bios",
+        "id": "introduction",
         "label": {
-          "zh": "bios",
-          "en": "bios"
+          "zh": "简介",
+          "en": "Introduction"
         }
       },
       {
-        "id": "chassis",
+        "id": "app_api",
         "label": {
-          "zh": "chassis",
-          "en": "chassis"
-        }
+          "zh": "组件接口说明",
+          "en": "Application Interface"
+        },
+        "children": [
+          {
+            "id": "account",
+            "label": {
+              "zh": "account",
+              "en": "account"
+            }
+          },
+          {
+            "id": "bios",
+            "label": {
+              "zh": "bios",
+              "en": "bios"
+            }
+          },
+          {
+            "id": "chassis",
+            "label": {
+              "zh": "chassis",
+              "en": "chassis"
+            }
+          },
+          {
+            "id": "fructrl",
+            "label": {
+              "zh": "fructrl",
+              "en": "fructrl"
+            }
+          },
+          {
+            "id": "frudata",
+            "label": {
+              "zh": "frudata",
+              "en": "frudata"
+            }
+          },
+          {
+            "id": "general_hardware",
+            "label": {
+              "zh": "general_hardware",
+              "en": "general_hardware"
+            }
+          },
+          {
+            "id": "hica",
+            "label": {
+              "zh": "hica",
+              "en": "hica"
+            }
+          },
+          {
+            "id": "lsw",
+            "label": {
+              "zh": "lsw",
+              "en": "lsw"
+            }
+          },
+          {
+            "id": "manufacture",
+            "label": {
+              "zh": "manufacture",
+              "en": "manufacture"
+            }
+          },
+          {
+            "id": "network_adapter",
+            "label": {
+              "zh": "network_adapter",
+              "en": "network_adapter"
+            }
+          },
+          {
+            "id": "pcie_device",
+            "label": {
+              "zh": "pcie_device",
+              "en": "pcie_device"
+            }
+          },
+          {
+            "id": "power_mgmt",
+            "label": {
+              "zh": "power_mgmt",
+              "en": "power_mgmt"
+            }
+          },
+          {
+            "id": "profile_schema",
+            "label": {
+              "zh": "profile_schema",
+              "en": "profile_schema"
+            }
+          },
+          {
+            "id": "rack_mgmt",
+            "label": {
+              "zh": "rack_mgmt",
+              "en": "rack_mgmt"
+            }
+          },
+          {
+            "id": "rackmount",
+            "label": {
+              "zh": "rackmount",
+              "en": "rackmount"
+            }
+          },
+          {
+            "id": "rootfs_user",
+            "label": {
+              "zh": "rootfs_user",
+              "en": "rootfs_user"
+            }
+          },
+          {
+            "id": "sensor",
+            "label": {
+              "zh": "sensor",
+              "en": "sensor"
+            }
+          },
+          {
+            "id": "storage",
+            "label": {
+              "zh": "storage",
+              "en": "storage"
+            }
+          },
+          {
+            "id": "thermal_mgmt",
+            "label": {
+              "zh": "thermal_mgmt",
+              "en": "thermal_mgmt"
+            }
+          }
+        ]
       },
       {
-        "id": "fructrl",
+        "id": "framework_api",
         "label": {
-          "zh": "fructrl",
-          "en": "fructrl"
-        }
-      },
-      {
-        "id": "frudata",
-        "label": {
-          "zh": "frudata",
-          "en": "frudata"
-        }
-      },
-      {
-        "id": "general_hardware",
-        "label": {
-          "zh": "general_hardware",
-          "en": "general_hardware"
-        }
-      },
-      {
-        "id": "hica",
-        "label": {
-          "zh": "hica",
-          "en": "hica"
-        }
-      },
-      {
-        "id": "lsw",
-        "label": {
-          "zh": "lsw",
-          "en": "lsw"
-        }
-      },
-      {
-        "id": "manufacture",
-        "label": {
-          "zh": "manufacture",
-          "en": "manufacture"
-        }
-      },
-      {
-        "id": "network_adapter",
-        "label": {
-          "zh": "network_adapter",
-          "en": "network_adapter"
-        }
-      },
-      {
-        "id": "pcie_device",
-        "label": {
-          "zh": "pcie_device",
-          "en": "pcie_device"
-        }
-      },
-      {
-        "id": "power_mgmt",
-        "label": {
-          "zh": "power_mgmt",
-          "en": "power_mgmt"
-        }
-      },
-      {
-        "id": "profile_schema",
-        "label": {
-          "zh": "profile_schema",
-          "en": "profile_schema"
-        }
-      },
-      {
-        "id": "rack_mgmt",
-        "label": {
-          "zh": "rack_mgmt",
-          "en": "rack_mgmt"
-        }
-      },
-      {
-        "id": "rackmount",
-        "label": {
-          "zh": "rackmount",
-          "en": "rackmount"
-        }
-      },
-      {
-        "id": "rootfs_user",
-        "label": {
-          "zh": "rootfs_user",
-          "en": "rootfs_user"
-        }
-      },
-      {
-        "id": "sensor",
-        "label": {
-          "zh": "sensor",
-          "en": "sensor"
-        }
-      },
-      {
-        "id": "storage",
-        "label": {
-          "zh": "storage",
-          "en": "storage"
-        }
-      },
-      {
-        "id": "thermal_mgmt",
-        "label": {
-          "zh": "thermal_mgmt",
-          "en": "thermal_mgmt"
-        }
-      },
-      {
-        "id": "account",
-        "label": {
-          "zh": "account",
-          "en": "account"
-        }
+          "zh": "Lua开发框架接口说明",
+          "en": "Lua Framework API"
+        },
+        "children": [
+          {
+            "id": "libmc",
+            "label": {
+              "zh": "libmc",
+              "en": "libmc"
+            }
+          },
+          {
+            "id": "context",
+            "label": {
+              "zh": "mc.context",
+              "en": "mc.context"
+            }
+          },
+          {
+            "id": "utils",
+            "label": {
+              "zh": "mc.utils",
+              "en": "mc.utils"
+            }
+          },
+          {
+            "id": "utils_core",
+            "label": {
+              "zh": "mc.utils_core",
+              "en": "mc.utils_core"
+            }
+          }
+        ]
       }
     ]
   },
