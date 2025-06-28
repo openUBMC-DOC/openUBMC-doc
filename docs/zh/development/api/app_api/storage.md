@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: storage
 ---
 ---
@@ -237,4 +237,15 @@ NAME                              TYPE      SIGNATURE RESULT/VALUE       FLAGS  
 
 # 配置介绍
 
-不涉及
+## 配置NVME盘
+1.在硬盘背板上面配置"Connector_ComVPDConnect_x"对象，关键字段："Bom":"14140224", "Id":"VPD", "AuxId":"0"，固定配置。
+2.跟据Bom+Id+AuxId组合找到对应的文件14140224_VPD_0.sr。
+3.然后框架会进一步加载14140224_VPD_0.sr文件中定义2个对象：
+- "Connector_ComVPD"对象，关键字段："Bom":"14140224","Id":"PROTOCOL","AuxId":"255"。
+- "VirtualVPDConnect"对象，关键字段："RefVPDChip":"#/Chip_Virtual_SSD","RefConnector":"#/Connector_ComVPD"。
+
+4.Storage组件会通过"VirtualVPDConnect"对象从NVME盘中读取协议信息并更新到"Connector_ComVPD"对象的"AuxId"上，用于表示NVME支持的具体协议。
+- 支持协议有：NVME_VPD_PROTOCOL_NVME_MI = 0, NVME_VPD_PROTOCOL_SSD_FORM_FACTOR = 1, SAMSUNG_NVME_VPD_PROTOCOL_SSD_FORM_FACTOR = 2
+
+5.更新之后，框架会进一步利用Bom+Id+AuxId组合来加载具体的协议文件，比如：14140224_PROTOCOL_0.sr，14140224_PROTOCOL_0_soft.sr
+6.在14140224_PROTOCOL_0.sr中定义有具体的Nvme_1对象，也就是对应Storage的c_nvme对象。

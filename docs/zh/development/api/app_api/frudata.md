@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: frudata
 ---
 ---
@@ -55,6 +55,13 @@ Component类表示部件管理信息，如内存、硬盘、风扇等，一个fr
 Components供WEB页面查询系统事件，根据部件类型进行筛选，需要从资源协作接口获取当前存在的所有对象的部件类型。
 
 ## 2 frudata业务流程
+
+电子标签通过CSR配置，通过硬件自发现解析成对象分发到frudata进行处理
+
+frudata根据CSR配置解析eeprom数据并更新资源树
+
+通过ipmi命令写电子标签时则向eeprom中写入
+
 
 ```mermaid
 sequenceDiagram

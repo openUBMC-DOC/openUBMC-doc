@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: manufacture
 ---
 ---
@@ -23,6 +23,7 @@ title: manufacture
   └─ ipmi_cmd
       └─ read_version_data.lua         # IPMI接口的具体实现
   ```
+    具体见对外接口
 
 - 关键目录结构分析
 
