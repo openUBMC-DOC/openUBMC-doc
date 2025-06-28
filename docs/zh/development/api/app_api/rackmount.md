@@ -45,7 +45,7 @@ title: rackmount
 # 配置介绍
 
 北向接口redfish、web-backend、cli、snmp的设计，引入了数据映射机制，框架解析数据映射配置，将接口请求转发到资源协作接口，拼装返回对应格式的数据。本文介绍接口映射公共配置规则，部分规则只在单一接口使用，可见其对应的接口配置指南。
-![image.png](../images/rackmount/1_数据映射机制.png)
+![image.png](../../images/rackmount/1_数据映射机制.png)
 ① 封装接口协议，代码与业务分离，后续扩展接口无需修改代码
 ② 抽象接口数据模型，建立映射规则，扩展接口仅需修改配置
 ③ 业务逻辑处理，数据上树，提供标准的资源协作接口
@@ -868,7 +868,7 @@ busctl --user call bmc.kepler.event /bmc/kepler/Systems/Events bmc.kepler.System
 ## <span id="reference">五、数据引用</span>
 
 数据引用：某些位置（DEST）需要使用来自外部的数据（SRC），例如响应体需要使用资源协作接口上的数据。
-![image.png](../images/rackmount/5_数据引用.png)
+![image.png](../../images/rackmount/5_数据引用.png)
 为了简化引用数据，以相同的格式来获取SRC数据，定义规则：**\${var}表示var的取值来自于外部数据SRC**，例如${ReqBody/xxx}表示引用请求体ReqBody中的xxx属性
 数据引用得到的数据类型是**JsonObject**，即有序json，基于json-c实现。
 

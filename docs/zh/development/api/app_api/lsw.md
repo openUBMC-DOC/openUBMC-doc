@@ -143,7 +143,7 @@ BMC在同1个SGMII网口配置2个VLAN（4090、4091）
 LSW配置2个VLAN可以同时转发（port 0配置4090、4091，port 2配置4091，port 3配置4092）
 BMC复位场景，LSW不能跟随复位，不能影响1260与管理板1213之间的通信
 
-![image](../images/lsw/框内场景配置图.svg)
+![image](../../images/lsw/框内场景配置图.svg)
 
 ### 网管对接/远程运维/近端运维场景
 
@@ -156,7 +156,7 @@ BMC复位场景，LSW不能跟随复位，不能影响1260与管理板1213之间
 
 LSW配置：对port0、port2、port3配置pvid为1
 
-![image](../images/lsw/网管对接场景图.svg)
+![image](../../images/lsw/网管对接场景图.svg)
 
 ### 主备倒换场景
 
@@ -187,4 +187,4 @@ lsw网络配置主要包含以下几个步骤：
 - 进行初始化，并配置相关信息
 
 流程图如下：
-![img](../images/lsw/lsw时序图.png)
+![img](../../images/lsw/lsw时序图.png)

@@ -70,7 +70,7 @@ title: pcie_device
 
 4. 基础设施层：提供对基础协议和通用功能点的封装，属于静态能力，供上层调用。
     - `common_tools`：封装了基于pcie_device组件业务特点的常用逻辑，以功能点的形式向上层提供
-![image](../images/pcie_device/5_pcie_device逻辑视图.png)
+![image](../../images/pcie_device/5_pcie_device逻辑视图.png)
 
 ## 业务拓扑建立
 
@@ -79,7 +79,7 @@ title: pcie_device
     2. BCU内部业务连接器与对应的CPU资源关联对接，IEU内部业务连接器下行PCIe设备连接器与上行关联对接
     3. 结合整机配置对象UnitConfiguration中提供的高速线缆连接关系，将IEU侧业务连接器与BCU侧业务连接器建立联系，PCIe设备连接器即可关联上其对应的CPU资源
 
-![image](../images/pcie_device/2_拓扑建立.png)
+![image](../../images/pcie_device/2_拓扑建立.png)
 
 ## PCIe设备加载
 
@@ -89,7 +89,7 @@ title: pcie_device
     3. BMC侧通过deviceBDF信息向PMU发出请求，查询到PCIe设备四元组信息
     4. 通过PCIe设备四元组即可完成对应设备CSR的加载，实现对标准PCIe设备的纳管
 
-![image](../images/pcie_device/1_PCIE设备加载.svg)
+![image](../../images/pcie_device/1_PCIE设备加载.svg)
 
 
 
@@ -103,13 +103,13 @@ title: pcie_device
     3. 将实时TOPO链路连接信息与整机链路配置信息进行比对，分析当前设备接入状态是否合法
     4. 更新链路检测状态，存在非法连接状态则上报告警
 
-![image](../images/pcie_device/3_拓扑检测.svg)
+![image](../../images/pcie_device/3_拓扑检测.svg)
 
-![image](../images/pcie_device/4_拓扑检测时序图.png)
+![image](../../images/pcie_device/4_拓扑检测时序图.png)
 
 - 线缆检测代码流程梳理
 
-![image](../images/pcie_device/6_线缆检测代码流程梳理.png)
+![image](../../images/pcie_device/6_线缆检测代码流程梳理.png)
 
 # 对外接口
 ## 资源协作接口
@@ -148,7 +148,7 @@ title: pcie_device
     - UBCDD：一种连接器，有BusinessConnector对象(上行和下行)
     - SerDes-x：也叫HiLink，CPU出的几个接口，几个接口都连到UBCDD上
 
-![image](../images/pcie_device/7_BCU_IEU.png)
+![image](../../images/pcie_device/7_BCU_IEU.png)
 
 ### UnitConfiguration
 - UnitConfiguration承载了BCU和IEU的连接关系
