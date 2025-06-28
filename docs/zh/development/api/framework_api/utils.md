@@ -12,11 +12,9 @@ title: mc.utils工具库
 local utils = require 'mc.utils'
 ```
 
-# 接口说明
+# 数据类操作接口说明
 
-## 数据类操作
-
-### `utils.to_hex`
+## `utils.to_hex`
 
 **描述**
 - 将二进制转化为空格分割的十六进制序列
@@ -42,7 +40,7 @@ utils.to_hex(t1)
 
 ---
 
-### `utils.calc_checksum`
+## `utils.calc_checksum`
 
 **描述**
 - 计算校验和
@@ -68,7 +66,7 @@ lu.assertEquals(utils.calc_ckecksum(data), 250) -- 校验和
 
 ---
 
-### `utils.get_first_nonzero_pos`
+## `utils.get_first_nonzero_pos`
 
 **描述**
 - 获取一个32位无符号整数中第一个非零位的位置
@@ -93,7 +91,7 @@ lu.assertEquals(pos, 8)
 
 ---
 
-### `utils.set_value_with_mask`
+## `utils.set_value_with_mask`
 
 **描述**
 - 将一个32位无符号整数中指定掩码位置的值设置为另一个32位无符号整数
@@ -120,7 +118,7 @@ lu.assertEquals(mask_data, 0x2256)
 
 ---
 
-### `utils.get_value_with_mask`
+## `utils.get_value_with_mask`
 
 **描述**
 - 获取一个32位无符号整数中指定掩码位置的值
@@ -146,7 +144,7 @@ lu.assertEquals(mask_data, 0x22)
 
 ---
 
-### `utils.bus_mask`
+## `utils.bus_mask`
 
 **描述**
 将二进制中的某些位根据指定的掩码提取出来，并将结果作为一个新二进制返回
@@ -173,9 +171,9 @@ lu.assertEquals(string.unpack('I4', mask_data), 0x9000000)
 
 ---
 
-## 字符串操作
+# 字符串操作
 
-### `utils.split`
+## `utils.split`
 
 **描述**
 - 字符串分割
@@ -202,7 +200,7 @@ lu.assertEquals(utils.split("", '\n'), nil)
 ```
 ---
 
-### `utils.ByteTablesToString`
+## `utils.ByteTablesToString`
 
 **描述**
 - 将多个Lua表中的字节数据转换为一个字符串
@@ -226,9 +224,9 @@ local str = utils.ByteTablesToString(table1, table2)
 
 ---
 
-## 文件类操作
+# 文件类操作接口说明
 
-### `utils.remove_file`
+## `utils.remove_file`
 
 **描述**
 - 删除文件
@@ -252,7 +250,7 @@ utils.remove_file(path)
 
 ---
 
-### `utils.move_file`
+## `utils.move_file`
 
 **描述**
 - 移动文件
@@ -277,7 +275,7 @@ utils.move_file(from, to)
 
 ---
 
-### `utils.copy_file`
+## `utils.copy_file`
 
 **描述**
 - 拷贝文件
@@ -302,7 +300,7 @@ local is_ok = utils.copy_file(src, dest)
 
 --- 
 
-### `utils.chmod`
+## `utils.chmod`
 
 **描述**
 - 修改文件权限
@@ -327,7 +325,7 @@ utils.chmod(path, fd_mode)
 
 --- 
 
-### `utils.mkdir`
+## `utils.mkdir`
 
 **描述**
 - 创建目录
@@ -352,7 +350,7 @@ utils.mkdir(path, fd_mode)
 
 --- 
 
-### `utils.mkdir_with_parents`
+## `utils.mkdir_with_parents`
 
 **描述**
 - 创建目录，如果父目录不存在，则同时创建父目录
@@ -377,7 +375,7 @@ utils.mkdir_with_parents(path, fd_mode)
 
 ---
 
-### `utils.chown`
+## `utils.chown`
 
 **描述**
 - 压缩文件修改文件属主
@@ -403,7 +401,7 @@ utils.chown(file, owner, group)
 
 --- 
 
-### `utils.realpath`
+## `utils.realpath`
 
 **描述**
 - 将路径转化为绝对路径
@@ -427,7 +425,7 @@ local ok, real_path = pcall(utils.realpath, filepath)
 
 ---
 
-### `utils.feof`
+## `utils.feof`
 
 **描述**
 - 判断一个文件是否到达文件末尾
@@ -451,7 +449,7 @@ local is_eof = utils.feof(file)
 
 ---
 
-### `utils.FileLock`
+## `utils.FileLock`
 
 **描述**
 - 文件锁，详见flock方法说明
@@ -474,7 +472,7 @@ lock:close()
 
 ---
 
-### `utils.flock`
+## `utils.flock`
 
 **描述**
 - 文件锁定。接受一个文件句柄作为参数，并根据传入的参数来执行不同的文件锁定操作。使用 `luaL_checkoption` 函数来检查传入的第二个参数，并根据参数值选择不同的锁定操作。参数值可以是 `shared`、`unlock` 或 `exclusive` ，分别对应共享锁、解锁和独占锁。如果传入了第三个参数且其值为真，则表示非阻塞锁定
@@ -501,10 +499,10 @@ local ok = pcall(utils.flock, file, 'shared')
 
 ---
 
-## 压缩包操作
+# 压缩包操作接口说明
 
 
-### `utils.tar_zip`
+## `utils.tar_zip`
 
 **描述**
 - 压缩文件
@@ -530,7 +528,7 @@ utils.tar_zip(sourcedir, sourcefile, destfile)
 
 ---
 
-### `utils.tar_unzip`
+## `utils.tar_unzip`
 
 **描述**
 - 解压文件
@@ -555,7 +553,7 @@ utils.tar_unzip(sourcefile, destdir)
 
 ---
 
-### `utils.before_unzip_check`
+## `utils.before_unzip_check`
 
 **描述**
 - 防zip炸弹检查，列出详细的解压后的文件大小和文件名，并做如下校验：
@@ -584,7 +582,7 @@ local is_ok = utils.before_unzip_check(sourcefile, toobig_size, toomany_num)
 
 --- 
 
-### `utils.secure_tar_unzip`
+## `utils.secure_tar_unzip`
 
 **描述**
 - 安全解压文件，用于解压gzip、bzip2格式的压缩包，解压文件数量和大小的限制由业务进行输入约束
@@ -610,7 +608,7 @@ utils.secure_tar_unzip(sourcefile, destdir, toobig_size, toomany_num)
 ```
 ---
 
-### `utils.unzip_s`
+## `utils.unzip_s`
 
 **描述**
 - 安全解压文件，用于解压zip格式的压缩包，解压文件数量和大小的限制由业务进行输入约束
@@ -637,9 +635,9 @@ local is_ok = utils.unzip_s(sourcefile, destdir, toobig_size, toomany_num)
 
 ---
 
-## 时间类操作
+# 时间类操作接口说明
 
-### `utils.time_ms`
+## `utils.time_ms`
 
 **描述**
 - 获取系统启动时间
@@ -660,7 +658,7 @@ local st = utils.time_ms()
 ```
 ---
 
-### `utils.date_format`
+## `utils.date_format`
 
 **描述**
 - 格式化日期，能够将整数或字符串时间戳转换为可读的日期时间字符串
@@ -686,7 +684,7 @@ local time = utils.date_format(Timestamp, '%Y-%m-%d %H:%M:%S', false)
 
 ---
 
-### `utils.get_timestamp`
+## `utils.get_timestamp`
 
 **描述**
 - 根据日期获取时间戳
@@ -715,7 +713,7 @@ utils.get_timestamp(year, month, day, hour, minute, second)
 
 ---
 
-### `utils.time`
+## `utils.time`
 
 **描述**
 - 获取当前系统时间
@@ -737,7 +735,7 @@ local current_time = utils.time()
 
 ---
 
-### `utils.usleep`
+## `utils.usleep`
 
 **描述**
 - 使用C语言的 `usleep` 函数来实现让当前线程休眠指定的微秒数
@@ -761,7 +759,7 @@ utils.usleep(100000)
 
 --- 
 
-### `utils.msleep`
+## `utils.msleep`
 
 **描述**
 - 让当前线程休眠指定毫秒
@@ -785,9 +783,9 @@ utils.sleep(100)
 
 ---
 
-## 表操作
+# 表操作接口说明
 
-### `utils.get_table_node`
+## `utils.get_table_node`
 
 **描述**
 - `get_table_node(tb, index, ...)`
@@ -816,7 +814,7 @@ lu.assertEquals(utils.get_table_node(data, 5), nil)
 
 ---
 
-### `utils.add_table_node`
+## `utils.add_table_node`
 
 **描述**
 - `add_table_node(tb, object, index, ...)`
@@ -846,7 +844,7 @@ lu.assertEquals(data, res)
 
 --- 
 
-### `utils.remove_table_node`
+## `utils.remove_table_node`
 
 **描述**
 `remove_table_node(tb, index, ...)`
@@ -875,7 +873,7 @@ lu.assertEquals(data, res)
 
 ---
 
-### `utils.merge_array`
+## `utils.merge_array`
 
 **描述**
 - 合并数组
@@ -902,7 +900,7 @@ lu.assertEquals(utils.merge_array(a, b), {1, 2, 3, 4, 5})
 
 --- 
 
-### `utils.merge_table`
+## `utils.merge_table`
 
 **描述**
 - 合并表
@@ -929,7 +927,7 @@ lu.assertEquals(utils.merge_table(a, b), {"k1" = "v1", "k2" = "v2", "k3" = "v3"}
 
 ---
 
-### `utils.array_contains`
+## `utils.array_contains`
 
 **描述**
 - 判断数组中是否包含元素
@@ -957,9 +955,9 @@ lu.assertEquals(utils.array_contains(data, 6), false)
 
 ---
 
-## 其他工具
+# 其他工具接口说明
 
-### `utils.convert_number`
+## `utils.convert_number`
 
 **描述**
 - 将数字从一种类型转换为另一种类型
@@ -985,7 +983,7 @@ local num = utils.convert_number(original_type, original_value, converted_type)
 
 ---
 
-### `utils.sched_yield`
+## `utils.sched_yield`
 
 **描述**
 - 使当前线程放弃CPU的使用权，以便其它线程有机会执行。通过调用该函数，可以实现线程主动让出CPU的操作，以提高系统的并发性能
@@ -1007,7 +1005,7 @@ utils.sched_yield()
 
 ---
 
-### `utils.rsyslog_reload_config`
+## `utils.rsyslog_reload_config`
 
 **描述**
 - 重新加载rsyslog配置文件
@@ -1028,7 +1026,7 @@ utils.rsyslog_reload_config()
 ```
 ---
 
-### `utils.decode_xml`
+## `utils.decode_xml`
 
 **描述**
 - 解析xml数据放入表中
