@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: network_adapter
 ---
 ---
@@ -46,8 +46,7 @@ network_adapter主要负责网卡信息的获取与管理，网口的NCSI功能�
 │   │   │   ├── CX5.lua                            -- CX5型号网卡（例如SP351、SP382）协议的使用，当前仅支持ncsi over mctp，比CX4少了lldp
 │   │   │   ├── CX6-DX.lua                         -- CX6-DX型号网卡（例如MCX623105AN-VDAT）协议的使用，与CX5完全一致
 │   │   │   ├── Gemini.lua                         -- 尝试实现的SDI卡协议使用，std_smbus
-│   │   │   ├── Hi1822.lua                         -- 1822系列网卡（SP580）协议的使用，支持smbus、ncsi/pldm over mctp
-│   │   │   └── Hi1823.lua                         -- 1823系列网卡（SP670、SP680、SP681）协议的使用，与1822完全一致
+│   │   │   ├── Hi182X.lua                         -- 182X系列网卡（SP580）协议的使用，支持smbus、ncsi/pldm over mctp
 │   │   ├── imu
 │   │   │   └── init.lua                           -- 从IMU获取PCI配置（含四元组）信息
 │   │   ├── infrastructure
@@ -114,7 +113,7 @@ NetworkAdapter拥有N个NetworkPort,每个NetworkPort拥有0/1个OpticalModule,�
 
 **smbus**
 
-仅1822/1823网卡支持，可以获取以下信息：网卡健康状态、网卡故障状态、网卡芯片温度、网卡错误日志、网卡临终遗言日志、网卡运行日志、光模块温度、网口链接状态、网口mac地址等。
+仅182x网卡支持，可以获取以下信息：网卡健康状态、网卡故障状态、网卡芯片温度、网卡错误日志、网卡临终遗言日志、网卡运行日志、光模块温度、网口链接状态、网口mac地址等。
 
 **std_smbus**
 

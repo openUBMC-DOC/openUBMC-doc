@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: power_mgmt
 ---
 ---
@@ -51,7 +51,6 @@ Aclost告警，监控gpio的中断信号，ac之后检测上次掉电原因，�
 | 方法  | 描述  |
 | :------------: | :------------: |
 | GetPowerSupplyInfo | 获取电源信息，如厂商信息、电源型号、固件版本、电源协议、序列号等 |
-| GetPowerSupplyVersion | 获取电源固件版本 |
 | SetPowerStatus |设置电源状态 |
 | GetThresholdSensorReadingVoltageInput | 获取电源输入电压传感器值 |
 | GetThresholdSensorReadingVoltageOutput | 获取电源输出电压传感器值 |

@@ -1,5 +1,5 @@
 ---
-date: 2025/3/19
+date: 2025/06/28
 title: rack_mgmt
 ---
 ---
@@ -181,8 +181,21 @@ end
 @enduml
 ```
 
-# 接口说明
-- 不涉及
+# 对外接口
+
+## 资源协作接口
+
+- HeartBeat
+  Path: /bmc/kepler/Managers/:ManagerId/HeartBeat/${Id}
+  Interface: bmc.kepler.Managers.HeartBeat
+
+| 属性 | 描述 | 
+| :-----: | :---- |
+| Name | 监控心跳的实体名称 |
+| Status | 心跳状态 |
+
+## IPMI接口
+不涉及
 
 # 配置介绍
 - 不涉及

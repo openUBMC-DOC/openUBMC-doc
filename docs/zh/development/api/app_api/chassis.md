@@ -1,5 +1,5 @@
 ---
-date: 2024/12/19
+date: 2025/06/28
 title: chassis
 ---
 ---
@@ -106,4 +106,4 @@ bmc.kepler.Chassis.SuperPodLabel    interface -           -                    -
 ```
 
 # 配置介绍
-不涉及
+不涉及组件配置
