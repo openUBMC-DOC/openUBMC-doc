@@ -125,7 +125,7 @@ const checkVisible = (date) => {
                   >
                     <span>{{ childTab.label }}</span>
                     <OTag v-if="childTab.tag && checkVisible(childTab.tagExpire)" color="danger" size="small" round="pill">{{ childTab.tag }}</OTag>
-                    <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink /></OIcon>
+                    <OIcon v-if="childTab.jumpOut" class="jump-out-icon"><IconOutlink class="initial-fill" /></OIcon>
                   </a>
                 </div>
               </div>
@@ -255,9 +255,15 @@ const checkVisible = (date) => {
         transform-origin: left center;
       }
     }
-    .jump-out-icon {
-      --icon-size: 16px;
+    :deep(.jump-out-icon) {
+      font-size: 16px;
       margin-left: 4px;
+      path {
+        fill: currentColor;
+      }
+      path[fill='none'] {
+        fill: none;
+      }
     }
   }
 }
