@@ -658,6 +658,13 @@
               "zh": "mc.privilege",
               "en": "mc.privilege"
             }
+          },
+          {
+            "id": "worker_core",
+            "label": {
+              "zh": "worker_core",
+              "en": "worker_core"
+            }
           }
         ]
       }

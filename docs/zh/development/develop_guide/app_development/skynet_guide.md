@@ -266,4 +266,4 @@ thread = 10
 
 ## Worker机制
 
-在某些场景下，需要临时创建**线程**进行业务操作，如调用可能存在阻塞性的C函数。openUBMC Lua SDK提供了Worker机制，方便开发者在Lua侧创建线程，和C/C++编程场景下类似的能力。
+在某些场景下，需要临时创建**线程**进行业务操作，如调用可能存在阻塞性的C函数。openUBMC Lua SDK提供了Worker机制，方便开发者在Lua侧创建线程，和C/C++编程场景下类似的能力。具体请参考[《worker_core工作线程》](../../api/framework_api/worker_core.md)。
