@@ -359,6 +359,27 @@
               "zh": "硬件自发现",
               "en": "Hardware Discovery"
             }
+          },
+          {
+            "id": "privilege",
+            "label": {
+              "zh": "权限访问控制介绍",
+              "en": "Interface Privilege Control"
+            }
+          },
+          {
+            "id": "trace",
+            "label": {
+              "zh": "Trace跟踪数据采集",
+              "en": "Trace Point Collection"
+            }
+          },
+          {
+            "id": "metrics",
+            "label": {
+              "zh": "Metrics度量数据采集",
+              "en": "Metrics Measurement"
+            }
           }
         ]
       }
@@ -629,6 +650,13 @@
             "label": {
               "zh": "mc.utils_core",
               "en": "mc.utils_core"
+            }
+          },
+          {
+            "id": "privilege",
+            "label": {
+              "zh": "mc.privilege",
+              "en": "mc.privilege"
             }
           }
         ]
