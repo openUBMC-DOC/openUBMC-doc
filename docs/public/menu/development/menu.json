@@ -414,6 +414,27 @@
         }
       },
       {
+        "id": "ssh_connection",
+        "label": {
+          "zh": "BMC Studio SSH连接功能操作指南",
+          "en": "BMC Studio SSH Connection Function Operation Guide"
+        }
+      },
+      {
+        "id": "qemu_device_management",
+        "label": {
+          "zh": "BMC Studio Qemu设备管理使用指南",
+          "en": "BMC Studio Qemu Device Management Guide"
+        }
+      },
+      {
+        "id": "plugin_usage",
+        "label": {
+          "zh": "BMC Studio插件使用指南",
+          "en": "BMC Studio Plugin Usage Guide"
+        }
+      },
+      {
         "id": "cli_tool",
         "label": {
           "zh": "BMC Studio CLI(bingo)",
