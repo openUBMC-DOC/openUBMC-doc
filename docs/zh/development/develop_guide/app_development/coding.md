@@ -45,7 +45,7 @@ openUBMC将资源协作接口和错误引擎统一由`mdb_interface`组件仓管
     ```shell
     busctl --user get-property <service> <object> <interface> <property>
     ```
-- 查看`D-Bus`用户总线上指定对象的属性
+- 设置`D-Bus`用户总线上指定对象的属性
     ```shell
     busctl --user set-property <service> <object> <interface> <property> <SIGNATURE ARGUMENT...>
     ```

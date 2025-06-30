@@ -67,7 +67,7 @@ title: 板卡适配
     ```
     解析说明：
 
-    a. 从上面资源写作接口的信息可以得知：root.csr中连接下一级板卡14100513_EXU_01.csr的Connector对象是Connector_EXU_1 (具体见bmc.kepler.Object.Properties)
+    a. 从上面资源协作接口的信息可以得知：root.csr中连接下一级板卡14100513_EXU_01.csr的Connector对象是Connector_EXU_1 (具体见bmc.kepler.Object.Properties)
     
     b. Connector_EXU_1的属性及其属性值挂载在bmc.kepler.Connector接口下，可以查询IdentifyMode的值，其决定加载下一级板卡是采用天池组件方式还是非天池组件方式
 
@@ -120,7 +120,7 @@ Connector是一个逻辑概念。在CSR中，不同板卡是通过Connector连�
 | Buses | String[] | 表示和下一级板卡连接的总线，字符串数组类型，包含0到多个总线，每个配置的总线名称需要和Anchor中的Buses名称保持一致或定义在Pca9544、Pca9555、Pca9548、Chip、Smc、JtagSwitch下的总线 | 必填字段 |
 | SystemId | U8 | SystemId只在root.sr中的Connector体现，代表下一级CSR对象所属的System，如果是单系统，则取默认值1，如果存在多系统，则配置多个Connector，SystemId取不同的值，从1开始递增| 选填字段 |
 | SilkText | String | 描述下一级板卡的丝印信息 | 选填字段 |
-| IdentifyMode | U8 | 描述下一级板卡的识别方式：IdentifyMode = 1：BoardId可读，采用BoardId加载方式，直接关联某个Assensor，从硬件直接读取；IdentifyMode = 2：非天池组件的加载方式；IdentifyMode = 3：天池组件的加载方式 |  必填字段 |
+| IdentifyMode | U8 | 描述下一级板卡的识别方式：IdentifyMode = 1：BoardId可读，采用BoardId加载方式，直接关联某个Accessor，从硬件直接读取；IdentifyMode = 2：非天池组件的加载方式；IdentifyMode = 3：天池组件的加载方式 |  必填字段 |
 | Type | String | 描述Connector后端设备的类型，如PCIeSlot、PCIeRiser、SEU等 | 选填字段 |
 | ManagerId | String | ManagerId只在root.sr中的Connector定义，代表下一级CSR对象所属的Manager；软件属性| 选填字段 |
 | ChassisId | String | ChassisId只在root.sr中的Connector定义，代表下一级CSR对象所属的Chassis；软件属性| 选填字段 |
@@ -928,7 +928,7 @@ Riser卡是用于扩展计算机主板插槽的适配器卡。它通常用于将
     ~ ~ $ find / -name riser_00000001040302023940.sr
     ../sr/riser_00000001040302023940.sr
     ```
-2. 在环境中使用busctl命令可以查看挂在资源写作接口的RiserCard信息
+2. 在环境中使用busctl命令可以查看挂在资源协作接口的RiserCard信息
     ```
     ~ ~ $ busctl --user introspect bmc.kepler.general_hardware /bmc/kepler/Systems/1/Boards/RiserCard/RiserCard_1_01010101
     NAME                                TYPE      SIGNATURE   RESULT/VALUE           FLAGS
