@@ -227,8 +227,15 @@
           {
             "id": "board_integration",
             "label": {
-              "zh": "板卡适配",
+              "zh": "板卡适配指南",
               "en": "Board Integration"
+            }
+          },
+          {
+            "id": "nic_integration",
+            "label": {
+              "zh": "网卡适配指南",
+              "en": "NIC Integration"
             }
           },
           {
