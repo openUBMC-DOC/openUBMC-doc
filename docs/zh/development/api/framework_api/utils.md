@@ -171,7 +171,7 @@ lu.assertEquals(string.unpack('I4', mask_data), 0x9000000)
 
 ---
 
-# 字符串操作
+# 字符串操作接口说明
 
 ## `utils.split`
 
