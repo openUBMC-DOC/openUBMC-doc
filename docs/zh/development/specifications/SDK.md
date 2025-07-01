@@ -1,11 +1,12 @@
 ---
-date: 2025/6/9
+date: 2025/7/1
 title: 资源协作接口
 ---
 ---
+
 # bmc.kepler.Accessor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Value` | `U64` |读写 | 变更广播 | Accessor的值 |
@@ -13,7 +14,7 @@ title: 资源协作接口
 
 # bmc.kepler.AccountService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AccountLockoutCounterResetAfter` | `S32` |读写 | 变更广播 | 账户上次登陆失败后，锁定计数器重置剩余时间 |
@@ -39,58 +40,70 @@ title: 资源协作接口
  | `UserNamePasswordPrefixCompareEnabled` | `Boolean` |读写 | 变更广播 | 密码与用户名前n个字节比较策略使能 |
  | `UserNamePasswordPrefixCompareLength` | `U8` |读写 | 变更广播 | 密码与用户名前n个字节比较策略长度 |
 
-## 方法
-### `ImportWeakPasswordDictionary`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |仅远程上传涉及，任务id |
-### `ExportWeakPasswordDictionary`
+`ImportWeakPasswordDictionary`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` | |
+导入弱口令字典
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |仅远程上传涉及，任务id |
-### `GetRequestedPublicKey`
+**参数**
+- `Path`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PublicKeyUsageType` | `U8` |公钥用途，当前将支持web前端加密公钥：1 |
+**返回值**
+- `TaskId`: U32 \- 仅远程上传涉及，任务id
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PublicKey` | `String` |公钥字符串 |
-### `RecoverAccount`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-| `Policy` | `U8` | |
+`ExportWeakPasswordDictionary`
+
+导出弱口令字典
+
+**参数**
+- `Path`: String 
+
+**返回值**
+- `TaskId`: U32 \- 仅远程上传涉及，任务id
+
+---
+
+`GetRequestedPublicKey`
+
+web接口登录获取公钥,仅web_backend调用
+
+**参数**
+- `PublicKeyUsageType`: U8 \- 公钥用途，当前将支持web前端加密公钥：1
+
+**返回值**
+- `PublicKey`: String \- 公钥字符串
+
+---
+
+`RecoverAccount`
+
+根据用户传入id恢复还原点用户信息
+
+**参数**
+- `AccountId`: U8 
+- `Policy`: U8 
+
+---
+
 
 # bmc.kepler.AccountService.AccountPolicy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `NamePattern` | `String` |读写 | 变更广播 | 用户名正则规则 |
+ | `AllowedLoginInterfaces` | `String[]` |读写 | 变更广播 | 允许本地用户开启的登录接口 |
+ | `Visible` | `Boolean` |读写 | 变更广播 | 标识某类型用户前端是否呈现 |
+ | `Deletable` | `Boolean` |读写 | 变更广播 | 标识某类型用户是否可删除 |
 
 # bmc.kepler.AccountService.Authentication
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AccountLockoutDuration` | `S32` |读写 | 变更广播 | 账户登录失败后锁定时长,单位为秒 |
@@ -98,172 +111,178 @@ title: 资源协作接口
  | `AccountLockoutCounterResetAfter` | `S32` |读写 | 变更广播 | 账户上次登录失败与重置锁定阈值计数间的时间间隔,单位为秒 |
  | `LocalAccountAuth` | `String` |读写 | 变更广播 | 指示如何使用账户服务中的账户集合作为身份验证的一部分 |
 
-## 方法
-### `Authenticate`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
-| `Password` | `U8[]` | |
-| `Domain` | `String` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserId` | `S32` | |
-| `Privileges` | `String[]` | |
-| `RoleId` | `U8` | |
-| `ExtraData` | `ExtraDataDict` | |
+`Authenticate`
 
-## 自定义类型
+认证接口
 
+**参数**
+- `UserName`: String \- 用户名
+- `Password`: U8[] \- 密码
+- `Domain`: String \- 标识登录域名
 
-**`AuthType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Local | Enum |0 |
-| ldap_auto_match | Enum |1 |
-| ldap_server1 | Enum |2 |
-| ldap_server2 | Enum |3 |
-| ldap_server3 | Enum |4 |
-| ldap_server4 | Enum |5 |
-| ldap_server5 | Enum |6 |
-| ldap_server6 | Enum |7 |
-| ldap_kerberos_sso | Enum |12 |
-| kerberos_server | Enum |13 |
-| sso_local | Enum |14 |
-| sso_ldap | Enum |15 |
-| auto_match | Enum |255 |
+**返回值**
+- `UserId`: S32 
+- `Privileges`: String[] 
+- `RoleId`: U8 
+- `ExtraData`: ExtraDataDict 
+
+---
 
 
-**`RmcpAuthAlgo`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| None | Enum |0 |
-| HmacSha1 | Enum |1 |
-| HmacMd5 | Enum |2 |
-| HmacSha2 | Enum |3 |
+**==自定义类型==**
 
+---
+`AuthType`: 枚举类型
+- 0: `Local`
+- 1: `ldap_auto_match`
+- 2: `ldap_server1`
+- 3: `ldap_server2`
+- 4: `ldap_server3`
+- 5: `ldap_server4`
+- 6: `ldap_server5`
+- 7: `ldap_server6`
+- 12: `ldap_kerberos_sso`
+- 13: `kerberos_server`
+- 14: `sso_local`
+- 15: `sso_ldap`
+- 255: `auto_match`
 
-**`SessionLogoutType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| SessionLogout | Enum |0 |
-| SessionTimeout | Enum |1 |
-| SessionKickout | Enum |2 |
-| SessionRelogin | Enum |3 |
-| AccountConfigChange | Enum |4 |
-| BMCConfigChange | Enum |5 |
+---
+`RmcpAuthAlgo`: 枚举类型
+- 0: `None`
+- 1: `HmacSha1`
+- 2: `HmacMd5`
+- 3: `HmacSha2`
 
+---
+`SessionLogoutType`: 枚举类型
+- 0: `SessionLogout`
+- 1: `SessionTimeout`
+- 2: `SessionKickout`
+- 3: `SessionRelogin`
+- 4: `AccountConfigChange`
+- 5: `BMCConfigChange`
 
-**`ExtraDataDict`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`ExtraDataDict`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.AccountService.Authentication.RMCP
 
-## 方法
-### `GenRakp2AuthCode`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `UserName` | `String` | |
-| `ConsoleSid` | `U32` | |
-| `ManagedSid` | `U32` | |
-| `ConsoleRandom` | `U8[]` | |
-| `ManagedRandom` | `U8[]` | |
-| `ManagedGuid` | `U8[]` | |
-| `Role` | `U8` | |
-| `Ip` | `String` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthCode` | `U8[]` | |
-### `AuthRakp3`
+`GenRakp2AuthCode`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `UserName` | `String` | |
-| `ManagedRandom` | `U8[]` | |
-| `ConsoleSid` | `U32` | |
-| `Role` | `U8` | |
-| `AuthCode` | `U8[]` | |
-| `Ip` | `String` | |
-### `GenSik`
+**参数**
+- `AuthAlgo`: U8 
+- `UserName`: String 
+- `ConsoleSid`: U32 
+- `ManagedSid`: U32 
+- `ConsoleRandom`: U8[] 
+- `ManagedRandom`: U8[] 
+- `ManagedGuid`: U8[] 
+- `Role`: U8 
+- `Ip`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `UserName` | `String` | |
-| `ConsoleRandom` | `U8[]` | |
-| `ManagedRandom` | `U8[]` | |
-| `Role` | `U8` | |
-| `Ip` | `String` | |
+**返回值**
+- `AuthCode`: U8[] 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthCode` | `U8[]` | |
-### `GenRmcpAuthCode`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `PayLoad` | `U8[]` | |
-| `UserId` | `U8` | |
-| `SessionId` | `U32` | |
-| `SessionSequence` | `U32` | |
-| `Ip` | `String` | |
+`AuthRakp3`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthCode` | `U8[]` | |
-### `CheckRmcpAuthCode`
+**参数**
+- `AuthAlgo`: U8 
+- `UserName`: String 
+- `ManagedRandom`: U8[] 
+- `ConsoleSid`: U32 
+- `Role`: U8 
+- `AuthCode`: U8[] 
+- `Ip`: String 
 
-**描述：** IPMI1.5版本用户认证方法
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthCode` | `U8[]` | |
-| `AuthAlgo` | `U8` | |
-| `PayLoad` | `U8[]` | |
-| `UserId` | `U8` | |
-| `SessionId` | `U32` | |
-| `SessionSequence` | `U32` | |
+`GenSik`
+
+**参数**
+- `AuthAlgo`: U8 
+- `UserName`: String 
+- `ConsoleRandom`: U8[] 
+- `ManagedRandom`: U8[] 
+- `Role`: U8 
+- `Ip`: String 
+
+**返回值**
+- `AuthCode`: U8[] 
+
+---
+
+`GenRmcpAuthCode`
+
+**参数**
+- `AuthAlgo`: U8 
+- `PayLoad`: U8[] 
+- `UserId`: U8 
+- `SessionId`: U32 
+- `SessionSequence`: U32 
+- `Ip`: String 
+
+**返回值**
+- `AuthCode`: U8[] 
+
+---
+
+`CheckRmcpAuthCode`
+
+IPMI1.5版本用户认证方法
+
+**参数**
+- `AuthCode`: U8[] 
+- `AuthAlgo`: U8 
+- `PayLoad`: U8[] 
+- `UserId`: U8 
+- `SessionId`: U32 
+- `SessionSequence`: U32 
+
+---
+
 
 # bmc.kepler.AccountService.Authorization
 
-## 方法
-### `LoginRuleCheck`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
+---
+
+`LoginRuleCheck`
+
+检查用户登录规则
+
+**参数**
+- `UserName`: String 
+
+---
+
 
 # bmc.kepler.AccountService.CertificateAuthentication
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 双因素认证使能(证书认证) |
  | `OCSPEnabled` | `Boolean` |读写 | 变更广播 | 联机证书状态检查使能(Online Certificate Status Protocol) |
+ | `InterChassisAuthEnabled` | `Boolean` |读写 | 变更广播 | 柜内设备间内部鉴权使能 |
+ | `InterChassisValidation` | `String` |读写 | 变更广播 | 柜内设备间内部鉴权请求校验策略 |
 
 # bmc.kepler.AccountService.Kerberos
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | Kerberos使能 |
@@ -271,24 +290,30 @@ title: 资源协作接口
  | `Port` | `S32` |读写 | 变更广播 | Kerberos端口 |
  | `Realm` | `String` |读写 | 变更广播 | Kerberos领域 |
 
-## 方法
-### `ImportKeyTable`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` | |
+---
+
+`ImportKeyTable`
+
+导入Keytab秘钥
+
+**参数**
+- `Path`: String 
+
+---
+
 
 # bmc.kepler.AccountService.LDAP
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | LDAP使能 |
 
 # bmc.kepler.AccountService.LDAP.LDAPController
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | LDAP域控制器使能 |
@@ -300,100 +325,107 @@ title: 资源协作接口
  | `CertVerifyEnabled` | `Boolean` |读写 | 变更广播 | 证书校验使能 |
  | `CertVerifyLevel` | `U8` |读写 | 变更广播 | 证书校验级别, 2-Demand, 3-Allow |
 
-## 方法
-### `SetBindDnPassword`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Password` | `U8[]` | |
+---
+
+`SetBindDnPassword`
+
+设置代理用户密码
+
+**参数**
+- `Password`: U8[] 
+
+---
+
 
 # bmc.kepler.AccountService.LocalAccountAuthN
 
-## 方法
-### `LocalAuthenticate`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
-| `Password` | `U8[]` | |
-| `Config` | `Config` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountData` | `AccountData` | |
-### `VncAuthenticate`
+`LocalAuthenticate`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CipherText` | `String` | |
-| `AuthChallenge` | `String` | |
+本地用户认证
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountData` | `AccountData` | |
-### `GenRmcp20Code`
+**参数**
+- `UserName`: String 
+- `Password`: U8[] 
+- `Config`: Config 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `UserName` | `String` | |
-| `ConsoleSid` | `U32` | |
-| `ManagedSid` | `U32` | |
-| `ConsoleRandom` | `U8[]` | |
-| `ManagedRandom` | `U8[]` | |
-| `ManagedGuid` | `U8[]` | |
-| `Role` | `U8` | |
-| `Ip` | `String` | |
+**返回值**
+- `AccountData`: AccountData 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Rap2AuthCode` | `U8[]` | |
-| `Sik` | `U8[]` | |
-| `Rap3AuthCode` | `U8[]` | |
-### `GenRmcp15Code`
+---
 
-**描述：** IPMI1.5版本用户认证方法
+`VncAuthenticate`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthAlgo` | `U8` | |
-| `PayLoad` | `U8[]` | |
-| `AccountId` | `U8` | |
-| `SessionId` | `U32` | |
-| `SessionSequence` | `U32` | |
+vnc用户认证
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthCode` | `U8[]` | |
+**参数**
+- `CipherText`: String \- 密文
+- `AuthChallenge`: String \- 挑战码
 
-## 自定义类型
+**返回值**
+- `AccountData`: AccountData 
 
+---
 
-**`Config`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | Boolean | |
+`GenRmcp20Code`
+
+IPMI2.0 rmcp+认证,根据用户密码一次生成三个认证参数
+
+**参数**
+- `AuthAlgo`: U8 \- 加密算法
+- `UserName`: String \- 用户名
+- `ConsoleSid`: U32 \- 控制台端会话id
+- `ManagedSid`: U32 \- 服务端系统身份id
+- `ConsoleRandom`: U8[] \- 控制随机数
+- `ManagedRandom`: U8[] \- BMC随机数
+- `ManagedGuid`: U8[] \- 服务端设备身份id
+- `Role`: U8 \- 角色权限
+- `Ip`: String \- IP地址
+
+**返回值**
+- `Rap2AuthCode`: U8[] 
+- `Sik`: U8[] 
+- `Rap3AuthCode`: U8[] 
+
+---
+
+`GenRmcp15Code`
+
+IPMI1.5版本用户认证方法
+
+**参数**
+- `AuthAlgo`: U8 \- 加密算法
+- `PayLoad`: U8[] \- 有效负载
+- `AccountId`: U8 \- 用户id
+- `SessionId`: U32 \- 会话id
+- `SessionSequence`: U32 \- RMCP会话的序列号
+
+**返回值**
+- `AuthCode`: U8[] 
+
+---
 
 
-**`AccountData`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`Config`: 结构体类型
+- `key`: String 
+- `value`: Boolean 
+
+---
+`AccountData`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.AccountService.ManagerAccount
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AccountExpiration` | `String` |只读 | 变更广播 | 账户过期说明 |
@@ -416,301 +448,347 @@ title: 资源协作接口
  | `Privileges` | `String[]` |只读 | 变更广播 | 账户拥有的实际权限 |
  | `LoginInterface` | `String[]` |读写 | 变更广播 | 账户可用登陆接口集合 |
 
-## 方法
-### `Delete`
+**==方法==**
 
-### `ChangePwd`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Password` | `U8[]` |待设置的密码 |
-### `ChangeSnmpPwd`
+`Delete`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Password` | `U8[]` |待设置的密码 |
-### `ImportSSHPublicKey`
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |Content类型：URI/Text |
-| `Content` | `String` |Type为URI时，代表远程路径/本地路径；Type为Text时，代表文本内容 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |远程上传时代表任务Id，否则为0 |
-### `DeleteSSHPublicKey`
-
-### `SetLastLogin`
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Ip` | `String` |上次登录IP |
-| `Interface` | `String` |上次登录接口 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |处理结果 |
-
-## 自定义类型
+删除账户
 
 
-**`EnumLoginPolicy`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| LP_Null | Enum |0 |
-| LP_PromptPasswordReset | Enum |1 |
-| LP_ForcePasswordReset | Enum |2 |
+---
+
+`ChangePwd`
+
+修改账户密码
+
+**参数**
+- `Password`: U8[] \- 待设置的密码
+
+---
+
+`ChangeSnmpPwd`
+
+修改本地用户SNMP密码
+
+**参数**
+- `Password`: U8[] \- 待设置的密码
+
+---
+
+`ImportSSHPublicKey`
+
+导入SSH公钥
+
+**参数**
+- `Type`: String \- Content类型：URI/Text
+- `Content`: String \- Type为URI时，代表远程路径/本地路径；Type为Text时，代表文本内容
+
+**返回值**
+- `TaskId`: U32 \- 远程上传时代表任务Id，否则为0
+
+---
+
+`DeleteSSHPublicKey`
+
+删除SSH公钥
 
 
-**`RoleType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| NoAccess | Enum |0 |
-| CommonUser | Enum |2 |
-| Operator | Enum |3 |
-| Administrator | Enum |4 |
-| CustomRole1 | Enum |5 |
-| CustomRole2 | Enum |6 |
-| CustomRole3 | Enum |7 |
-| CustomRole4 | Enum |8 |
+---
+
+`SetLastLogin`
+
+提供给第三方认证用于记录上次登录记录
+
+**参数**
+- `Ip`: String \- 上次登录IP
+- `Interface`: String \- 上次登录接口
+
+**返回值**
+- `Result`: U8 \- 处理结果
+
+---
 
 
-**`EnumAccountType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Local | Enum |0 |
-| LDAP | Enum |1 |
-| Kerberos | Enum |2 |
-| VNC | Enum |3 |
-| KVM | Enum |4 |
-| KerberosSSO | Enum |5 |
-| IPMI_INNER | Enum |6 |
+**==自定义类型==**
 
+---
+`EnumLoginPolicy`: 枚举类型
+- 0: `LP_Null`
+- 1: `LP_PromptPasswordReset`
+- 2: `LP_ForcePasswordReset`
 
-**`EnumLoginInterface`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Invalid | Enum |0 |
-| Web | Enum |1 |
-| SNMP | Enum |2 |
-| IPMI | Enum |4 |
-| SSH | Enum |8 |
-| SFTP | Enum |16 |
-| Local | Enum |64 |
-| Redfish | Enum |128 |
+---
+`RoleType`: 枚举类型
+- 0: `NoAccess`
+- 2: `CommonUser`
+- 3: `Operator`
+- 4: `Administrator`
+- 5: `CustomRole1`
+- 6: `CustomRole2`
+- 7: `CustomRole3`
+- 8: `CustomRole4`
+- 9: `CustomRole5`
+- 10: `CustomRole6`
+- 11: `CustomRole7`
+- 12: `CustomRole8`
+- 13: `CustomRole9`
+- 14: `CustomRole10`
+- 15: `CustomRole11`
+- 16: `CustomRole12`
+- 17: `CustomRole13`
+- 18: `CustomRole14`
+- 19: `CustomRole15`
+- 20: `CustomRole16`
 
+---
+`EnumAccountType`: 枚举类型
+- 0: `Local`
+- 1: `LDAP`
+- 2: `Kerberos`
+- 3: `VNC`
+- 4: `KVM`
+- 5: `KerberosSSO`
+- 6: `IPMI_INNER`
 
-**`EnumLoginRuleIds`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Rule_Invalid | Enum |0 |
-| Rule1 | Enum |1 |
-| Rule2 | Enum |2 |
-| Rule3 | Enum |4 |
+---
+`EnumLoginInterface`: 枚举类型
+- 0: `Invalid`
+- 1: `Web`
+- 2: `SNMP`
+- 4: `IPMI`
+- 8: `SSH`
+- 16: `SFTP`
+- 64: `Local`
+- 128: `Redfish`
+
+---
+`EnumLoginRuleIds`: 枚举类型
+- 0: `Rule_Invalid`
+- 1: `Rule1`
+- 2: `Rule2`
+- 4: `Rule3`
 
 # bmc.kepler.AccountService.ManagerAccount.SnmpUser
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AuthenticationProtocol` | `U8` |只读 | 变更广播 | SNMP鉴权算法 |
  | `EncryptionProtocol` | `U8` |只读 | 变更广播 | SNMP加密算法 |
  | `SnmpEncryptionPasswordInitialStatus` | `Boolean` |只读 | 变更广播 | SNMP加密密码初始状态 |
 
-## 方法
-### `SetAuthenticationProtocol`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SNMPAuthenticationProtocol` | `U8` |SNMP鉴权算法 |
-| `AuthPassword` | `String` |SNMP鉴权密码 |
-| `EncryPassword` | `String` |SNMP加密密码 |
-### `SetEncryptionProtocol`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SNMPEncryptionProtocol` | `U8` |SNMP加密算法 |
-### `GetSnmpKeys`
+`SetAuthenticationProtocol`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AuthenticationKey` | `String` |SNMP鉴权密码 Ku |
-| `EncryptionKey` | `String` |SNMP加密密码 Ku |
+设置snmp鉴权算法、鉴权密码和加密密码
 
-## 自定义类型
+**参数**
+- `SNMPAuthenticationProtocol`: U8 \- SNMP鉴权算法
+- `AuthPassword`: String \- SNMP鉴权密码
+- `EncryPassword`: String \- SNMP加密密码
 
+---
 
-**`SNMPAuthenticationProtocols`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| None | Enum |0 |
-| MD5 | Enum |1 |
-| SHA96 | Enum |2 |
-| SHA224 | Enum |3 |
-| SHA256 | Enum |4 |
-| SHA384 | Enum |5 |
-| SHA512 | Enum |6 |
+`SetEncryptionProtocol`
+
+设置snmp加密算法
+
+**参数**
+- `SNMPEncryptionProtocol`: U8 \- SNMP加密算法
+
+---
+
+`GetSnmpKeys`
+
+获取鉴权key和加密key
 
 
-**`SNMPEncryptionProtocols`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| None | Enum |0 |
-| DES | Enum |1 |
-| AES128 | Enum |2 |
-| AES256 | Enum |3 |
+**返回值**
+- `AuthenticationKey`: String \- SNMP鉴权密码 Ku
+- `EncryptionKey`: String \- SNMP加密密码 Ku
+
+---
 
 
-**`SNMPKuType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Authentication | Enum |0 |
-| Encryption | Enum |1 |
+**==自定义类型==**
+
+---
+`SNMPAuthenticationProtocols`: 枚举类型
+- 0: `None`
+- 1: `MD5`
+- 2: `SHA96`
+- 3: `SHA224`
+- 4: `SHA256`
+- 5: `SHA384`
+- 6: `SHA512`
+
+---
+`SNMPEncryptionProtocols`: 枚举类型
+- 0: `None`
+- 1: `DES`
+- 2: `AES128`
+- 3: `AES256`
+
+---
+`SNMPKuType`: 枚举类型
+- 0: `Authentication`
+- 1: `Encryption`
 
 # bmc.kepler.AccountService.ManagerAccounts
 
-## 方法
-### `New`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-| `UserName` | `String` | |
-| `Password` | `U8[]` | |
-| `RoleId` | `Enum` | |
-| `LoginInterface` | `Array` | |
-| `FirstLoginPolicy` | `Enum` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-### `NewOEMAccount`
+`New`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-| `UserName` | `String` | |
-| `Password` | `String` | |
-| `ExtraData` | `ExtraData` | |
+新建账户;0表示不指定用户id,默认选择一个用户,不能指定id为1
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-### `GetIdByUserName`
+**参数**
+- `AccountId`: U8 
+- `UserName`: String 
+- `Password`: U8[] 
+- `RoleId`: Enum 
+- `LoginInterface`: Array 
+- `FirstLoginPolicy`: Enum 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
+**返回值**
+- `AccountId`: U8 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-### `GetUidGidByUserName`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
+`NewOEMAccount`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UID` | `U32` | |
-| `GID` | `U32` | |
-### `SetAccountWritable`
+新建OEM用户
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-| `PropertiesWritable` | `PropertyWritable` | |
-### `GetAccountWritable`
+**参数**
+- `AccountId`: U8 
+- `UserName`: String 
+- `Password`: String 
+- `ExtraData`: ExtraData 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
+**返回值**
+- `AccountId`: U8 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PropertiesWritable` | `PropertyWritable` | |
-### `SetAccountLockState`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccountId` | `U8` | |
-| `Lockstatus` | `Boolean` | |
+`GetIdByUserName`
 
-## 自定义类型
+通过用户名获取用户id
 
+**参数**
+- `UserName`: String 
 
-**`RoleType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| NoAccess | Enum |0 |
-| CommonUser | Enum |2 |
-| Operator | Enum |3 |
-| Administrator | Enum |4 |
-| CustomRole1 | Enum |5 |
-| CustomRole2 | Enum |6 |
-| CustomRole3 | Enum |7 |
-| CustomRole4 | Enum |8 |
+**返回值**
+- `AccountId`: U8 
+
+---
+
+`GetUidGidByUserName`
+
+通过用户名查找用户id,组id
+
+**参数**
+- `UserName`: String 
+
+**返回值**
+- `UID`: U32 
+- `GID`: U32 
+
+---
+
+`SetAccountWritable`
+
+设置某用户某属性是否可修改,当前定制化需求仅需支持UserName/Password
+
+**参数**
+- `AccountId`: U8 
+- `PropertiesWritable`: PropertyWritable 
+
+---
+
+`GetAccountWritable`
+
+获取某用户某属性是否可被修改
+
+**参数**
+- `AccountId`: U8 
+
+**返回值**
+- `PropertiesWritable`: PropertyWritable 
+
+---
+
+`SetAccountLockState`
+
+设置用户锁定状态
+
+**参数**
+- `AccountId`: U8 
+- `Lockstatus`: Boolean 
+
+---
 
 
-**`LoginInterfaceType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Invalid | Enum |0 |
-| Web | Enum |1 |
-| SNMP | Enum |2 |
-| IPMI | Enum |4 |
-| SSH | Enum |8 |
-| SFTP | Enum |16 |
-| Local | Enum |64 |
-| Redfish | Enum |128 |
+**==自定义类型==**
 
+---
+`RoleType`: 枚举类型
+- 0: `NoAccess`
+- 2: `CommonUser`
+- 3: `Operator`
+- 4: `Administrator`
+- 5: `CustomRole1`
+- 6: `CustomRole2`
+- 7: `CustomRole3`
+- 8: `CustomRole4`
+- 9: `CustomRole5`
+- 10: `CustomRole6`
+- 11: `CustomRole7`
+- 12: `CustomRole8`
+- 13: `CustomRole9`
+- 14: `CustomRole10`
+- 15: `CustomRole11`
+- 16: `CustomRole12`
+- 17: `CustomRole13`
+- 18: `CustomRole14`
+- 19: `CustomRole15`
+- 20: `CustomRole16`
 
-**`FirstLoginPolicy`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| PromptPasswordReset | Enum |1 |
-| ForcePasswordReset | Enum |2 |
+---
+`LoginInterfaceType`: 枚举类型
+- 0: `Invalid`
+- 1: `Web`
+- 2: `SNMP`
+- 4: `IPMI`
+- 8: `SSH`
+- 16: `SFTP`
+- 64: `Local`
+- 128: `Redfish`
 
+---
+`FirstLoginPolicy`: 枚举类型
+- 1: `PromptPasswordReset`
+- 2: `ForcePasswordReset`
 
-**`PropertyWritable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | Boolean | |
+---
+`PropertyWritable`: 结构体类型
+- `key`: String 
+- `value`: Boolean 
 
-
-**`ExtraData`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`ExtraData`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.AccountService.PasswordPolicy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Policy` | `U8` |读写 | 变更广播 | 密码校验策略,以bit位区分,bit0 默认开关,bit1 指定开关,取值不可为0 |
@@ -718,51 +796,65 @@ title: 资源协作接口
 
 # bmc.kepler.AccountService.RemoteGroup
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `GroupType` | `U8` |只读 | 变更广播 | 用户组类别 |
  | `ControllerId` | `U8` |只读 | 变更广播 | 域控制器ID |
- | `SID` | `String` |读写 | 变更广播 | SID |
+ | `SID` | `String` |读写 | 变更广播 | SID,安全标识符,用于kerberos组认证 |
  | `Name` | `String` |读写 | 变更广播 | 用户组名 |
  | `UserRoleId` | `U8` |读写 | 变更广播 | 用户组角色 |
  | `Folder` | `String` |读写 | 变更广播 | 组应用文件夹 |
  | `PermitRuleIds` | `String[]` |读写 | 变更广播 | 登录规则 |
  | `LoginInterface` | `String[]` |读写 | 变更广播 | 组登录接口 |
 
-## 方法
-### `Delete`
+**==方法==**
 
-**描述：** 删除远程认证组
+---
+
+`Delete`
+
+删除远程认证组
+
+
+---
+
 
 # bmc.kepler.AccountService.RemoteGroups
 
-## 方法
-### `New`
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `AllowedLoginInterfaces` | `String[]` |读写 | 变更广播 | 允许远程用户组开启的登录接口 |
 
-**描述：** 新增远程认证组
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `GroupType` | `U8` |用户组类别 |
-| `ControllerId` | `U8` |域控制器ID-外键 |
-| `MemberId` | `U8` |指定组在域中的id,若为0,则自增 |
-| `Name` | `String` |用户组名 |
-| `Folder` | `String` |组应用文件夹 |
-| `SID` | `String` |SID |
-| `UserRoleId` | `U8` |组角色 |
-| `PermitRuleIds` | `String[]` |组登录规则 |
-| `LoginInterface` | `String[]` |组登录接口 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `GroupId` | `String` | |
+`New`
+
+新增远程认证组
+
+**参数**
+- `GroupType`: U8 \- 用户组类别
+- `ControllerId`: U8 \- 域控制器ID-外键
+- `MemberId`: U8 \- 指定组在域中的id,若为0,则自增
+- `Name`: String \- 用户组名
+- `Folder`: String \- 组应用文件夹
+- `SID`: String \- SID
+- `UserRoleId`: U8 \- 组角色
+- `PermitRuleIds`: String[] \- 组登录规则
+- `LoginInterface`: String[] \- 组登录接口
+
+**返回值**
+- `GroupId`: String 
+
+---
+
 
 # bmc.kepler.AccountService.RestrictedPrivileges
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UserMgmt` | `Boolean` |只读 | 变更广播 | 用户管理权限 |
@@ -775,42 +867,76 @@ title: 资源协作接口
  | `ReadOnly` | `Boolean` |只读 | 变更广播 | 查询功能权限 |
  | `ConfigureSelf` | `Boolean` |只读 | 变更广播 | 配置自身权限 |
 
-## 自定义类型
+**==自定义类型==**
 
-
-**`PrivilegeType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| UserMgmt | Enum |0 |
-| BasicSetting | Enum |1 |
-| KVMMgmt | Enum |2 |
-| VMMMgmt | Enum |3 |
-| SecurityMgmt | Enum |4 |
-| PowerMgmt | Enum |5 |
-| DiagnoseMgmt | Enum |6 |
-| ReadOnly | Enum |7 |
-| ConfigureSelf | Enum |8 |
+---
+`PrivilegeType`: 枚举类型
+- 0: `UserMgmt`
+- 1: `BasicSetting`
+- 2: `KVMMgmt`
+- 3: `VMMMgmt`
+- 4: `SecurityMgmt`
+- 5: `PowerMgmt`
+- 6: `DiagnoseMgmt`
+- 7: `ReadOnly`
+- 8: `ConfigureSelf`
 
 # bmc.kepler.AccountService.Role
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 角色的九大权限名称 |
  | `RolePrivilege` | `String[]` |只读 | 变更广播 | 角色的九大权限 |
 
-## 方法
-### `SetRolePrivilege`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PrivilegeType` | `U8` | |
-| `PrivilegeValue` | `Boolean` | |
+---
+
+`SetRolePrivilege`
+
+设置角色权限
+
+**参数**
+- `PrivilegeType`: U8 
+- `PrivilegeValue`: Boolean 
+
+---
+
+`Delete`
+
+删除角色
+
+
+---
+
+
+# bmc.kepler.AccountService.Roles
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `ExtendedCustomRoleEnabled` | `Boolean` |读写 | 变更广播 | 增加自定义用户角色功能使能开关 |
+
+**==方法==**
+
+---
+
+`New`
+
+新增角色
+
+**参数**
+- `RoleId`: U8 \- 角色Id
+- `AssignedPrivileges`: String[] \- 角色标准权限
+- `OemPrivileges`: String[] \- 角色Oem权限
+
+---
+
 
 # bmc.kepler.AccountService.Rule
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 登录规则使能状态 |
@@ -820,7 +946,7 @@ title: 资源协作接口
 
 # bmc.kepler.Assembly
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HostName` | `String` |读写 | 变更广播 | 管理侧的主机名信息 |
@@ -831,384 +957,436 @@ title: 资源协作接口
 
 # bmc.kepler.AssetService.AssetChange
 
-## 方法
-### `UpdateTrustStatus`
+**==方法==**
 
-**描述：** 刷新可信资产基准信息
-### `GetTrustRecord`
+---
 
-**描述：** 获取资产可信状态
+`UpdateTrustStatus`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `List` | `String` |获取全量的可信资产变更记录,json格式输出 |
+刷新可信资产基准信息
+
+
+---
+
+`GetTrustRecord`
+
+获取资产可信状态
+
+
+**返回值**
+- `List`: String \- 获取全量的可信资产变更记录,json格式输出
+
+---
+
 
 # bmc.kepler.AssetService.AssetList
 
-## 方法
-### `GetAssetList`
+**==方法==**
 
-**描述：** 获取硬件资产清单的json字符串
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `List` | `String` |硬件资产清单的json字符串 |
+`GetAssetList`
+
+获取硬件资产清单的json字符串
+
+
+**返回值**
+- `List`: String \- 硬件资产清单的json字符串
+
+---
+
+`GetSpecificAssetList`
+
+获取指定的资产信息的json字符串
+
+**参数**
+- `SystemId`: U8 \- 系统Id, 当取值255时，代表获取所有System的资产清单
+- `AssetType`: String \- 指定获取资产类型，当取值空串时，代表获取所有当前支持的资产类型信息
+- `AssetProperties`: String[] \- 指定获取资产属性，当取值空数组时，代表获取所有当前支持的属性信息
+
+**返回值**
+- `List`: String \- 指定硬件资产清单的json字符串
+
+---
+
 
 # bmc.kepler.AssetService.TrustedSupplyChain
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CheckEnabled` | `Boolean` |读写 | 变更广播 | 供应链配置检查告警定制化配置 |
 
-## 方法
-### `GetChangedEvents`
+**==方法==**
 
-**描述：** 获取供应链配置检查产生变更的配置详情json字符串
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `List` | `String` |供应链配置检查产生变更的配置详情json字符串 |
-### `ConfirmChangedEvents`
+`GetChangedEvents`
 
-**描述：** 关闭供应链配置检查，清除告警
+获取供应链配置检查产生变更的配置详情json字符串
+
+
+**返回值**
+- `List`: String \- 供应链配置检查产生变更的配置详情json字符串
+
+---
+
+`ConfirmChangedEvents`
+
+关闭供应链配置检查，清除告警
+
+
+---
+
 
 # bmc.kepler.Bus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AccessEnabled` | `Boolean` |只读 | 变更广播 | 链路状态，true:使能访问链路， false:禁止访问链路 |
  | `Timeout` | `U16` |只读 | 变更广播 | 超时时长，从链路不可访问恢复访问的剩余时长，单位：秒 |
 
-## 方法
-### `SetAccessibility`
+**==方法==**
 
-**描述：** 设置bus可访问状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `Boolean` |链路状态，true:使能访问链路， false:禁止访问链路 |
-| `DisableDuration` | `U16` |失效时长，单位: 秒，取值范围: [1, 1800]，该参数只有将链路从使能状态变为禁止状态时生效，到期自动使能链路访问 |
+`SetAccessibility`
+
+设置bus可访问状态
+
+**参数**
+- `Status`: Boolean \- 链路状态，true:使能访问链路， false:禁止访问链路
+- `DisableDuration`: U16 \- 失效时长，单位: 秒，取值范围: [1, 1800]，该参数只有将链路从使能状态变为禁止状态时生效，到期自动使能链路访问
+
+---
+
 
 # bmc.kepler.Bus.BlockIO
 
-## 方法
-### `Read`
+**==方法==**
 
-**描述：** 按字节读取总线从地址对应的硬件数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SlaveAddress` | `U8` |目标器件地址 |
-| `ReadLength` | `U32` |读取长度 |
+`Read`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |读取的结果 |
-### `Write`
+按字节读取总线从地址对应的硬件数据
 
-**描述：** 按字节将指定内容写入总线从地址对应的硬件内
+**参数**
+- `SlaveAddress`: U8 \- 目标器件地址
+- `ReadLength`: U32 \- 读取长度
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SlaveAddress` | `U8` |目标器件地址 |
-| `InData` | `U8[]` |写入器件的数据内容 |
-### `WriteRead`
+**返回值**
+- `OutData`: U8[] \- 读取的结果
 
-**描述：** 按字节将指定内容写入总线从地址对应的硬件内，再按字节读取总线从地址对应的硬件数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SlaveAddress` | `U8` |目标器件地址 |
-| `InData` | `U8[]` |写入器件的数据内容 |
-| `ReadLength` | `U8` |读取的长度 |
+`Write`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |按字节读取总线从地址对应的硬件数据 |
+按字节将指定内容写入总线从地址对应的硬件内
+
+**参数**
+- `SlaveAddress`: U8 \- 目标器件地址
+- `InData`: U8[] \- 写入器件的数据内容
+
+---
+
+`WriteRead`
+
+按字节将指定内容写入总线从地址对应的硬件内，再按字节读取总线从地址对应的硬件数据
+
+**参数**
+- `SlaveAddress`: U8 \- 目标器件地址
+- `InData`: U8[] \- 写入器件的数据内容
+- `ReadLength`: U8 \- 读取的长度
+
+**返回值**
+- `OutData`: U8[] \- 按字节读取总线从地址对应的硬件数据
+
+---
+
 
 # bmc.kepler.Bus.Jtag
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `JlcTckRate` | `U8` |只读 | 变更广播 | Tck分频比, 控制Jtag通道速率, 对应JLC_TCK_RATE寄存器, 取值范围0x03~0x7F。典型配置和Jtag速率关系: 0x03: 4分频, 25MHz; 0x07: 8分频, 12.5MHz; 0x09: 10分频, 10MHz; 0x27: 40分频, 2.5MHz; 0x31: 50分频, 2MHz, 默认值为0x31 |
 
 # bmc.kepler.CertificateService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
- | `CertOverdueWarnDays` | `U32` |读写 | 变更广播 | 证书过期提前告警时间 |
+ | `CertOverdueWarnDays` | `U32` |读写 | 变更广播 | 证书过期提前告警时间(单位:天) |
  | `CRLOverdueWarnMode` | `String` |读写 | 变更广播 | 吊销列表过期提前告警模式 |
- | `CRLOverdueWarnDays` | `U32` |读写 | 变更广播 | 吊销列表过期提前告警时间 |
+ | `CRLOverdueWarnDays` | `U32` |读写 | 变更广播 | 吊销列表过期提前告警时间(单位:天) |
  | `CRLEnabled` | `Boolean` |读写 | 变更广播 | 证书吊销列表检查使能 |
  | `IsDefaultSSLCert` | `Boolean` |只读 | 变更广播 | 是否预置的SSL证书 |
  | `SSLCertAlgorithm` | `U8` |读写 | 变更广播 | SSL证书算法，生成CSR签名时使用，0表示RSA，1表示ECC |
 
-## 方法
-### `GetCertPath`
+**==方法==**
 
-**描述：** 某种类型证书的存储目录，type为0，默认是CA证书
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
+`GetCertPath`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |某种类型证书的存储目录 |
-### `ImportCert`
+某种类型证书的存储目录，type为0，默认是CA证书
 
-**描述：** 导入证书，支持CA证书和SSL证书的导入，如果是SSL证书，那么必须是生成CSR之后签名的证书。自定义的SSL证书（带私钥的）使用ImportCertWithKey方法导入。路径为本地文件绝对路径（涉及导入接口的路径如果是本地文件，则必须为绝对路径，否则路径检查会出错；）。
+**参数**
+- `CertificateUsageType`: Enum 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
-| `Type` | `String` |文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件 |
-| `Content` | `String` |证书文本内容或者文件路径，和Type配合，指定文件 |
-| `Id` | `U32` |如果指定id则导入到对应的证书id下，如果id为0，则寻找一个可用id进行导入 |
+**返回值**
+- `Path`: String \- 某种类型证书的存储目录
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U32` | |
-| `TaskId` | `U32` |仅远程上传涉及，任务id |
-### `ImportCertWithKey`
+---
 
-**描述：** 只支持SSL证书导入，导入自定义带私钥证书，需要传入证书密码
+`ImportCert`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
-| `Type` | `String` |文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件 |
-| `Content` | `String` |证书文本内容或者文件路径，和Type配合，指定文件 |
-| `Key` | `String` |证书文件密码，可以为空 |
+导入证书，支持CA证书和SSL证书的导入，如果是SSL证书，那么必须是生成CSR之后签名的证书。自定义的SSL证书（带私钥的）使用ImportCertWithKey方法导入。路径为本地文件绝对路径（涉及导入接口的路径如果是本地文件，则必须为绝对路径，否则路径检查会出错；）。
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |仅远程上传涉及，任务id |
-### `StartGenerateCSR`
+**参数**
+- `CertificateUsageType`: Enum 
+- `Type`: String \- 文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件
+- `Content`: String \- 证书文本内容或者文件路径，和Type配合，指定文件
+- `Id`: U32 \- 如果指定id则导入到对应的证书id下，如果id为0，则寻找一个可用id进行导入
 
-**描述：** 开始生成CSR任务，内部会生成私钥加密保存在BMC中，会生成一个任务，返回任务id，任务状态在/bmc/kepler/CertificateService/TaskService/Tasks/中展示
+**返回值**
+- `Id`: U32 
+- `TaskId`: U32 \- 仅远程上传涉及，任务id
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Country` | `String` | |
-| `State` | `String` | |
-| `Location` | `String` | |
-| `OrgName` | `String` | |
-| `OrgUnit` | `String` | |
-| `CommonName` | `String` | |
-| `AlternativeNames` | `String[]` |使用者可选名称 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |文件预期生成的路径，在任务完成后，会在该路径生成csr文件 |
-| `TaskId` | `U32` | |
-### `ExportCSR`
+`ImportCertWithKey`
 
-**描述：** 导出已经生成的CSR，支持导出到本地tmp路径下或者远程路径下
+只支持SSL证书导入，导入自定义带私钥证书，需要传入证书密码
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导出到本地路径和远程路径 |
+**参数**
+- `CertificateUsageType`: Enum 
+- `Type`: String \- 文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件
+- `Content`: String \- 证书文本内容或者文件路径，和Type配合，指定文件
+- `Key`: String \- 证书文件密码，可以为空
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` | |
-### `ExportCertKeyByFIFO`
+**返回值**
+- `TaskId`: U32 \- 仅远程上传涉及，任务id
 
-**描述：** 导出证书私钥到管道文件，异步线程触发，返回一个命名管道文件地址，目前只支持SSL证书，供ServiceMgmt使用
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
+`StartGenerateCSR`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` | |
-### `DeleteCert`
+开始生成CSR任务，内部会生成私钥加密保存在BMC中，会生成一个任务，返回任务id，任务状态在/bmc/kepler/CertificateService/TaskService/Tasks/中展示
 
-**描述：** 删除证书
+**参数**
+- `Country`: String \- 国家
+- `State`: String \- 州、省份
+- `Location`: String \- 城市
+- `OrgName`: String \- 公司
+- `OrgUnit`: String \- 部门
+- `CommonName`: String \- 常用名
+- `AlternativeNames`: String[] \- 使用者可选名称
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
-| `Id` | `U32` | |
-### `GetCertChainInfo`
+**返回值**
+- `FilePath`: String \- 文件预期生成的路径，在任务完成后，会在该路径生成csr文件
+- `TaskId`: U32 
 
-**描述：** 获取证书链中各证书信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertificateUsageType` | `Enum` | |
-| `Id` | `U32` | |
+`GenerateCSR`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertInfo` | `String` | |
-### `SetDefaultSSLCertSubject`
+开始生成CSR任务
 
-**描述：** 设置预置证书校验信息
+**参数**
+- `Country`: String \- 国家
+- `State`: String \- 州、省份
+- `Location`: String \- 城市
+- `OrgName`: String \- 公司
+- `OrgUnit`: String \- 部门
+- `CommonName`: String \- 常用名
+- `AlternativeNames`: String[] \- 使用者可选名称
+- `KeyUsage`: String[] \- CSR中描述证书密钥用途
+- `KeyBitLength`: S32 \- CSR对应证书密钥长度
+- `Options`: CSRProperty \- CSR生成的可选配置
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Country` | `String` | |
-| `CommonName` | `String` | |
-| `OrgName` | `String` | |
-### `ImportCRL`
+**返回值**
+- `FilePath`: String \- 文件预期生成的路径，在任务完成后，会在该路径生成csr文件
+- `TaskId`: U32 
+- `CSRString`: String \- CSR文件内容
 
-**描述：** 导入CA证书对应证书的吊销䈗表，必须存在对应证书
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件 |
-| `Content` | `String` |证书文本内容或者文件路径，和Type配合，指定文件 |
-| `CertId` | `U32` |如果不指定具体的证书id（CertId为0），则遍历所有的ca证书进行匹配，直到匹配为止 |
+`ExportCSR`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |仅远程上传涉及，任务id |
-### `GetCSRContent`
+导出已经生成的CSR，支持导出到本地tmp路径下或者远程路径下
 
-**描述：** 查询生成CSR任务状态，如果生成完成会返回CSR文件路径
+**参数**
+- `Path`: String \- 导出到本地路径和远程路径
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `Enum` | |
-| `Content` | `String` | |
-### `GetCSRProperty`
+**返回值**
+- `TaskId`: U32 
 
-**描述：** 查询数据库中的CSR生成任务参数
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Property` | `String` | |
+`ExportCertKeyByFIFO`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `String` | |
-### `SetCSRProperty`
+导出证书私钥到管道文件，异步线程触发，返回一个命名管道文件地址，目前只支持SSL证书，供ServiceMgmt使用
 
-**描述：** 设置数据库中的CSR生成任务参数
+**参数**
+- `CertificateUsageType`: Enum 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Property` | `CSRProperty` | |
+**返回值**
+- `FilePath`: String 
 
-## 自定义类型
+---
+
+`DeleteCert`
+
+删除证书
+
+**参数**
+- `CertificateUsageType`: Enum 
+- `Id`: U32 
+
+---
+
+`GetCertChainInfo`
+
+获取证书链中各证书信息
+
+**参数**
+- `CertificateUsageType`: Enum 
+- `Id`: U32 
+
+**返回值**
+- `CertInfo`: String 
+
+---
+
+`SetDefaultSSLCertSubject`
+
+设置预置证书校验信息
+
+**参数**
+- `Country`: String \- 国家
+- `CommonName`: String \- 常用名
+- `OrgName`: String \- 公司
+
+---
+
+`ImportCRL`
+
+导入CA证书对应证书的吊销䈗表，必须存在对应证书
+
+**参数**
+- `Type`: String \- 文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件
+- `Content`: String \- 证书文本内容或者文件路径，和Type配合，指定文件
+- `CertId`: U32 \- 如果不指定具体的证书id（CertId为0），则遍历所有的ca证书进行匹配，直到匹配为止
+
+**返回值**
+- `TaskId`: U32 \- 仅远程上传涉及，任务id
+
+---
+
+`GetCSRContent`
+
+查询生成CSR任务状态，如果生成完成会返回CSR文件路径
 
 
-**`CertificateType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| PEM | Enum |0 |
-| PEMchain | Enum |1 |
-| PKCS7 | Enum |2 |
+**返回值**
+- `Status`: Enum 
+- `Content`: String 
+
+---
+
+`GetCSRProperty`
+
+查询数据库中的CSR生成任务参数
+
+**参数**
+- `Property`: String 
+
+**返回值**
+- `Value`: String 
+
+---
+
+`SetCSRProperty`
+
+设置数据库中的CSR生成任务参数
+
+**参数**
+- `Property`: CSRProperty 
+
+---
 
 
-**`KeyUsage`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| DigitalSignature | Enum |0 |
-| NonRepudiation | Enum |1 |
-| KeyEncipherment | Enum |2 |
-| DataEncipherment | Enum |3 |
-| KeyAgreement | Enum |4 |
-| KeyCertSign | Enum |5 |
-| CRLSigning | Enum |6 |
-| EncipherOnly | Enum |7 |
-| DecipherOnly | Enum |8 |
-| ServerAuthentication | Enum |9 |
-| ClientAuthentication | Enum |10 |
-| CodeSigning | Enum |11 |
-| EmailProtection | Enum |12 |
-| Timestamping | Enum |13 |
-| OCSPSigning | Enum |14 |
+**==自定义类型==**
 
+---
+`CertificateType`: 枚举类型
+- 0: `PEM`
+- 1: `PEMchain`
+- 2: `PKCS7`
 
-**`CertificateUsageType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| ManagerCACertificate | Enum |0 |
-| ManagerSSLCertificate | Enum |1 |
-| ManagerAccountCertificate | Enum |2 |
-| ManagerCMPCertificate | Enum |3 |
+---
+`KeyUsage`: 枚举类型
+- 0: `DigitalSignature`
+- 1: `NonRepudiation`
+- 2: `KeyEncipherment`
+- 3: `DataEncipherment`
+- 4: `KeyAgreement`
+- 5: `KeyCertSign`
+- 6: `CRLSigning`
+- 7: `EncipherOnly`
+- 8: `DecipherOnly`
+- 9: `ServerAuthentication`
+- 10: `ClientAuthentication`
+- 11: `CodeSigning`
+- 12: `EmailProtection`
+- 13: `Timestamping`
+- 14: `OCSPSigning`
 
+---
+`CertificateUsageType`: 枚举类型
+- 0: `ManagerCACertificate`
+- 1: `ManagerSSLCertificate`
+- 2: `ManagerAccountCertificate`
+- 3: `ManagerCMPCertificate`
 
-**`CertAlgorithm`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| RSA | Enum |0 |
-| ECC | Enum |1 |
-| SM2 | Enum |2 |
+---
+`CertAlgorithm`: 枚举类型
+- 0: `RSA`
+- 1: `ECC`
+- 2: `SM2`
 
+---
+`CertInChainType`: 枚举类型
+- 0: `Root`
+- 1: `Intermediate`
+- 2: `Last`
 
-**`CertInChainType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Root | Enum |0 |
-| Intermediate | Enum |1 |
-| Last | Enum |2 |
+---
+`CertTaskStatus`: 枚举类型
+- 1: `NotStart`
+- 2: `Running`
+- 3: `Failed`
+- 4: `Success`
 
-
-**`CertTaskStatus`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| NotStart | Enum |1 |
-| Running | Enum |2 |
-| Failed | Enum |3 |
-| Success | Enum |4 |
-
-
-**`CSRProperty`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String |CSR 参数，Country、State等 |
-| value | String |对应CSR参数的值 |
+---
+`CSRProperty`: 结构体类型
+- `key`: String \- CSR 参数，Country、State等
+- `value`: String \- 对应CSR参数的值
 
 # bmc.kepler.CertificateService.CA
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Privilege` | `U32` |读写 | 变更广播 | CA operate privilege,bit0 indicates whether it can be deleted |
+ | `RedfishSchemaVersion` | `String` |读写 | 变更广播 | Redfish Certificate CA资源的Schema版本 |
 
 # bmc.kepler.CertificateService.Certificate
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CertificateType` | `U32` |只读 | 变更广播 | SecurityEnum.CertificateType, NoUse |
@@ -1229,25 +1407,30 @@ title: 资源协作接口
  | `CertCount` | `U32` |只读 | 变更广播 | 证书链中证书个数，如果是单个证书大小为1 |
  | `KeyLength` | `U32` |只读 | 变更广播 | 秘钥长度 |
 
-## 方法
-### `DeleteCRL`
+**==方法==**
 
-**描述：** 删除对应证书的吊销列表，必须存在对应的吊销列表
+---
 
-## 自定义类型
+`DeleteCRL`
+
+删除对应证书的吊销列表，必须存在对应的吊销列表
 
 
-**`CertificateUsageType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| ManagerCACertificate | Enum |0 |
-| ManagerSSLCertificate | Enum |1 |
-| ManagerAccountCertificate | Enum |2 |
-| ManagerCMPCertificate | Enum |3 |
+---
+
+
+**==自定义类型==**
+
+---
+`CertificateUsageType`: 枚举类型
+- 0: `ManagerCACertificate`
+- 1: `ManagerSSLCertificate`
+- 2: `ManagerAccountCertificate`
+- 3: `ManagerCMPCertificate`
 
 # bmc.kepler.CertificateService.Certificate.Account
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RootCertUploadedState` | `Boolean` |只读 | 变更广播 | It indicates whether the issuer uploaded |
@@ -1257,41 +1440,49 @@ title: 资源协作接口
 
 # bmc.kepler.CertificateService.Certificate.CA
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CRLStartTime` | `String` |只读 | 变更广播 | 吊销列表有效期开始时间 |
  | `CRLExpireTime` | `String` |只读 | 变更广播 | 吊销列表有效期结束时间 |
 
-## 方法
-### `DeleteCRL`
+**==方法==**
 
-**描述：** 删除对应证书的吊销列表，必须存在对应的吊销列表
-### `ImportCRL`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件 |
-| `Content` | `String` |证书文本内容或者文件路径，和Type配合，指定文件 |
+`DeleteCRL`
+
+删除对应证书的吊销列表，必须存在对应的吊销列表
+
+
+---
+
+`ImportCRL`
+
+**参数**
+- `Type`: String \- 文件导入类型，可以是text或URI。text表示文本内容导入，Content字段为证书内容，URI表示文件导入，可以是本地或者远程文件
+- `Content`: String \- 证书文本内容或者文件路径，和Type配合，指定文件
+
+---
+
 
 # bmc.kepler.CertificateService.Certificate.Entity
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AlternativeNames` | `String[]` |读写 | 变更广播 | 使用者可选名称 |
 
 # bmc.kepler.CertificateService.CertificateLocation
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
- | `Paths` | `String[]` |只读 | 变更广播 | 资源路径 |
+ | `Paths` | `String[]` |只读 | 变更广播 | 所有证书资源路径集合 |
 
 # bmc.kepler.CertificateService.Renew
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 证书自动更新使能状态 |
@@ -1300,14 +1491,21 @@ title: 资源协作接口
  | `Port` | `U16` |读写 | 变更广播 | CA服务器端口 |
  | `CMPPath` | `String` |读写 | 变更广播 | CA服务器CMP路径 |
 
-## 方法
-### `Renew`
+**==方法==**
 
-**描述：** 手动对接CA服务器更新证书
+---
+
+`Renew`
+
+手动对接CA服务器更新证书
+
+
+---
+
 
 # bmc.kepler.CertificateService.Renew.Subject
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Country` | `String` |读写 | 变更广播 | 国家 |
@@ -1322,7 +1520,7 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 机框名 |
@@ -1334,45 +1532,45 @@ title: 资源协作接口
  | `DeviceSpecication` | `Array` |只读 | 变更广播 | 设备最大数量集合 |
  | `TopologyConfigId` | `U16` |只读 | 变更广播 | 产品组网拓扑 |
 
-## 自定义类型
+**==自定义类型==**
 
-
-**`DeviceMaxCount`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| DeviceName | String |设备名称 |
-| MaximumNum | U8 |设备最大数量 |
+---
+`DeviceMaxCount`: 结构体类型
+- `DeviceName`: String \- 设备名称
+- `MaximumNum`: U8 \- 设备最大数量
 
 # bmc.kepler.Chassis.CoolingPolicies
 
-## 方法
-### `GetSpecificPWM`
+**==方法==**
 
-**描述：** 获取指定条件下环温策略控制PWM
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Medium` | `String` |介质:风冷、液冷 |
-| `PolicyType` | `U8` |曲线类型 1:Inlet 2:Disk |
-| `SmartCoolingMode` | `String` |SmartCooling模式：节能、低噪、高性能、自定义、液冷 |
-| `Temperature` | `S16` |温度值 |
+`GetSpecificPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ControlPWM` | `U8` |控制占空比 |
+获取指定条件下环温策略控制PWM
+
+**参数**
+- `Medium`: String \- 介质:风冷、液冷
+- `PolicyType`: U8 \- 曲线类型 1:Inlet 2:Disk
+- `SmartCoolingMode`: String \- SmartCooling模式：节能、低噪、高性能、自定义、液冷
+- `Temperature`: S16 \- 温度值
+
+**返回值**
+- `ControlPWM`: U8 \- 控制占空比
+
+---
+
 
 # bmc.kepler.Chassis.Dimension
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HeightU` | `Double` |只读 | 变更广播 | 机框高度 |
 
 # bmc.kepler.Chassis.Enclosure
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CabinetSerialNumber` | `String` |只读 | 变更广播 | 机柜sn |
@@ -1380,76 +1578,79 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.EnergySavingMeasurement
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RevenueStartTime` | `U32` |只读 | 变更广播 | 收益度量起始时间（时间戳） |
+ | `RecommendedPowerMode` | `String` |只读 | 变更广播 | 推荐的电源工作模式 |
+ | `RecommendedActivePowerSupplies` | `U8[]` |只读 | 变更广播 | 推荐的主用电源列表 |
 
-## 方法
-### `GetPolicyGuidances`
+**==方法==**
 
-**描述：** 获取节能策略指导
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PolicyGuidanceData` | `Array` |节能策略指导数据 |
+`GetPolicyGuidances`
 
-## 自定义类型
+获取节能策略指导
 
 
-**`PolicyGuidance`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Component | String |部件名 |
-| HealthPercent | U8 |系统功率 |
-| CurrentPolicies | String[] |当前策略 |
-| RecommendedPolicies | String[] |推荐策略 |
-| Influence | String[] |影响 |
+**返回值**
+- `PolicyGuidanceData`: Array \- 节能策略指导数据
+
+---
+
+
+**==自定义类型==**
+
+---
+`PolicyGuidance`: 结构体类型
+- `Component`: String \- 部件名
+- `HealthPercent`: U8 \- 系统功率
+- `CurrentPolicies`: String[] \- 当前策略
+- `RecommendedPolicies`: String[] \- 推荐策略
+- `Influence`: String[] \- 影响
 
 # bmc.kepler.Chassis.EnergySavingScene
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CurrentScene` | `String` |读写 | 变更广播 | 智能节能场景，HPC表示高性能场景，LightWork表示轻量场景，Default表示默认场景，Current表示当前值 |
  | `Supported` | `Boolean` |读写 | 变更广播 | 是否支持智能节能配置，true表示支持，false表示不支持 |
  | `Scenes` | `String[]` |只读 | 变更广播 | 支持的智能节能配置场景，取值为HPC、LightWork、Default三个取值的任意组合 |
 
-## 方法
-### `GetModeByScene`
+**==方法==**
 
-**描述：** 根据查询的智能节能场景获取节能系统的模式以及各个模式下的对应的值
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Scene` | `String` |根据查询的智能节能场景对应节能系统的配置值 |
+`GetModeByScene`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Systems` | `System` |获取节能系统的模式以及各个模式下的对应的值 |
+根据查询的智能节能场景获取节能系统的模式以及各个模式下的对应的值
 
-## 自定义类型
+**参数**
+- `Scene`: String \- 根据查询的智能节能场景对应节能系统的配置值
 
+**返回值**
+- `Systems`: System \- 获取节能系统的模式以及各个模式下的对应的值
 
-**`System`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | Parameters |节能系统 |
+---
 
 
-**`Parameters`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`System`: 结构体类型
+- `key`: String 
+- `value`: Parameters \- 节能系统
+
+---
+`Parameters`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Chassis.FanGroup
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 风扇组Id |
@@ -1459,69 +1660,76 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.FruCtrl
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerState` | `String` |只读 | 变更广播 | 整刀片上下电状态 |
  | `PowerOnStrategy` | `String` |读写 | 变更广播 | 整刀片通电开机策略 |
  | `PreviousPowerState` | `String` |只读 | 变更广播 | 记录启动之前的整机上下电状态，用于通电开机策略为LastState时查询上下电操作 |
 
-## 方法
-### `PowerCtrl`
+**==方法==**
 
-**描述：** 上下电操作
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OperateType` | `String` |操作类型 |
-| `RestartCause` | `String` |重启原因 |
+`PowerCtrl`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `S32` |命令执行结果 |
-### `SetPowerOnStrategyExceptions`
+上下电操作
 
-**描述：** 配置例外通电开机策略
+**参数**
+- `OperateType`: String \- 操作类型
+- `RestartCause`: String \- 重启原因
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Reason` | `String` |调用原因描述 |
-| `Execute` | `String` |例外通电开机策略 Yes: 下次重启执行通电开机 No:  下次重启不执行通电开机策略 None:下次重启清除额外的通电开机策略 |
-| `EffectivePeriod` | `String` |生效周期 Once:单次  Continuous:永久 |
-| `Priority` | `U8` |生效优先级 1-10  1:redfish(外部)  2:内部调用 |
+**返回值**
+- `CmdResult`: S32 \- 命令执行结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U32` |命令执行结果 |
+---
+
+`SetPowerOnStrategyExceptions`
+
+配置例外通电开机策略
+
+**参数**
+- `Reason`: String \- 调用原因描述
+- `Execute`: String \- 例外通电开机策略 Yes: 下次重启执行通电开机 No:  下次重启不执行通电开机策略 None:下次重启清除额外的通电开机策略
+- `EffectivePeriod`: String \- 生效周期 Once:单次  Continuous:永久
+- `Priority`: U8 \- 生效优先级 1-10  1:redfish(外部)  2:内部调用
+
+**返回值**
+- `CmdResult`: U32 \- 命令执行结果
+
+---
+
 
 # bmc.kepler.Chassis.LanSwitch
 
-## 方法
-### `LswReset`
+**==方法==**
 
-**描述：** 复位交换板相关器件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Device` | `U32` |交换板器件类型：1.chip、2.phy、3.all |
-| `Type` | `U32` |交换板器件复位类型：1.hard reset、2.soft reset |
-### `GetConfigInfo`
+`LswReset`
 
-**描述：** 获取交换板器件网络配置状态
+复位交换板相关器件
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `String` |交换板器件网络配置状态 |
+**参数**
+- `Device`: U32 \- 交换板器件类型：1.chip、2.phy、3.all
+- `Type`: U32 \- 交换板器件复位类型：1.hard reset、2.soft reset
+
+---
+
+`GetConfigInfo`
+
+获取交换板器件网络配置状态
+
+
+**返回值**
+- `Value`: String \- 交换板器件网络配置状态
+
+---
+
 
 # bmc.kepler.Chassis.LeakDetection
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LeakState` | `U8` |只读 | 变更广播 | 漏液状态, 0:无漏液,1:轻微漏液,2:严重漏液 |
@@ -1529,20 +1737,24 @@ title: 资源协作接口
  | `LeakPowerPolicy` | `U8` |只读 | 变更广播 | 漏液上下电策略,0:不操作,1:自动下电 |
  | `Enabled` | `Boolean` |读写 | 变更广播 | 是否使能漏液动作,false:不使能,true:使能 |
 
-## 方法
-### `SetLeakPolicy`
+**==方法==**
 
-**描述：** 设置漏液后的应对策略
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LeakValvePolicy` | `U8` |漏液关断阀策略,0:不操作,1:自动关断,255:保持当前值 |
-| `LeakPowerPolicy` | `U8` |漏液下电策略,0:不操作,1:自动下电,255:保持当前值 |
+`SetLeakPolicy`
+
+设置漏液后的应对策略
+
+**参数**
+- `LeakValvePolicy`: U8 \- 漏液关断阀策略,0:不操作,1:自动关断,255:保持当前值
+- `LeakPowerPolicy`: U8 \- 漏液下电策略,0:不操作,1:自动下电,255:保持当前值
+
+---
+
 
 # bmc.kepler.Chassis.LeakDetection.LeakDetector
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 漏液检测点ID |
@@ -1553,46 +1765,57 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.PCIeSwitch
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UpgradeStatus` | `U8` |只读 | 变更广播 | 0 代表未在升级中，1 代表升级中，2 代表升级失败且硬件故障 |
 
 # bmc.kepler.Chassis.PowerOnLock
 
-## 方法
-### `SetPowerOnLock`
+**==方法==**
 
-**描述：** 整机上电锁
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PwrOnLocked` | `Boolean` |是否上电锁定:true:锁定 false:解锁 |
-| `Timeout` | `U32` |有效的超时时间(单位1s)范围10~3600s |
-| `AppName` | `String` |模块App名 |
-| `Reason` | `String` |增加上电锁的原因描述 |
+`SetPowerOnLock`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U8` |函数执行结果 |
+整机上电锁
+
+**参数**
+- `PwrOnLocked`: Boolean \- 是否上电锁定:true:锁定 false:解锁
+- `Timeout`: U32 \- 有效的超时时间(单位1s)范围10~3600s
+- `AppName`: String \- 模块App名
+- `Reason`: String \- 增加上电锁的原因描述
+
+**返回值**
+- `CmdResult`: U8 \- 函数执行结果
+
+---
+
 
 # bmc.kepler.Chassis.PowerSubsystem.PowerSupplies
 
-## 方法
-### `SetPsusFanMinPWM`
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `UpgradeStatus` | `U8` |只读 | 变更广播 | 电源升级状态。0表示不在升级状态；1表示在升级前准备；2表示升级准备完成，开始升级。 |
 
-**描述：** 设置所有psu风扇最低转速（如果设置的最低转速高于电源风扇控制的转速时才生效）
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FanMinPWM` | `U8` |所有psu风扇的转速百分比 |
+---
+
+`SetPsusFanMinPWM`
+
+设置所有psu风扇最低转速（如果设置的最低转速高于电源风扇控制的转速时才生效）
+
+**参数**
+- `FanMinPWM`: U8 \- 所有psu风扇的转速百分比
+
+---
+
 
 # bmc.kepler.Chassis.PumpGroup
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 泵组Id |
@@ -1602,7 +1825,7 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.SensorSelInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SelMode` | `U8` |读写 | 变更广播 | SEL 记录的模式：0: 默认模式，记录达到最大数量后清空; 1: 记录达到最大数量后滚动 |
@@ -1610,253 +1833,279 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.Sensors
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Health` | `String` |只读 | 变更广播 | 系统健康状态,取值有0：Normal，1：Minor，2：Major，3：Critical |
 
-## 方法
-### `GetThresholdSensorList`
+**==方法==**
 
-**描述：** 查询门限传感器列表
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SensorList` | `Array` |门限传感器列表 |
-### `MockSensor`
+`GetThresholdSensorList`
 
-**描述：** 模拟传感器
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `U8` |是否使能模拟 |
-| `SensorName` | `String` |模拟传感器的名称 |
-| `Value` | `String` |模拟传感器读值，stop是停止模拟 |
-### `GetSensorList`
-
-**描述：** 查询所有传感器列表
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SensorList` | `Array` |查询到的传感器列表 |
-### `SetSensorStatus`
-
-**描述：** 设置传感器使能状态
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SensorName` | `String` |传感器的名称 |
-| `Status` | `String` |使能状态(enabled,disabled) |
-### `ExportSel`
-
-**描述：** 导出传感器事件列表
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导出sel的路径 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |Task标识,用于拼接任务路径 |
-### `GetSel`
-
-**描述：** 获取传感器事件列表
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartId` | `U16` |事件索引 |
-| `Count` | `U16` |事件条数 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Total` | `U16` |事件总条数 |
-| `SelList` | `Array` |事件列表 |
-### `GetDiscreteSensorList`
-
-**描述：** 查询离散传感器列表
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SensorList` | `Array` |离散传感器列表 |
-### `GetReportedSel`
-
-**描述：** 获取上报事件
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartId` | `U64` |事件起始序列号 |
-| `Count` | `U16` |事件条数 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Total` | `U16` |事件总条数 |
-| `SelList` | `Array` |事件列表 |
-### `DumpSDR`
-
-**描述：** 将SDR数据dump为二进制文件
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DumpMode` | `String` |SDR数据缓存模式，限定为 LAN/BT 两种模式 |
-### `AddOemSel`
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RecordType` | `U8` |表征当前要添加的OEM SEL的类型 |
-| `Timestamp` | `U32` |表征当前SEL发生的时间 |
-| `ManufactureID` | `U32` |表征当前SEL记录的厂商 |
-| `SELDatas` | `String` |表征当前SEL记录的数据 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RecordId` | `U32` |当前OEM SEL数据记录id |
-### `ClearSel`
-
-**描述：** 清空传感器事件
-
-## 自定义类型
+查询门限传感器列表
 
 
-**`AllSensorItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SensorNumber | U16 | |
-| SensorName | String | |
-| SensorUnit | String | |
-| SensorStatus | String | |
-| SensorReading | String | |
-| LowerFatal | String | |
-| LowerCritical | String | |
-| LowerNonCritical | String | |
-| UpperNonCritical | String | |
-| UpperCritical | String | |
-| UpperFatal | String | |
-| PosHysteresis | String | |
-| NegHysteresis | String | |
-| SensorType | U8 | |
-| BaseUnit | U8 | |
-| ReadingType | U8 | |
-| SystemId | U8 | |
+**返回值**
+- `SensorList`: Array \- 门限传感器列表
+
+---
+
+`MockSensor`
+
+模拟传感器
+
+**参数**
+- `Enabled`: U8 \- 是否使能模拟
+- `SensorName`: String \- 模拟传感器的名称
+- `Value`: String \- 模拟传感器读值，stop是停止模拟
+
+---
+
+`GetSensorList`
+
+查询所有传感器列表
 
 
-**`ThresholdSensorItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SensorNumber | U16 | |
-| SensorName | String | |
-| SensorIdentifier | String | |
-| SensorUnit | String | |
-| SensorStatus | String | |
-| SensorReading | String | |
-| LowerThresholdFatal | String | |
-| LowerThresholdCritical | String | |
-| LowerThresholdNonCritical | String | |
-| UpperThresholdNonCritical | String | |
-| UpperThresholdCritical | String | |
-| UpperThresholdFatal | String | |
-| SensorType | U8 | |
-| Status | String | |
-| Health | String | |
-| SystemId | U8 | |
+**返回值**
+- `SensorList`: Array \- 查询到的传感器列表
+
+---
+
+`SetSensorStatus`
+
+设置传感器使能状态
+
+**参数**
+- `SensorName`: String \- 传感器的名称
+- `Status`: String \- 使能状态(enabled,disabled)
+
+---
+
+`ExportSel`
+
+导出传感器事件列表
+
+**参数**
+- `Path`: String \- 导出sel的路径
+
+**返回值**
+- `TaskId`: U32 \- Task标识,用于拼接任务路径
+
+---
+
+`GetSel`
+
+获取传感器事件列表
+
+**参数**
+- `StartId`: U16 \- 事件索引
+- `Count`: U16 \- 事件条数
+
+**返回值**
+- `Total`: U16 \- 事件总条数
+- `SelList`: Array \- 事件列表
+
+---
+
+`GetDiscreteSensorList`
+
+查询离散传感器列表
 
 
-**`SelInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| MappingTable | Array |Sel信息键值表,键的值包括:序号, 时间戳, 传感器名称, 传感器类型, 传感器事件级别, 传感器事件状态, 传感器事件描述 |
+**返回值**
+- `SensorList`: Array \- 离散传感器列表
+
+---
+
+`GetReportedSel`
+
+获取上报事件
+
+**参数**
+- `StartId`: U64 \- 事件起始序列号
+- `Count`: U16 \- 事件条数
+
+**返回值**
+- `Total`: U16 \- 事件总条数
+- `SelList`: Array \- 事件列表
+
+---
+
+`DumpSDR`
+
+将SDR数据dump为二进制文件
+
+**参数**
+- `DumpMode`: String \- SDR数据缓存模式，限定为 LAN/BT 两种模式
+
+---
+
+`AddOemSel`
+
+**参数**
+- `RecordType`: U8 \- 表征当前要添加的OEM SEL的类型
+- `Timestamp`: U32 \- 表征当前SEL发生的时间
+- `ManufactureID`: U32 \- 表征当前SEL记录的厂商
+- `SELDatas`: String \- 表征当前SEL记录的数据
+
+**返回值**
+- `RecordId`: U32 \- 当前OEM SEL数据记录id
+
+---
+
+`ClearSel`
+
+清空传感器事件
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+---
 
 
-**`DiscreteSensorItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SensorNumber | U16 | |
-| SensorName | String | |
-| SensorIdentifier | String | |
-| SensorStatus | String | |
-| SystemId | U8 | |
+**==自定义类型==**
+
+---
+`AllSensorItem`: 结构体类型
+- `SensorNumber`: U16 
+- `SensorName`: String 
+- `SensorUnit`: String 
+- `SensorStatus`: String 
+- `SensorReading`: String 
+- `LowerFatal`: String 
+- `LowerCritical`: String 
+- `LowerNonCritical`: String 
+- `UpperNonCritical`: String 
+- `UpperCritical`: String 
+- `UpperFatal`: String 
+- `PosHysteresis`: String 
+- `NegHysteresis`: String 
+- `SensorType`: U8 
+- `BaseUnit`: U8 
+- `ReadingType`: U8 
+- `SystemId`: U8 
+
+---
+`ThresholdSensorItem`: 结构体类型
+- `SensorNumber`: U16 
+- `SensorName`: String 
+- `SensorIdentifier`: String 
+- `SensorUnit`: String 
+- `SensorStatus`: String 
+- `SensorReading`: String 
+- `LowerThresholdFatal`: String 
+- `LowerThresholdCritical`: String 
+- `LowerThresholdNonCritical`: String 
+- `UpperThresholdNonCritical`: String 
+- `UpperThresholdCritical`: String 
+- `UpperThresholdFatal`: String 
+- `SensorType`: U8 
+- `Status`: String 
+- `Health`: String 
+- `SystemId`: U8 
+
+---
+`SelInfo`: 结构体类型
+- `MappingTable`: Array \- Sel信息键值表,键的值包括:序号, 时间戳, 传感器名称, 传感器类型, 传感器事件级别, 传感器事件状态, 传感器事件描述
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String 
+- `Value`: String 
+
+---
+`DiscreteSensorItem`: 结构体类型
+- `SensorNumber`: U16 
+- `SensorName`: String 
+- `SensorIdentifier`: String 
+- `SensorStatus`: String 
+- `SystemId`: U8 
 
 # bmc.kepler.Chassis.SuperPodLabel
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SuperPodId` | `U32` |只读 | 变更广播 | 超节点集合Id,默认值4294967295 |
  | `ServerIndex` | `U16` |只读 | 变更广播 | 超节点内的计算节点Id编号,默认值65535 |
  | `SuperPodSize` | `U16` |只读 | 变更广播 | 超节点规模(npu卡的数),默认值384 |
+ | `SuperPodEnabled` | `Boolean` |读写 | 变更广播 | 是否是超节点模式,未配置默认为false |
 
-## 方法
-### `SetSuperPodId`
+**==方法==**
 
-**描述：** 设置超节点ID
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SuperPodId` | `U32` |超节点ID |
+`SetSuperPodId`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |操作成功或失败 |
-### `SetServerIndex`
+设置超节点ID
 
-**描述：** 设置超节点服务器编号
+**参数**
+- `SuperPodId`: U32 \- 超节点ID
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ServerIndex` | `U16` |服务器编号 |
+**返回值**
+- `Result`: Boolean \- 操作成功或失败
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |操作成功或失败 |
-### `SetSuperPodSize`
+---
 
-**描述：** 设置超节点容量
+`SetServerIndex`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SuperPodSize` | `U16` |超节点容量 |
+设置超节点服务器编号
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |操作成功或失败 |
-### `RestoreDefaults`
+**参数**
+- `ServerIndex`: U16 \- 服务器编号
 
-**描述：** 恢复超节点属性默认值
+**返回值**
+- `Result`: Boolean \- 操作成功或失败
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |操作成功或失败 |
+---
+
+`SetSuperPodSize`
+
+设置超节点容量
+
+**参数**
+- `SuperPodSize`: U16 \- 超节点容量
+
+**返回值**
+- `Result`: Boolean \- 操作成功或失败
+
+---
+
+`RestoreDefaults`
+
+恢复超节点属性默认值
+
+
+**返回值**
+- `Result`: Boolean \- 操作成功或失败
+
+---
+
+
+# bmc.kepler.Chassis.ThermalSubsystem.Metrics
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `TotalPowerWatts` | `U32` |只读 | 变更广播 | 散热器件总功耗 |
+ | `EnergyConsumptionkWh` | `Double` |读写 | 变更广播 | 散热器件累计耗电量 |
+ | `ResetTime` | `U32` |只读 | 变更广播 | 散热器件累计耗电量开始统计时间 |
+
+**==方法==**
+
+---
+
+`ResetMetrics`
+
+散热器件累计耗电量信息重新统计
+
+
+---
+
 
 # bmc.kepler.Chassis.Valve
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 关断阀Id |
@@ -1870,25 +2119,29 @@ title: 资源协作接口
 
 # bmc.kepler.Chassis.Valves
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PatrolState` | `String` |只读 | 变更广播 | 巡检状态 |
  | `LastPatrolTimestamp` | `U32` |只读 | 变更广播 | 最近一次巡检时间 |
 
-## 方法
-### `StartPatrol`
+**==方法==**
 
-**描述：** 启动关断阀巡检
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DelaySeconds` | `U32` |巡检开始等待时间（秒） |
+`StartPatrol`
+
+启动关断阀巡检
+
+**参数**
+- `DelaySeconds`: U32 \- 巡检开始等待时间（秒）
+
+---
+
 
 # bmc.kepler.Chip
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HealthStatus` | `U8` |只读 | 变更广播 | 硬件的健康状态 |
@@ -1896,47 +2149,48 @@ title: 资源协作接口
  | `SelfTestResult` | `U8` |只读 | 变更广播 | 硬件的自检结果 |
  | `LockStatus` | `U8` |只读 | 变更广播 | 硬件通道锁定状态，0表示未锁定，1表示锁定 |
 
-## 方法
-### `SetAccessibility`
+**==方法==**
 
-**描述：** 设置芯片可访问状态: true:使能访问芯片， false:禁止访问芯片，禁止时长，单位: 秒，取值范围: [1, 1800]
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `Boolean` |Status == true -> Allow Chip access; Status == false -> Prohibit Chip access. |
-| `DisableDuration` | `U16` |This parameter only takes effect when status is true.range:[1,1800];Unit:seconds.When duration ends, open Chip access automatically |
-### `SetLockStatus`
+`SetAccessibility`
 
-**描述：** 设置芯片锁定状态，optype为1，表示加锁，0表示解释
+设置芯片可访问状态: true:使能访问芯片， false:禁止访问芯片，禁止时长，单位: 秒，取值范围: [1, 1800]
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OpType` | `U8` |0表示解锁，1表示加锁 |
-| `LockTime` | `U32` |锁定时长，单位为秒，OpType为1时生效，范围：LockTime <= 30min，同APP同器件支持续锁 |
+**参数**
+- `Status`: Boolean \- Status == true -> Allow Chip access; Status == false -> Prohibit Chip access.
+- `DisableDuration`: U16 \- This parameter only takes effect when status is true.range:[1,1800];Unit:seconds.When duration ends, open Chip access automatically
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResultCode` | `Enum` |OpType为1时：OK、RequestorMismatchedError（已锁定状态下，请求发起者与锁定者不一致）、InvalidParameter（LockTime范围错误）、ChipMismatchedError（同通道不同的器件锁定了总线）、ChannelMismatchedError（同总线不同通道的器件锁定了总线），OpType为0时：OK、RequestorMismatchedError（已锁定状态下，请求发起者与锁定者不一致）、UnlockedError（通道未锁定）、ChipMismatchedError（同通道的不同的器件锁定了总线）、ChannelMismatchedError（不同通道的器件锁定了总线） |
+---
 
-## 自定义类型
+`SetLockStatus`
+
+设置芯片锁定状态，optype为1，表示加锁，0表示解释
+
+**参数**
+- `OpType`: U8 \- 0表示解锁，1表示加锁
+- `LockTime`: U32 \- 锁定时长，单位为秒，OpType为1时生效，范围：LockTime <= 30min，同APP同器件支持续锁
+
+**返回值**
+- `ResultCode`: Enum \- OpType为1时：OK、RequestorMismatchedError（已锁定状态下，请求发起者与锁定者不一致）、InvalidParameter（LockTime范围错误）、ChipMismatchedError（同通道不同的器件锁定了总线）、ChannelMismatchedError（同总线不同通道的器件锁定了总线），OpType为0时：OK、RequestorMismatchedError（已锁定状态下，请求发起者与锁定者不一致）、UnlockedError（通道未锁定）、ChipMismatchedError（同通道的不同的器件锁定了总线）、ChannelMismatchedError（不同通道的器件锁定了总线）
+
+---
 
 
-**`SetLockStatusResultCode`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| OK | Enum |0 |
-| InvalidParameter | Enum |1 |
-| UnlockedError | Enum |2 |
-| RequestorMismatchedError | Enum |3 |
-| ChipMismatchedError | Enum |4 |
-| ChannelMismatchedError | Enum |5 |
+**==自定义类型==**
+
+---
+`SetLockStatusResultCode`: 枚举类型
+- 0: `OK`
+- 1: `InvalidParameter`
+- 2: `UnlockedError`
+- 3: `RequestorMismatchedError`
+- 4: `ChipMismatchedError`
+- 5: `ChannelMismatchedError`
 
 # bmc.kepler.Chip.Aggregate
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Supported` | `Boolean` |只读 | 变更广播 | Chip是否具备汇聚数据访问能力, true: 具备能力, false: 默认值, 不具备能力 |
@@ -1946,213 +2200,217 @@ title: 资源协作接口
 
 # bmc.kepler.Chip.BitIO
 
-## 方法
-### `Read`
+**==方法==**
 
-**描述：** 按位读：将从硬件读取数据与掩码进行按位与操作后返回结果
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Offset` | `U32` |读取的offset，偏移位置 |
-| `Length` | `U8` |读取长度 |
-| `Mask` | `U32` |掩码: 用于与从硬件读取的内容进行按位与操作 |
+`Read`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |读取的返回结果 |
-### `Write`
+按位读：将从硬件读取数据与掩码进行按位与操作后返回结果
 
-**描述：** 按位写：将indata内容与掩码进行按位与修改后写入芯片的offset位置
+**参数**
+- `Offset`: U32 \- 读取的offset，偏移位置
+- `Length`: U8 \- 读取长度
+- `Mask`: U32 \- 掩码: 用于与从硬件读取的内容进行按位与操作
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Offset` | `U32` |写入的offset，偏移位置 |
-| `Length` | `U8` |写入长度 |
-| `Mask` | `U32` |写入掩码: 写入时先获取值，再按位修改后写入到硬件 |
-| `InData` | `U8[]` |写入的数据内容 |
+**返回值**
+- `OutData`: U8[] \- 读取的返回结果
+
+---
+
+`Write`
+
+按位写：将indata内容与掩码进行按位与修改后写入芯片的offset位置
+
+**参数**
+- `Offset`: U32 \- 写入的offset，偏移位置
+- `Length`: U8 \- 写入长度
+- `Mask`: U32 \- 写入掩码: 写入时先获取值，再按位修改后写入到硬件
+- `InData`: U8[] \- 写入的数据内容
+
+---
+
 
 # bmc.kepler.Chip.BlockIO
 
-## 方法
-### `Read`
+**==方法==**
 
-**描述：** 按字节读取从芯片的offset偏移位置读取指定长度内容
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Offset` | `U32` |读取的offset，偏移位置 |
-| `Length` | `U32` |读取长度 |
+`Read`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |读取的结果 |
-### `Write`
+按字节读取从芯片的offset偏移位置读取指定长度内容
 
-**描述：** 按字节将指定内容写入芯片的offset偏移位置
+**参数**
+- `Offset`: U32 \- 读取的offset，偏移位置
+- `Length`: U32 \- 读取长度
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Offset` | `U32` |写入的offset，偏移位置 |
-| `InData` | `U8[]` |写入的数据内容 |
-### `WriteRead`
+**返回值**
+- `OutData`: U8[] \- 读取的结果
 
-**描述：** 往固定的offset偏移写入请求数据，再从固定的offset读取指定长度内容
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InData` | `U8[]` |写入的数据内容 |
-| `ReadLength` | `U32` |读取的长度 |
+`Write`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |从offset是0xffffffff读取到的内容 |
-### `ComboWriteRead`
+按字节将指定内容写入芯片的offset偏移位置
 
-**描述：** 先往writeoffset偏移写入请求数据，再从readoffset读取指定长度内容
+**参数**
+- `Offset`: U32 \- 写入的offset，偏移位置
+- `InData`: U8[] \- 写入的数据内容
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `WriteOffset` | `U32` |写入的offset，偏移位置 |
-| `InData` | `U8[]` |写入的数据内容 |
-| `ReadOffset` | `U32` |读取的offset，偏移位置 |
-| `ReadLength` | `U32` |读取长度 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |读取的结果 |
-### `BatchWrite`
+`WriteRead`
 
-**描述：** 批量写入：将不同offset偏移位置的数据，一次性写入对应的chip中
+往固定的offset偏移写入请求数据，再从固定的offset读取指定长度内容
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `WriteData` | `Array` |写入数据：[[offset1,data1], [offset2,data2]] |
-### `PluginRequest`
+**参数**
+- `InData`: U8[] \- 写入的数据内容
+- `ReadLength`: U32 \- 读取的长度
 
-**描述：** 功能: 插件访问在hwproxy将代码进行加载后通过chip访问硬件；在插件中访问时将占据总线访问通道，不会切换至其他任务
+**返回值**
+- `OutData`: U8[] \- 从offset是0xffffffff读取到的内容
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginName` | `String` |插件名称 |
-| `Cmd` | `String` |命令名称，插件中已实现的函数，hwproxy加载后进行调用并将chip作为第一个参数传入 |
-| `Params` | `U8[]` |插件执行函数输入的参数 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |插件执行函数的响应结果 |
-### `PluginRequestEx`
+`ComboWriteRead`
 
-**描述：** 拓展插件请求，支持通过插件访问时对插件能力进行拓展配置
+先往writeoffset偏移写入请求数据，再从readoffset读取指定长度内容
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginName` | `String` |插件名称 |
-| `Cmd` | `String` |命令名称，插件中已实现的函数，hwproxy加载后进行调用并将chip作为第一个参数传入 |
-| `Params` | `U8[]` |插件执行函数输入的参数 |
-| `ControlParams` | `PluginControlParams` |插件能力参数，用以对插件请求拓展能力进行配置。当前支持，控制插件执行优先级：Priority，取值包括高优先级High和次优先级Secondary |
+**参数**
+- `WriteOffset`: U32 \- 写入的offset，偏移位置
+- `InData`: U8[] \- 写入的数据内容
+- `ReadOffset`: U32 \- 读取的offset，偏移位置
+- `ReadLength`: U32 \- 读取长度
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |插件执行函数的响应结果 |
-### `WriteReadByProtocol`
+**返回值**
+- `OutData`: U8[] \- 读取的结果
 
-**描述：** 通过指定物理介质和协议的方式对设备进行写入和读取访问
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InData` | `U8[]` |写入的数据内容 |
-| `ReadLength` | `U32` |读取的长度 |
-| `Protocol` | `U8` |物理介质和协议类型, 当前仅支持0x02 SMBus/I2c |
+`BatchWrite`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |读取的数据内容 |
+批量写入：将不同offset偏移位置的数据，一次性写入对应的chip中
 
-## 自定义类型
+**参数**
+- `WriteData`: Array \- 写入数据：[[offset1,data1], [offset2,data2]]
+
+---
+
+`PluginRequest`
+
+功能: 插件访问在hwproxy将代码进行加载后通过chip访问硬件；在插件中访问时将占据总线访问通道，不会切换至其他任务
+
+**参数**
+- `PluginName`: String \- 插件名称
+- `Cmd`: String \- 命令名称，插件中已实现的函数，hwproxy加载后进行调用并将chip作为第一个参数传入
+- `Params`: U8[] \- 插件执行函数输入的参数
+
+**返回值**
+- `OutData`: U8[] \- 插件执行函数的响应结果
+
+---
+
+`PluginRequestEx`
+
+拓展插件请求，支持通过插件访问时对插件能力进行拓展配置
+
+**参数**
+- `PluginName`: String \- 插件名称
+- `Cmd`: String \- 命令名称，插件中已实现的函数，hwproxy加载后进行调用并将chip作为第一个参数传入
+- `Params`: U8[] \- 插件执行函数输入的参数
+- `ControlParams`: PluginControlParams \- 插件能力参数，用以对插件请求拓展能力进行配置。当前支持，控制插件执行优先级：Priority，取值包括高优先级High和次优先级Secondary
+
+**返回值**
+- `OutData`: U8[] \- 插件执行函数的响应结果
+
+---
+
+`WriteReadByProtocol`
+
+通过指定物理介质和协议的方式对设备进行写入和读取访问
+
+**参数**
+- `InData`: U8[] \- 写入的数据内容
+- `ReadLength`: U32 \- 读取的长度
+- `Protocol`: U8 \- 物理介质和协议类型, 当前仅支持0x02 SMBus/I2c
+
+**返回值**
+- `OutData`: U8[] \- 读取的数据内容
+
+---
 
 
-**`SingleWriteData`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Offset | U32 | |
-| InData | U8[] | |
+**==自定义类型==**
 
+---
+`SingleWriteData`: 结构体类型
+- `Offset`: U32 
+- `InData`: U8[] 
 
-**`PluginControlParams`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`PluginControlParams`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Chip.JtagTarget
 
-## 方法
-### `GetChipIdcode`
+**==方法==**
 
-**描述：** 用于获取Jtag链上所有器件的IDCODE
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DeviceId` | `U32[]` |Jtag链上所有器件的IDCODE |
-### `SetTargetNumber`
+`GetChipIdcode`
 
-**描述：** 选择Bypass模式下在JTAG链中的需要升级的器件
+用于获取Jtag链上所有器件的IDCODE
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Num` | `U32` |芯片的IDCODE |
-### `SetBypassMode`
 
-**描述：** 用于设置是否使用Bypass模式升级(链上除目标器件外其他器件设置为Bypass)
+**返回值**
+- `DeviceId`: U32[] \- Jtag链上所有器件的IDCODE
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enable` | `Boolean` |设置是否使用Bypass模式升级的参数 |
-### `BypassChannelTest`
+---
 
-**描述：** 进行jtag链路测试
+`SetTargetNumber`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |cpld的id, 设备号 |
-| `Channel` | `U8` |通道号, Jtag的通道号 |
+选择Bypass模式下在JTAG链中的需要升级的器件
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResultCode` | `Boolean` |为true代表测试成功，为false代表测试失败 |
+**参数**
+- `Num`: U32 \- 芯片的IDCODE
+
+---
+
+`SetBypassMode`
+
+用于设置是否使用Bypass模式升级(链上除目标器件外其他器件设置为Bypass)
+
+**参数**
+- `Enable`: Boolean \- 设置是否使用Bypass模式升级的参数
+
+---
+
+`BypassChannelTest`
+
+进行jtag链路测试
+
+**参数**
+- `Id`: U8 \- cpld的id, 设备号
+- `Channel`: U8 \- 通道号, Jtag的通道号
+
+**返回值**
+- `ResultCode`: Boolean \- 为true代表测试成功，为false代表测试失败
+
+---
+
 
 # bmc.kepler.Chip.Rtc
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RtcTimestamp` | `U8[]` |只读 | 变更广播 | Rtc时间戳 |
 
 # bmc.kepler.CmdInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Filter` | `String` |只读 | 变更广播 | 用于匹配IPMI命令数据，生成路由表 |
@@ -2164,25 +2422,27 @@ title: 资源协作接口
  | `SysLockedPolicy` | `String` |只读 | 变更广播 | 系统锁定属性 |
  | `Sensitive` | `Boolean` |只读 | 变更广播 | ipmi命令是否包含敏感信息 |
 
-## 方法
-### `Process`
+**==方法==**
 
-**描述：** 处理IPMI请求，并返回响应
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `U8[]` |请求数据 |
-| `Context` | `U8[]` |请求上下文的json字符串，包括通道类型、会话信息、客户端信息 |
+`Process`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Response` | `U8[]` |响应数据 |
+处理IPMI请求，并返回响应
+
+**参数**
+- `Data`: U8[] \- 请求数据
+- `Context`: U8[] \- 请求上下文的json字符串，包括通道类型、会话信息、客户端信息
+
+**返回值**
+- `Response`: U8[] \- 响应数据
+
+---
+
 
 # bmc.kepler.Connector
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Bom` | `String` |只读 | 变更广播 | Bom号 |
@@ -2201,81 +2461,124 @@ title: 资源协作接口
  | `ChassisId` | `String` |只读 | 变更广播 | Connector的ChassisId |
  | `LoadStatus` | `U8` |只读 | 变更广播 | Connector的加载状态 |
 
+**==方法==**
+
+---
+
+`Reload`
+
+重新加载连接器
+
+**参数**
+- `Bom`: String \- 连接器的Bom
+- `Id`: String \- 连接器的Id
+- `AuxId`: String \- 连接器的AuxId
+- `IdentifyMode`: U8 \- 连接器的加载方式
+
+---
+
+
 # bmc.kepler.Debug.BlackBox
 
-## 方法
-### `DumpPsuBlackbox`
+**==方法==**
 
-**描述：** 收集电源黑匣子日志，异步则通过TaskId返回结果
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务Id |
+`DumpPsuBlackbox`
+
+收集电源黑匣子日志，异步则通过TaskId返回结果
+
+
+**返回值**
+- `TaskId`: U32 \- 任务Id
+
+---
+
 
 # bmc.kepler.Debug.DataAcquisitionService
 
-## 方法
-### `SetConfigurations`
+**==方法==**
 
-**描述：** 数据采集组件参数配置项
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CfgType` | `String` |选择的配置类型(如：TestIODeterioration:使用导入的json文件触发慢盘检测、TestEstimatedLifespan:使用导入的json文件模拟获取硬盘参数触发预估寿命检测流程等)，为调试命令，仅在调试时使用 |
-| `CfgValue` | `String` |设置配置信息（如：json文件路径），为调试命令，仅在调试时使用 |
+`SetConfigurations`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |配置信息设置结果，为调试命令，仅在调试时使用，0:设置成功 -1:设置失败 |
+数据采集组件参数配置项
+
+**参数**
+- `CfgType`: String \- 选择的配置类型(如：TestIODeterioration:使用导入的json文件触发慢盘检测、TestEstimatedLifespan:使用导入的json文件模拟获取硬盘参数触发预估寿命检测流程等)，为调试命令，仅在调试时使用
+- `CfgValue`: String \- 设置配置信息（如：json文件路径），为调试命令，仅在调试时使用
+
+**返回值**
+- `Result`: S32 \- 配置信息设置结果，为调试命令，仅在调试时使用，0:设置成功 -1:设置失败
+
+---
+
 
 # bmc.kepler.Debug.DiskFaultPrediction
 
-## 方法
-### `ExecuteRealDiskInference`
+**==方法==**
 
-**描述：** 触发执行一次环境真实硬盘预测推理
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DataSource` | `U8` |硬盘数据来源，0表示数据库获取，1表示手工构造输入 |
-| `SlotNumber` | `U8` |硬盘槽位号 |
+`ExecuteRealDiskInference`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PredictResult` | `String[]` |硬盘故障预测结果 |
-### `ExecuteFakeDiskInference`
+触发执行一次环境真实硬盘预测推理
 
-**描述：** 触发执行一次打桩硬盘预测推理
+**参数**
+- `DataSource`: U8 \- 硬盘数据来源，0表示数据库获取，1表示手工构造输入
+- `SlotNumber`: U8 \- 硬盘槽位号
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DataSource` | `U8` |指定的数据库数据 |
-| `Taghash` | `String` |taghash值 |
-| `DiskInfo` | `String[]` |硬盘信息 |
+**返回值**
+- `PredictResult`: String[] \- 硬盘故障预测结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PredictResult` | `String[]` |硬盘故障预测结果 |
-### `GetLatestInferenceResult`
+---
 
-**描述：** 获取最近一次的预测结果
+`ExecuteFakeDiskInference`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LatestPredictionTime` | `String` |最近一次的预测时间 |
-| `DfpResult` | `String[]` |最近一次的预测结果 |
+触发执行一次打桩硬盘预测推理
+
+**参数**
+- `DataSource`: U8 \- 指定的数据库数据
+- `Taghash`: String \- taghash值
+- `DiskInfo`: String[] \- 硬盘信息
+
+**返回值**
+- `PredictResult`: String[] \- 硬盘故障预测结果
+
+---
+
+`GetLatestInferenceResult`
+
+获取最近一次的预测结果
+
+
+**返回值**
+- `LatestPredictionTime`: String \- 最近一次的预测时间
+- `DfpResult`: String[] \- 最近一次的预测结果
+
+---
+
+
+# bmc.kepler.Debug.EnergySavingMeasurement
+
+**==方法==**
+
+---
+
+`SetPeriod`
+
+设置节能专家推荐系统计算周期
+
+**参数**
+- `Period`: U32 \- 计算周期时间，单位为秒，最小时间为60s，最大时间为86400s（24小时）
+
+---
+
 
 # bmc.kepler.Debug.IpmiCore.TraceIpmi
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EnableTrace` | `Boolean` |只读 | 变更广播 | 跟踪IPMI命令收发状态的使能开关 |
@@ -2285,150 +2588,162 @@ title: 资源协作接口
  | `Filter` | `String` |只读 | 变更广播 | 预留字段，用于过滤命令 |
  | `LogType` | `String` |只读 | 变更广播 | 日志类型,file和local两种方式,file表示将结果写入文件,local方式表示将结果直接打印到屏幕 |
 
-## 方法
-### `Trace`
+**==方法==**
 
-**描述：** 南向追踪接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EnableTrace` | `Boolean` |南向追踪使能状态 |
-| `Channel` | `String` |南向追踪的通道 |
-| `Netfn` | `U8` |南向追踪的IPMI网络字节功能码 |
-| `Cmd` | `U8` |南向追踪的IPMI命令字 |
-| `Filter` | `String` |南向追踪的IPMI过滤字段 |
-| `LogType` | `String` |南向追踪的记录方式 |
+`Trace`
+
+南向追踪接口
+
+**参数**
+- `EnableTrace`: Boolean \- 南向追踪使能状态
+- `Channel`: String \- 南向追踪的通道
+- `Netfn`: U8 \- 南向追踪的IPMI网络字节功能码
+- `Cmd`: U8 \- 南向追踪的IPMI命令字
+- `Filter`: String \- 南向追踪的IPMI过滤字段
+- `LogType`: String \- 南向追踪的记录方式
+
+---
+
 
 # bmc.kepler.Debug.LanSwitchMock
 
-## 方法
-### `RegRead`
+**==方法==**
 
-**描述：** 读取交换板寄存器值
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U8` |交换板芯片Id |
-| `Type` | `U8` |交换板器件类型：Chip、Phy |
-| `Port` | `U8` |交换板端口号 |
-| `Addr` | `U32` |交换板寄存器地址 |
+`RegRead`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `U32` |交换板寄存器的值 |
-### `RegWrite`
+读取交换板寄存器值
 
-**描述：** 设置交换板寄存器的值
+**参数**
+- `Unit`: U8 \- 交换板芯片Id
+- `Type`: U8 \- 交换板器件类型：Chip、Phy
+- `Port`: U8 \- 交换板端口号
+- `Addr`: U32 \- 交换板寄存器地址
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U8` |交换板芯片Id |
-| `Type` | `U8` |交换板器件类型：Chip、Phy |
-| `Port` | `U8` |交换板端口号 |
-| `Addr` | `U32` |交换板寄存器地址 |
-| `Value` | `U32` |交换板寄存器的值 |
-### `GetPortInfo`
+**返回值**
+- `Value`: U32 \- 交换板寄存器的值
 
-**描述：** 查询交换板端口的信息（端口速率、端口连接状态等）
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `Port` | `U32` |交换板端口号 |
+`RegWrite`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `String` |交换板端口的信息（端口速率、端口连接状态等） |
-### `SetPortEnable`
+设置交换板寄存器的值
 
-**描述：** 设置交换板端口开关状态
+**参数**
+- `Unit`: U8 \- 交换板芯片Id
+- `Type`: U8 \- 交换板器件类型：Chip、Phy
+- `Port`: U8 \- 交换板端口号
+- `Addr`: U32 \- 交换板寄存器地址
+- `Value`: U32 \- 交换板寄存器的值
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `Port` | `U32` |交换板端口号 |
-| `Enable` | `U32` |交换板端口开关 |
-### `SetPortStpState`
+---
 
-**描述：** 设置交换板端口的STP状态
+`GetPortInfo`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `Port` | `U32` |交换板端口号 |
-| `State` | `U32` |交换板端口的STP状态 |
-### `GetSwitchErrorCode`
+查询交换板端口的信息（端口速率、端口连接状态等）
 
-**描述：** 获取交换板utp端口误码
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `Port`: U32 \- 交换板端口号
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `UtpNum` | `U32` |交换板utp端口号 |
+**返回值**
+- `Value`: String \- 交换板端口的信息（端口速率、端口连接状态等）
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `U32` |交换板utp端口误码 |
-### `SetPortMacAddr`
+---
 
-**描述：** 设置交换板端口静态MAC地址
+`SetPortEnable`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `Port` | `U32` |交换板端口号 |
-| `MacStr` | `String` |交换板端口静态MAC地址 |
-### `FlushPortAddr`
+设置交换板端口开关状态
 
-**描述：** 清空交换板端口静态MAC地址
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `Port`: U32 \- 交换板端口号
+- `Enable`: U32 \- 交换板端口开关
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
-| `Port` | `U32` |交换板端口号 |
-### `GetVlanInfo`
+---
 
-**描述：** 获取交换板的vlan信息
+`SetPortStpState`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Unit` | `U32` |交换板芯片Id |
+设置交换板端口的STP状态
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Value` | `String` |交换板的vlan信息 |
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `Port`: U32 \- 交换板端口号
+- `State`: U32 \- 交换板端口的STP状态
+
+---
+
+`GetSwitchErrorCode`
+
+获取交换板utp端口误码
+
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `UtpNum`: U32 \- 交换板utp端口号
+
+**返回值**
+- `Value`: U32 \- 交换板utp端口误码
+
+---
+
+`SetPortMacAddr`
+
+设置交换板端口静态MAC地址
+
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `Port`: U32 \- 交换板端口号
+- `MacStr`: String \- 交换板端口静态MAC地址
+
+---
+
+`FlushPortAddr`
+
+清空交换板端口静态MAC地址
+
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+- `Port`: U32 \- 交换板端口号
+
+---
+
+`GetVlanInfo`
+
+获取交换板的vlan信息
+
+**参数**
+- `Unit`: U32 \- 交换板芯片Id
+
+**返回值**
+- `Value`: String \- 交换板的vlan信息
+
+---
+
 
 # bmc.kepler.Debug.LogMock
 
-## 方法
-### `MockLog`
+**==方法==**
 
-**描述：** 模拟日志注入
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Count` | `U32` |注入的日志数量 |
-| `Text` | `String` |注入的日志内容 |
-| `RepeatText` | `Boolean` |标志是否重复内容 |
+`MockLog`
+
+模拟日志注入
+
+**参数**
+- `Count`: U32 \- 注入的日志数量
+- `Text`: String \- 注入的日志内容
+- `RepeatText`: Boolean \- 标志是否重复内容
+
+---
+
 
 # bmc.kepler.Debug.Managers.NandFlashMock
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LifeTime` | `U8` |只读 | 变更广播 | 调试模式下flash使用的寿命,百分比 |
@@ -2440,285 +2755,432 @@ title: 资源协作接口
  | `Enabled` | `Boolean` |读写 | 变更广播 | 开启关闭调试模式 |
  | `SamplingPeriodSeconds` | `U32` |读写 | 变更广播 | 扫描周期,单位秒 |
 
-## 方法
-### `SetDebugValue`
+**==方法==**
 
-**描述：** 调试模式下设置参数
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LifeTime` | `U8` |调试模式下flash使用的寿命,百分比 |
-| `PreEOL` | `U8` |调试模式下预留块状态 |
-| `DelayTime` | `U32` |调试模式下计算使用寿命及使用块的间隔时间，单位秒 |
-| `TimeInterval` | `U32` |调试模式下写入量统计时间间隔，单位秒 |
-| `WriteThreshold` | `U64` |调试模式下写入量的阈值，单位字节 |
-| `ClearStatisticsInterval` | `U32` |调试模式下重置写入量的时间间隔，单位秒 |
+`SetDebugValue`
+
+调试模式下设置参数
+
+**参数**
+- `LifeTime`: U8 \- 调试模式下flash使用的寿命,百分比
+- `PreEOL`: U8 \- 调试模式下预留块状态
+- `DelayTime`: U32 \- 调试模式下计算使用寿命及使用块的间隔时间，单位秒
+- `TimeInterval`: U32 \- 调试模式下写入量统计时间间隔，单位秒
+- `WriteThreshold`: U64 \- 调试模式下写入量的阈值，单位字节
+- `ClearStatisticsInterval`: U32 \- 调试模式下重置写入量的时间间隔，单位秒
+
+---
+
+
+# bmc.kepler.Debug.Managers.SecureBoot
+
+**==方法==**
+
+---
+
+`GetSecureBootConfiguration`
+
+查询安全启动相关信息
+
+**参数**
+- `Subcmd`: S32 \- 查询的内容类型,当前仅支持0,表示查询BMC根文件系统签名CA的摘要值
+- `Args`: String \- Subcmd的执行参数,当Subcmd取值0时,该字段仅支持取值pss或者pkcs
+
+**返回值**
+- `Configuration`: String \- 查询的安全启动的信息,当Subcmd为0时,返回样例["RootfsCADigest":"xxx"]
+
+---
+
 
 # bmc.kepler.Debug.Mctp
 
-## 方法
-### `SetTransmissionUnitSize`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Size` | `U16` |MCtp传输单元大小 |
+---
+
+`SetTransmissionUnitSize`
+
+**参数**
+- `Size`: U16 \- MCtp传输单元大小
+
+---
+
 
 # bmc.kepler.Debug.Mock
 
-## 方法
-### `MockScannerFailure`
+**==方法==**
 
-**描述：** 模拟Scanner故障接口，ScannerName:模拟故障的Scanner名称，FailureDuration:故障持续时间(范围：1s<= FailureDuration <= 1800s)
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ScannerName` | `String` |模拟故障的Scanner名称 |
-| `FailureDuration` | `U32` |故障持续时间,单位(s),范围: 1s <= FailureDuration <= 1800s |
-### `MockBusCtrl`
+`MockScannerFailure`
 
-**描述：** 模拟控制总线挂死与恢复,BusName:模拟总线的名称，Action：模拟动作（suspend:挂死，resume:恢复）
+模拟Scanner故障接口，ScannerName:模拟故障的Scanner名称，FailureDuration:故障持续时间(范围：1s<= FailureDuration <= 1800s)
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BusName` | `String` |控制的Bus服务名称 |
-| `Action` | `String` |控制动作, suspend: 模拟总线挂死, resume: 模拟总线恢复 |
+**参数**
+- `ScannerName`: String \- 模拟故障的Scanner名称
+- `FailureDuration`: U32 \- 故障持续时间,单位(s),范围: 1s <= FailureDuration <= 1800s
+
+---
+
+`MockBusCtrl`
+
+模拟控制总线挂死与恢复,BusName:模拟总线的名称，Action：模拟动作（suspend:挂死，resume:恢复）
+
+**参数**
+- `BusName`: String \- 控制的Bus服务名称
+- `Action`: String \- 控制动作, suspend: 模拟总线挂死, resume: 模拟总线恢复
+
+---
+
 
 # bmc.kepler.Debug.Performance
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PerformanceSamplingIntervalMinutes` | `U16` |读写 | 变更广播 | 性能数据采集周期，单位：分钟 |
 
 # bmc.kepler.Debug.Performance.Metrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 使能性能统计 |
 
-## 方法
-### `Report`
+**==方法==**
 
-**描述：** 导出性能报表数据（导出到/tmp目录下）
+---
+
+`Report`
+
+导出性能报表数据（导出到/tmp目录下）
+
+
+---
+
+
+# bmc.kepler.Debug.PidConfiguration
+
+**==方法==**
+
+---
+
+`GetVersion`
+
+打印PID版本信息
+
+
+---
+
+`SetPidPrintMode`
+
+设置PID信息打印开关
+
+**参数**
+- `Type`: U8 \- PID信息类型，1表示配置信息，2表示控制信息
+- `Enabled`: U8 \- PID信息打印开关，取值为0和1, 0表示关闭信息打印，1表示开启信息打印
+
+---
+
+`SetPidConfigItem`
+
+设置PID模块配置信息
+
+**参数**
+- `ItemIndex`: U8 \- PID场景识别配置项索引
+- `ItemValue`: U8 \- 配置场景值
+
+---
+
+
+# bmc.kepler.Debug.PowerCapping
+
+**==方法==**
+
+---
+
+`SimulatePowerCappingTask`
+
+通过模拟整机功耗值进行功耗封顶
+
+**参数**
+- `Mode`: U8 \- 是否开启整机功耗调试模式，取值0和1,0表示关闭，1表示开启
+- `Ratio`: Double \- 功耗封顶值比例范围[0.1, 1.0]，该参数为可选参数
+
+---
+
+`SimulatePowerCappingConfig`
+
+设置功耗封顶下限值，以及模拟上报功耗封顶失败事件请求
+
+**参数**
+- `Type`: U8 \- 调试类型，0表示模拟功耗封顶下限值，1表示模拟上报功耗封顶失败事件
+- `Value`: U32 \- 功耗封顶下限值，该参数为可选参数
+
+---
+
+
+# bmc.kepler.Debug.RemoteAccess.CAN
+
+**==方法==**
+
+---
+
+`SendTestBoardcast`
+
+发送测试广播
+
+**参数**
+- `Channel`: U8 \- 发送测试广播的CANBUS编号
+
+---
+
+`PrintMetrics`
+
+打印CANBUS统计信息
+
+**参数**
+- `Channel`: U8 \- 参与统计的CANBUS编号，默认为0xFF（打印所有的CANBUS统计信息）
+
+**返回值**
+- `Details`: Array \- CANBUS的统计详细信息集合
+
+---
+
+
+**==自定义类型==**
+
+---
+`DetailItem`: 结构体类型
+- `Item`: String \- 每个CANBUS的统计详细信息，采用 json 格式编码
 
 # bmc.kepler.Debug.Storage.PhyBitError
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FileMockEnabled` | `Boolean` |读写 | 变更广播 | PHY误码模拟文件使能 |
 
-## 方法
-### `MockData`
+**==方法==**
 
-**描述：** 模拟Phy误码数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ControllerId` | `U8` |控制器Id |
-| `ExpanderId` | `U8` |Expander的Id |
-| `FilePath` | `String` |误码数据文件存放路径 |
+`MockData`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MockResult` | `U8` |模拟结果 |
+模拟Phy误码数据
+
+**参数**
+- `ControllerId`: U8 \- 控制器Id
+- `ExpanderId`: U8 \- Expander的Id
+- `FilePath`: String \- 误码数据文件存放路径
+
+**返回值**
+- `MockResult`: U8 \- 模拟结果
+
+---
+
 
 # bmc.kepler.Debug.Storage.RecordDriveSpareBlock
 
-## 方法
-### `MockRecordSpareBlock`
+**==方法==**
 
-**描述：** 模拟硬盘冗余块数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |硬盘Id |
-| `SlcSpareBlock` | `U8` |非用户区冗余块数据 |
-| `TlcSpareBlock` | `U8` |用户区冗余块数据 |
+`MockRecordSpareBlock`
+
+模拟硬盘冗余块数据
+
+**参数**
+- `Id`: U8 \- 硬盘Id
+- `SlcSpareBlock`: U8 \- 非用户区冗余块数据
+- `TlcSpareBlock`: U8 \- 用户区冗余块数据
+
+---
+
 
 # bmc.kepler.Debug.Systems.ExceptionInfo
 
-## 方法
-### `SetStateMachine`
+**==方法==**
 
-**描述：** 调试命令：设置诊断状态机参数，用于调试触发各种诊断流程
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Parm` | `U8[]` |诊断状态机参数 |
+`SetStateMachine`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Ret` | `S32` |设置结果，-1:设置失败 0:设置成功 |
-| `ErrorInfo` | `String` |错误信息 |
-### `SetExceptionStatus`
+调试命令：设置诊断状态机参数，用于调试触发各种诊断流程
 
-**描述：** 调试命令：设置整机系统异常状态，用于测试多种系统异常信号记录
+**参数**
+- `Parm`: U8[] \- 诊断状态机参数
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SysStatus` | `U32` |XPU状态（如：CPU、NPU） |
-| `ProcessorsStatus` | `U64` |所有处理器状态 |
+**返回值**
+- `Ret`: S32 \- 设置结果，-1:设置失败 0:设置成功
+- `ErrorInfo`: String \- 错误信息
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SysStatus` | `U32` |XPU状态（如：CPU、NPU） |
-| `ProcessorsStatus` | `U64` |所有处理器状态 |
+---
+
+`SetExceptionStatus`
+
+调试命令：设置整机系统异常状态，用于测试多种系统异常信号记录
+
+**参数**
+- `SysStatus`: U32 \- XPU状态（如：CPU、NPU）
+- `ProcessorsStatus`: U64 \- 所有处理器状态
+
+**返回值**
+- `SysStatus`: U32 \- XPU状态（如：CPU、NPU）
+- `ProcessorsStatus`: U64 \- 所有处理器状态
+
+---
+
 
 # bmc.kepler.Debug.Systems.FDMDomain
 
-## 方法
-### `GetConfigurations`
+**==方法==**
 
-**描述：** 调试命令：获取当前子系统下的fdm辅助配置信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CfgType` | `String` |选择的配置类型(如：MemRASResource:获取内存隔离资源、HbmPageOffline:获取HBM PageOffline隔离资源等)，为调试命令，仅在调试时使用 |
+`GetConfigurations`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CfgData` | `String` |返回的配置信息，为调试命令，仅在调试时使用 |
-### `SetConfigurations`
+调试命令：获取当前子系统下的fdm辅助配置信息
 
-**描述：** 调试命令：设置当前系统下的fdm辅助配置信息
+**参数**
+- `CfgType`: String \- 选择的配置类型(如：MemRASResource:获取内存隔离资源、HbmPageOffline:获取HBM PageOffline隔离资源等)，为调试命令，仅在调试时使用
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CfgType` | `String` |选择的配置类型（如：HbmPageofflineResource:设置HBM PageOffline隔离资源数量、SetFdmLogLimitingEnable:设置imu日志限流开关等），为调试命令，仅在调试时使用 |
-| `CfgValue` | `String` |设置配置信息（如：HBM PageOffline隔离资源数量、限流开关等），为调试命令，仅在调试时使用 |
+**返回值**
+- `CfgData`: String \- 返回的配置信息，为调试命令，仅在调试时使用
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U32` |配置信息设置结果，为调试命令，仅在调试时使用，0:设置成功 -1:设置失败 |
-### `SysAddr2DdrAddr`
+---
 
-**描述：** 将系统地址转换为物理内存地址
+`SetConfigurations`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemAddress` | `U64` |系统地址 |
+调试命令：设置当前系统下的fdm辅助配置信息
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DdrAddress` | `String` |物理内存地址 |
-### `SysAddr2HbmAddr`
+**参数**
+- `CfgType`: String \- 选择的配置类型（如：HbmPageofflineResource:设置HBM PageOffline隔离资源数量、SetFdmLogLimitingEnable:设置imu日志限流开关等），为调试命令，仅在调试时使用
+- `CfgValue`: String \- 设置配置信息（如：HBM PageOffline隔离资源数量、限流开关等），为调试命令，仅在调试时使用
 
-**描述：** 将系统地址转换为HBM物理地址
+**返回值**
+- `Result`: U32 \- 配置信息设置结果，为调试命令，仅在调试时使用，0:设置成功 -1:设置失败
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemAddress` | `U64` |系统地址 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DdrAddress` | `String` |HBM物理地址 |
-### `DdrAddr2SysAddr`
+`SysAddr2DdrAddr`
 
-**描述：** 将物理内存地址转换为系统地址
+将系统地址转换为物理内存地址
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DdrAddress` | `String` |物理内存地址 |
+**参数**
+- `SystemAddress`: U64 \- 系统地址
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemAddress` | `U64` |系统地址 |
-### `MemoryIsolation`
+**返回值**
+- `DdrAddress`: String \- 物理内存地址
 
-**描述：** 向IMU请求故障内存隔离，并等待返回结果
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IsolationType` | `String` |隔离类型，0:ACLS 1:SPPR 2:HPPR 3:ADDDC 4:SDDC 5:RankSparing 6:PageOffline |
-| `DdrAddress` | `String` |待隔离的物理内存地址 |
+`SysAddr2HbmAddr`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U32` |隔离结果 |
+将系统地址转换为HBM物理地址
+
+**参数**
+- `SystemAddress`: U64 \- 系统地址
+
+**返回值**
+- `DdrAddress`: String \- HBM物理地址
+
+---
+
+`DdrAddr2SysAddr`
+
+将物理内存地址转换为系统地址
+
+**参数**
+- `DdrAddress`: String \- 物理内存地址
+
+**返回值**
+- `SystemAddress`: U64 \- 系统地址
+
+---
+
+`MemoryIsolation`
+
+向IMU请求故障内存隔离，并等待返回结果
+
+**参数**
+- `IsolationType`: String \- 隔离类型，0:ACLS 1:SPPR 2:HPPR 3:ADDDC 4:SDDC 5:RankSparing 6:PageOffline
+- `DdrAddress`: String \- 待隔离的物理内存地址
+
+**返回值**
+- `Result`: U32 \- 隔离结果
+
+---
+
 
 # bmc.kepler.Debug.Systems.FDMDomain.BoardRAS
 
-## 方法
-### `DumpBoardLog`
+**==方法==**
 
-**描述：** 获取天池组件flash中的日志，目前仅存在BCU导出在/tmp目录下，需要判断是否为软链接
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `U8` |系统Id |
+`DumpBoardLog`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+获取天池组件flash中的日志，目前仅存在BCU导出在/tmp目录下，需要判断是否为软链接
+
+**参数**
+- `SystemId`: U8 \- 系统Id
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Debug.Systems.NCSI
 
-## 方法
-### `SendCmdOverMCTP`
+**==方法==**
 
-**描述：** 调试NCSIoverMCTP命令接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NodeId` | `String` |网口的NodeId作为主件的唯一标识 |
-| `Command` | `U8` |MCTP命令packet_type |
-| `Payload` | `String` |命令传入的数据 |
+`SendCmdOverMCTP`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String` |命令返回数据 |
+调试NCSIoverMCTP命令接口
+
+**参数**
+- `NodeId`: String \- 网口的NodeId作为主件的唯一标识
+- `Command`: U8 \- MCTP命令packet_type
+- `Payload`: String \- 命令传入的数据
+
+**返回值**
+- `Data`: String \- 命令返回数据
+
+---
+
 
 # bmc.kepler.Dft
 
-## 方法
-### `MockLogStorm`
+**==方法==**
 
-**描述：** 模拟日志风暴的接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Count` | `U32` |风暴日志的次数 |
+`MockLogStorm`
+
+模拟日志风暴的接口
+
+**参数**
+- `Count`: U32 \- 风暴日志的次数
+
+---
+
 
 # bmc.kepler.EepromData
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CSRVersion` | `String` |读写 | 变更广播 | Eeprom里csr的版本号 |
 
 # bmc.kepler.EventService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ServiceEnabled` | `Boolean` |读写 | 变更广播 | Https上报事件是否使能,默认值:true |
@@ -2727,67 +3189,84 @@ title: 资源协作接口
  | `ServerIdentitySource` | `String` |读写 | 变更广播 | 主机标识,枚举类型 |
  | `ShieldResources` | `String` |读写 | 变更广播 | 屏蔽事件上报的资源属性 |
 
-## 方法
-### `SubmitTestEvent`
+**==方法==**
 
-**描述：** 模拟测试事件方法
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventType` | `String` |模拟事件类型 |
-| `EventId` | `String` |模拟事件对应的事件码 |
-| `EventTimestamp` | `String` |模拟事件的时间戳 |
-| `Severity` | `String` |模拟事件严重等级 |
-| `Message` | `String` |模拟事件消息 |
-| `MessageId` | `String` |模拟事件消息Id |
-| `MessageArgs` | `String[]` |模拟事件消息格式化参数 |
-| `OriginOfCondition` | `String` |模拟事件关联的事件源列表 |
-### `Rearm`
+`SubmitTestEvent`
 
-**描述：** 对未恢复的redfish告警事件重新上报
+模拟测试事件方法
+
+**参数**
+- `EventType`: String \- 模拟事件类型
+- `EventId`: String \- 模拟事件对应的事件码
+- `EventTimestamp`: String \- 模拟事件的时间戳
+- `Severity`: String \- 模拟事件严重等级
+- `Message`: String \- 模拟事件消息
+- `MessageId`: String \- 模拟事件消息Id
+- `MessageArgs`: String[] \- 模拟事件消息格式化参数
+- `OriginOfCondition`: String \- 模拟事件关联的事件源列表
+
+---
+
+`Rearm`
+
+对未恢复的redfish告警事件重新上报
+
+
+---
+
 
 # bmc.kepler.EventService.Event
 
-## 方法
-### `Rearm`
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `RecordId` | `U64` |只读 | 变更广播 | 表示bmc启动前已上报event事件的事件记录标识 |
 
-**描述：** 重新上报未恢复的所有级别的告警事件给指定的网管
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubscriptionType` | `String[]` |上报的网管类型: All、RedfishEvent、Syslog、SNMPTrap、Smtp |
+---
+
+`Rearm`
+
+重新上报未恢复的所有级别的告警事件给指定的网管
+
+**参数**
+- `SubscriptionType`: String[] \- 上报的网管类型: All、RedfishEvent、Syslog、SNMPTrap、Smtp
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions
 
-## 方法
-### `CreateDestination`
+**==方法==**
 
-**描述：** 创建订阅方法
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DestinationValues` | `DestinationValues` | |
+`CreateDestination`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |事件订阅资源的标识 |
+创建订阅方法
 
-## 自定义类型
+**参数**
+- `DestinationValues`: DestinationValues 
+
+**返回值**
+- `Id`: U8 \- 事件订阅资源的标识
+
+---
 
 
-**`DestinationValues`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`DestinationValues`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.EventService.Subscriptions.Destination
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 订阅者资源Id |
@@ -2800,41 +3279,52 @@ title: 资源协作接口
  | `SendHeartbeat` | `Boolean` |只读 | 变更广播 | 告警心跳使能 |
  | `HeartbeatIntervalMinutes` | `U16` |只读 | 变更广播 | 告警心跳间隔,取值范围[1:65535] |
  | `MetricReportDefinitions` | `String[]` |只读 | 变更广播 | 指定事件订阅上报的Metric Report列表 |
- | `State` | `String` |读写 | 变更广播 | redfish上报的订阅状态 |
+ | `State` | `String` |读写 | 变更广播 | redfish上报的订阅状态,Enabled表示上报事件；Disabled表示不上报事件，但是会缓存事件 |
  | `DeliveryRetryPolicy` | `String` |读写 | 变更广播 | redfish上报的重试策略,如果用户空字符串，则认为指定了默认值 |
 
-## 方法
-### `SetHttpHeaders`
+**==方法==**
 
-**描述：** 设置http请求头（加密存储）
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Headers` | `String` |http请求头 |
-### `Delete`
+`SetHttpHeaders`
 
-**描述：** 删除时间订阅资源
-### `ResumeSubscription`
+设置http请求头（加密存储）
 
-**描述：** 恢复当前时间到之前一段时间内缓存的上报事件，如果传入参数为空，则恢复所有事件
+**参数**
+- `Headers`: String \- http请求头
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DeliverBufferedEventDuration` | `String` |指定恢复的事件，若不为空则需要符合ISO-9601规范的字符串 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `SuspendSubscription`
+`Delete`
 
-**描述：** 暂停redfish事件消息发送
+删除时间订阅资源
+
+
+---
+
+`ResumeSubscription`
+
+恢复当前时间到之前一段时间内缓存的上报事件，如果传入参数为空，则恢复所有事件
+
+**参数**
+- `DeliverBufferedEventDuration`: String \- 指定恢复的事件，若不为空则需要符合ISO-9601规范的字符串
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+`SuspendSubscription`
+
+暂停redfish事件消息发送
+
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Redfish
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AlertLanguage` | `String` |读写 | 变更广播 | 上报事件的语言 |
@@ -2842,7 +3332,7 @@ title: 资源协作接口
 
 # bmc.kepler.EventService.Subscriptions.Smtp
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | SMTP上报事件是否使能 |
@@ -2853,81 +3343,101 @@ title: 资源协作接口
  | `SeverityFilter` | `U8` |读写 | 变更广播 | 告警上报的级别,只有对应Bit位为1的级别才会上报 |
  | `EventType` | `String` |读写 | 变更广播 | 用于Smtp通道事件上报的类型 |
 
-## 方法
-### `SetAddress`
+**==方法==**
 
-**描述：** 设置SMTP服务器地址，非匿名时需要重置发件人密码
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Address` | `String` |SMTP服务器地址 |
-| `PasswordChanged` | `Boolean` |用户是否重置密码 |
+`SetAddress`
+
+设置SMTP服务器地址，非匿名时需要重置发件人密码
+
+**参数**
+- `Address`: String \- SMTP服务器地址
+- `PasswordChanged`: Boolean \- 用户是否重置密码
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Smtp.Email
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AnonymousEnabled` | `Boolean` |读写 | 变更广播 | 邮件匿名发送是否使能 |
  | `EmailSubject` | `String` |读写 | 变更广播 | 邮件主题 |
  | `EmailSubjectContains` | `String[]` |读写 | 变更广播 | 邮件主题携带的信息，更方便于错误引擎、权限校验和拓展 |
 
-## 方法
-### `SetAnonymousState`
+**==方法==**
 
-**描述：** 设置匿名使能状态,把匿名状态从匿名改为非匿名时,需要重置发件人密码
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `Boolean` |匿名使能状态 |
-| `PasswordChanged` | `Boolean` |用户是否重置密码 |
+`SetAnonymousState`
+
+设置匿名使能状态,把匿名状态从匿名改为非匿名时,需要重置发件人密码
+
+**参数**
+- `State`: Boolean \- 匿名使能状态
+- `PasswordChanged`: Boolean \- 用户是否重置密码
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Smtp.Receiver
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 告警收件人是否使能 |
  | `ToAddress` | `String` |读写 | 变更广播 | 告警收件人的邮箱地址 |
  | `Description` | `String` |读写 | 变更广播 | 告警收件人的描述信息 |
 
-## 方法
-### `SubmitTestEvent`
+**==方法==**
 
-**描述：** 测试告警收件人邮箱地址的有效性
+---
+
+`SubmitTestEvent`
+
+测试告警收件人邮箱地址的有效性
+
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Smtp.Sender
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Username` | `String` |读写 | 变更广播 | 发件人用户名 |
  | `FromAddress` | `String` |读写 | 变更广播 | 发件人邮箱地址 |
 
-## 方法
-### `SetUsername`
+**==方法==**
 
-**描述：** 设置发件人的用户名，非匿名时需要重置发件人密码
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Username` | `String` |发件人的用户名 |
-| `PasswordChanged` | `Boolean` |用户是否重置密码 |
-### `SetPassword`
+`SetUsername`
 
-**描述：** 设置发件人用户密码
+设置发件人的用户名，非匿名时需要重置发件人密码
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Password` | `String` |发件人用户密码 |
+**参数**
+- `Username`: String \- 发件人的用户名
+- `PasswordChanged`: Boolean \- 用户是否重置密码
+
+---
+
+`SetPassword`
+
+设置发件人用户密码
+
+**参数**
+- `Password`: String \- 发件人用户密码
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Snmp
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | SNMP上报告警事件是否使能 |
@@ -2936,27 +3446,33 @@ title: 资源协作接口
  | `ServerIdentity` | `String` |读写 | 变更广播 | 主机标识:单板序列号BoardSN、产品资产标签ProductAssetTag、主机名HostName |
  | `EventType` | `String` |读写 | 变更广播 | 用于Snmp通道事件上报的类型 |
 
-## 方法
-### `SetCommunity`
+**==方法==**
 
-**描述：** 设置SNMP上报告警事件的团体名
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Community` | `String` |SNMP上报告警事件的团体名 |
-### `GetCommunity`
+`SetCommunity`
 
-**描述：** 获取SNMP trap v1v2上报告警事件的团体名
+设置SNMP上报告警事件的团体名
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Community` | `String` |SNMP trap v1v2上报告警事件的团体名 |
+**参数**
+- `Community`: String \- SNMP上报告警事件的团体名
+
+---
+
+`GetCommunity`
+
+获取SNMP trap v1v2上报告警事件的团体名
+
+
+**返回值**
+- `Community`: String \- SNMP trap v1v2上报告警事件的团体名
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Snmp.Nms
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 网络管理系统是否使能 |
@@ -2964,21 +3480,28 @@ title: 资源协作接口
  | `Address` | `String` |读写 | 变更广播 | 网络管理系统的地址 |
  | `Port` | `U16` |读写 | 变更广播 | 网络管理系统的端口号 |
 
-## 方法
-### `SubmitTestEvent`
+**==方法==**
 
-**描述：** 测试网络管理系统的有效性
+---
+
+`SubmitTestEvent`
+
+测试网络管理系统的有效性
+
+
+---
+
 
 # bmc.kepler.EventService.Subscriptions.Syslog
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EventType` | `String` |读写 | 变更广播 | 用于Syslog通道事件上报的类型 |
 
 # bmc.kepler.Example.InterfaceBar
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U32` |只读 | 变更广播 | 接口ID |
@@ -2986,54 +3509,56 @@ title: 资源协作接口
  | `Presence` | `Boolean` |读写 | 变更广播 | 接口在位状态 |
  | `Frudata` | `U8[]` |读写 | 变更广播 | fru数据 |
 
-## 方法
-### `MethodBar`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StructArg` | `unknown` | |
-| `ArrayArg` | `U32[]` | |
-| `ArrayStruct` | `Array` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U32` | |
+`MethodBar`
 
-## 自定义类型
+**参数**
+- `StructArg`: unknown 
+- `ArrayArg`: U32[] 
+- `ArrayStruct`: Array 
+
+**返回值**
+- `Result`: U32 
+
+---
 
 
-**`SturctArg`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SubArg1 | String | |
-| SubArg2 | String | |
+**==自定义类型==**
+
+---
+`SturctArg`: 结构体类型
+- `SubArg1`: String 
+- `SubArg2`: String 
 
 # bmc.kepler.Example.InterfaceFoo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |读写 | 变更广播 | 接口名称 |
  | `Status` | `U32` |只读 | 变更广播 | 接口在位状态 |
 
-## 方法
-### `MethodFoo`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Arg1` | `U32` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U32` | |
+`MethodFoo`
+
+**参数**
+- `Arg1`: U32 
+
+**返回值**
+- `Result`: U32 
+
+---
+
 
 # bmc.kepler.Example.InterfaceTest
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U32` |只读 | 变更广播 | 接口id |
@@ -3043,101 +3568,109 @@ title: 资源协作接口
  | `Struct` | `Struct` |读写 | 变更广播 | 接口在位状态 |
  | `PropA` | `Dict1` |读写 | 变更广播 | 接口属性 |
 
-## 方法
-### `AddObject`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U32` | |
-### `DeleteObject`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U32` | |
-### `MethodA`
+`AddObject`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `Dict1` | |
+**参数**
+- `Id`: U32 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Dict1` | |
+---
 
-## 自定义类型
+`DeleteObject`
 
+**参数**
+- `Id`: U32 
 
-**`SturctArg`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SubArg1 | String | |
-| SubArg2 | U8 | |
+---
+
+`MethodA`
+
+**参数**
+- `Request`: Dict1 
+
+**返回值**
+- `Result`: Dict1 
+
+---
 
 
-**`Dict1`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | U32 | |
+**==自定义类型==**
+
+---
+`SturctArg`: 结构体类型
+- `SubArg1`: String 
+- `SubArg2`: U8 
+
+---
+`Dict1`: 结构体类型
+- `key`: String 
+- `value`: U32 
 
 # bmc.kepler.FrudataService.Frudata
 
-## 方法
-### `Update`
+**==方法==**
 
-**描述：** 非标准电子标签更新资源树属性值接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PropertyName` | `String[]` |电子标签属性名数组 |
-| `Value` | `String[]` |电子标签属性值数组 |
-### `SetSysProductName`
+`Update`
 
-**描述：** 设置系统产品名称接口
+非标准电子标签更新资源树属性值接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FruId` | `U8` |电子标签唯一标识FruId |
-| `ProductName` | `String` |产品名称 |
-### `SetProductAssetTag`
+**参数**
+- `PropertyName`: String[] \- 电子标签属性名数组
+- `Value`: String[] \- 电子标签属性值数组
 
-**描述：** 设置产品资产标签
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FruId` | `U8` |电子标签ID |
-| `AssetTag` | `String` |资产标签 |
+`SetSysProductName`
+
+设置系统产品名称接口
+
+**参数**
+- `FruId`: U8 \- 电子标签唯一标识FruId
+- `ProductName`: String \- 产品名称
+
+---
+
+`SetProductAssetTag`
+
+设置产品资产标签
+
+**参数**
+- `FruId`: U8 \- 电子标签ID
+- `AssetTag`: String \- 资产标签
+
+---
+
 
 # bmc.kepler.InferenceAsync
 
-## 方法
-### `InferenceAsync`
+**==方法==**
 
-**描述：** site_ai异步推理服务入口，例如硬盘故障预测、内存故障预测等
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ModelName` | `String` |模型名称 |
-| `Dimension` | `U32` |总维度数 |
-| `Shape` | `U32[]` |维度信息 |
-| `Data` | `Double[]` |特征值 |
+`InferenceAsync`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+site_ai异步推理服务入口，例如硬盘故障预测、内存故障预测等
+
+**参数**
+- `ModelName`: String \- 模型名称
+- `Dimension`: U32 \- 总维度数
+- `Shape`: U32[] \- 维度信息
+- `Data`: Double[] \- 特征值
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Inventory.Hardware
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AssetType` | `String` |只读 | 变更广播 | 硬件资产类型 |
@@ -3151,155 +3684,166 @@ title: 资源协作接口
  | `ManufactureDate` | `String` |只读 | 变更广播 | 硬件资产生产日期 |
  | `Slot` | `String` |只读 | 变更广播 | 硬件槽位号 |
  | `UUID` | `String` |只读 | 变更广播 | 硬件UUID号 |
+ | `Model` | `String` |只读 | 变更广播 | 硬件资产型号 |
 
 # bmc.kepler.IpmiCore
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Version` | `String` |只读 | 变更广播 | ipmi规范版本,当前默认值2.0 |
  | `HostUSBChannelEnabled` | `Boolean` |读写 | 变更广播 | USB设备带内通信ipmi通道使能 |
  | `ChannelAccesses` | `Privileges` |只读 | 变更广播 | ipmb/edma/ipmbeth通道权限控制,通道类型取值范围[ICMB、IPMB、SMS]通道权限取值范围[0,2,3,4]分别代表无权限、用户、操作员、管理员 |
+ | `CustomManufacturerId` | `U32` |只读 | 变更广播 | 定制化厂商ID |
 
-## 方法
-### `Request`
+**==方法==**
 
-**描述：** IPMI消息的请求接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ChanType` | `U8` |IPMI消息的请求通道类型 |
-| `Instance` | `U8` |IPMI消息的请求通道实例 |
-| `NetFn` | `U8` |IPMI消息的网络码 |
-| `Lun` | `U8` |IPMI消息的Lun号 |
-| `Cmd` | `U8` |IPMI消息的命令字 |
-| `Payload` | `U8[]` |IPMI消息的请求数据 |
+`Request`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CompletionCode` | `U8` |响应码 |
-| `Payload` | `U8[]` |IPMI消息的响应数据 |
-### `Route`
+IPMI消息的请求接口
 
-**描述：** 底层通道传送的IPMI消息处理接口
+**参数**
+- `ChanType`: U8 \- IPMI消息的请求通道类型
+- `Instance`: U8 \- IPMI消息的请求通道实例
+- `NetFn`: U8 \- IPMI消息的网络码
+- `Lun`: U8 \- IPMI消息的Lun号
+- `Cmd`: U8 \- IPMI消息的命令字
+- `Payload`: U8[] \- IPMI消息的请求数据
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Req` | `U8[]` |请求数据 |
-| `Ctx` | `U8[]` |请求上下文的json字符串，包括通道类型、会话信息、客户端信息 |
+**返回值**
+- `CompletionCode`: U8 \- 响应码
+- `Payload`: U8[] \- IPMI消息的响应数据
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Rsp` | `U8[]` |响应数据 |
-### `SetHostPrivilegeLimited`
+---
 
-**描述：** 设置host侧发送到BMC的ipmi命令权限限制集合
+`Route`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `String` |设置权限的host标识 |
-| `Privileges` | `String[]` |设置的权限集合，如果是nil或者空表则认为是清空权限集合 |
+底层通道传送的IPMI消息处理接口
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Ret` | `Boolean` |返回值 |
-| `Reason` | `String` |设置权限失败的原因 |
-### `SetChannelAccesses`
+**参数**
+- `Req`: U8[] \- 请求数据
+- `Ctx`: U8[] \- 请求上下文的json字符串，包括通道类型、会话信息、客户端信息
 
-**描述：** 根据通道类型设置IPMI通道访问权限
+**返回值**
+- `Rsp`: U8[] \- 响应数据
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ChannelType` | `String` |通道类型 |
-| `AccessRole` | `String` |访问角色 |
+---
 
-## 自定义类型
+`SetHostPrivilegeLimited`
+
+设置host侧发送到BMC的ipmi命令权限限制集合
+
+**参数**
+- `SystemId`: String \- 设置权限的host标识
+- `Privileges`: String[] \- 设置的权限集合，如果是nil或者空表则认为是清空权限集合
+
+**返回值**
+- `Ret`: Boolean \- 返回值
+- `Reason`: String \- 设置权限失败的原因
+
+---
+
+`SetChannelAccesses`
+
+根据通道类型设置IPMI通道访问权限
+
+**参数**
+- `ChannelType`: String \- 通道类型
+- `AccessRole`: String \- 访问角色
+
+---
 
 
-**`Privileges`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`Privileges`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.IpmiService.Firewall
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Mode` | `U8` |读写 | 变更广播 | 防火墙黑白名单模式，0xff：关闭；0：黑名单模式；1：白名单模式 |
 
-## 方法
-### `AddItem`
+**==方法==**
 
-**描述：** 添加IPMI命令到黑白名单列表
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |当前添加的名单类型，0：黑名单；1：白名单 |
-| `RWFlag` | `U8` |当前请求的读写类型，预留位，默认填0 |
-| `NetFn` | `U8` |当前添加的IPMI命令的网络码 |
-| `Cmd` | `U8` |当前添加的IPMI命令的命令字 |
-| `Channel` | `U8` |当前添加的IPMI命令的通道编号 |
-| `Datas` | `U8[]` |当前添加的IPMI命令的数据，最长30个字符，字节流编码 |
-### `DeleteItem`
+`AddItem`
 
-**描述：** 从黑白名单列表删除IPMI命令
+添加IPMI命令到黑白名单列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |当前删除的名单类型，0：黑名单；1：白名单 |
-| `RWFlag` | `U8` |当前请求的读写类型，预留位，默认填0 |
-| `NetFn` | `U8` |当前删除的IPMI命令的网络码 |
-| `Cmd` | `U8` |当前删除的IPMI命令的命令字 |
-| `Channel` | `U8` |当前删除的IPMI命令的通道编号 |
-| `Datas` | `U8[]` |当前删除的IPMI命令的数据，最长30个字符，字节流编码 |
-### `Clear`
+**参数**
+- `Type`: U8 \- 当前添加的名单类型，0：黑名单；1：白名单
+- `RWFlag`: U8 \- 当前请求的读写类型，预留位，默认填0
+- `NetFn`: U8 \- 当前添加的IPMI命令的网络码
+- `Cmd`: U8 \- 当前添加的IPMI命令的命令字
+- `Channel`: U8 \- 当前添加的IPMI命令的通道编号
+- `Datas`: U8[] \- 当前添加的IPMI命令的数据，最长30个字符，字节流编码
 
-**描述：** 清除黑白名单列表
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |当前清除的名单类型，0：黑名单；1：白名单；255：黑名单和白名单 |
-### `GetList`
+`DeleteItem`
 
-**描述：** 获取黑白名单列表
+从黑白名单列表删除IPMI命令
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |当前获取的名单类型，0：黑名单；1：白名单 |
+**参数**
+- `Type`: U8 \- 当前删除的名单类型，0：黑名单；1：白名单
+- `RWFlag`: U8 \- 当前请求的读写类型，预留位，默认填0
+- `NetFn`: U8 \- 当前删除的IPMI命令的网络码
+- `Cmd`: U8 \- 当前删除的IPMI命令的命令字
+- `Channel`: U8 \- 当前删除的IPMI命令的通道编号
+- `Datas`: U8[] \- 当前删除的IPMI命令的数据，最长30个字符，字节流编码
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BWList` | `Array` |查询到的黑名单或白名单中的IPMI命令数组 |
+---
 
-## 自定义类型
+`Clear`
+
+清除黑白名单列表
+
+**参数**
+- `Type`: U8 \- 当前清除的名单类型，0：黑名单；1：白名单；255：黑名单和白名单
+
+---
+
+`GetList`
+
+获取黑白名单列表
+
+**参数**
+- `Type`: U8 \- 当前获取的名单类型，0：黑名单；1：白名单
+
+**返回值**
+- `BWList`: Array \- 查询到的黑名单或白名单中的IPMI命令数组
+
+---
 
 
-**`BWItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| NetFn | U8 |IPMI命令的网络码 |
-| Cmd | U8 |IPMI命令的命令字 |
-| Channel | U8 |IPMI命令的通道编号 |
-| DataLength | U8 |IPMI命令的数据长度 |
-| Datas | U8[] |IPMI命令的数据 |
+**==自定义类型==**
+
+---
+`BWItem`: 结构体类型
+- `NetFn`: U8 \- IPMI命令的网络码
+- `Cmd`: U8 \- IPMI命令的命令字
+- `Channel`: U8 \- IPMI命令的通道编号
+- `DataLength`: U8 \- IPMI命令的数据长度
+- `Datas`: U8[] \- IPMI命令的数据
+
+# bmc.kepler.IpmiService.MasterWriteRead
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `BusSwitchEnabled` | `Boolean` |读写 | 变更广播 | BusId启用是否超过8使能，false：disable，true：enable |
 
 # bmc.kepler.JobService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DateTime` | `String` |只读 | 变更广播 | JobService服务状态变更时间 |
@@ -3308,19 +3852,24 @@ title: 资源协作接口
  | `ServiceEnabled` | `Boolean` |读写 | 变更广播 | JobService服务使能状态 |
  | `DeleteOnCompletionTimeoutMinutes` | `U32` |只读 | 变更广播 | JobService服务已完成状态job的清理时间 |
 
-## 方法
-### `GetJobTypes`
+**==方法==**
 
-**描述：** 获取已支持的Job任务信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String[]` |已支持的Job任务信息 |
+`GetJobTypes`
+
+获取已支持的Job任务信息
+
+
+**返回值**
+- `Data`: String[] \- 已支持的Job任务信息
+
+---
+
 
 # bmc.kepler.JobService.Job
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | Job任务的Id |
@@ -3347,31 +3896,37 @@ title: 资源协作接口
  | `MessageId` | `String` |只读 | 变更广播 | 消息的ID |
  | `Message` | `String` |只读 | 变更广播 | 消息的内容 |
 
-## 方法
-### `DeleteJob`
+**==方法==**
 
-**描述：** 删除Job
-### `UpdateJob`
+---
 
-**描述：** 更新Job
+`DeleteJob`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `JobObject` |Job信息键值表,键的值包括:JobState、EnabledDaysOfWeek、InitialStartTime、Lifetime、MaxOccurrences、Name、RecurrenceInterval |
-
-## 自定义类型
+删除Job
 
 
-**`JobObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+
+`UpdateJob`
+
+更新Job
+
+**参数**
+- `Request`: JobObject \- Job信息键值表,键的值包括:JobState、EnabledDaysOfWeek、InitialStartTime、Lifetime、MaxOccurrences、Name、RecurrenceInterval
+
+---
+
+
+**==自定义类型==**
+
+---
+`JobObject`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.JobService.JobFunction
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `JobType` | `String` |只读 | 变更广播 | 注册到JobService的Job的类型 |
@@ -3381,102 +3936,114 @@ title: 资源协作接口
  | `LockdownAllow` | `Boolean` |只读 | 变更广播 | 用于系统锁定打开状态下操作是否允许运行Job，值为true代表操作允许，值为false表示不允许 |
  | `Abortable` | `Boolean` |只读 | 变更广播 | 是否支持运行时终止任务，值为true代表操作允许，值为false表示不允许 |
 
-## 方法
-### `Run`
+**==方法==**
 
-**描述：** 执行任务
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Param` | `String` |Job执行需要的入参 |
+`Run`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-| `TaskPath` | `String` |任务对应资源树path路径 |
-### `Cancel`
+执行任务
 
-**描述：** 终止任务
+**参数**
+- `Param`: String \- Job执行需要的入参
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |终止的任务标识 |
-### `BeforeCreate`
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+- `TaskPath`: String \- 任务对应资源树path路径
 
-**描述：** 用于创建Job之前预处理, 如果抛错则不会创建Job
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Param` | `String` |创建Job前动作执行需要的入参 |
+`Cancel`
+
+终止任务
+
+**参数**
+- `TaskId`: U32 \- 终止的任务标识
+
+---
+
+`BeforeCreate`
+
+用于创建Job之前预处理, 如果抛错则不会创建Job
+
+**参数**
+- `Param`: String \- 创建Job前动作执行需要的入参
+
+---
+
 
 # bmc.kepler.JobService.Jobs
 
-## 方法
-### `CreateJob`
+**==方法==**
 
-**描述：** 创建Job
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `JobsObject` |Job任务键值表,键的值包括:CreatedBy、EnabledDaysOfWeek、InitialStartTime、Lifetime、MaxOccurrences、Name、RecurrenceInterval、HidePayload、JsonBody、StartTime、JobType |
+`CreateJob`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |创建的Job的Id |
+创建Job
 
-## 自定义类型
+**参数**
+- `Request`: JobsObject \- Job任务键值表,键的值包括:CreatedBy、EnabledDaysOfWeek、InitialStartTime、Lifetime、MaxOccurrences、Name、RecurrenceInterval、HidePayload、JsonBody、StartTime、JobType
+
+**返回值**
+- `Id`: String \- 创建的Job的Id
+
+---
 
 
-**`JobsObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`JobsObject`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.KeyService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UpdateInterval` | `U32` |读写 | 变更广播 | 密钥更新周期设置 |
  | `LastUpdateTime` | `U32` |只读 | 变更广播 | 密钥最后更新的时间 |
 
-## 方法
-### `UpdateKey`
+**==方法==**
 
-**描述：** 手动触发密钥更新
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |异步任务Id |
-### `CiphertextUpdated`
+`UpdateKey`
 
-**描述：** 业务组件通知key_mgmt删除旧密钥
+手动触发密钥更新
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DomainId` | `U32` |KMC域Id |
-| `KeyId` | `U32` |需要删除的旧密钥 |
-### `GetUpdateState`
 
-**描述：** 获取密钥更新状态: 0: 未更新密钥 1：密钥正在更新中 2：密钥已经更新（24小时内更新过）
+**返回值**
+- `TaskId`: U32 \- 异步任务Id
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |密钥更新状态: 0: 未更新密钥 1：密钥正在更新中 2：密钥已经更新（24小时内更新过） |
+---
+
+`CiphertextUpdated`
+
+业务组件通知key_mgmt删除旧密钥
+
+**参数**
+- `DomainId`: U32 \- KMC域Id
+- `KeyId`: U32 \- 需要删除的旧密钥
+
+---
+
+`GetUpdateState`
+
+获取密钥更新状态: 0: 未更新密钥 1：密钥正在更新中 2：密钥已经更新（24小时内更新过）
+
+
+**返回值**
+- `State`: U8 \- 密钥更新状态: 0: 未更新密钥 1：密钥正在更新中 2：密钥已经更新（24小时内更新过）
+
+---
+
 
 # bmc.kepler.KeyService.Key
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DomainId` | `U32` |只读 | 变更广播 | 域ID |
@@ -3490,30 +4057,142 @@ title: 资源协作接口
 
 # bmc.kepler.KeyService.Keys
 
-## 方法
-### `RegisterKey`
+**==方法==**
 
-**描述：** 组件注册kmc服务，获取domainiD
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AppName` | `String` |初始化的组件名称 |
-| `KsfName` | `String` |组件ksf文件主密钥文件名 |
-| `KsfBakName` | `String` |组件ksf文件备密钥文件名 |
-| `KsfPath` | `String` |组件主ksf文件路径 |
-| `KsfBakPath` | `String` |组件备ksf文件路径 |
-| `OwnerId` | `U32` |密钥文件owner，所有者 |
-| `GroupId` | `U32` |密钥文件所属的用户组 |
+`RegisterKey`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DomainId` | `U32` |KMC域Id |
+组件注册kmc服务，获取domainiD
+
+**参数**
+- `AppName`: String \- 初始化的组件名称
+- `KsfName`: String \- 组件ksf文件主密钥文件名
+- `KsfBakName`: String \- 组件ksf文件备密钥文件名
+- `KsfPath`: String \- 组件主ksf文件路径
+- `KsfBakPath`: String \- 组件备ksf文件路径
+- `OwnerId`: U32 \- 密钥文件owner，所有者
+- `GroupId`: U32 \- 密钥文件所属的用户组
+
+**返回值**
+- `DomainId`: U32 \- KMC域Id
+
+---
+
+
+# bmc.kepler.LCN
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `SerialNumber` | `String` |只读 | 变更广播 | 交换系统的序列号 |
+ | `SlotNumber` | `U8` |只读 | 变更广播 | 交换系统的槽位号 |
+ | `Description` | `String` |只读 | 变更广播 | 交换系统的设备描述 |
+ | `ProductName` | `String` |只读 | 变更广播 | 交换系统的部件名称 |
+ | `PartNumber` | `String` |只读 | 变更广播 | 交换系统的部件编码 |
+ | `Manufacturer` | `String` |只读 | 变更广播 | 交换系统的生产厂商 |
+ | `Presence` | `U8` |只读 | 变更广播 | 交换系统的在位情况 |
+ | `MemorySizeMiB` | `U32` |只读 | 变更广播 | 交换系统的内存大小 |
+ | `FlashSizeMiB` | `U32` |只读 | 变更广播 | 交换系统的Flash大小 |
+ | `PowerState` | `U8` |只读 | 变更广播 | 交换系统的上下电状态 |
+
+# bmc.kepler.LCN.Card
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `SlotNumber` | `U8` |只读 | 变更广播 | 交换系统子卡的槽位号 |
+ | `ProductName` | `String` |只读 | 变更广播 | 交换系统子卡的型号 |
+ | `PCBVersion` | `String` |只读 | 变更广播 | 交换系统子卡的PCB版本 |
+ | `LogicDevices` | `LogicVerObject` |只读 | 变更广播 | 交换系统子卡的所有逻辑版本号 |
+ | `Presence` | `U8` |只读 | 变更广播 | 交换系统子卡的在位情况 |
+
+**==自定义类型==**
+
+---
+`LogicVerObject`: 结构体类型
+- `key`: String \- 逻辑器件名
+- `value`: String \- 逻辑器件版本号
+
+# bmc.kepler.LCN.Manage
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `ManagedByBMC` | `Boolean` |读写 | 变更广播 | 交换系统被BMC纳管的使能状态 |
+ | `EventRecieveEnabled` | `Boolean` |读写 | 变更广播 | 交换告警是否上报BMC |
+ | `BMCEthId` | `U8` |只读 | 变更广播 | 与交换系统通信的BMC网口Id |
+
+**==方法==**
+
+---
+
+`ExportLog`
+
+导出日志
+
+**参数**
+- `Path`: String \- 导出日志的路径
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+
+# bmc.kepler.LCN.NetworkConfig
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `Interface` | `String` |只读 | 变更广播 | 网络接口名称, 如METH0/0/0 |
+ | `VPN` | `String` |只读 | 变更广播 | 网络接口绑定的VPN实例, 通过1260命令行查询 |
+ | `IPAddress` | `String` |只读 | 变更广播 | 网络接口IP地址, 通过1260命令行查询 |
+
+**==方法==**
+
+---
+
+`SetInterfaceConfig`
+
+设置网络配置
+
+**参数**
+- `Policy`: U8 \- 修改策略, 0(只修改本地) 1(本地+1260), 仅GE3口支持修改本地
+- `Parameters`: ParameterList \- 设置可选参数 key: 参数名, value: 设置值
+
+---
+
+
+**==自定义类型==**
+
+---
+`ParameterList`: 结构体类型
+- `key`: String \- 参数名
+- `value`: String \- 设置值
+
+# bmc.kepler.LCN.Version
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `PatchVersion` | `String` |只读 | 变更广播 | 交换系统的补丁版本号 |
+ | `SoftwareVersion` | `String` |只读 | 变更广播 | 交换系统的系统软件版本号 |
+ | `PCBVersion` | `String` |只读 | 变更广播 | 交换系统的PCB版本号 |
+ | `MABVersion` | `String` |只读 | 变更广播 | 交换系统的制成板(Manufacture Board)版本号 |
+ | `LogicDevices` | `LogicVerObject` |只读 | 变更广播 | 交换系统的所有逻辑版本号 |
+ | `BiosVersion` | `String` |只读 | 变更广播 | 交换系统的BIOS版本号 |
+
+**==自定义类型==**
+
+---
+`LogicVerObject`: 结构体类型
+- `key`: String \- 逻辑器件名
+- `value`: String \- 逻辑器件版本号
 
 # bmc.kepler.LicenseService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ESN` | `String` |只读 | 变更广播 | 设备序列号,由主板的序列号生成,用于web页面或redfish返回消息中信息呈现 |
@@ -3521,62 +4200,64 @@ title: 资源协作接口
  | `ESNState` | `String` |只读 | 变更广播 | 产品ESN是否有效,主板序列号和ESN对应时认为ESN有效 |
  | `FileState` | `String` |只读 | 变更广播 | LicenseId与对应的文件状态组成的json对象,文件状态取值:Normal, Incorrect |
 
-## 方法
-### `InstallFromRemote`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LicenseFileURI` | `String` | |
-| `TransferProtocol` | `String` | |
-| `Username` | `String` | |
-| `Password` | `String` | |
-### `InstallFromLocal`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` | |
-| `Content` | `String` | |
-| `FileSource` | `String` | |
+`InstallFromRemote`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` | |
-### `Export`
+**参数**
+- `LicenseFileURI`: String 
+- `TransferProtocol`: String 
+- `Username`: String 
+- `Password`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LicenseId` | `String` | |
-| `Path` | `String` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` | |
-### `Delete`
+`InstallFromLocal`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LicenseId` | `String` | |
-### `Revoke`
+**参数**
+- `Type`: String 
+- `Content`: String 
+- `FileSource`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LicenseId` | `String` | |
+**返回值**
+- `TaskId`: U32 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RevokeTicket` | `String` | |
+---
+
+`Export`
+
+**参数**
+- `LicenseId`: String 
+- `Path`: String 
+
+**返回值**
+- `TaskId`: U32 
+
+---
+
+`Delete`
+
+**参数**
+- `LicenseId`: String 
+
+---
+
+`Revoke`
+
+**参数**
+- `LicenseId`: String 
+
+**返回值**
+- `RevokeTicket`: String 
+
+---
+
 
 # bmc.kepler.LicenseService.Feature
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 授权特性名称 |
@@ -3584,7 +4265,7 @@ title: 资源协作接口
 
 # bmc.kepler.LicenseService.License
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Status` | `String` |只读 | 变更广播 | 当前License的状态 |
@@ -3592,19 +4273,24 @@ title: 资源协作接口
  | `RemainGraceDays` | `U32` |只读 | 变更广播 | 当前License剩余的宽限期天数 |
  | `RemainCommissioningDays` | `U32` |只读 | 变更广播 | 当前License剩下的调测天数 |
 
-## 方法
-### `GetContent`
+**==方法==**
 
-**描述：** 获取当前License信息，用于web页面或redfish返回消息中呈现
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |License信息 |
+`GetContent`
+
+获取当前License信息，用于web页面或redfish返回消息中呈现
+
+
+**返回值**
+- `Content`: String \- License信息
+
+---
+
 
 # bmc.kepler.LifeCycle.Retirement
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Media` | `String` |只读 | 变更广播 | 数据存储介质 |
@@ -3615,59 +4301,73 @@ title: 资源协作接口
  | `Progress` | `U8` |只读 | 变更广播 | 部件数据销毁进度 |
  | `State` | `String` |只读 | 变更广播 | 部件数据销毁状态 |
 
-## 方法
-### `DataWipe`
+**==方法==**
 
-**描述：** 执行部件数据销毁
-### `GetReport`
+---
 
-**描述：** 获取部件数据销毁报告
+`DataWipe`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Report` | `DataWipeReportDict` | |
-
-## 自定义类型
+执行部件数据销毁
 
 
-**`DataWipeReportDict`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String |部件数据销毁报告属性 |
-| value | String |部件数据销毁报告值 |
+---
+
+`GetReport`
+
+获取部件数据销毁报告
+
+
+**返回值**
+- `Report`: DataWipeReportDict 
+
+---
+
+
+**==自定义类型==**
+
+---
+`DataWipeReportDict`: 结构体类型
+- `key`: String \- 部件数据销毁报告属性
+- `value`: String \- 部件数据销毁报告值
 
 # bmc.kepler.MCAdmin
 
-## 方法
-### `GetComponentList`
+**==方法==**
 
-**描述：** 框架主程序提供给组件，用于查询当前正在运行的组件列表，返回值是一个string数组
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `String[]` |返回值是一个string数组,表示正在运行的组件列表 |
-### `AddMatch`
+`GetComponentList`
 
-**描述：** 在共享内存中添加订阅规则
+框架主程序提供给组件，用于查询当前正在运行的组件列表，返回值是一个string数组
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MatchString` | `String` |要添加的订阅规则字符串 |
-### `RemoveMatch`
 
-**描述：** 在共享内存中删除订阅规则
+**返回值**
+- `OutData`: String[] \- 返回值是一个string数组,表示正在运行的组件列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MatchString` | `String` |要删除的订阅规则字符串 |
+---
+
+`AddMatch`
+
+在共享内存中添加订阅规则
+
+**参数**
+- `MatchString`: String \- 要添加的订阅规则字符串
+
+---
+
+`RemoveMatch`
+
+在共享内存中删除订阅规则
+
+**参数**
+- `MatchString`: String \- 要删除的订阅规则字符串
+
+---
+
 
 # bmc.kepler.Managers.BMC
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SoftwareName` | `String` |读写 | 变更广播 | BMC软件名称 |
@@ -3676,263 +4376,278 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.BlackBox
 
-## 方法
-### `DumpData`
+**==方法==**
 
-**描述：** 黑匣子数据下载接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导出路径 |
+`DumpData`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+黑匣子数据下载接口
+
+**参数**
+- `Path`: String \- 导出路径
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Managers.Chassis.NetConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MasterSmmLinkNetId` | `U8` |只读 | 变更广播 | 机框平面主板使用的链路 1：smm1 2：smm2 |
 
 # bmc.kepler.Managers.Configurations
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FactoryRestorePointTimestamp` | `String` |只读 | 变更广播 | 出厂还原点设置时间 |
 
-## 方法
-### `FactoryBackup`
+**==方法==**
 
-**描述：** 设置出厂还原点
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `CustomizationBackup`
+`FactoryBackup`
 
-**描述：** 设置自定义还原点
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `RecoverFactoryRestorePoint`
-
-**描述：** 恢复出厂还原点
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PreserveList` | `Object` |保留日志的列表 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `RecoverCustomRestorePoint`
-
-**描述：** 恢复自定义还原点
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `Import`
-
-**描述：** 配置导入，用于导入配置文件
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |远程或本地路径 |
-| `Type` | `String` |custom: 业务导入; configuration: 定制导入 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `Export`
-
-**描述：** 配置导出，用于导出配置文件
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |远程或本地路径 |
-| `Type` | `String` |custom: 业务导出; configuration: 定制导出 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务ID |
-### `Set`
-
-**描述：** 配置设置，仅涉及配置数据，仅供WEB使用
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ConfigData` | `String` |配置数据 |
-### `Get`
-
-**描述：** 配置查询，仅涉及配置数据，仅供WEB使用
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ConfigData` | `String` |配置数据 |
-
-## 自定义类型
+设置出厂还原点
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`CustomizationBackup`
+
+设置自定义还原点
+
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`RecoverFactoryRestorePoint`
+
+恢复出厂还原点
+
+**参数**
+- `PreserveList`: Object \- 保留日志的列表
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`RecoverCustomRestorePoint`
+
+恢复自定义还原点
+
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`Import`
+
+配置导入，用于导入配置文件
+
+**参数**
+- `FilePath`: String \- 远程或本地路径
+- `Type`: String \- custom: 业务导入; configuration: 定制导入
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`Export`
+
+配置导出，用于导出配置文件
+
+**参数**
+- `FilePath`: String \- 远程或本地路径
+- `Type`: String \- custom: 业务导出; configuration: 定制导出
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务ID
+
+---
+
+`Set`
+
+配置设置，仅涉及配置数据，仅供WEB使用
+
+**参数**
+- `ConfigData`: String \- 配置数据
+
+---
+
+`Get`
+
+配置查询，仅涉及配置数据，仅供WEB使用
+
+
+**返回值**
+- `ConfigData`: String \- 配置数据
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Managers.DiagnosticService.PRBSTest
 
-## 方法
-### `QueryInfo`
+**==方法==**
 
-**描述：** 查询测试对象测试信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TestObjects` | `String[]` |测试对象名称 |
+`QueryInfo`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TestInfos` | `String` |测试对象信息 |
-### `Config`
+查询测试对象测试信息
 
-**描述：** 配置测试参数
+**参数**
+- `TestObjects`: String[] \- 测试对象名称
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Configurations` | `String` |Config参数 |
+**返回值**
+- `TestInfos`: String \- 测试对象信息
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OperationResults` | `Array` |Config操作结果 |
-### `ClearStatistics`
+---
 
-**描述：** 清除统计
+`Config`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TestObjects` | `String[]` |测试对象名称 |
+配置测试参数
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OperationResults` | `Array` |ClearStatistics操作结果 |
-### `Shutdown`
+**参数**
+- `Configurations`: String \- Config参数
 
-**描述：** 终止测试
+**返回值**
+- `OperationResults`: Array \- Config操作结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TestObjects` | `String[]` |测试对象名称 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OperationResults` | `Array` |Shutdown操作结果 |
+`ClearStatistics`
 
-## 自定义类型
+清除统计
+
+**参数**
+- `TestObjects`: String[] \- 测试对象名称
+
+**返回值**
+- `OperationResults`: Array \- ClearStatistics操作结果
+
+---
+
+`Shutdown`
+
+终止测试
+
+**参数**
+- `TestObjects`: String[] \- 测试对象名称
+
+**返回值**
+- `OperationResults`: Array \- Shutdown操作结果
+
+---
 
 
-**`OperationResults`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| TestObjectId | String |PRBS压测对象名 |
-| Result | String |PRBS压测操作结果 |
+**==自定义类型==**
+
+---
+`OperationResults`: 结构体类型
+- `TestObjectId`: String \- PRBS压测对象名
+- `Result`: String \- PRBS压测操作结果
 
 # bmc.kepler.Managers.DiagnosticService.WorkRecord
 
-## 方法
-### `Get`
+**==方法==**
 
-**描述：** 查询工作记录
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Count` | `U32` |工作记录数 |
-| `NextAvailableId` | `String` |下一个可用的工作记录标识 |
-| `List` | `Array` |工作记录内容 |
-### `Add`
+`Get`
 
-**描述：** 添加工作记录
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |工作记录内容 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |工作记录标识 |
-### `Delete`
-
-**描述：** 删除工作记录
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |工作记录标识 |
-### `Update`
-
-**描述：** 修改工作记录
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |工作记录标识 |
-| `Content` | `String` |工作记录内容 |
-
-## 自定义类型
+查询工作记录
 
 
-**`Items`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Id | String | |
-| UserName | String | |
-| IPAddress | String | |
-| Time | String | |
-| Content | String | |
+**返回值**
+- `Count`: U32 \- 工作记录数
+- `NextAvailableId`: String \- 下一个可用的工作记录标识
+- `List`: Array \- 工作记录内容
+
+---
+
+`Add`
+
+添加工作记录
+
+**参数**
+- `Content`: String \- 工作记录内容
+
+**返回值**
+- `Id`: String \- 工作记录标识
+
+---
+
+`Delete`
+
+删除工作记录
+
+**参数**
+- `Id`: String \- 工作记录标识
+
+---
+
+`Update`
+
+修改工作记录
+
+**参数**
+- `Id`: String \- 工作记录标识
+- `Content`: String \- 工作记录内容
+
+---
+
+
+**==自定义类型==**
+
+---
+`Items`: 结构体类型
+- `Id`: String 
+- `UserName`: String 
+- `IPAddress`: String 
+- `Time`: String 
+- `Content`: String 
 
 # bmc.kepler.Managers.Encryption.PublicKey
 
-## 方法
-### `GetPubKey`
+**==方法==**
 
-**描述：** 获取对敏感信息加密的公钥
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PubKey` | `String` |不对称加密算法公钥，用以加密敏感信息 |
+`GetPubKey`
+
+获取对敏感信息加密的公钥
+
+
+**返回值**
+- `PubKey`: String \- 不对称加密算法公钥，用以加密敏感信息
+
+---
+
 
 # bmc.kepler.Managers.EthernetInterfaces
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EthName` | `String` |只读 | 变更广播 | 网口名称 |
@@ -3943,6 +4658,8 @@ title: 资源协作接口
  | `PortId` | `U8` |只读 | 变更广播 | 当前激活端口 |
  | `VLANEnable` | `Boolean` |只读 | 变更广播 | NCSI VLAN使能状态 |
  | `VLANId` | `U16` |只读 | 变更广播 | Vlan Id |
+ | `MinVLANId` | `U16` |只读 | 变更广播 | VLAN取值范围下限值 |
+ | `MaxVLANId` | `U16` |只读 | 变更广播 | VLAN取值范围上限值 |
  | `SLAACAddressList` | `String[]` |只读 | 变更广播 | SLAAC地址 |
  | `LinkLocalAddress` | `String` |只读 | 变更广播 | ipv6本地链路地址 |
  | `BackupIpActivated` | `Boolean` |只读 | 变更广播 | 备份ip激活状态 |
@@ -3952,150 +4669,147 @@ title: 资源协作接口
  | `DefaultFactoryIpv6Addr` | `String` |只读 | 变更广播 | 出厂默认IPv6地址 |
  | `DefaultFactoryIpVersion` | `String` |只读 | 变更广播 | 出厂默认网络模式 |
 
-## 方法
-### `GetAllPort`
+**==方法==**
 
-**描述：** 获取所有port
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Port` | `Array` |port列表 |
-### `SetNetworkConfig`
+`GetAllPort`
 
-**描述：** 设置网络配置信息
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NetMode` | `String` |固定模式，自动选择 |
-| `PortId` | `U8` |激活端口，对应MgmtPortId对象的Id属性 |
-| `VLANEnable` | `Boolean` |NCSI VLAN使能状态：0 - 不使能； 1 - 使能 |
-| `VLANId` | `U16` |虚拟局域网(Virtual Local Area Network， VLAN)的标识符，用于区分不同的虚拟局域网 |
-### `AddMgmtPort`
-
-**描述：** 添加管理网口
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DeviceId` | `U8` |设备ID |
-| `DevicePortId` | `U8` |设备端口ID |
-| `Silkscreen` | `String` |端口丝印信息，用于web显示 |
-| `EthId` | `U8` |以太坊标识符 |
-| `Type` | `String` |网卡类型:ExternalPCIe/Dedicated |
-| `PortId` | `U8` |端口ID |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PortId` | `U8` |端口ID |
-### `DeleteMgmtPort`
-
-**描述：** 删除管理网口
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PortId` | `U8` |端口ID |
-### `AddIptablesRule`
-
-**描述：** 添加Iptables映射规则
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InterfaceName` | `String` |接口名称 |
-| `IpAddr` | `String` |ipv4地址 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
-### `AddIp6tablesRule`
-
-**描述：** 添加IpV6 tables映射规则
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InterfaceName` | `String` |接口名称 |
-| `Ipv6Addr` | `String` |ipv6地址 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
-### `SetVLANConfig`
-
-**描述：** 设置端口vlan
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VLANEnabled` | `Boolean` |VLAN使能 |
-| `VLANId` | `U16` |VLAN ID |
-| `PortType` | `U8` |端口类型 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
-### `SetEthState`
-
-**描述：** 使能/禁用BMC网口
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EthName` | `String` |网口名，默认为“usb0” |
-| `EthEnabled` | `Boolean` |true/false分别表示up/down网口 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
-### `NetworkFailover`
-
-**描述：** 双平面切换外部网络
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `From` | `String` |当前网口 |
-| `To` | `String` |目标网口 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |方法的结果 |
-
-## 自定义类型
+获取所有port
 
 
-**`Port`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Id | U8 |Id：从1开始，首次注册传入0，表示新增port |
-| EthId | U8 |Eth的Id |
-| DeviceId | U8 |设备ID |
-| DevicePortId | U8 |设备端口Id |
-| Silkscreen | String |端口丝印信息，用于web显示 |
-| Type | String |网卡类型:ExternalPCIe/Dedicated |
-| AdaptiveFlag | Boolean |是否参与自适应 |
-| LinkStatus | String |link状态，Connected/Disconnected |
-| Mac | String |对应Eth网口的Mac地址 |
+**返回值**
+- `Port`: Array \- port列表
+
+---
+
+`SetNetworkConfig`
+
+设置网络配置信息
+
+**参数**
+- `NetMode`: String \- 固定模式，自动选择
+- `PortId`: U8 \- 激活端口，对应MgmtPortId对象的Id属性
+- `VLANEnable`: Boolean \- NCSI VLAN使能状态：0 - 不使能； 1 - 使能
+- `VLANId`: U16 \- 虚拟局域网(Virtual Local Area Network， VLAN)的标识符，用于区分不同的虚拟局域网
+
+---
+
+`AddMgmtPort`
+
+添加管理网口
+
+**参数**
+- `DeviceId`: U8 \- 设备ID
+- `DevicePortId`: U8 \- 设备端口ID
+- `Silkscreen`: String \- 端口丝印信息，用于web显示
+- `EthId`: U8 \- 以太坊标识符
+- `Type`: String \- 网卡类型:ExternalPCIe/Dedicated
+- `PortId`: U8 \- 端口ID
+
+**返回值**
+- `PortId`: U8 \- 端口ID
+
+---
+
+`DeleteMgmtPort`
+
+删除管理网口
+
+**参数**
+- `PortId`: U8 \- 端口ID
+
+---
+
+`AddIptablesRule`
+
+添加Iptables映射规则
+
+**参数**
+- `InterfaceName`: String \- 接口名称
+- `IpAddr`: String \- ipv4地址
+
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
+
+`AddIp6tablesRule`
+
+添加IpV6 tables映射规则
+
+**参数**
+- `InterfaceName`: String \- 接口名称
+- `Ipv6Addr`: String \- ipv6地址
+
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
+
+`SetVLANConfig`
+
+设置端口vlan
+
+**参数**
+- `VLANEnabled`: Boolean \- VLAN使能
+- `VLANId`: U16 \- VLAN ID
+- `PortType`: U8 \- 端口类型
+
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
+
+`SetEthState`
+
+使能/禁用BMC网口
+
+**参数**
+- `EthName`: String \- 网口名，默认为“usb0”
+- `EthEnabled`: Boolean \- true/false分别表示up/down网口
+
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
+
+`NetworkFailover`
+
+双平面切换外部网络
+
+**参数**
+- `From`: String \- 当前网口
+- `To`: String \- 目标网口
+
+**返回值**
+- `Result`: Boolean \- 方法的结果
+
+---
 
 
-**`ChangedInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Field | String |变化的信息:ActivePort(网口切换),VLANId,Mac中的一个或多个 |
-| Value | String |变化后的值 |
+**==自定义类型==**
+
+---
+`Port`: 结构体类型
+- `Id`: U8 \- Id：从1开始，首次注册传入0，表示新增port
+- `EthId`: U8 \- Eth的Id
+- `DeviceId`: U8 \- 设备ID
+- `DevicePortId`: U8 \- 设备端口Id
+- `Silkscreen`: String \- 端口丝印信息，用于web显示
+- `Type`: String \- 网卡类型:ExternalPCIe/Dedicated
+- `AdaptiveFlag`: Boolean \- 是否参与自适应
+- `LinkStatus`: String \- link状态，Connected/Disconnected
+- `Mac`: String \- 对应Eth网口的Mac地址
+
+---
+`ChangedInfoItem`: 结构体类型
+- `Field`: String \- 变化的信息:ActivePort(网口切换),VLANId,Mac中的一个或多个
+- `Value`: String \- 变化后的值
 
 # bmc.kepler.Managers.EthernetInterfaces.DNS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PrimaryNameServer` | `String` |读写 | 变更广播 | 主选域名服务器地址 |
@@ -4105,67 +4819,79 @@ title: 资源协作接口
  | `DHCPv6UseDNSServers` | `Boolean` |读写 | 变更广播 | 是否通过DHCPv6服务器来获取DNS服务器地址 |
  | `ServerIpVersion` | `String` |读写 | 变更广播 | IPv4: DNS服务器ip版本是ipv4; IPv6: DNS服务器ip版本是ipv6 |
 
-## 方法
-### `SetPrimaryNameServer`
+**==方法==**
 
-**描述：** 设置主选域名服务器地址
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |主选域名服务器地址 |
-### `SetBackupNameServer`
+`SetPrimaryNameServer`
 
-**描述：** 设置备选域名服务器地址1
+设置主选域名服务器地址
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |备选域名服务器地址1 |
-### `SetTertiaryNameServer`
+**参数**
+- `IpAddr`: String \- 主选域名服务器地址
 
-**描述：** 设置备选域名服务器地址2
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |备选域名服务器地址2 |
-### `SetDHCPUseDNSServers`
+`SetBackupNameServer`
 
-**描述：** 设置是否通过DHCP服务器来获取域名服务器地址
+设置备选域名服务器地址1
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DHCPVersion` | `U16` |DHCP版本 |
-| `State` | `U8` |使能状态 |
-### `SetDNSAddressOrigin`
+**参数**
+- `IpAddr`: String \- 备选域名服务器地址1
 
-**描述：** 设置DNS服务器地址的获取源（Static/IPv4/IPv6）
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Origin` | `String` |Static:静态模式；IPv4：自动IPv4模式；IPv6：自动IPv6模式 |
+`SetTertiaryNameServer`
+
+设置备选域名服务器地址2
+
+**参数**
+- `IpAddr`: String \- 备选域名服务器地址2
+
+---
+
+`SetDHCPUseDNSServers`
+
+设置是否通过DHCP服务器来获取域名服务器地址
+
+**参数**
+- `DHCPVersion`: U16 \- DHCP版本
+- `State`: U8 \- 使能状态
+
+---
+
+`SetDNSAddressOrigin`
+
+设置DNS服务器地址的获取源（Static/IPv4/IPv6）
+
+**参数**
+- `Origin`: String \- Static:静态模式；IPv4：自动IPv4模式；IPv6：自动IPv6模式
+
+---
+
 
 # bmc.kepler.Managers.EthernetInterfaces.EthConfig
 
-## 方法
-### `SetSpeed`
+**==方法==**
 
-**描述：** 设置网口自协商使能、速率、全半双工模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EthName` | `String` |网口名称 |
-| `SpeedDuplexEnable` | `Boolean` |网口自协商模式使能 |
-| `SpeedSetting` | `U8` |网口速率: 0:不涉及 1:10M, 2:100M, 3:1000M |
-| `DuplexSetting` | `U8` |网口工作模式： 0:不涉及配置 1:半双工 2:全双工 |
+`SetSpeed`
+
+设置网口自协商使能、速率、全半双工模式
+
+**参数**
+- `EthName`: String \- 网口名称
+- `SpeedDuplexEnable`: Boolean \- 网口自协商模式使能
+- `SpeedSetting`: U8 \- 网口速率: 0:不涉及 1:10M, 2:100M, 3:1000M
+- `DuplexSetting`: U8 \- 网口工作模式： 0:不涉及配置 1:半双工 2:全双工
+
+---
+
 
 # bmc.kepler.Managers.EthernetInterfaces.EthGroup
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `GroupId` | `U8` |只读 | 变更广播 | 网口组ID |
@@ -4182,10 +4908,100 @@ title: 资源协作接口
  | `DefaultGateway` | `String` |只读 | 变更广播 | IPv4网关 |
  | `IpPolicy` | `U8` |只读 | 变更广播 | ip生成策略：0：根据默认IP地址,1：根据槽位和基准IP地址生成 |
  | `Status` | `Boolean` |只读 | 变更广播 | 该IP是否在工作状态中 |
+ | `IpMode` | `String` |读写 | 变更广播 | IPv4模式(DHCP/Static),默认配置Static |
+ | `BackupIpAddr` | `String` |读写 | 变更广播 | 备份IPv4地址 |
+ | `BackupSubnetMask` | `String` |读写 | 变更广播 | 备份IPv4子网掩码 |
+ | `Ipv6Mode` | `String` |读写 | 变更广播 | DHCPv6:自动获取,Static:手动配置,默认配置Static |
+ | `Ipv6Addr` | `String` |只读 | 变更广播 | 当前网口的IPv6地址 |
+ | `PrefixLength` | `S32` |只读 | 变更广播 | 当前网口的Ipv6前缀长 |
+ | `Ipv6DefaultGateway` | `String` |只读 | 变更广播 | 当前网口的Ipv6默认网关 |
+
+**==方法==**
+
+---
+
+`SetIpMaskGateway`
+
+设置Ipv4地址、掩码、网关
+
+**参数**
+- `IpAddr`: String \- Ipv4地址
+- `SubnetMask`: String \- Ipv4子网掩码
+- `DefaultGateway`: String \- Ipv4默认网关
+
+**返回值**
+- `IpAddr`: String \- 设置完成后的Ipv4地址
+
+---
+
+`SetIpAddr`
+
+设置Ipv4地址
+
+**参数**
+- `IpAddr`: String \- Ipv4校验
+- `SubnetMask`: String \- Ipv4地址子网掩码
+
+---
+
+`SetDefaultGateway`
+
+设置ipv默认网关
+
+**参数**
+- `DefaultGateway`: String \- 默认网关
+
+---
+
+`SetIpv6PrefixGateway`
+
+设置Ipv6地址、前缀长度、默认网关
+
+**参数**
+- `IpAddr`: String \- Ipv6地址
+- `PrefixLength`: S32 \- Ipv6地址前缀长度
+- `DefaultGateway`: String \- 默认网关
+
+**返回值**
+- `IpAddr`: String \- 设置完成后的Ipv6地址
+
+---
+
+`SetIpv6Addr`
+
+设置Ipv6地址、前缀长度
+
+**参数**
+- `IpAddr`: String \- Ipv6地址
+- `PrefixLength`: S32 \- Ipv6地址子网掩码
+
+---
+
+`SetIpv6DefaultGateway`
+
+设置Ipv6默认网关
+
+**参数**
+- `DefaultGateway`: String \- 默认网关
+
+---
+
+`EnableFloatIp`
+
+是否使能浮动ip
+
+**参数**
+- `Enabled`: Boolean \- true:使能浮动ip,false:去使能浮动ip
+
+**返回值**
+- `Result`: Boolean \- 设置结果,true:设置成功,false:设置失败
+
+---
+
 
 # bmc.kepler.Managers.EthernetInterfaces.InnerNetwork
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 内网ID |
@@ -4198,7 +5014,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.EthernetInterfaces.Ipv4
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `IpMode` | `String` |读写 | 变更广播 | IPv4模式(DHCP/Static) |
@@ -4208,77 +5024,74 @@ title: 资源协作接口
  | `BackupSubnetMask` | `String` |读写 | 变更广播 | 备份IPv4掩码 |
  | `DefaultGateway` | `String` |只读 | 变更广播 | IPv4默认网关 |
 
-## 方法
-### `SetIpMaskGateway`
+**==方法==**
 
-**描述：** 设置Ipv4地址、掩码、网关
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv4地址 |
-| `SubnetMask` | `String` |Ipv4地址子网掩码 |
-| `DefaultGateway` | `String` |默认网关 |
+`SetIpMaskGateway`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv4校验 |
-### `SetIpAddr`
+设置Ipv4地址、掩码、网关
 
-**描述：** 设置Ipv4地址
+**参数**
+- `IpAddr`: String \- Ipv4地址
+- `SubnetMask`: String \- Ipv4地址子网掩码
+- `DefaultGateway`: String \- 默认网关
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv4校验 |
-| `SubnetMask` | `String` |Ipv4地址子网掩码 |
+**返回值**
+- `IpAddr`: String \- Ipv4校验
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |Ipv4地址设置结果 |
-### `SetDefaultGateway`
+---
 
-**描述：** 设置默认网关
+`SetIpAddr`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DefaultGateway` | `String` |默认网关 |
+设置Ipv4地址
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |默认网关设置结果 |
-### `SetDedicatedMaintIpMask`
+**参数**
+- `IpAddr`: String \- Ipv4校验
+- `SubnetMask`: String \- Ipv4地址子网掩码
 
-**描述：** 设置专用运维IP地址和掩码
+**返回值**
+- `Result`: Boolean \- Ipv4地址设置结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv4地址 |
-| `SubnetMask` | `String` |Ipv4地址子网掩码 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |Ipv4地址子网掩码设置结果 |
+`SetDefaultGateway`
 
-## 自定义类型
+设置默认网关
+
+**参数**
+- `DefaultGateway`: String \- 默认网关
+
+**返回值**
+- `Result`: Boolean \- 默认网关设置结果
+
+---
+
+`SetDedicatedMaintIpMask`
+
+设置专用运维IP地址和掩码
+
+**参数**
+- `IpAddr`: String \- Ipv4地址
+- `SubnetMask`: String \- Ipv4地址子网掩码
+
+**返回值**
+- `Result`: Boolean \- Ipv4地址子网掩码设置结果
+
+---
 
 
-**`ChangedInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Field | String |变化的字段:包括IpAddr、SubnetMask、DefaultGateway |
-| OldValue | String |变化前的值 |
-| NewValue | String |已经变化后的值 |
+**==自定义类型==**
+
+---
+`ChangedInfoItem`: 结构体类型
+- `Field`: String \- 变化的字段:包括IpAddr、SubnetMask、DefaultGateway
+- `OldValue`: String \- 变化前的值
+- `NewValue`: String \- 已经变化后的值
 
 # bmc.kepler.Managers.EthernetInterfaces.Ipv6
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `IpMode` | `String` |读写 | 变更广播 | DHCPv6:自动获取,Static:手动配置 |
@@ -4287,63 +5100,61 @@ title: 资源协作接口
  | `Scope` | `String` |只读 | 变更广播 | enum(Link,Global) |
  | `DefaultGateway` | `String` |只读 | 变更广播 | 默认网关 |
 
-## 方法
-### `SetIpv6PrefixGateway`
+**==方法==**
 
-**描述：** 设置Ipv6地址前缀长度默认网关
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv6地址 |
-| `PrefixLength` | `S32` |Ipv6地址前缀长度 |
-| `DefaultGateway` | `String` |默认网关 |
+`SetIpv6PrefixGateway`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv6地址 |
-### `SetIpAddr`
+设置Ipv6地址前缀长度默认网关
 
-**描述：** 设置Ipv6地址、前缀
+**参数**
+- `IpAddr`: String \- Ipv6地址
+- `PrefixLength`: S32 \- Ipv6地址前缀长度
+- `DefaultGateway`: String \- 默认网关
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IpAddr` | `String` |Ipv6地址 |
-| `PrefixLength` | `S32` |Ipv6地址子网掩码 |
+**返回值**
+- `IpAddr`: String \- Ipv6地址
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
-### `SetDefaultGateway`
+---
 
-**描述：** 设置Ipv6默认网关
+`SetIpAddr`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DefaultGateway` | `String` |默认网关 |
+设置Ipv6地址、前缀
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |结果 |
+**参数**
+- `IpAddr`: String \- Ipv6地址
+- `PrefixLength`: S32 \- Ipv6地址子网掩码
 
-## 自定义类型
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
+
+`SetDefaultGateway`
+
+设置Ipv6默认网关
+
+**参数**
+- `DefaultGateway`: String \- 默认网关
+
+**返回值**
+- `Result`: Boolean \- 结果
+
+---
 
 
-**`ChangedInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Field | String |变化的字段:包括IpAddr、Prefixlength、DefaultGateway |
-| OldValue | String |变化前的值 |
-| NewValue | String |已经变化后的值 |
+**==自定义类型==**
+
+---
+`ChangedInfoItem`: 结构体类型
+- `Field`: String \- 变化的字段:包括IpAddr、Prefixlength、DefaultGateway
+- `OldValue`: String \- 变化前的值
+- `NewValue`: String \- 已经变化后的值
 
 # bmc.kepler.Managers.EthernetInterfaces.MgmtPort
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 网口Id |
@@ -4357,73 +5168,77 @@ title: 资源协作接口
  | `Mac` | `String` |只读 | 变更广播 | 对应Eth网口的Mac地址 |
  | `VLANEnabled` | `Boolean` |只读 | 变更广播 | 对应Eth的vlan状态 |
  | `VLANId` | `U16` |只读 | 变更广播 | 对应Eth的VLANId |
+ | `MinVLANId` | `U16` |只读 | 变更广播 | VLAN取值范围下限值 |
+ | `MaxVLANId` | `U16` |只读 | 变更广播 | VLAN取值范围上限值 |
+ | `NegotiatedSpeedMbps` | `U8` |读写 | 变更广播 | 表征当前网口的协商速率, 取值有: 0: 不涉及协商速率 1: 10M 2: 100M 3: 1000M |
 
 # bmc.kepler.Managers.FaultPrediction
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DfpEnable` | `Boolean` |读写 | 变更广播 | 硬盘故障预测功能开关: false,关闭;true,打开 |
  | `DiskLifespanEstimateAlarmEnabled` | `Boolean` |读写 | 变更广播 | 硬盘预估寿命过低告警开关: false,关闭;true,打开 |
  | `DiskLifespanEstimateEnabled` | `Boolean` |读写 | 变更广播 | 硬盘寿命预估功能开关: false,关闭;true,打开 |
+ | `OpticalModuleDeteriorationPredictionEnabled` | `Boolean` |读写 | 变更广播 | 光模块劣化预测功能开关，false表示关闭，true表示使能。 |
 
 # bmc.kepler.Managers.FileTransfer
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HttpsTransferCertVerification` | `Boolean` |读写 | 变更广播 | 是否校验https证书 |
 
-## 方法
-### `StartTransfer`
+**==方法==**
 
-**描述：** 启动文件传输，成功返回任务id，失败返回错误
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcUrl` | `String` |文件传输的源Url |
-| `TargetUrl` | `String` |文件传输的目标Url |
-| `MaxLength` | `U32` |最大长度 |
-| `Uid` | `U32` |目标文件用户id |
-| `Gid` | `U32` |目标文件组id |
-| `Permission` | `U32` |目标文件权限 |
+`StartTransfer`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `Mount`
+启动文件传输，成功返回任务id，失败返回错误
 
-**描述：** 执行挂载命令
+**参数**
+- `SrcUrl`: String \- 文件传输的源Url
+- `TargetUrl`: String \- 文件传输的目标Url
+- `MaxLength`: U32 \- 最大长度
+- `Uid`: U32 \- 目标文件用户id
+- `Gid`: U32 \- 目标文件组id
+- `Permission`: U32 \- 目标文件权限
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Src` | `String` |源文件 |
-| `MountPoint` | `String` |文件挂载点 |
+**返回值**
+- `TaskId`: U32 \- 任务ID
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |文件挂载结果 |
-### `Umount`
+---
 
-**描述：** 执行卸载命令
+`Mount`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MountPoint` | `String` |文件挂载点 |
+执行挂载命令
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |文件卸载结果 |
+**参数**
+- `Src`: String \- 源文件
+- `MountPoint`: String \- 文件挂载点
+
+**返回值**
+- `Result`: S32 \- 文件挂载结果
+
+---
+
+`Umount`
+
+执行卸载命令
+
+**参数**
+- `MountPoint`: String \- 文件挂载点
+
+**返回值**
+- `Result`: S32 \- 文件卸载结果
+
+---
+
 
 # bmc.kepler.Managers.GraphicalConsole
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |读写 | 变更广播 | 控制台Id |
@@ -4438,150 +5253,159 @@ title: 资源协作接口
  | `AutoOSLockType` | `String` |读写 | 变更广播 | 系统自动锁定方式 |
  | `AutoOSLockKey` | `String[]` |读写 | 变更广播 | 系统自动锁定自定义快捷键 |
  | `AutoScreenshotTriggers` | `U32[]` |读写 | 变更广播 | 自动截屏触发类型 |
+ | `DisableKeyboardDuringBiosStartup` | `Boolean` |读写 | 变更广播 | BIOS启动过程中是否允许kvm键盘输入 |
 
-## 方法
-### `SetPersisUSBConnEnabled`
+**==方法==**
 
-**描述：** 设置虚拟键鼠是否支持连接
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |是/否 |
+`SetPersisUSBConnEnabled`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置结果 |
-### `SetVideoEnabled`
+设置虚拟键鼠是否支持连接
 
-**描述：** 设置录像使能
+**参数**
+- `Enabled`: Boolean \- 是/否
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |是/否 |
+**返回值**
+- `Result`: S32 \- 设置结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置结果 |
-### `SetScreenshotEnabled`
+---
 
-**描述：** 设置最后一屏使能
+`SetVideoEnabled`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |是/否 |
+设置录像使能
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置结果 |
-### `CaptureScreenshot`
+**参数**
+- `Enabled`: Boolean \- 是/否
 
-**描述：** 手动截屏
+**返回值**
+- `Result`: S32 \- 设置结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `U8` |手动截屏模式（是否唤醒屏幕） |
-| `DstPath` | `String` |目标路径 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `RemoveScreenshot`
+`SetScreenshotEnabled`
 
-**描述：** 删除手动截屏
-### `CreateVideoPlayToken`
+设置最后一屏使能
 
-**描述：** 登录录像播放服务
+**参数**
+- `Enabled`: Boolean \- 是/否
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `WebToken` | `String` |Web端Token |
-| `VideoName` | `String` |录像名称 |
+**返回值**
+- `Result`: S32 \- 设置结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VideoPlayToken` | `String` |播放录像Token |
-| `VideoType` | `U8` |录像类型 |
-### `ExitVideoPlay`
+---
 
-**描述：** 退出录像播放服务
-### `ExportVideo`
+`CaptureScreenshot`
 
-**描述：** 导出录像文件
+手动截屏
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VideoName` | `String` |录像名称 |
-| `DstPath` | `String` |导出路径 |
+**参数**
+- `Mode`: U8 \- 手动截屏模式（是否唤醒屏幕）
+- `DstPath`: String \- 目标路径
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `ExportScreenshots`
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
 
-**描述：** 导出截图文件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstPath` | `String` |导出路径 |
+`RemoveScreenshot`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `Reset`
-
-**描述：** 重启Kvm相关服务
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResetType` | `String` |重启服务类型 |
-
-## 自定义类型
+删除手动截屏
 
 
-**`VideoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| VideoSizeByte | U32 | |
-| CreateTime | String | |
+---
+
+`CreateVideoPlayToken`
+
+登录录像播放服务
+
+**参数**
+- `WebToken`: String \- Web端Token
+- `VideoName`: String \- 录像名称
+
+**返回值**
+- `VideoPlayToken`: String \- 播放录像Token
+- `VideoType`: U8 \- 录像类型
+
+---
+
+`ExitVideoPlay`
+
+退出录像播放服务
 
 
-**`ScreenshotItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ScreenshotSizeByte | U32 | |
-| CreateTime | String | |
+---
+
+`ExportVideo`
+
+导出录像文件
+
+**参数**
+- `VideoName`: String \- 录像名称
+- `DstPath`: String \- 导出路径
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+`ExportScreenshots`
+
+导出截图文件
+
+**参数**
+- `DstPath`: String \- 导出路径
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+`Reset`
+
+重启Kvm相关服务
+
+**参数**
+- `ResetType`: String \- 重启服务类型
+
+---
+
+
+**==自定义类型==**
+
+---
+`VideoItem`: 结构体类型
+- `VideoSizeByte`: U32 
+- `CreateTime`: String 
+
+---
+`ScreenshotItem`: 结构体类型
+- `ScreenshotSizeByte`: U32 
+- `CreateTime`: String 
 
 # bmc.kepler.Managers.HeartBeat
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 监控心跳的实体名称 |
  | `Status` | `String` |只读 | 变更广播 | 当前心跳状态 |
 
-## 方法
-### `Beat`
+**==方法==**
 
-**描述：** 心跳检测
+---
+
+`Beat`
+
+心跳检测
+
+
+---
+
 
 # bmc.kepler.Managers.IpmbEth
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `IPMIChannelId` | `U8` |只读 | 变更广播 | IPMI通道ID,关联IPMIChannel |
@@ -4590,7 +5414,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.LLDPInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PortName` | `String` |只读 | 变更广播 | LLDP 报文解析出来的端口号 |
@@ -4600,9 +5424,22 @@ title: 资源协作接口
  | `ManagementIP` | `U32` |只读 | 变更广播 | LLDP 报文解析出来的管理地址 |
  | `SlotId` | `U8` |读写 | 变更广播 | 机柜端口对应的U位号，默认0，系列化计算之后反写到该属性 |
 
+# bmc.kepler.Managers.LLDPReceive
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `PortId` | `String` |只读 | 变更广播 | LLDP对端的端口号 |
+ | `PortDescription` | `String` |只读 | 变更广播 | LLDP对端的端口描述 |
+ | `SystemDescription` | `String` |只读 | 变更广播 | LLDP对端的系统描述 |
+ | `CustomData` | `String` |只读 | 变更广播 | LLDP对端的组织特定数据信息，自定义TLV |
+ | `ManagementAddressIPv4` | `String` |只读 | 变更广播 | LLDP对端的管理IPv4地址 |
+ | `ManagementAddressIPv6` | `String` |只读 | 变更广播 | LLDP对端的管理IPv6地址 |
+ | `ManagementAddressMAC` | `String` |只读 | 变更广播 | LLDP对端的管理MAC地址 |
+
 # bmc.kepler.Managers.LldpConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | LLDP服务使能：true为使能，默认不使能 |
@@ -4613,7 +5450,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.LocalOMService.USB
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 资源Id |
@@ -4622,139 +5459,143 @@ title: 资源协作接口
  | `Enabled` | `Boolean` |只读 | 变更广播 | USB typc-c功能使能状态 |
  | `USBDevicePresence` | `Boolean` |只读 | 变更广播 | USB设备在位状态 |
 
-## 方法
-### `SetEnabled`
+**==方法==**
 
-**描述：** 设置USB typc-c功能使能状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |使能状态 |
-### `StopUSBNetwork`
+`SetEnabled`
 
-**描述：** 关闭usb驱动，停止usb rndis服务
+设置USB typc-c功能使能状态
+
+**参数**
+- `Enabled`: Boolean \- 使能状态
+
+---
+
+`StopUSBNetwork`
+
+关闭usb驱动，停止usb rndis服务
+
+
+---
+
 
 # bmc.kepler.Managers.LogService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 指定日志服务资源的名称 |
  | `OverWritePolicy` | `String` |只读 | 变更广播 | 指定日志服务资源的覆盖策略,取值:Unknown, WrapsWhenFull, NeverOverWrites |
  | `ServiceEnabled` | `Boolean` |只读 | 变更广播 | 指定日志服务资源的启用状态 |
 
-## 方法
-### `GetItems`
+**==方法==**
 
-**描述：** 获取日志详细信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Skip` | `U16` |跳过日志的数目 |
-| `Top` | `U16` |获取日志的数目 |
+`GetItems`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Count` | `U32` |获取到日志的数目 |
-| `Log` | `Array` |日志内容 |
-### `ExportLog`
+获取日志详细信息
 
-**描述：** 导出日志
+**参数**
+- `Skip`: U16 \- 跳过日志的数目
+- `Top`: U16 \- 获取日志的数目
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |远程或本地路径 |
-| `LogFormat` | `String` |导出的日志格式(text/json) |
+**返回值**
+- `Count`: U32 \- 获取到日志的数目
+- `Log`: Array \- 日志内容
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+---
 
-## 自定义类型
+`ExportLog`
+
+导出日志
+
+**参数**
+- `FilePath`: String \- 远程或本地路径
+- `LogFormat`: String \- 导出的日志格式(text/json)
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
 
 
-**`Items`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Params | Array | |
+**==自定义类型==**
 
+---
+`Items`: 结构体类型
+- `Params`: Array 
 
-**`LogInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+---
+`LogInfo`: 结构体类型
+- `Key`: String 
+- `Value`: String 
 
 # bmc.kepler.Managers.LogServices
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `OperationLogAlmostFull` | `U8` |只读 | 变更广播 | 表示操作日志是否超90% |
  | `SecurityLogAlmostFull` | `U8` |只读 | 变更广播 | 表示安全日志是否超90% |
 
-## 方法
-### `Dump`
+**==方法==**
 
-**描述：** 日志一键收集
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DomainUser` | `U8` |用户 |
-| `FilePath` | `String` |文件路径 |
+`Dump`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `GetLogList`
+日志一键收集
 
-**描述：** 获取日志列表
+**参数**
+- `DomainUser`: U8 \- 用户
+- `FilePath`: String \- 文件路径
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LogList` | `Array` |日志列表 |
-### `GetLogInfo`
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
 
-**描述：** 获取日志信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FileName` | `String` |文件名 |
-| `LogCnt` | `String` |日志数目 |
-| `Keyword` | `String` |关键字 |
+`GetLogList`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LogInfo` | `Array` |日志信息 |
-
-## 自定义类型
+获取日志列表
 
 
-**`LogName`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String | |
-| Time | String | |
+**返回值**
+- `LogList`: Array \- 日志列表
+
+---
+
+`GetLogInfo`
+
+获取日志信息
+
+**参数**
+- `FileName`: String \- 文件名
+- `LogCnt`: String \- 日志数目
+- `Keyword`: String \- 关键字
+
+**返回值**
+- `LogInfo`: Array \- 日志信息
+
+---
 
 
-**`Log`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Item | String | |
+**==自定义类型==**
+
+---
+`LogName`: 结构体类型
+- `Name`: String 
+- `Time`: String 
+
+---
+`Log`: 结构体类型
+- `Item`: String 
 
 # bmc.kepler.Managers.MgmtPortCapability
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DedicatedSupported` | `Boolean` |只读 | 变更广播 | 单板是否支持专用网口 |
@@ -4765,7 +5606,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Multihost
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HostType` | `String` |只读 | 变更广播 | 表征当前机型的Host类型，默认是Singlehost |
@@ -4773,7 +5614,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.NandFlash
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Vendor` | `String` |只读 | 变更广播 | nand厂商 |
@@ -4793,74 +5634,84 @@ title: 资源协作接口
  | `ReservedBlocks` | `S32` |只读 | 变更广播 | 剩余预留块(非JPR型号海力士支持),不支持厂商置-1 |
  | `RuntimeBadBlocks` | `S32` |只读 | 变更广播 | 坏块数量(非JPR型号海力士支持),不支持厂商置-1 |
 
-## 方法
-### `ClearStatistics`
+**==方法==**
 
-**描述：** 清除写入量统计
+---
+
+`ClearStatistics`
+
+清除写入量统计
+
+
+---
+
 
 # bmc.kepler.Managers.NatConfig
 
-## 方法
-### `AddNatRule`
+**==方法==**
 
-**描述：** 添加网络规则
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ServiceName` | `String` |服务名称 |
-| `ProtocolInfo` | `Array` |调用此方法向bmc_network添加nat规则 |
-### `UpdateNatRule`
+`AddNatRule`
 
-**描述：** 更新网络规则
+添加网络规则
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ServiceName` | `String` |服务名称 |
-| `ProtocolInfo` | `Array` |调用此方法向bmc_network更新nat规则 |
+**参数**
+- `ServiceName`: String \- 服务名称
+- `ProtocolInfo`: Array \- 调用此方法向bmc_network添加nat规则
 
-## 自定义类型
+---
+
+`UpdateNatRule`
+
+更新网络规则
+
+**参数**
+- `ServiceName`: String \- 服务名称
+- `ProtocolInfo`: Array \- 调用此方法向bmc_network更新nat规则
+
+---
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String |键值表中的键 |
-| Value | String |键值表中的值 |
+**==自定义类型==**
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String \- 键值表中的键
+- `Value`: String \- 键值表中的值
 
 # bmc.kepler.Managers.NetworkProtocol
 
-## 方法
-### `Register`
+**==方法==**
 
-**描述：** 注册网络协议端口管理
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Protocol` | `Struct` |协议信息 |
+`Register`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InnerPorts` | `U16[]` |主、备内部端口号 |
+注册网络协议端口管理
 
-## 自定义类型
+**参数**
+- `Protocol`: Struct \- 协议信息
+
+**返回值**
+- `InnerPorts`: U16[] \- 主、备内部端口号
+
+---
 
 
-**`ProtocolStruct`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String | |
-| ProtocolType | String | |
-| DefaultPorts | U16[] | |
-| PortShareWith | String | |
-| PortShareFrom | String | |
+**==自定义类型==**
+
+---
+`ProtocolStruct`: 结构体类型
+- `Name`: String 
+- `ProtocolType`: String 
+- `DefaultPorts`: U16[] 
+- `PortShareWith`: String 
+- `PortShareFrom`: String 
 
 # bmc.kepler.Managers.NetworkProtocol.HTTPS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AntiDNSRebindEnabled` | `Boolean` |读写 | 变更广播 | 防DNS重绑定使能状态 |
@@ -4868,7 +5719,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.NetworkProtocol.PortConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 使能状态 |
@@ -4878,20 +5729,24 @@ title: 资源协作接口
  | `DefaultSparePort` | `U16` |只读 | 变更广播 | 默认备端口号 |
  | `SparePort` | `U16` |读写 | 变更广播 | 当前备端口号 |
 
-## 方法
-### `SetPorts`
+**==方法==**
 
-**描述：** 设置网络协议的端口号
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Port` | `U16` |当前端口号 |
-| `SparePort` | `U16` |当前备端口号 |
+`SetPorts`
+
+设置网络协议的端口号
+
+**参数**
+- `Port`: U16 \- 当前端口号
+- `SparePort`: U16 \- 当前备端口号
+
+---
+
 
 # bmc.kepler.Managers.NetworkProtocol.SNMP
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SNMPv1Enabled` | `Boolean` |读写 | 变更广播 | SNMPv1使能状态 |
@@ -4905,14 +5760,14 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.NetworkProtocol.SSH
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PasswordAuthEnabled` | `Boolean` |读写 | 变更广播 | SSH密码认证使能状态 |
 
 # bmc.kepler.Managers.NetworkProtocol.SSH.Algorithm
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 算法名称 |
@@ -4920,28 +5775,30 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.NetworkProtocol.SSH.Algorithms
 
-## 方法
-### `SetAlgorithmsState`
+**==方法==**
 
-**描述：** 设置算法使能状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AlgorithmsState` | `Array` |算法使能状态 |
+`SetAlgorithmsState`
 
-## 自定义类型
+设置算法使能状态
+
+**参数**
+- `AlgorithmsState`: Array \- 算法使能状态
+
+---
 
 
-**`AlgorithmsStateItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String | |
-| Enabled | Boolean | |
+**==自定义类型==**
+
+---
+`AlgorithmsStateItem`: 结构体类型
+- `Name`: String 
+- `Enabled`: Boolean 
 
 # bmc.kepler.Managers.NodeLocation
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LocationId` | `U8` |读写 | 变更广播 | 当前节点所在的位置标识，接受系列化计算之后反写，默认0 |
@@ -4949,7 +5806,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Ntp
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | NTP使能状态,是否开启NTP客户端 |
@@ -4962,48 +5819,79 @@ title: 资源协作接口
  | `MaxPoll` | `U8` |读写 | 变更广播 | 最大轮询间隔 |
  | `NTPServerCount` | `U8` |读写 | 变更广播 | 支持可配置NTPserver的个数 |
  | `SyncResult` | `U8` |只读 | 变更广播 | BMC与NTP服务器同步的结果 |
+ | `CurrentPollingIntervalSeconds` | `U32` |只读 | 变更广播 | NTP当前轮询时间，单位为秒；在BMC运行时且NTP功能打开时有效，关闭时为0 |
 
-## 方法
-### `SetPollingInterval`
+**==方法==**
 
-**描述：** 同时设置Ntp服务的最大和最小轮训间隔
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MinPoll` | `U8` |最小轮询间隔 |
-| `MaxPoll` | `U8` |最大轮询间隔 |
-### `SetNtpExtraServers`
+`SetPollingInterval`
 
-**描述：** 同时设置Ntp服务备份域个数和备份域地址
+同时设置Ntp服务的最大和最小轮训间隔
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NTPServerCount` | `U8` |支持的NTPserver 的个数，仅支持3个或者6个，默认为3个 |
-| `ExtraServers` | `String[]` |备用服务器地址 |
+**参数**
+- `MinPoll`: U8 \- 最小轮询间隔
+- `MaxPoll`: U8 \- 最大轮询间隔
+
+---
+
+`SetNtpExtraServers`
+
+同时设置Ntp服务备份域个数和备份域地址
+
+**参数**
+- `NTPServerCount`: U8 \- 支持的NTPserver 的个数，仅支持3个或者6个，默认为3个
+- `ExtraServers`: String[] \- 备用服务器地址
+
+---
+
 
 # bmc.kepler.Managers.Ntp.Auth
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AuthEnabled` | `Boolean` |读写 | 变更广播 | 服务器身份认证使能开关。true:使能，false:未使能 |
  | `GroupKeyStatus` | `U8` |只读 | 变更广播 | 表征NTP服务端密钥导入状态。0:未导入，1:已导入 |
 
-## 方法
-### `ImportGroupKey`
+**==方法==**
 
-**描述：** 导入NTP组密钥
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |上传密钥的路径 |
+`ImportGroupKey`
+
+导入NTP组密钥
+
+**参数**
+- `FilePath`: String \- 上传密钥的路径
+
+---
+
+`ImportGroupKeyWithContent`
+
+导入NTP组密钥
+
+**参数**
+- `Content`: String \- 上传密钥内容
+
+---
+
+`ImportGroupKeyAsync`
+
+导入NTP组密钥
+
+**参数**
+- `FilePath`: String \- 上传密钥的路径
+
+**返回值**
+- `TaskId`: U32 \- 任务Id
+
+---
+
 
 # bmc.kepler.Managers.Package
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Customer` | `String` |读写 | 变更广播 | 定制发货的客户名称 |
@@ -5012,7 +5900,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.RMCPCipherSuites
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SuitId` | `U8` |只读 | 变更广播 | 算法套件Id,取值: 1,2,3,17 |
@@ -5023,14 +5911,14 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Rmcp.SessionService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MaxConcurrentSessions` | `U8` |读写 | 变更广播 | RMCP会话最大数 |
 
 # bmc.kepler.Managers.SOC
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BlackBoxEnabled` | `Boolean` |读写 | 变更广播 | 设置黑匣子使能开关状态,false(关闭）/true(打开） |
@@ -5050,450 +5938,557 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.SOC.BlackBox
 
-## 方法
-### `Dump`
+**==方法==**
 
-**描述：** 黑匣子信息转储
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Length` | `U32` |读取数据长度，单位Byte |
-| `Filename` | `String` |指定数据输出文件名 |
+`Dump`
+
+黑匣子信息转储
+
+**参数**
+- `Length`: U32 \- 读取数据长度，单位Byte
+- `Filename`: String \- 指定数据输出文件名
+
+---
+
 
 # bmc.kepler.Managers.SOC.Coprocessor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MemorySizeBytes` | `U32` |读写 | 变更广播 | 设置环境变量copBootSize, 最小值16M，最大值200M |
 
+# bmc.kepler.Managers.SOC.DDR
+
+**==方法==**
+
+---
+
+`SetTestParameters`
+
+设置DDR测试参数
+
+**参数**
+- `TestParams`: Object \- DDR测试参数
+
+---
+
+`GetTestParameters`
+
+查询DDR测试参数
+
+
+**返回值**
+- `TestParams`: Object \- DDR测试参数
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String \- DDR测试参数名称, 参数名称有效范围包括:RefreshCycleTimeForAllBanks, RefreshCycleTimeForPerBank, RowPrechargeTimeForAllBanks, RowPrechargeTimeForPerBank, MarginSwitch, EyeDiagramSwitch, EyeDiagramDirection, EyeDiagramPattern, ExmbistBitmap
+- `value`: U32 
+
 # bmc.kepler.Managers.SOC.EfuseUpgrade
 
-## 方法
-### `Write`
+**==方法==**
 
-**描述：** efuse升级数据写入接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `U8[]` |efuse升级数据 |
+`Write`
+
+efuse升级数据写入接口
+
+**参数**
+- `Data`: U8[] \- efuse升级数据
+
+---
+
 
 # bmc.kepler.Managers.SOC.Env
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LoadCompleted` | `Boolean` |读写 | 变更广播 | 环境变量是否加载完成 |
  | `IsChanged` | `Boolean` |读写 | 变更广播 | 环境变量值是否存在变更 |
  | `ActiveMode` | `Enum` |读写 | 变更广播 | 环境变量生效方式。0:自动生效; 1:复位BMC; 2:复位BMC和安全核，不影响业务系统状态; 3:复位BMC和安全核，需要业务系统下电状态下; 4: AC掉电 |
 
-## 自定义类型
+**==自定义类型==**
 
+---
+`EnvActiveModes`: 枚举类型
+- 0: `None`
+- 1: `ResetBMC`
+- 2: `ResetBMCAndSecureCore`
+- 3: `ResetBMCAndSecureCoreOnPowerDown`
+- 4: `ACCycle`
 
-**`EnvActiveModes`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| None | Enum |0 |
-| ResetBMC | Enum |1 |
-| ResetBMCAndSecureCore | Enum |2 |
-| ResetBMCAndSecureCoreOnPowerDown | Enum |3 |
-| ACCycle | Enum |4 |
+# bmc.kepler.Managers.SOC.GMAC
+
+**==方法==**
+
+---
+
+`SetMacAddr`
+
+设置GMAC控制器的网口MAC地址
+
+**参数**
+- `GMacId`: U8 \- GMAC控制器的Id
+- `MacAddr`: U8[] \- GMAC控制器的网口MAC地址
+
+---
+
+`GetMacAddr`
+
+查询GMAC控制器的网口MAC地址
+
+**参数**
+- `GMacId`: U8 \- GMAC控制器的Id
+
+**返回值**
+- `MacAddr`: U8[] \- GMAC控制器的网口MAC地址
+
+---
+
 
 # bmc.kepler.Managers.SOC.GPUTool
 
-## 方法
-### `Import`
+**==方法==**
 
-**描述：** 支持VGA功能测试，提供接口实现导入测试图片到显卡中
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导入测试文件路径 |
-| `Resolution` | `String` |支持分辨率:640x480, 800x600, 1024x768,1440x900,1680x1050,1920x1080,1920x1200 |
-| `BBP` | `U8` |像素深度(取值:8，16，32) |
+`Import`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |导入测试图片成功或失败 |
+支持VGA功能测试，提供接口实现导入测试图片到显卡中
+
+**参数**
+- `Path`: String \- 导入测试文件路径
+- `Resolution`: String \- 支持分辨率:640x480, 800x600, 1024x768,1440x900,1680x1050,1920x1080,1920x1200
+- `BBP`: U8 \- 像素深度(取值:8，16，32)
+
+**返回值**
+- `Result`: Boolean \- 导入测试图片成功或失败
+
+---
+
 
 # bmc.kepler.Managers.SOC.NandFlashCtrl
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `WriteProtection` | `Boolean` |读写 | 变更广播 | FLASH写保护状态 |
 
 # bmc.kepler.Managers.SOC.PCIeController
 
-## 方法
-### `GetState`
+**==方法==**
 
-**描述：** 获取PCIe控制器使能状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |PCIe控制器id |
+`GetState`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `Boolean` |PCIe控制器使能状态，True 打开/False 关闭 |
-### `SetState`
+获取PCIe控制器使能状态
 
-**描述：** 设置PCIe控制器使能状态
+**参数**
+- `Id`: U8 \- PCIe控制器id
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |PCIe控制器id |
-| `State` | `Boolean` |设置PCIe控制器参数，True 打开/False 关闭 |
+**返回值**
+- `State`: Boolean \- PCIe控制器使能状态，True 打开/False 关闭
+
+---
+
+`SetState`
+
+设置PCIe控制器使能状态
+
+**参数**
+- `Id`: U8 \- PCIe控制器id
+- `State`: Boolean \- 设置PCIe控制器参数，True 打开/False 关闭
+
+---
+
 
 # bmc.kepler.Managers.SOC.PECI
 
-## 方法
-### `WriteRead`
+**==方法==**
 
-**描述：** 通过PECI接口获取CPU动态信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Input` | `U8[]` |写入数据, 二进制字符串格式, 长度范围(0 - 32] |
-| `InputLength` | `U32` |写入长度, 范围为(0 - 32] |
-| `OutputLength` | `U32` |读取长度, 范围为(0 - 32] |
+`WriteRead`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Output` | `U8[]` |返回数据, 二进制字符串格式 |
+通过PECI接口获取CPU动态信息
+
+**参数**
+- `Input`: U8[] \- 写入数据, 二进制字符串格式, 长度范围(0 - 32]
+- `InputLength`: U32 \- 写入长度, 范围为(0 - 32]
+- `OutputLength`: U32 \- 读取长度, 范围为(0 - 32]
+
+**返回值**
+- `Output`: U8[] \- 返回数据, 二进制字符串格式
+
+---
+
 
 # bmc.kepler.Managers.SOC.SecureCore.Efuse
 
-## 方法
-### `VerifyPartnerH2pInfo`
+**==方法==**
 
-**描述：** 校验h2p秘钥：0 - h2p秘钥校验成功，1 - 获取h2p秘钥信息失败，2 - h2p秘钥信息校验失败
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VerifyResult` | `U8` |h2p秘钥校验结果 |
-### `GetEfuseType`
+`VerifyPartnerH2pInfo`
 
-**描述：** 获取efuse模式：0 - 不支持伙伴模式efuse，1 - 支持伙伴模式efuse
+校验h2p秘钥：0 - h2p秘钥校验成功，1 - 获取h2p秘钥信息失败，2 - h2p秘钥信息校验失败
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EfuseType` | `U8` |获取efuse模式结果 |
-### `GetEfuseState`
 
-**描述：** 获取efuse状态：0 - 未使能安全启动，1 - 使能安全启动
+**返回值**
+- `VerifyResult`: U8 \- h2p秘钥校验结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EfuseState` | `U8` |获取efuse状态结果 |
+---
+
+`GetEfuseType`
+
+获取efuse模式：0 - 不支持伙伴模式efuse，1 - 支持伙伴模式efuse
+
+
+**返回值**
+- `EfuseType`: U8 \- 获取efuse模式结果
+
+---
+
+`GetEfuseState`
+
+获取efuse状态：0 - 未使能安全启动，1 - 使能安全启动
+
+
+**返回值**
+- `EfuseState`: U8 \- 获取efuse状态结果
+
+---
+
 
 # bmc.kepler.Managers.SOC.SecureCore.FirmwareVerification
 
-## 方法
-### `StartBiosVerify`
+**==方法==**
 
-**描述：** 请求M3对BIOS进行校验
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BiosType` | `U8` |BiosType参数暂未使用，预留 |
-### `GetBiosVerifyResult`
+`StartBiosVerify`
 
-**描述：** 通过M3查询BIOS安全校验状态: 0表示校验通过，1表示校验失败，2表示校验中，3表示未校验
+请求M3对BIOS进行校验
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VerifyResult` | `U8` |校验结果: 0表示校验通过，1表示校验失败，2表示校验中，3表示未校验 |
-### `SetSpiMuxChannel`
+**参数**
+- `BiosType`: U8 \- BiosType参数暂未使用，预留
 
-**描述：** 设置Bios Mux方向: 0表示切到host cpu，1表示切到bmc
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Channel` | `U8` |设置Bios Mux方向参数: 0表示切到host cpu，1表示切到bmc |
-### `GetSpiMuxChannel`
+`GetBiosVerifyResult`
 
-**描述：** 获取Bios Mux方向: 0表示切到host cpu，1表示切到bmc
+通过M3查询BIOS安全校验状态: 0表示校验通过，1表示校验失败，2表示校验中，3表示未校验
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Channel` | `U8` |获取Bios Mux方向的结果: 0表示切到host cpu，1表示切到bmc |
+
+**返回值**
+- `VerifyResult`: U8 \- 校验结果: 0表示校验通过，1表示校验失败，2表示校验中，3表示未校验
+
+---
+
+`SetSpiMuxChannel`
+
+设置Bios Mux方向: 0表示切到host cpu，1表示切到bmc
+
+**参数**
+- `Channel`: U8 \- 设置Bios Mux方向参数: 0表示切到host cpu，1表示切到bmc
+
+---
+
+`GetSpiMuxChannel`
+
+获取Bios Mux方向: 0表示切到host cpu，1表示切到bmc
+
+
+**返回值**
+- `Channel`: U8 \- 获取Bios Mux方向的结果: 0表示切到host cpu，1表示切到bmc
+
+---
+
 
 # bmc.kepler.Managers.SOC.SecureCore.SecureBoot
 
-## 方法
-### `ImportCustomCertificateHash`
+**==方法==**
 
-**描述：** 导入伙伴模式下硬件根证书的hash
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CustomCertificateHash` | `U8[]` |CustomCertificateHash(伙伴根信息) |
-### `ExportCustomCertificateHash`
+`ImportCustomCertificateHash`
 
-**描述：** 获取伙伴模式下硬件根证书的hash
+导入伙伴模式下硬件根证书的hash
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SignMode` | `Enum` |SignMode(哈希填充算法，enum，0：pkcs，1：pss) |
+**参数**
+- `CustomCertificateHash`: U8[] \- CustomCertificateHash(伙伴根信息)
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CustomCertificateHash` | `U8[]` |伙伴模式下硬件根证书的hash |
-### `DisableBootVerification`
+---
 
-**描述：** 禁用对安全启动证书的校验功能
-### `ImportRepairCredentials`
+`ExportCustomCertificateHash`
 
-**描述：** 导入维修凭证（仅维修包提供）
+获取伙伴模式下硬件根证书的hash
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RepairCredentials` | `U8[]` |维修凭证（仅维修包提供） |
-### `ExportRepairCredentials`
+**参数**
+- `SignMode`: Enum \- SignMode(哈希填充算法，enum，0：pkcs，1：pss)
 
-**描述：** 导出维修凭证（仅维修包提供）
+**返回值**
+- `CustomCertificateHash`: U8[] \- 伙伴模式下硬件根证书的hash
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RepairCredentials` | `U8[]` |维修凭证（仅维修包提供） |
-### `ResetOnNextBMCReset`
+---
 
-**描述：** 通知安全核在下次跟随BMC复位
+`DisableBootVerification`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |通知安全核在下次跟随BMC复位的结果 |
-### `EnableEndUserRoTVerify`
-
-**描述：** 最终客户根信息导入EFUSE
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |最终客户的根信息导入EFUSE使能结果 |
-### `SetCoprocessorUpgradeFlag`
-
-**描述：** 设置协处理器升级标志, 在复位后执行协处理器的升级流程
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |设置协处理器升级标志的结果 |
-### `GetBMCFirmwareEncryptRSAPublicKey`
-
-**描述：** 获取BMC估计非对称RSA公钥
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RSAMode` | `U8` |0: RSA2048模式, 1: RSA4096模式 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Key` | `U8[]` |BMC固件非对称RSA公钥 |
-### `ImportBMCFirmwareEncryptKey`
-
-**描述：** 导入IRK/IPK对称密钥密文, 完成解密校验后烧录EFUSE
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Key` | `U8[]` |BMC固件对称密钥 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |导入对称密钥是否成功的结果 |
-### `GetSecureBootParameters`
-
-**描述：** 查询安全启动状态信息
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SecureBootParameteers` | `U8[]` |安全启动状态信息(EFUSE烧录、密钥导入等) |
-
-## 自定义类型
+禁用对安全启动证书的校验功能
 
 
-**`CertificateHashSignMode`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| PKCSSignMode | Enum |0 |
-| PSSSignMode | Enum |1 |
+---
+
+`ImportRepairCredentials`
+
+导入维修凭证（仅维修包提供）
+
+**参数**
+- `RepairCredentials`: U8[] \- 维修凭证（仅维修包提供）
+
+---
+
+`ExportRepairCredentials`
+
+导出维修凭证（仅维修包提供）
+
+
+**返回值**
+- `RepairCredentials`: U8[] \- 维修凭证（仅维修包提供）
+
+---
+
+`ResetOnNextBMCReset`
+
+通知安全核在下次跟随BMC复位
+
+
+**返回值**
+- `Result`: Boolean \- 通知安全核在下次跟随BMC复位的结果
+
+---
+
+`EnableEndUserRoTVerify`
+
+最终客户根信息导入EFUSE
+
+
+**返回值**
+- `Result`: Boolean \- 最终客户的根信息导入EFUSE使能结果
+
+---
+
+`SetCoprocessorUpgradeFlag`
+
+设置协处理器升级标志, 在复位后执行协处理器的升级流程
+
+
+**返回值**
+- `Result`: Boolean \- 设置协处理器升级标志的结果
+
+---
+
+`GetBMCFirmwareEncryptRSAPublicKey`
+
+获取BMC估计非对称RSA公钥
+
+**参数**
+- `RSAMode`: U8 \- 0: RSA2048模式, 1: RSA4096模式
+
+**返回值**
+- `Key`: U8[] \- BMC固件非对称RSA公钥
+
+---
+
+`ImportBMCFirmwareEncryptKey`
+
+导入IRK/IPK对称密钥密文, 完成解密校验后烧录EFUSE
+
+**参数**
+- `Key`: U8[] \- BMC固件对称密钥
+
+**返回值**
+- `Result`: Boolean \- 导入对称密钥是否成功的结果
+
+---
+
+`GetSecureBootParameters`
+
+查询安全启动状态信息
+
+
+**返回值**
+- `SecureBootParameters`: U8[] \- 安全启动状态信息(EFUSE烧录、密钥导入等)
+
+---
+
+
+**==自定义类型==**
+
+---
+`CertificateHashSignMode`: 枚举类型
+- 0: `PKCSSignMode`
+- 1: `PSSSignMode`
 
 # bmc.kepler.Managers.SOC.SecureCore.TPCM
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Presence` | `Boolean` |只读 | 变更广播 | soc核心在位状态 |
 
-## 方法
-### `GetLog`
+**==方法==**
 
-**描述：** 从TPCM获取日志
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |获取到的日志 |
-### `GetPCR`
+`GetLog`
 
-**描述：** 从TPCM获取PCR内容
+从TPCM获取日志
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PCRIndex` | `U16` |要获取的PCR内容的索引 |
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |获取到的PCR索引的内容 |
-### `GetRandom`
+**返回值**
+- `OutData`: U8[] \- 获取到的日志
 
-**描述：** 从TPCM获取随机数
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RandomLen` | `U16` |要获取的随机数长度 |
+`GetPCR`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |获取到的随机数 |
-### `GetSM3Hash`
+从TPCM获取PCR内容
 
-**描述：** 从TPCM获取SM3 HASH
+**参数**
+- `PCRIndex`: U16 \- 要获取的PCR内容的索引
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InData` | `U8[]` |要获取HASH的SM3数据 |
+**返回值**
+- `OutData`: U8[] \- 获取到的PCR索引的内容
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `U8[]` |获取到的SM3 HASH |
+---
+
+`GetRandom`
+
+从TPCM获取随机数
+
+**参数**
+- `RandomLen`: U16 \- 要获取的随机数长度
+
+**返回值**
+- `OutData`: U8[] \- 获取到的随机数
+
+---
+
+`GetSM3Hash`
+
+从TPCM获取SM3 HASH
+
+**参数**
+- `InData`: U8[] \- 要获取HASH的SM3数据
+
+**返回值**
+- `OutData`: U8[] \- 获取到的SM3 HASH
+
+---
+
 
 # bmc.kepler.Managers.SOC.Serdes.EyeDiagram
 
-## 方法
-### `StartTest`
+**==方法==**
 
-**描述：** 启动眼图测试，导出眼图数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `Enum` |接口类型 |
-| `ScopeSel` | `Enum` |采样范围选择 |
+`StartTest`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Row` | `S32` |行宽 |
-| `Cols` | `S32` |列宽 |
-### `GetResult`
+启动眼图测试，导出眼图数据
 
-**描述：** 绘图计算，返回眼图结果
+**参数**
+- `Type`: Enum \- 接口类型
+- `ScopeSel`: Enum \- 采样范围选择
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Row` | `S32` |行宽 |
-| `Cols` | `S32` |列宽 |
-| `CompareValue` | `S32` |去除噪点, 值越大去除越多 |
+**返回值**
+- `Row`: S32 \- 行宽
+- `Cols`: S32 \- 列宽
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `String` |眼图测试结果 |
+---
 
-## 自定义类型
+`GetResult`
+
+绘图计算，返回眼图结果
+
+**参数**
+- `Row`: S32 \- 行宽
+- `Cols`: S32 \- 列宽
+- `CompareValue`: S32 \- 去除噪点, 值越大去除越多
+
+**返回值**
+- `Result`: String \- 眼图测试结果
+
+---
 
 
-**`PortType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| PCIe0 | Enum |0 |
-| PCIe1 | Enum |1 |
-| GMAC2 | Enum |2 |
-| GMAC3 | Enum |3 |
-| USB | Enum |4 |
+**==自定义类型==**
 
+---
+`PortType`: 枚举类型
+- 0: `PCIe0`
+- 1: `PCIe1`
+- 2: `GMAC2`
+- 3: `GMAC3`
+- 4: `USB`
 
-**`ScopeSel`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| BeforeAFESampling | Enum |0 |
-| AfterAFESampling | Enum |1 |
+---
+`ScopeSel`: 枚举类型
+- 0: `BeforeAFESampling`
+- 1: `AfterAFESampling`
 
 # bmc.kepler.Managers.SOC.UsbDrd
 
-## 方法
-### `GetRole`
+**==方法==**
 
-**描述：** 查询USB两用设备的具体角色类型（Host还是Device）（1711 0和1只能作为Device，2和3可以选择Host或Device）
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UsbId` | `U8` |复合设备USB口 |
+`GetRole`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Role` | `Enum` |具体角色类型：Role（enum，0:Device，1:Host） |
-### `SetRole`
+查询USB两用设备的具体角色类型（Host还是Device）（1711 0和1只能作为Device，2和3可以选择Host或Device）
 
-**描述：** 设置USB两用设备的具体角色类型（Host还是Device）（1711 0和1只能作为Device，2和3可以选择Host或Device）
+**参数**
+- `UsbId`: U8 \- 复合设备USB口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UsbId` | `U8` |复合设备USB口 |
-| `Role` | `Enum` |具体角色类型：Role（enum，0:Device，1:Host） |
+**返回值**
+- `Role`: Enum \- 具体角色类型：Role（enum，0:Device，1:Host）
 
-## 自定义类型
+---
+
+`SetRole`
+
+设置USB两用设备的具体角色类型（Host还是Device）（1711 0和1只能作为Device，2和3可以选择Host或Device）
+
+**参数**
+- `UsbId`: U8 \- 复合设备USB口
+- `Role`: Enum \- 具体角色类型：Role（enum，0:Device，1:Host）
+
+---
 
 
-**`Role`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Device | Enum |0 |
-| Host | Enum |1 |
+**==自定义类型==**
+
+---
+`Role`: 枚举类型
+- 0: `Device`
+- 1: `Host`
 
 # bmc.kepler.Managers.SOL
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |只读 | 变更广播 | CLI_SOL可用状态 |
@@ -5501,37 +6496,38 @@ title: 资源协作接口
  | `SerialDirect` | `U8` |只读 | 变更广播 | 串口方向:无方向为0,系统os串口方向为1,BMC串口方向为2 |
  | `Timeout` | `U16` |只读 | 变更广播 | 会话超时时间,minutes |
 
-## 方法
-### `InitSession`
+**==方法==**
 
-**描述：** 初始化会话
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `U8` |会话模式 |
+`InitSession`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S8` |初始化结果 |
-### `SetTimeout`
+初始化会话
 
-**描述：** 设置超时时间
+**参数**
+- `Mode`: U8 \- 会话模式
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Minutes` | `U16` |超时时间 |
+**返回值**
+- `Result`: S8 \- 初始化结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S8` |设置成功 0 /失败 1 |
+---
+
+`SetTimeout`
+
+设置超时时间
+
+**参数**
+- `Minutes`: U16 \- 超时时间
+
+**返回值**
+- `Result`: S8 \- 设置成功 0 /失败 1
+
+---
+
 
 # bmc.kepler.Managers.SOL.Session
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Activated` | `Boolean` |只读 | 变更广播 | SOL会话激活状态 |
@@ -5540,19 +6536,24 @@ title: 资源协作接口
  | `ActivatedTime` | `String` |只读 | 变更广播 | 会话创建时间 |
  | `UserName` | `String` |只读 | 变更广播 | 登录用户名 |
 
-## 方法
-### `Deactivate`
+**==方法==**
 
-**描述：** 停用SOL会话
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S8` |结果：0，成功；1，会话ID超出范围；2，RMCP_SOL已激活；3，会话已关闭 |
+`Deactivate`
+
+停用SOL会话
+
+
+**返回值**
+- `Result`: S8 \- 结果：0，成功；1，会话ID超出范围；2，RMCP_SOL已激活；3，会话已关闭
+
+---
+
 
 # bmc.kepler.Managers.SSDPConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ProtocolEnabled` | `Boolean` |只读 | 变更广播 | 协议使能状态 |
@@ -5564,19 +6565,54 @@ title: 资源协作接口
  | `IPv6Addr` | `String` |只读 | 变更广播 | SSDP组播IPv6地址 |
  | `NotifyTTL` | `U32` |读写 | 变更广播 | SSDP hop count |
 
-## 方法
-### `SetNotifyIPv6Scope`
+**==方法==**
 
-**描述：** 设置ipv6 scope
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Scopy` | `String` |可选值（地址）为Link（FF02::C）、Site（FF05::C）、Organization(FF08::C),其它是非法值 |
+`SetNotifyIPv6Scope`
+
+设置ipv6 scope
+
+**参数**
+- `Scopy`: String \- 可选值（地址）为Link（FF02::C）、Site（FF05::C）、Organization(FF08::C),其它是非法值
+
+---
+
+
+# bmc.kepler.Managers.SecureBoot
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `VerificationEnabled` | `Boolean` |只读 | 变更广播 | 标识当前是否安全启动 |
+
+**==方法==**
+
+---
+
+`SetBiosSignature`
+
+设置Bios安全启动签名值
+
+**参数**
+- `SystemId`: U8 \- 系统id
+- `Signature`: String \- 签名数据字符串
+
+---
+
+
+# bmc.kepler.Managers.SecureBoot.Signature
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `Name` | `String` |只读 | 变更广播 | 安全启动固件名 |
+ | `Signature` | `String` |只读 | 变更广播 | 安全启动固件签名值 |
+ | `VerificationResult` | `U8` |只读 | 变更广播 | 安全启动校验结果:0-验签成功,1-验签失败,255-未进行验签 |
 
 # bmc.kepler.Managers.Security.Asset
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 部件名称 |
@@ -5585,64 +6621,69 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Security.Assets
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |只读 | 变更广播 | 融合身份认证功能是否可用 |
  | `ServerConfigDigest` | `String` |只读 | 变更广播 | 供应链配置指纹信息 |
 
-## 方法
-### `SignComponents`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ComponentsContent` | `Array` |签名设备融合身份，刷新所有设备的基准值。 |
-### `GetComponentsDigest`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ComponentsContent` | `Array` |获取多个部件的实际度量值 |
+`SignComponents`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AssetsDigest` | `Array` |获取多个部件的实际度量值 |
-### `GenerateServerConfigDigest`
+**参数**
+- `ComponentsContent`: Array \- 签名设备融合身份，刷新所有设备的基准值。
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ConfigPath` | `String` |配置信息文件路径 |
-| `IsBase` | `Boolean` |是否为基准值 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Digest` | `String` |计算出来的摘要结果 |
-### `ClearServerConfigDigest`
+`GetComponentsDigest`
 
+**参数**
+- `ComponentsContent`: Array \- 获取多个部件的实际度量值
 
-## 自定义类型
+**返回值**
+- `AssetsDigest`: Array \- 获取多个部件的实际度量值
 
+---
 
-**`ComponentContent`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String |部件名称 |
-| StandardDescription | String |部件签名信息 |
+`GenerateServerConfigDigest`
+
+基于文件路径,计算供应链配置检查摘要,并保存为基准值
+
+**参数**
+- `ConfigPath`: String \- 配置信息文件路径
+- `IsBase`: Boolean \- 是否为基准值
+
+**返回值**
+- `Digest`: String \- 计算出来的摘要结果
+
+---
+
+`ClearServerConfigDigest`
+
+清除供应链配置检查基准值
 
 
-**`AssetDigest`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String |部件名称 |
-| ActualDigest | String |部件度量值 |
+---
+
+
+**==自定义类型==**
+
+---
+`ComponentContent`: 结构体类型
+- `Name`: String \- 部件名称
+- `StandardDescription`: String \- 部件签名信息
+
+---
+`AssetDigest`: 结构体类型
+- `Name`: String \- 部件名称
+- `ActualDigest`: String \- 部件度量值
 
 # bmc.kepler.Managers.Security.Banner
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 使能状态 |
@@ -5651,301 +6692,356 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Security.DICE
 
-## 方法
-### `ExportCSR`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |CSR文件导出路径 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |ExportCSR Task Id |
-### `ImportCertificate`
+`ExportCSR`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |证书路径 |
+导出DICE CSR
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |ImportCertificate Task Id |
-### `ExportCertificateChain`
+**参数**
+- `Path`: String \- CSR文件导出路径
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导出DICE证书链目录 |
-| `Nonce` | `String` |挑战随机数字符串，如0F12082A11121314 |
+**返回值**
+- `TaskId`: U32 \- ExportCSR Task Id
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |ExportCertificateChain Task Id |
-### `ExportHardwareComponentsCertficateChain`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |导出类型，只支持 URI。 |
-| `Path` | `String` |导出硬件身份（融合身份认证）证书链目录 |
-| `Nonce` | `String` |挑战随机数字符串，如0F12082A11121314 |
+`ImportCertificate`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |ExportCertificateChain Task Id |
+导入DICE CERT0证书
+
+**参数**
+- `Path`: String \- 证书路径
+
+**返回值**
+- `TaskId`: U32 \- ImportCertificate Task Id
+
+---
+
+`ExportCertificateChain`
+
+导出DICE证书链
+
+**参数**
+- `Path`: String \- 导出DICE证书链目录
+- `Nonce`: String \- 挑战随机数字符串，如0F12082A11121314
+
+**返回值**
+- `TaskId`: U32 \- ExportCertificateChain Task Id
+
+---
+
+`ExportHardwareComponentsCertficateChain`
+
+导出硬件身份(融合身份)证书链
+
+**参数**
+- `Type`: String \- 导出类型，只支持 URI。
+- `Path`: String \- 导出硬件身份（融合身份认证）证书链目录
+- `Nonce`: String \- 挑战随机数字符串，如0F12082A11121314
+
+**返回值**
+- `TaskId`: U32 \- ExportCertificateChain Task Id
+
+---
+
 
 # bmc.kepler.Managers.Security.File
 
-## 方法
-### `Copy`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcFile` | `String` |源文件路径 |
-| `DstFile` | `String` |目标文件路径 |
-| `Uid` | `U32` |目标文件属主 |
-| `Gid` | `U32` |目标文件属组 |
-### `Move`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcFile` | `String` |源文件路径 |
-| `DstFile` | `String` |目标文件路径 |
-| `Uid` | `U32` |目标文件属主 |
-| `Gid` | `U32` |目标文件属组 |
-### `Chmod`
+`Copy`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
-| `FileMode` | `U32` |目标文件权限 |
-### `Chown`
+文件复制,对应cp
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
-| `Uid` | `U32` |目标文件属主 |
-| `Gid` | `U32` |目标文件属组 |
-### `Delete`
+**参数**
+- `SrcFile`: String \- 源文件路径
+- `DstFile`: String \- 目标文件路径
+- `Uid`: U32 \- 目标文件属主
+- `Gid`: U32 \- 目标文件属组
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
-### `Create`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
-| `OpenMode` | `String` |文件打开模式 |
-| `FileMode` | `U32` |目标文件权限 |
-| `Uid` | `U32` |目标文件属主 |
-| `Gid` | `U32` |目标文件属组 |
-### `ChangeOwner`
+`Move`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
+文件移动,对应mv
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |操作成功或失败 |
-### `IsPermitted`
+**参数**
+- `SrcFile`: String \- 源文件路径
+- `DstFile`: String \- 目标文件路径
+- `Uid`: U32 \- 目标文件属主
+- `Gid`: U32 \- 目标文件属组
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstFile` | `String` |目标文件路径 |
-| `Permission` | `String` |权限,r/w/rw |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |校验成功或失败 |
+`Chmod`
+
+修改文件权限,对应chmod
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+- `FileMode`: U32 \- 目标文件权限
+
+---
+
+`Chown`
+
+修改文件属主、属组,对应chown
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+- `Uid`: U32 \- 目标文件属主
+- `Gid`: U32 \- 目标文件属组
+
+---
+
+`Delete`
+
+删除文件,对应rm
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+
+---
+
+`Create`
+
+使用fopen创建文件
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+- `OpenMode`: String \- 文件打开模式
+- `FileMode`: U32 \- 目标文件权限
+- `Uid`: U32 \- 目标文件属主
+- `Gid`: U32 \- 目标文件属组
+
+---
+
+`ChangeOwner`
+
+文件操作公共接口,设置文件属组属主
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+
+**返回值**
+- `Result`: Boolean \- 操作成功或失败
+
+---
+
+`IsPermitted`
+
+文件操作公共接口,检查当前用户是否对文件有操作权限
+
+**参数**
+- `DstFile`: String \- 目标文件路径
+- `Permission`: String \- 权限,r/w/rw
+
+**返回值**
+- `Result`: Boolean \- 校验成功或失败
+
+---
+
 
 # bmc.kepler.Managers.Security.File.DeviceMapper
 
-## 方法
-### `Create`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Name` | `String` |逻辑卷名 |
-| `FlashDev` | `String` |设备名 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
-### `Remove`
+`Create`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Name` | `String` |逻辑卷名 |
+创建逻辑卷
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
+**参数**
+- `Name`: String \- 逻辑卷名
+- `FlashDev`: String \- 设备名
+
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
+
+`Remove`
+
+删除逻辑卷
+
+**参数**
+- `Name`: String \- 逻辑卷名
+
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
+
 
 # bmc.kepler.Managers.Security.File.Mount
 
-## 方法
-### `MountLocal`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcPath` | `String` |源路径 |
-| `DstPath` | `String` |待挂载路径 |
-| `FileSystem` | `String` |文件系统类型 |
-| `ErrorContinue` | `Boolean` |错误处理机制 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
-### `MountRemote`
+`MountLocal`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcPath` | `String` |源路径 |
-| `DstPath` | `String` |待挂载路径 |
-| `Protocol` | `String` |文件系统类型, nfs、cifs |
-| `Port` | `U32` |连接端口 |
-| `UserName` | `String` |远程服务用户名 |
-| `Password` | `String` |远程服务用户密码 |
+本地文件系统挂载,属主、属组、路径权限固定配置在白名单中,不通过参数控制
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
-### `Umount`
+**参数**
+- `SrcPath`: String \- 源路径
+- `DstPath`: String \- 待挂载路径
+- `FileSystem`: String \- 文件系统类型
+- `ErrorContinue`: Boolean \- 错误处理机制
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstPath` | `String` |挂载路径 |
+**返回值**
+- `Result`: Boolean \- 处理结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
-### `GetMountStatus`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DstPath` | `String` |挂载路径 |
+`MountRemote`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MountStatus` | `Struct` |挂载信息 |
+网络文件系统挂载,属主、属组、路径权限固定配置在白名单中,不通过参数控制
 
-## 自定义类型
+**参数**
+- `SrcPath`: String \- 源路径
+- `DstPath`: String \- 待挂载路径
+- `Protocol`: String \- 文件系统类型, nfs、cifs
+- `Port`: U32 \- 连接端口
+- `UserName`: String \- 远程服务用户名
+- `Password`: String \- 远程服务用户密码
+
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
+
+`Umount`
+
+挂载路径卸载
+
+**参数**
+- `DstPath`: String \- 挂载路径
+
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
+
+`GetMountStatus`
+
+获取挂载信息
+
+**参数**
+- `DstPath`: String \- 挂载路径
+
+**返回值**
+- `MountStatus`: Struct \- 挂载信息
+
+---
 
 
-**`MountStatus`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| MountFsName | String |挂载的文件系统的名字 |
-| MountDir | String |挂载点 |
-| MountType | String |文件系统类型：cifs、nfs 等 |
-| MountOpts | String |挂载选项，以逗号为分隔符 |
+**==自定义类型==**
+
+---
+`MountStatus`: 结构体类型
+- `MountFsName`: String \- 挂载的文件系统的名字
+- `MountDir`: String \- 挂载点
+- `MountType`: String \- 文件系统类型：cifs、nfs 等
+- `MountOpts`: String \- 挂载选项，以逗号为分隔符
 
 # bmc.kepler.Managers.Security.Proxy
 
-## 方法
-### `GetPid`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Component` | `String` |待查询组件名 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Pid` | `U32` |子系统进程PID |
+`GetPid`
+
+**参数**
+- `Component`: String \- 待查询组件名
+
+**返回值**
+- `Pid`: U32 \- 子系统进程PID
+
+---
+
 
 # bmc.kepler.Managers.Security.Proxy.Driver
 
-## 方法
-### `Insmod`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ModulePath` | `String` |驱动名 |
-| `ExtendParams` | `ExtendParams` |扩展参数 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
-### `Rmmod`
+`Insmod`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ModulePath` | `String` |驱动名 |
-| `ExtendParams` | `ExtendParams` |扩展参数 |
+加载驱动,驱动名、扩展参数、调用者均受白名单管控
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |处理结果 |
+**参数**
+- `ModulePath`: String \- 驱动名
+- `ExtendParams`: ExtendParams \- 扩展参数
 
-## 自定义类型
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
+
+`Rmmod`
+
+卸载驱动,驱动名、扩展参数、调用者均受白名单管控
+
+**参数**
+- `ModulePath`: String \- 驱动名
+- `ExtendParams`: ExtendParams \- 扩展参数
+
+**返回值**
+- `Result`: Boolean \- 处理结果
+
+---
 
 
-**`ExtendParams`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`ExtendParams`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Managers.Security.Resilience
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CurrentMode` | `String` |只读 | 变更广播 | 当前系统状态(Normal:正常模式,Recovery:最小系统模式) |
 
-## 方法
-### `EnterRecoveryMode`
+**==方法==**
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |进入最小系统成功或失败 |
-### `SetIDSConfig`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Config` | `String` |从网管透传入侵检测配置信息到安全模块 |
+`EnterRecoveryMode`
+
+进入最小系统接口
+
+
+**返回值**
+- `Result`: Boolean \- 进入最小系统成功或失败
+
+---
+
+`SetIDSConfig`
+
+从网管透传入侵检测配置信息到安全模块
+
+**参数**
+- `Config`: String \- 入侵检测配置信息
+
+---
+
 
 # bmc.kepler.Managers.Security.TlsConfig.CipherSuit
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |只读 | 变更广播 | 使能状态 |
@@ -5953,53 +7049,61 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Security.TlsConfig.CipherSuits
 
-## 方法
-### `SetSslCipherSuit`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SuitArray` | `Array` | |
-| `EnableArray` | `Boolean[]` | |
+---
 
-## 自定义类型
+`SetSslCipherSuit`
+
+设置SSL加密套件
+
+**参数**
+- `SuitArray`: Array 
+- `EnableArray`: Boolean[] 
+
+---
 
 
-**`SslCipherSuit`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| ECDHE_RSA_AES256_GCM_SHA384 | Enum |0 |
-| ECDHE_ECDSA_AES256_GCM_SHA384 | Enum |1 |
-| DHE_DSS_AES256_GCM_SHA384 | Enum |2 |
-| DHE_RSA_AES256_GCM_SHA384 | Enum |3 |
-| ECDHE_RSA_AES128_GCM_SHA256 | Enum |4 |
-| ECDHE_ECDSA_AES128_GCM_SHA256 | Enum |5 |
-| DHE_DSS_AES128_GCM_SHA256 | Enum |6 |
-| DHE_RSA_AES128_GCM_SHA256 | Enum |7 |
-| DHE_PSK_AES128_GCM_SHA256 | Enum |8 |
-| DHE_PSK_AES256_GCM_SHA384 | Enum |9 |
-| DHE_PSK_CHACHA20_POLY1305 | Enum |10 |
-| ECDHE_RSA_CHACHA20_POLY1305 | Enum |11 |
-| ECDHE_PSK_CHACHA20_POLY1305 | Enum |12 |
-| DHE_RSA_AES128_CCM | Enum |13 |
-| DHE_RSA_AES256_CCM | Enum |14 |
-| DHE_RSA_CHACHA20_POLY1305 | Enum |15 |
-| DHE_PSK_AES128_CCM | Enum |16 |
-| DHE_PSK_AES256_CCM | Enum |17 |
-| ECDHE_ECDSA_AES128_CCM | Enum |18 |
-| ECDHE_ECDSA_AES256_CCM | Enum |19 |
-| ECDHE_ECDSA_CHACHA20_POLY1305 | Enum |20 |
-| TLS_CHACHA20_POLY1305_SHA256 | Enum |21 |
-| TLS_AES_256_GCM_SHA384 | Enum |22 |
-| TLS_AES_128_GCM_SHA256 | Enum |23 |
-| TLS_DHE_RSA_WITH_AES_256_CBC_SHA | Enum |24 |
-| TLS_DHE_RSA_WITH_AES_128_CBC_SHA | Enum |25 |
-| TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA | Enum |26 |
-| TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA | Enum |27 |
+**==自定义类型==**
+
+---
+`SslCipherSuit`: 枚举类型
+- 0: `ECDHE_RSA_AES256_GCM_SHA384`
+- 1: `ECDHE_ECDSA_AES256_GCM_SHA384`
+- 2: `DHE_DSS_AES256_GCM_SHA384`
+- 3: `DHE_RSA_AES256_GCM_SHA384`
+- 4: `ECDHE_RSA_AES128_GCM_SHA256`
+- 5: `ECDHE_ECDSA_AES128_GCM_SHA256`
+- 6: `DHE_DSS_AES128_GCM_SHA256`
+- 7: `DHE_RSA_AES128_GCM_SHA256`
+- 8: `DHE_PSK_AES128_GCM_SHA256`
+- 9: `DHE_PSK_AES256_GCM_SHA384`
+- 10: `DHE_PSK_CHACHA20_POLY1305`
+- 11: `ECDHE_RSA_CHACHA20_POLY1305`
+- 12: `ECDHE_PSK_CHACHA20_POLY1305`
+- 13: `DHE_RSA_AES128_CCM`
+- 14: `DHE_RSA_AES256_CCM`
+- 15: `DHE_RSA_CHACHA20_POLY1305`
+- 16: `DHE_PSK_AES128_CCM`
+- 17: `DHE_PSK_AES256_CCM`
+- 18: `ECDHE_ECDSA_AES128_CCM`
+- 19: `ECDHE_ECDSA_AES256_CCM`
+- 20: `ECDHE_ECDSA_CHACHA20_POLY1305`
+- 21: `TLS_CHACHA20_POLY1305_SHA256`
+- 22: `TLS_AES_256_GCM_SHA384`
+- 23: `TLS_AES_128_GCM_SHA256`
+- 24: `TLS_DHE_RSA_WITH_AES_256_CBC_SHA`
+- 25: `TLS_DHE_RSA_WITH_AES_128_CBC_SHA`
+- 26: `TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA`
+- 27: `TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA`
+- 28: `ECDHE_SM4_SM3`
+- 29: `ECC_SM4_SM3`
+- 30: `ECDHE_SM4_GCM_SM3`
+- 31: `ECC_SM4_GCM_SM3`
 
 # bmc.kepler.Managers.Security.TlsConfig.TlsVersion
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Version` | `Enum` |读写 | 变更广播 | TLS版本 |
@@ -6007,34 +7111,39 @@ title: 资源协作接口
  | `TLS_1_1_Enabled` | `Boolean` |读写 | 变更广播 | TLS1.1版本使能 |
  | `TLS_1_2_Enabled` | `Boolean` |读写 | 变更广播 | TLS1.2版本使能 |
  | `TLS_1_3_Enabled` | `Boolean` |读写 | 变更广播 | TLS1.3版本使能 |
+ | `GMTLSEnabled` | `Boolean` |读写 | 变更广播 | GMTLS版本使能 |
 
-## 方法
-### `GetTlsCapabilities`
+**==方法==**
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TlsCapabilities` | `Array` |TLS支持能力,格式[TLS版本名:支持状态] |
+---
 
-## 自定义类型
+`GetTlsCapabilities`
 
-
-**`SslVersion`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| TLS_1_2 | Enum |0 |
-| TLS_1_3 | Enum |1 |
+获取TLS各版本支持情况
 
 
-**`TlsObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| TlsName | String |TLS版本名, 包括TLS1_0, TLS1_1, TLS1_2, TLS1_3 |
-| IsSupported | Boolean |支持状态 |
+**返回值**
+- `TlsCapabilities`: Array \- TLS支持能力,格式[TLS版本名:支持状态]
+
+---
+
+
+**==自定义类型==**
+
+---
+`SslVersion`: 枚举类型
+- 0: `TLS_1_2`
+- 1: `TLS_1_3`
+- 2: `GMTLS`
+
+---
+`TlsObject`: 结构体类型
+- `TlsName`: String \- TLS版本名, 包括TLS1_0, TLS1_1, TLS1_2, TLS1_3, GMTLS
+- `IsSupported`: Boolean \- 支持状态
 
 # bmc.kepler.Managers.SerialManagement
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 串口链路的Id |
@@ -6042,74 +7151,108 @@ title: 资源协作接口
  | `CurrentConnectStatus` | `U8` |只读 | 变更广播 | 当前串口连接状态，0：未连接，1：已连接 |
  | `Source` | `String` |只读 | 变更广播 | 链路关系源端 |
  | `Destination` | `String` |只读 | 变更广播 | 链路关系对端 |
+ | `SrcSerial` | `U8` |只读 | 变更广播 | 源Uart或Port口，其中取值大于16是Port，否则是Uart |
+ | `DestSerial` | `U8` |只读 | 变更广播 | 目的Uart或Port口，其中取值大于16是Port，否则是Uart |
 
-## 方法
-### `SetConnectStatus`
+**==方法==**
 
-**描述：** 设置串口链路状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NeedSaved` | `Boolean` |此次串口连接方向是否持久化 |
+`SetConnectStatus`
+
+设置串口链路状态
+
+**参数**
+- `NeedSaved`: Boolean \- 此次串口连接方向是否持久化
+
+---
+
 
 # bmc.kepler.Managers.SerialManagement.Config
 
-## 方法
-### `Reset`
+**==方法==**
 
-**描述：** 恢复串口管理配置
+---
+
+`Reset`
+
+恢复串口管理配置
+
+
+---
+
 
 # bmc.kepler.Managers.SnmpService.SnmpCommunity
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LongCommunityEnabled` | `Boolean` |读写 | 变更广播 | 长密码开关使能状态 |
  | `RwCommunityEnabled` | `Boolean` |读写 | 变更广播 | 读写团体名使能 |
 
-## 方法
-### `SetRwCommunity`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RwCommunity` | `String` | |
-### `SetRoCommunity`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RwCommunity` | `String` | |
-### `GetSnmpCommunity`
+`SetRwCommunity`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RwCommunity` | `String` | |
-| `RoCommunity` | `String` | |
-### `SetSnmpCommunityLoginRule`
+设置rw snmp团体名
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LoginRuleIds` | `String[]` | |
+**参数**
+- `RwCommunity`: String 
+
+---
+
+`SetRoCommunity`
+
+设置ro snmp团体名
+
+**参数**
+- `RwCommunity`: String 
+
+---
+
+`GetSnmpCommunity`
+
+获取snmp团体名
+
+
+**返回值**
+- `RwCommunity`: String 
+- `RoCommunity`: String 
+
+---
+
+`SetSnmpCommunityLoginRule`
+
+设置snmp团体名登录规则
+
+**参数**
+- `LoginRuleIds`: String[] 
+
+---
+
 
 # bmc.kepler.Managers.SwitchConnections
 
-## 方法
-### `GetSwitchConnections`
+**==方法==**
 
-**描述：** 获取交换机连接信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Connections` | `String` |交换机信息 |
+`GetSwitchConnections`
+
+获取交换机连接信息
+
+
+**返回值**
+- `Connections`: String \- 交换机信息
+
+---
+
 
 # bmc.kepler.Managers.Syslog
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | syslog服务使能 |
@@ -6121,29 +7264,31 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Syslog.Report
 
-## 方法
-### `ReportControl`
+**==方法==**
 
-**描述：** 通知组件syslog日志上报
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `TypeData` | |
-| `Priority` | `U8` | |
+`ReportControl`
 
-## 自定义类型
+通知组件syslog日志上报
+
+**参数**
+- `Type`: TypeData 
+- `Priority`: U8 
+
+---
 
 
-**`TypeData`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`TypeData`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Managers.Syslog.Server
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MemberId` | `U8` |只读 | 变更广播 | 数组序号 |
@@ -6151,22 +7296,34 @@ title: 资源协作接口
  | `Address` | `String` |读写 | 变更广播 | 服务器地址 |
  | `Port` | `U16` |读写 | 变更广播 | 服务器端口号 |
  | `LogType` | `String[]` |读写 | 变更广播 | 日志类型 |
+ | `OperationLogEnabled` | `Boolean` |读写 | 变更广播 | 操作日志使能状态 |
+ | `SecurityLogEnabled` | `Boolean` |读写 | 变更广播 | 安全日志使能状态 |
+ | `EventLogEnabled` | `Boolean` |读写 | 变更广播 | 事件日志使能状态 |
+ | `IntrusionDetectionLogEnabled` | `Boolean` |读写 | 变更广播 | 入侵检测日志使能状态 |
+ | `SysComLogEnabled` | `Boolean` |读写 | 变更广播 | 系统串口日志使能状态 |
+ | `BmcComLogEnabled` | `Boolean` |读写 | 变更广播 | BMC串口日志使能状态 |
+ | `DiagnosticLogEnabled` | `Boolean` |读写 | 变更广播 | 故障诊断日志使能状态 |
+ | `ChipLogEnabled` | `Boolean` |读写 | 变更广播 | 板卡芯片日志使能状态 |
 
 # bmc.kepler.Managers.Syslog.Servers
 
-## 方法
-### `SubmitTestEvent`
+**==方法==**
 
-**描述：** 发送测试事件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MemberId` | `U8` |数组序号 |
+`SubmitTestEvent`
+
+发送测试事件
+
+**参数**
+- `MemberId`: U8 \- 数组序号
+
+---
+
 
 # bmc.kepler.Managers.SystemManager
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |读写 | 变更广播 | 上层管理软件Name |
@@ -6176,7 +7333,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.TPCM.BaseInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `TCMManufacturer` | `U16` |只读 | 变更广播 | TCM厂商ID |
@@ -6186,35 +7343,51 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.TPCM.Config
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `TrustedCenterServerAddr` | `String` |读写 | 变更广播 | 外部可信中心IP |
  | `MeasureEnable` | `Boolean` |读写 | 变更广播 | 度量使能 |
  | `MeasureControlPolicy` | `Boolean` |读写 | 变更广播 | 度量控制策略 |
 
-## 方法
-### `RefreshBIOSDigest`
+**==方法==**
 
-**描述：** bios升级时刷新基准值
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U8` |任务Id |
-### `GetTsbLicense`
+`RefreshBIOSDigest`
 
-**描述：** 供用户通查询tsb的license,数据从tsb处实时获取,BMC不存储。返回值描述:LicenseType:1-测试版本,3-正式版本。expired_time:以YYYY-mm-dd HH:MM:SS格式返回。
+bios升级时刷新基准值
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LicenseType` | `U32` |激活类型：1-测试版本,3-正式版本 |
-| `ExpiredTime` | `String` |过期时间，以YYYY-mm-dd HH:MM:SS格式返回 |
+
+**返回值**
+- `TaskId`: U8 \- 任务Id
+
+---
+
+`GetTsbLicense`
+
+供用户通查询tsb的license,数据从tsb处实时获取,BMC不存储。返回值描述:LicenseType:1-测试版本,3-正式版本。expired_time:以YYYY-mm-dd HH:MM:SS格式返回。
+
+
+**返回值**
+- `LicenseType`: U32 \- 激活类型：1-测试版本,3-正式版本
+- `ExpiredTime`: String \- 过期时间，以YYYY-mm-dd HH:MM:SS格式返回
+
+---
+
+`RefreshComponentStandardDigest`
+
+用于部件发生变更后，刷新各部件的身份度量基准值
+
+**参数**
+- `SystemId`: U8 \- OS id,当取值255时，代表刷新所有System下的部件基准值，其他值代表刷新指定System的部件基准值
+
+---
+
 
 # bmc.kepler.Managers.TPCM.Measured
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 度量固件名 |
@@ -6227,7 +7400,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Time
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DateTime` | `String` |只读 | 变更广播 | 遵循ISO 8601标准的日期时间字符串 |
@@ -6237,220 +7410,259 @@ title: 资源协作接口
  | `SyncStatus` | `Boolean` |只读 | 变更广播 | 当前BMC时间是否已同步 |
  | `DSTEnabled` | `Boolean` |只读 | 变更广播 | 夏令时是否已开启 |
 
-## 方法
-### `SetDateTime`
+**==方法==**
 
-**描述：** 设置BMC时间相关属性
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TimeParams` | `KeyValueTable` |TimeZone：设置的时区，TimeStamp：时间戳，DSTEnable：夏令时使能状态（true、false） |
+`SetDateTime`
 
-## 自定义类型
+设置BMC时间相关属性
+
+**参数**
+- `TimeParams`: KeyValueTable \- TimeZone：设置的时区，TimeStamp：时间戳，DSTEnable：夏令时使能状态（true、false）
+
+---
+
+`SetRtcTime`
+
+设置RTC时间
+
+**参数**
+- `TimeStamp`: U64 \- 时间戳
+
+---
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`KeyValueTable`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Managers.USBAuthentication
 
-## 方法
-### `SetDecryptPassword`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `USBDecryptPassword` | `String` | |
-### `DecryptFile`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SourcePath` | `String` | |
-| `TargetPath` | `String` | |
+`SetDecryptPassword`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |解压缩文件的任务id |
+设置usb解压密码
+
+**参数**
+- `USBDecryptPassword`: String 
+
+---
+
+`DecryptFile`
+
+解压usb文件源路径与目标路径,仅支持白名单文件路径
+
+**参数**
+- `SourcePath`: String 
+- `TargetPath`: String 
+
+**返回值**
+- `TaskId`: U32 \- 解压缩文件的任务id
+
+---
+
 
 # bmc.kepler.Managers.Uart
 
-## 方法
-### `UartConnectUart`
+**==方法==**
 
-**描述：** 设置uart与uart互联状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcUart` | `U32` |源uart控制器 |
-| `DestUart` | `U32` |目的uart控制器 |
-### `UartConnectPort`
+`UartConnectUart`
 
-**描述：** 设置uart和uart port互联状态
+设置uart与uart互联状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcUart` | `U32` |源uart控制器 |
-| `DestPort` | `U32` |目的port |
-### `PortConnectPort`
+**参数**
+- `SrcUart`: U32 \- 源uart控制器
+- `DestUart`: U32 \- 目的uart控制器
 
-**描述：** 设置uart port之间的互联关系
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SrcPort` | `U32` |源port |
-| `DestPort` | `U32` |目的port |
-### `QueryConnection`
+`UartConnectPort`
 
-**描述：** 查询uart和port互联关系
+设置uart和uart port互联状态
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartConnection` | `U32` |uart控制器连接状态 |
-| `PortConnection` | `U32` |port连接状态 |
-| `UartPortEnable` | `U32` |uart控制器和port的使能状态 |
-### `UartOpen`
+**参数**
+- `SrcUart`: U32 \- 源uart控制器
+- `DestPort`: U32 \- 目的port
 
-**描述：** 打开对应uart控制器并设置波特率
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-| `BaudRate` | `U32` |uart控制器波特率 |
-### `UartClose`
+`PortConnectPort`
 
-**描述：** 关闭uart控制器
+设置uart port之间的互联关系
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-### `SetBaudRate`
+**参数**
+- `SrcPort`: U32 \- 源port
+- `DestPort`: U32 \- 目的port
 
-**描述：** 设置uart控制器波特率
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-| `BaudRate` | `U32` |uart控制器波特率 |
-### `SetDataBit`
+`QueryConnection`
 
-**描述：** 设置uart控制器数据传输数据位
+查询uart和port互联关系
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-| `DataBit` | `U8` |uart控制器数据传输数据位 |
-### `SetStopBit`
 
-**描述：** 设置uart控制器数据传输停止位
+**返回值**
+- `UartConnection`: U32 \- uart控制器连接状态
+- `PortConnection`: U32 \- port连接状态
+- `UartPortEnable`: U32 \- uart控制器和port的使能状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-| `StopBit` | `U8` |uart控制器数据传输停止位 |
-### `SetParityBit`
+---
 
-**描述：** 设置uart控制器数据传输校验位
+`UartOpen`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U8` |uart控制器id |
-| `ParityBit` | `U8` |uart控制器数据传输校验位 |
+打开对应uart控制器并设置波特率
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+- `BaudRate`: U32 \- uart控制器波特率
+
+---
+
+`UartClose`
+
+关闭uart控制器
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+
+---
+
+`SetBaudRate`
+
+设置uart控制器波特率
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+- `BaudRate`: U32 \- uart控制器波特率
+
+---
+
+`SetDataBit`
+
+设置uart控制器数据传输数据位
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+- `DataBit`: U8 \- uart控制器数据传输数据位
+
+---
+
+`SetStopBit`
+
+设置uart控制器数据传输停止位
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+- `StopBit`: U8 \- uart控制器数据传输停止位
+
+---
+
+`SetParityBit`
+
+设置uart控制器数据传输校验位
+
+**参数**
+- `UartId`: U8 \- uart控制器id
+- `ParityBit`: U8 \- uart控制器数据传输校验位
+
+---
+
 
 # bmc.kepler.Managers.UartCircularLog
 
-## 方法
-### `Enable`
+**==方法==**
 
-**描述：** 设置sol日志转储使能，0: 表示去使能; 1: 使能
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U32` |sol index, 取值范围0~3 |
-| `Enable` | `U32` |SOL使能或去使能, 0: 表示去使能; 1: 使能 |
-### `SetLogSize`
+`Enable`
 
-**描述：** 设置控制器sol内存大小
+设置sol日志转储使能，0: 表示去使能; 1: 使能
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U32` |sol index, 取值范围0~3 |
-| `Ah` | `U32` |起始地址高32位 |
-| `RxBase` | `U32` |RX起始地址低32位，必须32字节对齐 |
-| `TxBase` | `U32` |TX起始地址低32位，必须32字节对齐 |
-| `RxSize` | `U32` |RX大小，范围0~7，分别对应0.25M/0.5M/1M/2M/4M/8M/16M/32M |
-| `TxSize` | `U32` |TX大小，范围0~7，分别对应0.25M/0.5M/1M/2M/4M/8M/16M/32M |
-### `GetPosition`
+**参数**
+- `UartId`: U32 \- sol index, 取值范围0~3
+- `Enable`: U32 \- SOL使能或去使能, 0: 表示去使能; 1: 使能
 
-**描述：** 获取sol的起始地址、相对起始地址偏移、物理地址
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U32` |sol index, 取值范围0~3 |
+`SetLogSize`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Ah` | `U32` |起始地址高32位 |
-| `PosBase` | `U32` |物理起始地址 |
-| `PosOffset` | `U32` |相对起始地址的偏移 |
-### `Dump`
+设置控制器sol内存大小
 
-**描述：** sol日志转储
+**参数**
+- `UartId`: U32 \- sol index, 取值范围0~3
+- `Ah`: U32 \- 起始地址高32位
+- `RxBase`: U32 \- RX起始地址低32位，必须32字节对齐
+- `TxBase`: U32 \- TX起始地址低32位，必须32字节对齐
+- `RxSize`: U32 \- RX大小，范围0~7，分别对应0.25M/0.5M/1M/2M/4M/8M/16M/32M
+- `TxSize`: U32 \- TX大小，范围0~7，分别对应0.25M/0.5M/1M/2M/4M/8M/16M/32M
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UartId` | `U32` |sol index, 取值范围0~3 |
-| `Direction` | `U32` |sol日志转储目录 |
-| `Length` | `U32` |sol日志转储长度 |
-| `FileName` | `String` |sol日志转储文件名 |
+---
+
+`GetPosition`
+
+获取sol的起始地址、相对起始地址偏移、物理地址
+
+**参数**
+- `UartId`: U32 \- sol index, 取值范围0~3
+
+**返回值**
+- `Ah`: U32 \- 起始地址高32位
+- `PosBase`: U32 \- 物理起始地址
+- `PosOffset`: U32 \- 相对起始地址的偏移
+
+---
+
+`Dump`
+
+sol日志转储
+
+**参数**
+- `UartId`: U32 \- sol index, 取值范围0~3
+- `Direction`: U32 \- sol日志转储目录
+- `Length`: U32 \- sol日志转储长度
+- `FileName`: String \- sol日志转储文件名
+
+---
+
 
 # bmc.kepler.Managers.UartData
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | 设置sol使能状态 |
  | `SystemLogSize` | `U32` |读写 | 变更广播 | 系统串口日志大小 |
 
-## 方法
-### `Export`
+**==方法==**
 
-**描述：** 导出串口日志
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |导出数据的类型，可选值：SYS COM/ALL |
-| `FilePath` | `String` |导出数据的文件路径 |
+`Export`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务标识 |
+导出串口日志
+
+**参数**
+- `Type`: String \- 导出数据的类型，可选值：SYS COM/ALL
+- `FilePath`: String \- 导出数据的文件路径
+
+**返回值**
+- `TaskId`: U32 \- 任务标识
+
+---
+
 
 # bmc.kepler.Managers.Ums
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | U盘名字 |
@@ -6465,130 +7677,137 @@ title: 资源协作接口
  | `FreeUpdateSpaceBytes` | `U32` |只读 | 变更广播 | U盘更新文件夹剩余容量 单位 byte |
  | `MaxUpdateSpaceBytes` | `U32` |读写 | 变更广播 | U盘更新文件夹最大容量 单位 byte |
 
-## 方法
-### `ReadFile`
+**==方法==**
 
-**描述：** 读取U盘内某个文件的内容
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PathId` | `U8` |目录Id, 取值：[1, 12] |
-| `FileName` | `String` |文件名 |
+`ReadFile`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |文件内容 |
-### `WriteFile`
+读取U盘内某个文件的内容
 
-**描述：** 往U盘内某个文件写入内容
+**参数**
+- `PathId`: U8 \- 目录Id, 取值：[1, 12]
+- `FileName`: String \- 文件名
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PathId` | `U8` |目录Id |
-| `FileName` | `String` |文件名 |
-| `Content` | `String` |写入内容 |
-### `GetFileList`
+**返回值**
+- `Content`: String \- 文件内容
 
-**描述：** 获取U盘内某个目录的文件名列表，不包括路径
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PathId` | `U8` |目录Id |
+`WriteFile`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Files` | `String[]` |文件名列表 |
-### `CheckFileExist`
+往U盘内某个文件写入内容
 
-**描述：** 判断U盘内某个文件是否存在
+**参数**
+- `PathId`: U8 \- 目录Id
+- `FileName`: String \- 文件名
+- `Content`: String \- 写入内容
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PathId` | `U8` |目录Id |
-| `FileName` | `String` |文件名 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |是否存在 |
-### `ClearDirectory`
+`GetFileList`
 
-**描述：** 清空U盘内某个目录下的所有内容
+获取U盘内某个目录的文件名列表，不包括路径
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PathId` | `U8` |目录Id |
-### `CreateUms`
+**参数**
+- `PathId`: U8 \- 目录Id
 
-**描述：** 创建虚拟U盘
+**返回值**
+- `Files`: String[] \- 文件名列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Loc` | `U8` |0:本地U盘, 1:远程U盘 |
-| `Type` | `U8` |0:临时挂载, 1:正式挂载 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `CloseUms`
+`CheckFileExist`
 
-**描述：** 关闭虚拟U盘
+判断U盘内某个文件是否存在
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+**参数**
+- `PathId`: U8 \- 目录Id
+- `FileName`: String \- 文件名
+
+**返回值**
+- `Result`: Boolean \- 是否存在
+
+---
+
+`ClearDirectory`
+
+清空U盘内某个目录下的所有内容
+
+**参数**
+- `PathId`: U8 \- 目录Id
+
+---
+
+`CreateUms`
+
+创建虚拟U盘
+
+**参数**
+- `Loc`: U8 \- 0:本地U盘, 1:远程U盘
+- `Type`: U8 \- 0:临时挂载, 1:正式挂载
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+`CloseUms`
+
+关闭虚拟U盘
+
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Managers.Ums.BMA
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PackageCount` | `U8` |只读 | 变更广播 | U盘中含有BMA安装包的个数 |
  | `Packages` | `Object` |只读 | 变更广播 | type: U盘中BMA安装包支持的操作系统类型, version: U盘中BMA安装包的版本号 |
  | `State` | `U8` |只读 | 变更广播 | 板载BMA功能可使用状态, 0: NAND Flash中含有BMA分区且分区中存在BMA安装包; 1: NAND Flash中无BMA分区, 2: 分区中无BMA安装包, 0xFF: 默认值 |
 
-## 方法
-### `UpgradePackage`
+**==方法==**
 
-**描述：** 升级iBMA安装包
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ImageURI` | `String` |升级包地址 |
-| `SignatureURI` | `String` |升级包地址 |
-| `CrlURI` | `String` |升级包CRL文件地址 |
+`UpgradePackage`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `DeletePackage`
+升级iBMA安装包
 
-**描述：** 删除固定路径的板载BMA安装包
+**参数**
+- `ImageURI`: String \- 升级包地址
+- `SignatureURI`: String \- 升级包地址
+- `CrlURI`: String \- 升级包CRL文件地址
 
-## 自定义类型
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+`DeletePackage`
+
+删除固定路径的板载BMA安装包
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Managers.Ums.SP
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConfigFileReady` | `Boolean` |读写 | 变更广播 | u盘 部件配置或升级包下发到NAND FLASH完成标志 |
@@ -6604,155 +7823,171 @@ title: 资源协作接口
  | `DeviceInfoParseState` | `U8` |只读 | 变更广播 | SP设备信息文件解析流程状态 |
  | `BootCount` | `U32` |只读 | 变更广播 | SP启动次数 |
 
-## 方法
-### `UpdateSP`
+**==方法==**
 
-**描述：** 升级SP
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ImageURI` | `String` |升级文件路径 |
-| `UpdateMode` | `String` |升级模式 |
-| `ActiveMethod` | `String` |生效方法 |
-### `UpdateFirmware`
+`UpdateSP`
 
-**描述：** 升级固件
+升级SP
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ImageURI` | `String` |升级文件路径 |
-| `ImageCerURI` | `String` |升级文件对应的认证文件远程路径 |
-| `Parameter` | `String` |附带参数 |
-| `ActiveMethod` | `String` |生效方法 |
-### `GetOSInstallPara`
+**参数**
+- `ImageURI`: String \- 升级文件路径
+- `UpdateMode`: String \- 升级模式
+- `ActiveMethod`: String \- 生效方法
 
-**描述：** 查询OS部署参数
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |OS部署参数 |
-### `SetOSInstallPara`
+`UpdateFirmware`
 
-**描述：** 设置OS部署参数
+升级固件
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |OS部署参数 |
-### `GetSPServiceSignature`
+**参数**
+- `ImageURI`: String \- 升级文件路径
+- `ImageCerURI`: String \- 升级文件对应的认证文件远程路径
+- `Parameter`: String \- 附带参数
+- `ActiveMethod`: String \- 生效方法
 
-**描述：** 查询SP服务的验签方法
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Signature` | `String` |SP服务的验签方法 |
-### `GetSPResult`
+`GetOSInstallPara`
 
-**描述：** 查询SP服务的任务执行结果
+查询OS部署参数
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Content` | `String` |查询结果 |
-### `GetSPStatus`
 
-**描述：** 查询SP状态
+**返回值**
+- `Content`: String \- OS部署参数
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SPStatus` | `String` |SP状态 |
-### `DumpSpinfo`
+---
 
-**描述：** 收集spinfo日志
+`SetOSInstallPara`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |文件路径 |
+设置OS部署参数
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+**参数**
+- `Content`: String \- OS部署参数
+
+---
+
+`GetSPServiceSignature`
+
+查询SP服务的验签方法
+
+
+**返回值**
+- `Signature`: String \- SP服务的验签方法
+
+---
+
+`GetSPResult`
+
+查询SP服务的任务执行结果
+
+
+**返回值**
+- `Content`: String \- 查询结果
+
+---
+
+`GetSPStatus`
+
+查询SP状态
+
+
+**返回值**
+- `SPStatus`: String \- SP状态
+
+---
+
+`DumpSpinfo`
+
+收集spinfo日志
+
+**参数**
+- `FilePath`: String \- 文件路径
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Managers.Ums.SP.Plugin
 
-## 方法
-### `Install`
+**==方法==**
 
-**描述：** 安装SP插件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PackageURI` | `String[]` |插件文件列表 |
-| `SignatureFileURI` | `String[]` |插件签名文件列表 |
+`Install`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-### `Delete`
+安装SP插件
 
-**描述：** 卸载SP插件
+**参数**
+- `PackageURI`: String[] \- 插件文件列表
+- `SignatureFileURI`: String[] \- 插件签名文件列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginName` | `String` |卸载的插件名 |
-### `IsPluginInstalled`
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
 
-**描述：** 校验插件是否已安装
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginName` | `String` |校验的插件名 |
+`Delete`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |校验结果 |
-### `GetPluginInfo`
+卸载SP插件
 
-**描述：** 获取插件详细信息
+**参数**
+- `PluginName`: String \- 卸载的插件名
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginName` | `String` |输入插件名获取指定插件详细信息, 输入All获取所有插件名 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PluginInfos` | `String` |查询结果 |
+`IsPluginInstalled`
+
+校验插件是否已安装
+
+**参数**
+- `PluginName`: String \- 校验的插件名
+
+**返回值**
+- `Result`: Boolean \- 校验结果
+
+---
+
+`GetPluginInfo`
+
+获取插件详细信息
+
+**参数**
+- `PluginName`: String \- 输入插件名获取指定插件详细信息, 输入All获取所有插件名
+
+**返回值**
+- `PluginInfos`: String \- 查询结果
+
+---
+
 
 # bmc.kepler.Managers.Ums.SP.Schema
 
-## 方法
-### `Update`
+**==方法==**
 
-**描述：** 更新SP shcema文件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ChecksumValue` | `String` |鉴权参数 |
-| `FileName` | `String` |文件名 |
+`Update`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+更新SP shcema文件
+
+**参数**
+- `ChecksumValue`: String \- 鉴权参数
+- `FileName`: String \- 文件名
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Managers.Ums.SP.Version
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `APPVersion` | `String` |只读 | 变更广播 | SP应用程序版本 |
@@ -6764,7 +7999,7 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.Ums.Upgrade
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `InUpgrade` | `Boolean` |只读 | 变更广播 | 当前是否处于升级中 |
@@ -6777,127 +8012,173 @@ title: 资源协作接口
 
 # bmc.kepler.Managers.UsbDevice.Cdrom
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConnectState` | `U32` |只读 | 变更广播 | 连接状态,未连接为0,连接为1 |
 
-## 方法
-### `Connect`
+**==方法==**
 
-**描述：** Cdrom设备建立连接
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UsbId` | `U32` |复合设备USB口 |
-| `FuncId` | `U32` |功能设备ID |
-### `Disconnect`
+`Connect`
 
-**描述：** Cdrom设备断开连接
+Cdrom设备建立连接
+
+
+**返回值**
+- `UsbId`: U32 \- 复合设备USB口
+- `FuncId`: U32 \- 功能设备ID
+
+---
+
+`Disconnect`
+
+Cdrom设备断开连接
+
+
+---
+
 
 # bmc.kepler.Managers.UsbDevice.Floppy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConnectState` | `U32` |只读 | 变更广播 | 连接状态,未连接为0,连接为1 |
  | `Enabled` | `Boolean` |读写 | 变更广播 | 软驱使能标志,由kvm_vmm设置 |
 
-## 方法
-### `Connect`
+**==方法==**
 
-**描述：** 软驱建立连接
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UsbId` | `U32` |复合设备USB口 |
-| `FuncId` | `U32` |功能设备ID |
-### `Disconnect`
+`Connect`
 
-**描述：** 软驱断开连接
+软驱建立连接
+
+
+**返回值**
+- `UsbId`: U32 \- 复合设备USB口
+- `FuncId`: U32 \- 功能设备ID
+
+---
+
+`Disconnect`
+
+软驱断开连接
+
+
+---
+
 
 # bmc.kepler.Managers.UsbDevice.KeyMouse
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConnectState` | `U32` |只读 | 变更广播 | 连接状态,未连接为0,连接为1 |
  | `MouseMode` | `U32` |读写 | 变更广播 | 键鼠模式 |
 
-## 方法
-### `Connect`
+**==方法==**
 
-**描述：** 鼠标建立连接
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `KeyUsbId` | `U32` |复合设备USB口 |
-| `KeyFuncId` | `U32` |功能设备ID |
-| `MouseUsbId` | `U32` |鼠标USBID |
-| `MouseFuncId` | `U32` |鼠标功能设备ID |
-### `Reset`
+`Connect`
 
-**描述：** 重置鼠标连接
+鼠标建立连接
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `KeyUsbId` | `U32` |复合设备USB口 |
-| `KeyFuncId` | `U32` |功能设备ID |
-| `MouseUsbId` | `U32` |鼠标USBID |
-| `MouseFuncId` | `U32` |鼠标功能设备ID |
-### `Disconnect`
 
-**描述：** 鼠标断开连接
+**返回值**
+- `KeyUsbId`: U32 \- 复合设备USB口
+- `KeyFuncId`: U32 \- 功能设备ID
+- `MouseUsbId`: U32 \- 鼠标USBID
+- `MouseFuncId`: U32 \- 鼠标功能设备ID
+
+---
+
+`Reset`
+
+重置鼠标连接
+
+
+**返回值**
+- `KeyUsbId`: U32 \- 复合设备USB口
+- `KeyFuncId`: U32 \- 功能设备ID
+- `MouseUsbId`: U32 \- 鼠标USBID
+- `MouseFuncId`: U32 \- 鼠标功能设备ID
+
+---
+
+`Disconnect`
+
+鼠标断开连接
+
+
+---
+
 
 # bmc.kepler.Managers.UsbDevice.LCD
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConnectState` | `U32` |只读 | 变更广播 | 设备连接状态 |
 
-## 方法
-### `Connect`
+**==方法==**
 
-**描述：** LCD设备建立连接
-### `Disconnect`
+---
 
-**描述：** LCD设备断开连接
+`Connect`
+
+LCD设备建立连接
+
+
+---
+
+`Disconnect`
+
+LCD设备断开连接
+
+
+---
+
 
 # bmc.kepler.Managers.UsbDevice.Ums
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ConnectState` | `U32` |只读 | 变更广播 | 连接状态,未连接为0,连接为1 |
  | `Enabled` | `Boolean` |读写 | 变更广播 | u盘使能标志 |
 
-## 方法
-### `Connect`
+**==方法==**
 
-**描述：** u盘建立连接
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FlashDev` | `String` |u盘设备名称 |
+`Connect`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UsbId` | `U32` |复合设备USB口 |
-| `FuncId` | `U32` |功能设备ID |
-### `Disconnect`
+u盘建立连接
 
-**描述：** u盘断开连接
+**参数**
+- `FlashDev`: String \- u盘设备名称
+
+**返回值**
+- `UsbId`: U32 \- 复合设备USB口
+- `FuncId`: U32 \- 功能设备ID
+
+---
+
+`Disconnect`
+
+u盘断开连接
+
+
+---
+
 
 # bmc.kepler.Managers.VirtualMedia.CD
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |读写 | 变更广播 | 虚拟媒体ID |
@@ -6908,59 +8189,69 @@ title: 资源协作接口
  | `ConnectNum` | `U8` |读写 | 变更广播 | 虚拟媒体连接数量 |
  | `ConnectState` | `U8` |读写 | 变更广播 | 虚拟媒体连接状态 |
 
-## 方法
-### `InsertMedia`
+**==方法==**
 
-**描述：** 插入媒体
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Image` | `String` |镜像URI |
+`InsertMedia`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务标识 |
-### `EjectMedia`
+插入媒体
 
-**描述：** 弹出媒体
+**参数**
+- `Image`: String \- 镜像URI
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务标识 |
+**返回值**
+- `TaskId`: U32 \- 任务标识
+
+---
+
+`EjectMedia`
+
+弹出媒体
+
+
+**返回值**
+- `TaskId`: U32 \- 任务标识
+
+---
+
 
 # bmc.kepler.Managers.VncService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |读写 | 变更广播 | VNC服务Id |
  | `SSLEncryptionEnabled` | `Boolean` |只读 | 变更广播 | ssl加密使能 |
  | `KeyboardLayout` | `String` |只读 | 变更广播 | 键盘模式,取值: en:美式键盘, jp:日式键盘, de:德式键盘 |
+ | `DisableKeyboardDuringBiosStartup` | `Boolean` |读写 | 变更广播 | BIOS启动过程中是否允许vnc键盘输入 |
 
-## 方法
-### `SetSSLEncryptionEnabled`
+**==方法==**
 
-**描述：** 设置ssl加密使能
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |是/否 |
-### `SetKeyboardLayout`
+`SetSSLEncryptionEnabled`
 
-**描述：** 设置键盘布局
+设置ssl加密使能
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `String` |VNC键盘布局 |
+**参数**
+- `Enabled`: Boolean \- 是/否
+
+---
+
+`SetKeyboardLayout`
+
+设置键盘布局
+
+**参数**
+- `Enabled`: String \- VNC键盘布局
+
+---
+
 
 # bmc.kepler.Manufacture
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Type` | `U8` |只读 | 变更广播 | 装备测试项类型，1人工自检，2需要人工准备前置条件，3拷机测试，4人工检查结果，5人工操作测试，6与装备交互测试 |
@@ -6974,40 +8265,53 @@ title: 资源协作接口
  | `ProcessPeriod` | `U16` |只读 | 变更广播 | 测试所需时间 |
  | `Status` | `String` |只读 | 变更广播 | 当前测试状态 |
 
-## 方法
-### `Start`
+**==方法==**
 
-**描述：** 开始装备测试项
-### `Stop`
+---
 
-**描述：** 停止装备测试项
-### `GetResult`
+`Start`
 
-**描述：** 获取装备测试项结果
+开始装备测试项
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `String` |装备测试项状态 |
-| `Description` | `String` |装备测试项描述 |
+
+---
+
+`Stop`
+
+停止装备测试项
+
+
+---
+
+`GetResult`
+
+获取装备测试项结果
+
+
+**返回值**
+- `Status`: String \- 装备测试项状态
+- `Description`: String \- 装备测试项描述
+
+---
+
 
 # bmc.kepler.Manufacture.Extension
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U16` |只读 | 变更广播 | Multihost环境下system编号 |
 
 # bmc.kepler.Manufacture.Simulate
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `VrdUpgradeSimulated` | `U8` |读写 | 变更广播 | 模拟VRD升级功能(0:正常升级，1：模拟升级) |
 
 # bmc.kepler.Manufacture.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Mode` | `U8` |只读 | 变更广播 | 装备模式：0表示ft阶段，1表示st阶段或者正常运行阶段 |
@@ -7015,300 +8319,281 @@ title: 资源协作接口
 
 # bmc.kepler.Mdb
 
-## 方法
-### `GetObject`
+**==方法==**
 
-**描述：** 根据Path, Interfaces查找service与Interface的映射关系
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `Interfaces` | `String[]` |资源树对象路径下的接口 |
+`GetObject`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Object` | `Object` |返回service与Interface的映射关系 |
-### `GetSubObjects`
+根据Path, Interfaces查找service与Interface的映射关系
 
-**描述：** 根据Path, Depth, Interfaces查找Path、service与Interface的映射关系
+**参数**
+- `Path`: String \- 资源树对象路径
+- `Interfaces`: String[] \- 资源树对象路径下的接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `Depth` | `S32` |指定查找的资源树深度 |
-| `Interfaces` | `String[]` |资源树对象路径下的接口数组 |
+**返回值**
+- `Object`: Object \- 返回service与Interface的映射关系
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubObjects` | `Objects` |返回Path、service与Interface的映射关系 |
-### `GetSubPaths`
+---
 
-**描述：** 根据Path, Depth, Interfaces查找所有满足条件的资源树路径
+`GetSubObjects`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `Depth` | `S32` |指定查找的资源树深度 |
-| `Interfaces` | `String[]` |资源树对象路径下的接口 |
+根据Path, Depth, Interfaces查找Path、service与Interface的映射关系
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubPaths` | `String[]` |返回所有满足条件的资源树路径 |
-### `GetParentObjects`
+**参数**
+- `Path`: String \- 资源树对象路径
+- `Depth`: S32 \- 指定查找的资源树深度
+- `Interfaces`: String[] \- 资源树对象路径下的接口数组
 
-**描述：** 根据Path, Interfaces查找所有该Path的祖先Path
+**返回值**
+- `SubObjects`: Objects \- 返回Path、service与Interface的映射关系
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `Interfaces` | `String[]` |资源树对象路径下的接口 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ParentObjects` | `Objects` |返回所有的祖先资源树对象路径 |
-### `GetServiceName`
+`GetSubPaths`
 
-**描述：** 根据dbus的发送方查找服务名称
+根据Path, Depth, Interfaces查找所有满足条件的资源树路径
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Sender` | `String` |dbus通信服务的发送方 |
+**参数**
+- `Path`: String \- 资源树对象路径
+- `Depth`: S32 \- 指定查找的资源树深度
+- `Interfaces`: String[] \- 资源树对象路径下的接口
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ServiceName` | `String` |返回服务名称 |
-### `GetServiceNames`
+**返回值**
+- `SubPaths`: String[] \- 返回所有满足条件的资源树路径
 
-**描述：** 查找所有的服务
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ServiceNames` | `String[]` |返回查找到的所有服务 |
-### `GetPath`
+`GetParentObjects`
 
-**描述：** 根据Interface下的属性值查找满足条件的资源树对象路径
+根据Path, Interfaces查找所有该Path的祖先Path
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Interface` | `String` |资源树对象路径下的接口 |
-| `Filter` | `String` |属性名属性值键值对的json字符串 |
-| `IgnoreCase` | `Boolean` |支持忽略属性值大小写 |
+**参数**
+- `Path`: String \- 资源树对象路径
+- `Interfaces`: String[] \- 资源树对象路径下的接口
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |返回满足查找条件且按字典序排序的第一个资源树对象路径 |
-| `Service` | `String` |返回所在的服务名称 |
-### `GetInterfaceOwners`
+**返回值**
+- `ParentObjects`: Objects \- 返回所有的祖先资源树对象路径
 
-**描述：** 查询拥有该接口的发送方和资源树对象路径
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Interface` | `String` |资源树对象路径下的接口 |
+`GetServiceName`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InterfaceOwners` | `Array` |返回给定查询接口的拥有者 |
-### `IsValidPath`
+根据dbus的发送方查找服务名称
 
-**描述：** 根据Path、Ignore_case, 判断是否要忽略大小写来判断路径是否是一个有效路径
+**参数**
+- `Sender`: String \- dbus通信服务的发送方
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `IgnoreCase` | `Boolean` |支持忽略大小写进行判断 |
+**返回值**
+- `ServiceName`: String \- 返回服务名称
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |返回true表示是一个有效路径，false表示无效路径 |
-### `GetSubPathsPaging`
+---
 
-**描述：** 分页查找, 根据Path、Depth、Interfaces查找所有满足条件的资源树路径
+`GetServiceNames`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |资源树对象路径 |
-| `Depth` | `S32` |指定查找的资源树深度 |
-| `Interfaces` | `String[]` |资源树对象路径下的接口 |
-| `Skip` | `S32` |skip如果传负数等效于skip传0 |
-| `Top` | `S32` |top传负数会取skip之后的所有数据 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Paths` | `String[]` |返回满足查找条件的资源树对象路径 |
-### `GetClasses`
-
-**描述：** 获取服务下的所有类名
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Service` | `String` |服务名称 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ClassNames` | `String[]` |对应服务下的所有类名 |
-### `GetObjectList`
-
-**描述：** 根据类名查询对象名、服务名和资源树对象路径
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ClassName` | `String` |服务下的类名 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ObjectList` | `Array` |对应类名的对象信息 |
-### `GetObjectOwner`
-
-**描述：** 根据对象名查找服务和资源树对象路径
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ObjectName` | `String` |对象名 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ObjectOwners` | `Array` |返回对象的拥有者信息 |
-### `GetMatchedObjects`
-
-**描述：** 根据服务名和接口模式字符串查找对象名、资源树对象路径、接口
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ObjectName` | `String` |对象名称 |
-| `InterfacePattern` | `String` |资源树对象路径下的接口模式字符串 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MatchedObjects` | `Array` |返回满足查找条件的对象信息 |
-
-## 自定义类型
+查找所有的服务
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String[] | |
+**返回值**
+- `ServiceNames`: String[] \- 返回查找到的所有服务
+
+---
+
+`GetPath`
+
+根据Interface下的属性值查找满足条件的资源树对象路径
+
+**参数**
+- `Interface`: String \- 资源树对象路径下的接口
+- `Filter`: String \- 属性名属性值键值对的json字符串
+- `IgnoreCase`: Boolean \- 支持忽略属性值大小写
+
+**返回值**
+- `Path`: String \- 返回满足查找条件且按字典序排序的第一个资源树对象路径
+- `Service`: String \- 返回所在的服务名称
+
+---
+
+`GetInterfaceOwners`
+
+查询拥有该接口的发送方和资源树对象路径
+
+**参数**
+- `Interface`: String \- 资源树对象路径下的接口
+
+**返回值**
+- `InterfaceOwners`: Array \- 返回给定查询接口的拥有者
+
+---
+
+`IsValidPath`
+
+根据Path、Ignore_case, 判断是否要忽略大小写来判断路径是否是一个有效路径
+
+**参数**
+- `Path`: String \- 资源树对象路径
+- `IgnoreCase`: Boolean \- 支持忽略大小写进行判断
+
+**返回值**
+- `Result`: Boolean \- 返回true表示是一个有效路径，false表示无效路径
+
+---
+
+`GetSubPathsPaging`
+
+分页查找, 根据Path、Depth、Interfaces查找所有满足条件的资源树路径
+
+**参数**
+- `Path`: String \- 资源树对象路径
+- `Depth`: S32 \- 指定查找的资源树深度
+- `Interfaces`: String[] \- 资源树对象路径下的接口
+- `Skip`: S32 \- skip如果传负数等效于skip传0
+- `Top`: S32 \- top传负数会取skip之后的所有数据
+
+**返回值**
+- `Paths`: String[] \- 返回满足查找条件的资源树对象路径
+
+---
+
+`GetClasses`
+
+获取服务下的所有类名
+
+**参数**
+- `Service`: String \- 服务名称
+
+**返回值**
+- `ClassNames`: String[] \- 对应服务下的所有类名
+
+---
+
+`GetObjectList`
+
+根据类名查询对象名、服务名和资源树对象路径
+
+**参数**
+- `ClassName`: String \- 服务下的类名
+
+**返回值**
+- `ObjectList`: Array \- 对应类名的对象信息
+
+---
+
+`GetObjectOwner`
+
+根据对象名查找服务和资源树对象路径
+
+**参数**
+- `ObjectName`: String \- 对象名
+
+**返回值**
+- `ObjectOwners`: Array \- 返回对象的拥有者信息
+
+---
+
+`GetMatchedObjects`
+
+根据服务名和接口模式字符串查找对象名、资源树对象路径、接口
+
+**参数**
+- `ObjectName`: String \- 对象名称
+- `InterfacePattern`: String \- 资源树对象路径下的接口模式字符串
+
+**返回值**
+- `MatchedObjects`: Array \- 返回满足查找条件的对象信息
+
+---
 
 
-**`Objects`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | Object | |
+**==自定义类型==**
 
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String[] 
 
-**`InterfaceOwner`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Sender | String | |
-| Path | String | |
+---
+`Objects`: 结构体类型
+- `key`: String 
+- `value`: Object 
 
+---
+`InterfaceOwner`: 结构体类型
+- `Sender`: String 
+- `Path`: String 
 
-**`ObjectInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ObjectName | String | |
-| ObjectOwners | Array | |
+---
+`ObjectInfo`: 结构体类型
+- `ObjectName`: String 
+- `ObjectOwners`: Array 
 
+---
+`ObjectOwner`: 结构体类型
+- `Service`: String 
+- `Path`: String 
 
-**`ObjectOwner`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Service | String | |
-| Path | String | |
-
-
-**`MatchedObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ObjectName | String | |
-| Path | String | |
-| Interfaces | String[] | |
+---
+`MatchedObject`: 结构体类型
+- `ObjectName`: String 
+- `Path`: String 
+- `Interfaces`: String[] 
 
 # bmc.kepler.Metric
 
-## 方法
-### `GetData`
+**==方法==**
 
-**描述：** 根据MetricName获取采集项数据
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricName` | `String[]` |采集项名称 |
+`GetData`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Val` | `Array` |采集项数据 |
-### `GetItems`
+根据MetricName获取采集项数据
 
-**描述：** 获取采集项描述信息
+**参数**
+- `MetricName`: String[] \- 采集项名称
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Component` | `String` |采集主体名称 |
-| `Classification` | `Array` |分类信息 |
-| `Identification` | `Array` |标识信息 |
-| `MetricName` | `String[]` |采集项名称 |
-### `SynDataAcquisitionEnable`
+**返回值**
+- `Val`: Array \- 采集项数据
 
-**描述：** 将数据采集开关同步到业务组件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `U8` |数据采集开关 |
+`GetItems`
 
-## 自定义类型
+获取采集项描述信息
 
 
-**`DataCollectionItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| MetricName | String |采集项名称 |
-| Data | String[] |采集项数据点 |
+**返回值**
+- `Component`: String \- 采集主体名称
+- `Classification`: Array \- 分类信息
+- `Identification`: Array \- 标识信息
+- `MetricName`: String[] \- 采集项名称
+
+---
+
+`SynDataAcquisitionEnable`
+
+将数据采集开关同步到业务组件
+
+**参数**
+- `Enabled`: U8 \- 数据采集开关
+
+---
 
 
-**`TagProp`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| PropName | String |采集主体属性名 |
-| PropVal | String |采集主体属性值 |
+**==自定义类型==**
+
+---
+`DataCollectionItem`: 结构体类型
+- `MetricName`: String \- 采集项名称
+- `Data`: String[] \- 采集项数据点
+
+---
+`TagProp`: 结构体类型
+- `PropName`: String \- 采集主体属性名
+- `PropVal`: String \- 采集主体属性值
 
 # bmc.kepler.MicroComponent
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 组件名称 |
@@ -7319,277 +8604,308 @@ title: 资源协作接口
  | `Description` | `String` |只读 | 变更广播 | 组件的描述信息 |
  | `Status` | `String` |只读 | 变更广播 | 组件状态 |
 
-## 方法
-### `HealthCheck`
+**==方法==**
 
-**描述：** 检查组件健康状态的接口
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `S32` |返回组件健康状态结果，正常返回0，检查失败后立即重启返回-2，其它异常情况返回-1 |
+`HealthCheck`
+
+检查组件健康状态的接口
+
+
+**返回值**
+- `Status`: S32 \- 返回组件健康状态结果，正常返回0，检查失败后立即重启返回-2，其它异常情况返回-1
+
+---
+
 
 # bmc.kepler.MicroComponent.ConfigManage
 
-## 方法
-### `Backup`
+**==方法==**
 
-**描述：** 配置文件备份
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |配置文件打包路径 |
+`Backup`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `List` | `Array` |导出的配置文件名称、路径列表 |
-### `Export`
+配置文件备份
 
-**描述：** 根据请求参数导出组件配置数据
+**参数**
+- `FilePath`: String \- 配置文件打包路径
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |custom: 业务导出; configuration: 定制导出 |
+**返回值**
+- `List`: Array \- 导出的配置文件名称、路径列表
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String` |组件配置数据（json字符串形式） |
-### `Import`
+---
 
-**描述：** 根据请求参数导入组件配置数据
+`Export`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String` |组件配置数据（json字符串形式） |
-| `Type` | `String` |custom: 业务导入; configuration: 定制导入 |
-### `Recover`
+根据请求参数导出组件配置数据
 
-**描述：** 配置文件还原
+**参数**
+- `Type`: String \- custom: 业务导出; configuration: 定制导出
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PreserveList` | `Object` |保留日志的列表 |
-### `Verify`
+**返回值**
+- `Data`: String \- 组件配置数据（json字符串形式）
 
-**描述：** 校验组件自定义定制化结果
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String` |组件配置数据(json字符串形式) |
+`Import`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `String` |组件自定义校验结果(json字符串形式) |
-### `GetTrustedConfig`
+根据请求参数导入组件配置数据
 
-**描述：** 获取供应链相关组件安全配置信息json字符串
+**参数**
+- `Data`: String \- 组件配置数据（json字符串形式）
+- `Type`: String \- custom: 业务导入; configuration: 定制导入
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Configuration` | `String` |供应链相关组件安全配置信息json字符串 |
-### `GetPreservedConfig`
+---
 
-**描述：** 获取还原时需要保留的配置信息
+`Recover`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PreserveFlag` | `Preserve` |保留配置标志，用于标识需要保留哪些配置信息 |
+配置文件还原
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PreserveData` | `String` |保留配置数据json字符串 |
+**参数**
+- `PreserveList`: Object \- 保留日志的列表
 
-## 自定义类型
+---
+
+`Verify`
+
+校验组件自定义定制化结果
+
+**参数**
+- `Data`: String \- 组件配置数据(json字符串形式)
+
+**返回值**
+- `Result`: String \- 组件自定义校验结果(json字符串形式)
+
+---
+
+`GetTrustedConfig`
+
+获取供应链相关组件安全配置信息json字符串
 
 
-**`Items`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| FileName | String | |
-| OriginPath | String | |
+**返回值**
+- `Configuration`: String \- 供应链相关组件安全配置信息json字符串
+
+---
+
+`GetPreservedConfig`
+
+获取还原时需要保留的配置信息
+
+**参数**
+- `PreserveFlag`: Preserve \- 保留配置标志，用于标识需要保留哪些配置信息
+
+**返回值**
+- `PreserveData`: String \- 保留配置数据json字符串
+
+---
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
 
+---
+`Items`: 结构体类型
+- `FileName`: String 
+- `OriginPath`: String 
 
-**`Preserve`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| PreserveKey | String | |
-| PreserveValue | String | |
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+---
+`Preserve`: 结构体类型
+- `PreserveKey`: String 
+- `PreserveValue`: String 
 
 # bmc.kepler.MicroComponent.Debug
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DlogLevel` | `String` |只读 | 变更广播 | 组件的日志等级 |
  | `DlogType` | `String` |读写 | 变更广播 | 组件的日志类型 |
 
-## 方法
-### `Dump`
+**==方法==**
 
-**描述：** 用于导出组件日志到指定路径
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |日志文件导出的路径 |
-### `SetDlogLevel`
+`Dump`
 
-**描述：** 设置组件的日志级别（生效时长是以小时为单位，范围是1-24，作用是在修改的日志级别小于默认级别时，在到生效时长后，改回默认级别）
+用于导出组件日志到指定路径
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Level` | `String` |设置的日志级别 |
-| `EffectiveHours` | `U8` |日志级别，生效时长 |
-### `AttachDebugConsole`
+**参数**
+- `FilePath`: String \- 日志文件导出的路径
 
-**描述：** 使mdbctl和业务组件建立连接
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Port` | `U32` |mdbctl分配的端口号 |
-### `DetachDebugConsole`
+`SetDlogLevel`
 
-**描述：** 使mdbctl和业务组件断开连接
+设置组件的日志级别（生效时长是以小时为单位，范围是1-24，作用是在修改的日志级别小于默认级别时，在到生效时长后，改回默认级别）
+
+**参数**
+- `Level`: String \- 设置的日志级别
+- `EffectiveHours`: U8 \- 日志级别，生效时长
+
+---
+
+`AttachDebugConsole`
+
+使mdbctl和业务组件建立连接
+
+**参数**
+- `Port`: U32 \- mdbctl分配的端口号
+
+---
+
+`DetachDebugConsole`
+
+使mdbctl和业务组件断开连接
+
+
+---
+
 
 # bmc.kepler.MicroComponent.Performance
 
-## 方法
-### `StartProfiling`
+**==方法==**
 
-**描述：** 开始统计组件的signal接收，rpc调用信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Duration` | `U32` |统计时长 |
+`StartProfiling`
+
+开始统计组件的signal接收，rpc调用信息
+
+**参数**
+- `Duration`: U32 \- 统计时长
+
+---
+
 
 # bmc.kepler.MicroComponent.Reboot
 
-## 方法
-### `Prepare`
+**==方法==**
 
-**描述：** 用于业务组件重启准备
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |int32, 返回业务组件重启准备结果, SUCCESS(0),FAIL(-1) |
-### `Action`
+`Prepare`
 
-**描述：** 重启前执行资源回收、数据存盘等操作
+用于业务组件重启准备
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |int32,返回业务组件资源回收、数据存盘等处理结果, SUCCESS(0),FAIL(-1) |
-### `Cancel`
 
-**描述：** 取消重启
+**返回值**
+- `Result`: S32 \- int32, 返回业务组件重启准备结果, SUCCESS(0),FAIL(-1)
+
+---
+
+`Action`
+
+重启前执行资源回收、数据存盘等操作
+
+
+**返回值**
+- `Result`: S32 \- int32,返回业务组件资源回收、数据存盘等处理结果, SUCCESS(0),FAIL(-1)
+
+---
+
+`Cancel`
+
+取消重启
+
+
+---
+
 
 # bmc.kepler.MicroComponent.Snapshot
 
-## 方法
-### `StartSnapshot`
+**==方法==**
 
-**描述：** 收集组件snapshot，并保存到文件
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `String` |返回结果消息，包括保存路径 |
-### `DiffSnapshot`
+`StartSnapshot`
 
-**描述：** 收集组件snapshot，将与上一次snapshot接口比较的结果保存到文件
+收集组件snapshot，并保存到文件
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `String` |返回结果消息，包括保存路径 |
+
+**返回值**
+- `Result`: String \- 返回结果消息，包括保存路径
+
+---
+
+`DiffSnapshot`
+
+收集组件snapshot，将与上一次snapshot接口比较的结果保存到文件
+
+
+**返回值**
+- `Result`: String \- 返回结果消息，包括保存路径
+
+---
+
 
 # bmc.kepler.Mux.I2cMux
 
 # bmc.kepler.Object.Properties
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ClassName` | `String` |只读 | 变更广播 | 对象类名 |
  | `ObjectName` | `String` |只读 | 变更广播 | 对象名 |
  | `ObjectIdentifier` | `Struct` |只读 | 变更广播 | 对象标志符 |
 
-## 方法
-### `GetOptions`
+**==方法==**
 
-**描述：** 按接口名和属性名查询属性的能力选项
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Interface` | `String` |接口名 |
-| `Property` | `String` |属性名 |
+`GetOptions`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Options` | `Struct` |属性能力选项，例如是否弃用、是否是易变属性等 |
-### `GetPropertiesByOptions`
+按接口名和属性名查询属性的能力选项
 
-**描述：** 按接口名和能力选项查询符合条件的所有属性
+**参数**
+- `Interface`: String \- 接口名
+- `Property`: String \- 属性名
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Interface` | `String` |接口名 |
-| `Options` | `Struct` |属性能力选项，例如是否弃用、是否是易变属性等 |
+**返回值**
+- `Options`: Struct \- 属性能力选项，例如是否弃用、是否是易变属性等
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Properties` | `String[]` |属性名列表 |
+---
 
-## 自定义类型
+`GetPropertiesByOptions`
+
+按接口名和能力选项查询符合条件的所有属性
+
+**参数**
+- `Interface`: String \- 接口名
+- `Options`: Struct \- 属性能力选项，例如是否弃用、是否是易变属性等
+
+**返回值**
+- `Properties`: String[] \- 属性名列表
+
+---
 
 
-**`StructIdentifier`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SystemId | U8 | |
-| ManagerId | String | |
-| ChassisId | String | |
-| Position | String | |
+**==自定义类型==**
 
+---
+`StructIdentifier`: 结构体类型
+- `SystemId`: U8 
+- `ManagerId`: String 
+- `ChassisId`: String 
+- `Position`: String 
 
-**`Options`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| volatile | Boolean | |
-| deprecated | Boolean | |
-| explicit | Boolean | |
-| emitsChangedSignal | String | |
+---
+`Options`: 结构体类型
+- `volatile`: Boolean 
+- `deprecated`: Boolean 
+- `explicit`: Boolean 
+- `emitsChangedSignal`: String 
 
 # bmc.kepler.ObjectGroup
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Position` | `String` |只读 | 变更广播 | 对象组位置 |
@@ -7597,62 +8913,95 @@ title: 资源协作接口
  | `OnlineTimestamp` | `U64` |只读 | 变更广播 | 用于描述对象组上树时刻, 框架对对象组按上树时间升序排序, 组件启动后按顺序获取对象组。属性来源为tick数, 单位:ms。 |
  | `Slot` | `U8` |只读 | 变更广播 | 对象组对应的槽位号 |
 
-## 方法
-### `GetObjects`
+**==方法==**
 
-**描述：** 获取此位置的所有owner的对象
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Owner` | `String` |对象所有者App名称 |
+`GetObjects`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Position` | `String` |组件的position |
-| `Objects` | `Array` |组件此position所有对象的信息（类名，对象名，对象属性，拓展属性） |
-| `LifeCycleId` | `U32` |组件对象生命周期id标志 |
-### `GetTopology`
+获取此位置的所有owner的对象
 
-**描述：** 获取对象组拓扑信息
+**参数**
+- `Owner`: String \- 对象所有者App名称
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Topology` | `String` |对象组拓扑信息 |
+**返回值**
+- `Position`: String \- 组件的position
+- `Objects`: Array \- 组件此position所有对象的信息（类名，对象名，对象属性，拓展属性）
+- `LifeCycleId`: U32 \- 组件对象生命周期id标志
 
-## 自定义类型
+---
+
+`GetTopology`
+
+获取对象组拓扑信息
 
 
-**`ObjectInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ClassName | String | |
-| ObjectName | String | |
-| ObjectProps | String | |
-| ObjectExtends | String | |
+**返回值**
+- `Topology`: String \- 对象组拓扑信息
+
+---
+
+
+**==自定义类型==**
+
+---
+`ObjectInfo`: 结构体类型
+- `ClassName`: String 
+- `ObjectName`: String 
+- `ObjectProps`: String 
+- `ObjectExtends`: String 
+
+# bmc.kepler.ObservabilityService
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `Enabled` | `Boolean` |读写 | 变更广播 | 遥测使能状态 |
+ | `TLSMode` | `String` |读写 | 变更广播 | 遥测认证方式,TLS:单向,mTLS:双向 |
+
+# bmc.kepler.ObservabilityService.Receiver
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `ReceiverId` | `U8` |只读 | 变更广播 | 接收端序号 |
+ | `Enabled` | `Boolean` |读写 | 变更广播 | 接收端使能状态 |
+ | `Address` | `String` |读写 | 变更广播 | 接收端地址 |
+ | `Port` | `U16` |读写 | 变更广播 | 接收端端口 |
+ | `Protocol` | `String` |读写 | 变更广播 | 传输协议 |
+
+**==方法==**
+
+---
+
+`SubmitTestTelemetryData`
+
+
+---
+
 
 # bmc.kepler.Persistence
 
-## 方法
-### `HasTableHistoryRecord`
+**==方法==**
 
-**描述：** 查询表格是否曾经存在过
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TableName` | `String` |查询的表面 |
+`HasTableHistoryRecord`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean` |查询的结果 |
+查询表格是否曾经存在过
+
+**参数**
+- `TableName`: String \- 查询的表面
+
+**返回值**
+- `Result`: Boolean \- 查询的结果
+
+---
+
 
 # bmc.kepler.ProductInfo.FruCtrlCapabilities
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `GlobalDomainSupported` | `Boolean` |只读 | 变更广播 | 是否支持对全域进行上下电操作，支持true，不支持false |
@@ -7660,54 +9009,191 @@ title: 资源协作接口
 
 # bmc.kepler.Redfish.Task
 
-## 方法
-### `GetTaskId`
+**==方法==**
 
-**描述：** 获取Redfish任务Id
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` | |
+`GetTaskId`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RedfishTaskId` | `U32` |资源数的任务Id映射的Redfish任务Id, 0表示任务不存在 |
+获取Redfish任务Id
+
+**参数**
+- `TaskId`: U32 
+
+**返回值**
+- `RedfishTaskId`: U32 \- 资源数的任务Id映射的Redfish任务Id, 0表示任务不存在
+
+---
+
+
+# bmc.kepler.Release.Maintenance
+
+**==方法==**
+
+---
+
+`Dloglimit`
+
+设置组件日志限流状态
+
+**参数**
+- `Enabled`: unknown \- 日志限流使能,true代表限流,false代表不限流
+- `DurationMins`: U8 \- 设置日志限流状态生效时长[1-720]min
+
+---
+
 
 # bmc.kepler.Release.MonitorControl
 
-## 方法
-### `SetMonitorStatus`
+**==方法==**
 
-**描述：** 用于开启或关闭指定的检查机制的命令, 包括组件启动状态检查、组件运行状态检查、组件在线状态检查
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |表示使能的检查机制类型, 参数选择包括:starting(启动状态检查), running(运行状态检查), online(组件在线状态检查) |
-| `Enabled` | `Boolean` |开启或关闭检查机制的开关, true表示开启, false表示关闭 |
+`SetMonitorStatus`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |表示使能检查机制启停的结果, 0代表成功, -1代表失败 |
+用于开启或关闭指定的检查机制的命令, 包括组件启动状态检查、组件运行状态检查、组件在线状态检查
+
+**参数**
+- `Type`: String \- 表示使能的检查机制类型, 参数选择包括:starting(启动状态检查), running(运行状态检查), online(组件在线状态检查)
+- `Enabled`: Boolean \- 开启或关闭检查机制的开关, true表示开启, false表示关闭
+
+**返回值**
+- `Result`: S32 \- 表示使能检查机制启停的结果, 0代表成功, -1代表失败
+
+---
+
+
+# bmc.kepler.Release.OnePower.Collector
+
+**==方法==**
+
+---
+
+`GetFanSpeed`
+
+获取电源风扇转速
+
+
+**返回值**
+- `FanSpeed`: U16 \- 电源风扇转速
+
+---
+
+`GetRegisterValue`
+
+获取电源寄存器信息
+
+**参数**
+- `Cmd`: U32 \- 电源寄存器地址
+- `Length`: U32 \- 读取长度
+
+**返回值**
+- `OutData`: U8[] \- 寄存器读取结果
+
+---
+
+
+# bmc.kepler.Release.Performance.Metrics.PropertyChange
+
+**==方法==**
+
+---
+
+`GetStatus`
+
+获取Redfish资源协作接口变更统计开关状态
+
+
+**返回值**
+- `Status`: Boolean \- Redfish资源协作接口变更统计特性开关状态
+
+---
+
+`SetStatus`
+
+设置Redfish资源协作接口变更统计开关状态
+
+**参数**
+- `Status`: Boolean \- Redfish资源协作接口变更统计特性开关状态
+
+---
+
+`GetReport`
+
+获取资源协作接口变更统计报告
+
+
+**返回值**
+- `Report`: String \- json格式的统计数据
+
+---
+
+
+# bmc.kepler.Release.Storage.Controller
+
+**==方法==**
+
+---
+
+`GetControllerInfo`
+
+打印运行时RAID卡的数据
+
+**参数**
+- `ControllerId`: U8 \- 表示控制器的ID
+
+**返回值**
+- `Details`: Details \- 表示运行时RAID卡的数据
+
+---
+
+
+**==自定义类型==**
+
+---
+`Details`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+# bmc.kepler.Release.ThermalControlStrategy
+
+**==方法==**
+
+---
+
+`GetActivatedPolicy`
+
+获取指定散热器件和模式生效的调速因子
+
+**参数**
+- `Type`: String \- 散热器件类型
+- `Mode`: U8 \- 查询模式，0表示生效因子，1表示生效算法
+
+**返回值**
+- `ActivatedPolicy`: String 
+
+---
+
 
 # bmc.kepler.Release.TraceChip
 
-## 方法
-### `TraceChip`
+**==方法==**
 
-**描述：** 控制芯片对象的实时数据跟踪。start：开始跟踪，stop：停止跟踪
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Action` | `String` |trace动作，start：跟踪芯片对象的读写数据，stop：停止跟踪芯片对象的读写数据 |
+`TraceChip`
+
+控制芯片对象的实时数据跟踪。start：开始跟踪，stop：停止跟踪
+
+**参数**
+- `Action`: String \- trace动作，start：跟踪芯片对象的读写数据，stop：停止跟踪芯片对象的读写数据
+
+---
+
 
 # bmc.kepler.Scanner
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Value` | `U64` |只读 | 变更广播 | Scanner的值 |
@@ -7715,7 +9201,7 @@ title: 资源协作接口
 
 # bmc.kepler.Scanner.Aggregate
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AggregateOffset` | `U32` |只读 | 变更广播 | Scanner在汇聚数据中的相对偏移 |
@@ -7723,7 +9209,7 @@ title: 资源协作接口
 
 # bmc.kepler.SessionService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SessionTimeout` | `U32` |读写 | 变更广播 | 会话超时时间(秒) |
@@ -7733,7 +9219,7 @@ title: 资源协作接口
 
 # bmc.kepler.SessionService.Session
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ClientOriginIPAddress` | `String` |只读 | 变更广播 | 客户端ip |
@@ -7751,269 +9237,345 @@ title: 资源协作接口
  | `AccountId` | `String` |只读 | 变更广播 | 登录用户id |
  | `BrowserType` | `U8` |只读 | 变更广播 | 浏览器类型 |
 
-## 方法
-### `SessionDelete`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LogoutType` | `U8` |会话退出类型 |
+---
+
+`SessionDelete`
+
+删除会话
+
+**参数**
+- `LogoutType`: U8 \- 会话退出类型
+
+---
+
 
 # bmc.kepler.SessionService.Sessions
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ValidateSsoClient` | `Boolean` |读写 | 变更广播 | SSO登录ip校验使能开关 |
 
-## 方法
-### `NewSession`
+**==方法==**
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UserName` | `String` | |
-| `Password` | `U8[]` | |
-| `SessionType` | `U8` | |
-| `Domain` | `String` | |
-| `Ip` | `String` | |
-| `ExtraData` | `ExtraDataDict` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Token` | `String` | |
-| `CsrfToken` | `String` | |
-| `SessionId` | `String` | |
-### `NewRemoteConsoleSession`
+`NewSession`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Token` | `String` | |
-| `SessionType` | `U8` | |
-| `SessionMode` | `U8` | |
+创建会话
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RemoteConsoleToken` | `String` | |
-| `RemoteConsoleSessionId` | `String` | |
-### `NewVNCSession`
+**参数**
+- `UserName`: String 
+- `Password`: U8[] 
+- `SessionType`: U8 
+- `Domain`: String 
+- `Ip`: String 
+- `ExtraData`: ExtraDataDict 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CipherText` | `String` | |
-| `AuthChallenge` | `String` | |
-| `SessionMode` | `U8` | |
+**返回值**
+- `Token`: String 
+- `CsrfToken`: String 
+- `SessionId`: String 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VNCSessionId` | `String` | |
-### `ValidateSessionWithCsrf`
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionType` | `U8` | |
-| `Token` | `String` | |
-| `CsrfToken` | `String` | |
+`NewRemoteConsoleSession`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionId` | `String` | |
-### `ValidateSession`
+新建RemoteConsole会话
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionType` | `U8` | |
-| `Token` | `String` | |
+**参数**
+- `Token`: String 
+- `SessionType`: U8 
+- `SessionMode`: U8 
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionId` | `String` | |
-### `GetSessionLogoutType`
+**返回值**
+- `RemoteConsoleToken`: String 
+- `RemoteConsoleSessionId`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionId` | `String` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LogoutType` | `U8` | |
-### `SessionHeartBeat`
+`NewVNCSession`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionId` | `String` | |
-| `RemainActiveSeconds` | `U8` | |
-### `GetCLISessionList`
+新建VNC会话
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CLISessions` | `Array` | |
-### `NewSessionBySSO`
+**参数**
+- `CipherText`: String 
+- `AuthChallenge`: String 
+- `SessionMode`: U8 
 
-**描述：** 通过SSOToken创建会话
+**返回值**
+- `VNCSessionId`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Token` | `String` | |
-| `SessionType` | `U8` | |
-| `SessionMode` | `U8` | |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Token` | `String` | |
-| `CsrfToken` | `String` | |
-| `SessionId` | `String` | |
-### `SetKvmKey`
+`ValidateSessionWithCsrf`
 
-**描述：** 设置KVM直连凭证
+基于token认证session的有效性
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SecretKey` | `String` | |
-| `SessionMode` | `U8` | |
-### `DeleteAllSessions`
+**参数**
+- `SessionType`: U8 
+- `Token`: String 
+- `CsrfToken`: String 
 
-**描述：** 删除对应类型的所有会话
+**返回值**
+- `SessionId`: String 
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SessionType` | `U8` | |
-| `SessionLogoutType` | `U8` | |
-### `NewSessionByCert`
+---
 
-**描述：** 双因素认证创建会话
+`ValidateSession`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SerialNumber` | `String` | |
-| `Issuer` | `String` | |
-| `Subject` | `String` | |
-| `Ip` | `String` | |
-| `BrowserType` | `U8` | |
+基于token认证session的有效性
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Token` | `String` | |
-| `CsrfToken` | `String` | |
-| `SessionId` | `String` | |
+**参数**
+- `SessionType`: U8 
+- `Token`: String 
 
-## 自定义类型
+**返回值**
+- `SessionId`: String 
+
+---
+
+`GetSessionLogoutType`
+
+获取会话登出原因
+
+**参数**
+- `SessionId`: String 
+
+**返回值**
+- `LogoutType`: U8 
+
+---
+
+`SessionHeartBeat`
+
+会话心跳,支持指定参数刷新会话不活跃时间
+
+**参数**
+- `SessionId`: String 
+- `RemainActiveSeconds`: U8 
+
+---
+
+`GetCLISessionList`
+
+获取CLI会话列表(基于PID查询)
 
 
-**`CLISession`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SessionId | String | |
-| Username | String | |
-| Ip | String | |
-| LoginTimeStr | String | |
-| Privilege | String[] | |
-| SessionType | String | |
+**返回值**
+- `CLISessions`: Array 
+
+---
+
+`NewSessionBySSO`
+
+通过SSOToken创建会话
+
+**参数**
+- `Token`: String 
+- `SessionType`: U8 
+- `SessionMode`: U8 
+
+**返回值**
+- `Token`: String 
+- `CsrfToken`: String 
+- `SessionId`: String 
+
+---
+
+`SetKvmKey`
+
+设置KVM直连凭证
+
+**参数**
+- `SecretKey`: String 
+- `SessionMode`: U8 
+
+---
+
+`DeleteAllSessions`
+
+删除对应类型的所有会话
+
+**参数**
+- `SessionType`: U8 
+- `SessionLogoutType`: U8 
+
+---
+
+`NewSessionByCert`
+
+双因素认证创建会话
+
+**参数**
+- `SerialNumber`: String 
+- `Issuer`: String 
+- `Subject`: String 
+- `Ip`: String 
+- `BrowserType`: U8 
+
+**返回值**
+- `Token`: String 
+- `CsrfToken`: String 
+- `SessionId`: String 
+
+---
 
 
-**`OccupationMode`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| Shared | Enum |0 |
-| Exclusive | Enum |1 |
+**==自定义类型==**
 
+---
+`CLISession`: 结构体类型
+- `SessionId`: String 
+- `Username`: String 
+- `Ip`: String 
+- `LoginTimeStr`: String 
+- `Privilege`: String[] 
+- `SessionType`: String 
 
-**`ExtraDataDict`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`OccupationMode`: 枚举类型
+- 0: `Shared`
+- 1: `Exclusive`
 
+---
+`ExtraDataDict`: 结构体类型
+- `key`: String 
+- `value`: String 
 
-**`SessionType`** 枚举：
-|字段名|类型| 数值 |
-|-------|-----|-----|
-| GUI | Enum |0 |
-| Redfish | Enum |1 |
-| CLI | Enum |2 |
-| SSO | Enum |3 |
-| KVM | Enum |4 |
-| VNC | Enum |5 |
-| KVM_VMM | Enum |6 |
-| VIDEO | Enum |7 |
-| ALL | Enum |255 |
+---
+`SessionType`: 枚举类型
+- 0: `GUI`
+- 1: `Redfish`
+- 2: `CLI`
+- 3: `SSO`
+- 4: `KVM`
+- 5: `VNC`
+- 6: `KVM_VMM`
+- 7: `VIDEO`
+- 255: `ALL`
 
 # bmc.kepler.SystemControl
 
-## 方法
-### `ForceReset`
+**==方法==**
 
-**描述：** 强制复位BMC的接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResetType` | `U8` |重启类型0:表示下次从正常系统启动,1:表示下次从最小系统启动 |
-### `GracefulReset`
+`ForceReset`
 
-**描述：** 平滑复位BMC的接口
+强制复位BMC的接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResetType` | `U8` |重启类型0:表示下次从正常系统启动,1:表示下次从最小系统启动 |
+**参数**
+- `ResetType`: U8 \- 重启类型0:表示下次从正常系统启动,1:表示下次从最小系统启动
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutData` | `S32` |返回业务组件善后处理的结果 |
+---
+
+`GracefulReset`
+
+平滑复位BMC的接口
+
+**参数**
+- `ResetType`: U8 \- 重启类型0:表示下次从正常系统启动,1:表示下次从最小系统启动
+
+**返回值**
+- `OutData`: S32 \- 返回业务组件善后处理的结果
+
+---
+
+
+# bmc.kepler.Systems.AirCoolingConfig
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `CtrlMode` | `String` |只读 | 变更广播 | 风扇控制模式（自动/手动/混合） |
+ | `CtrlModePersistType` | `U8` |只读 | 变更广播 | 风扇控制模式的持久化类型;0:不持久化、1:复位持久化、2:掉电持久化 |
+ | `CtrlModeResetPersist` | `String` |只读 | 变更广播 | 复位持久化的风扇控制模式 |
+ | `CtrlModePoweroffPersist` | `String` |只读 | 变更广播 | 掉电持久化的风扇控制模式 |
+ | `TimeOut` | `U32` |只读 | 变更广播 | 手动模式下的超时时间 |
+ | `ManualSpeedPercent` | `U8` |只读 | 变更广播 | 手动模式下的转速级别 |
+ | `ManualSpeedPercentResetPersist` | `U8` |只读 | 变更广播 | 复位持久化的手动模式下的转速级别 |
+ | `ManualSpeedPercentPoweroffPersist` | `U8` |只读 | 变更广播 | 掉电持久化的手动模式下的转速级别 |
+ | `SpeedPercentRange` | `U8[]` |只读 | 变更广播 | 手动设置转速级别允许范围 |
+ | `MinAllowedSpeedPercent` | `U8` |读写 | 变更广播 | 失联状态场景风扇转速级别 |
+ | `InitialSpeedPercent` | `U8` |读写 | 变更广播 | 开机风扇初始转速百分比 |
+ | `ActiveAlgorithm` | `String` |只读 | 变更广播 | 当前实时生效的算法 |
+
+**==方法==**
+
+---
+
+`SetManualSpeedPercent`
+
+设置风扇手动模式转速百分比
+
+**参数**
+- `FanId`: U8 \- 风扇Id
+- `SpeedPercent`: U8 \- 风扇转速百分比
+
+---
+
+`SetCtrlMode`
+
+设置风扇控制模式
+
+**参数**
+- `CtrlMode`: String \- 风扇控制模式
+- `Timeout`: U32 \- 超时时长
+
+---
+
+`SetCtrlModePersist`
+
+设置可持久化的风扇控制模式
+
+**参数**
+- `CtrlMode`: String \- 风扇控制模式
+- `CtrlModePersistType`: U8 \- 当前风扇模式的持久化类型
+- `Timeout`: U32 \- 超时时长
+
+---
+
 
 # bmc.kepler.Systems.BIOSConfiguration
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DEMTEnabled` | `Boolean` |只读 | 变更广播 | DEMT功能是否开启 |
  | `RefreshRate` | `U32` |只读 | 变更广播 | 内存刷新频率 |
 
-## 方法
-### `SetDEMTEnabled`
+**==方法==**
 
-**描述：** 设置DEMT功能是否开启
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DEMTEnabled` | `Boolean` |DEMT功能是否开启 |
-### `SetRefreshRate`
+`SetDEMTEnabled`
 
-**描述：** 设置内存刷新频率
+设置DEMT功能是否开启
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RefreshRate` | `U32` |内存刷新频率 |
+**参数**
+- `DEMTEnabled`: Boolean \- DEMT功能是否开启
+
+---
+
+`SetRefreshRate`
+
+设置内存刷新频率
+
+**参数**
+- `RefreshRate`: U32 \- 内存刷新频率
+
+---
+
 
 # bmc.kepler.Systems.Bios
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
- | `SystemStartupState` | `U8` |只读 | 变更广播 | Bios启动状态 |
+ | `SystemStartupState` | `U8` |只读 | 变更广播 | Bios启动状态, 枚举值, 0: Bios未启动, 32: Bios初始化ME完成, 64: Bios启动到PCIE信息上报完成, 96: SMBIOS write prepare, 99: SMBIOS write start, 102: SMBIOS write finish, 111: Bios进入PXE, 254: Bios Post阶段完成 |
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
  | `Version` | `String` |只读 | 变更广播 | Bios版本信息 |
  | `BackupVersion` | `String` |只读 | 变更广播 | Bios备份版本信息 |
@@ -8037,152 +9599,165 @@ title: 资源协作接口
  | `TeeOSVersion` | `String` |只读 | 变更广播 | TeeOS版本号 |
  | `ResetBiosToDefaultsPending` | `Boolean` |只读 | 变更广播 | 恢复默认命令下发但还没生效，true：表示存在（即未生效），false：表示不存在（即已生效） |
 
-## 方法
-### `ClearCmos`
+**==方法==**
 
-**描述：** 清除BIOS配置信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |清除BIOS配置结果 |
-### `SetBiosConfigActiveMode`
+`ClearCmos`
 
-**描述：** 设置BIOS配置导入的生效模式
+清除BIOS配置信息
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `U64` |BIOS配置生效模式, 0：导入BIOS待生效配置，BIOS重启后生效 1：恢复BIOS默认配置，再导入BIOS待生效配置，BIOS重启后生效 |
-### `ResetSetupConfig`
 
-**描述：** 清除BIOS配置以及待生效配置
+**返回值**
+- `Result`: S32 \- 清除BIOS配置结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |清除BIOS配置以及待生效配置结果 |
-### `ChangePassword`
+---
 
-**描述：** 修改BIOS密码
+`SetBiosConfigActiveMode`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PasswordType` | `String` |密码类型 |
-| `OldPassword` | `String` |旧密码 |
-| `NewPassword` | `String` |新密码 |
+设置BIOS配置导入的生效模式
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |修改结果，失败：-1，成功:0 |
-### `SetBiosLogEnabled`
+**参数**
+- `Mode`: U64 \- BIOS配置生效模式, 0：导入BIOS待生效配置，BIOS重启后生效 1：恢复BIOS默认配置，再导入BIOS待生效配置，BIOS重启后生效
 
-**描述：** 设置BIOS日志全打印开关
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BiosLogPrintEnabled` | `U8` |BIOS全打印开关 |
+`ResetSetupConfig`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置BIOS全打印开关结果 |
-### `ExportBiosSetup`
+清除BIOS配置以及待生效配置
 
-**描述：** 导出Bios的配置
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FileType` | `String` |导出文件类型：Registry、CurrentValue、Setting、Result、ConfigValue |
+**返回值**
+- `Result`: S32 \- 清除BIOS配置以及待生效配置结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `String` |导出Bios的配置结果 |
-### `ImportBiosSetup`
+---
 
-**描述：** 导入Bios配置
+`ChangePassword`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FileType` | `String` |导入文件类型：Registry、CurrentValue、Setting、Result、ConfigValue |
-| `Content` | `String` |导入文件内容 |
+修改BIOS密码
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |导入Bios配置结果 |
-### `GetCurrentValueSetting`
+**参数**
+- `PasswordType`: String \- 密码类型
+- `OldPassword`: String \- 旧密码
+- `NewPassword`: String \- 新密码
 
-**描述：** 获取属性（参数ReqKey）当前配置的值
+**返回值**
+- `Result`: S32 \- 修改结果，失败：-1，成功:0
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ReqKey` | `String` |属性名 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RespValue` | `String` |属性当前配置的值 |
-### `RemoveCachedSettings`
+`SetBiosLogEnabled`
 
-**描述：** 清除待生效的配置
+设置BIOS日志全打印开关
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |清除待生效的配置的结果 |
+**参数**
+- `BiosLogPrintEnabled`: U8 \- BIOS全打印开关
+
+**返回值**
+- `Result`: S32 \- 设置BIOS全打印开关结果
+
+---
+
+`ExportBiosSetup`
+
+导出Bios的配置
+
+**参数**
+- `FileType`: String \- 导出文件类型：Registry、CurrentValue、Setting、Result、ConfigValue
+
+**返回值**
+- `Result`: String \- 导出Bios的配置结果
+
+---
+
+`ImportBiosSetup`
+
+导入Bios配置
+
+**参数**
+- `FileType`: String \- 导入文件类型：Registry、CurrentValue、Setting、Result、ConfigValue
+- `Content`: String \- 导入文件内容
+
+**返回值**
+- `Result`: S32 \- 导入Bios配置结果
+
+---
+
+`GetCurrentValueSetting`
+
+获取属性（参数ReqKey）当前配置的值
+
+**参数**
+- `ReqKey`: String \- 属性名
+
+**返回值**
+- `RespValue`: String \- 属性当前配置的值
+
+---
+
+`RemoveCachedSettings`
+
+清除待生效的配置
+
+
+**返回值**
+- `Result`: S32 \- 清除待生效的配置的结果
+
+---
+
 
 # bmc.kepler.Systems.BiosUpgradeService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ActivatedStatus` | `U8` |只读 | 变更广播 | Bios无感升级固件生效状态, 枚举值0/1/2, 0:生效完成; 1:待生效; 2:生效中 |
  | `FirmwareEffectiveStatus` | `U8` |只读 | 变更广播 | Bios普通升级固件生效状态, 枚举值1/2/3, 1:(待生效)固件待写入flash; 2:(生效中)固件已写入flash,待生效; 3:(生效完成)固件已写入flash,且已生效,包含无升级任务 |
 
-## 方法
-### `ActivateFirmware`
+**==方法==**
 
-**描述：** 生效Bios固件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DatabseType` | `String[]` |Bios固件名：imu、imp等 |
-### `GetFirmwareInfo`
+`ActivateFirmware`
 
-**描述：** 获取Bios固件信息
+生效Bios固件
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FirmwareInfo` | `String` |Bios固件信息 |
-### `ExportBiosFirmware`
+**参数**
+- `DatabseType`: String[] \- Bios固件名：imu、imp等
 
-**描述：** 导出Bios固件信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |返回任务Id |
+`GetFirmwareInfo`
+
+获取Bios固件信息
+
+
+**返回值**
+- `FirmwareInfo`: String \- Bios固件信息
+
+---
+
+`ExportBiosFirmware`
+
+导出Bios固件信息
+
+
+**返回值**
+- `TaskId`: U32 \- 返回任务Id
+
+---
+
 
 # bmc.kepler.Systems.BizTopoNode
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemID` | `U8` |只读 | 变更广播 | 系统Id |
 
 # bmc.kepler.Systems.Board
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Slot` | `U8` |只读 | 变更广播 | 槽位号 |
@@ -8214,25 +9789,21 @@ title: 资源协作接口
  | `MultiLogicUnit` | `LogicUnitObject` |只读 | 变更广播 | 单板所有逻辑位号,key:cpld名,value:逻辑位号 |
  | `MultiLogicVersion` | `LogicVerObject` |只读 | 变更广播 | 单板所有逻辑版本号,key:cpld名,value:逻辑版本号 |
 
-## 自定义类型
+**==自定义类型==**
 
+---
+`LogicUnitObject`: 结构体类型
+- `key`: String 
+- `value`: U32 
 
-**`LogicUnitObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | U32 | |
-
-
-**`LogicVerObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`LogicVerObject`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.Board.CpuBoard
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Platform` | `U8` |只读 | 变更广播 | 平台类型 |
@@ -8240,7 +9811,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Board.M2
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `M2SlotPresence` | `U8` |只读 | 变更广播 | M.2盘在位情况,每个bit表示一个槽位,bit0表示SSD1在位,bit1表示SSD2在位 |
@@ -8248,7 +9819,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Board.NpuBoard
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerWatts` | `U16` |只读 | 变更广播 | NPU模组功耗值，单位W |
@@ -8258,45 +9829,49 @@ title: 资源协作接口
  | `Model` | `String` |只读 | 变更广播 | NPU模组型号 |
  | `ComputeCapability` | `String` |只读 | 变更广播 | NPU模组的算力 |
 
-## 方法
-### `Reset`
+**==方法==**
 
-**描述：** 复位DPU卡
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Slot` | `U32` |槽位号 |
+`Reset`
+
+复位DPU卡
+
+**参数**
+- `Slot`: U32 \- 槽位号
+
+---
+
 
 # bmc.kepler.Systems.Board.NpuBoards
 
-## 方法
-### `SetNpuPowerCap`
+**==方法==**
 
-**描述：** 设置NPU封顶功耗
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerCapConfigs` | `Array` |设置NPU封顶功耗参数列表 |
+`SetNpuPowerCap`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FailedList` | `U8[]` |设置失败的NPU模组Id数组 |
+设置NPU封顶功耗
 
-## 自定义类型
+**参数**
+- `PowerCapConfigs`: Array \- 设置NPU封顶功耗参数列表
+
+**返回值**
+- `FailedList`: U8[] \- 设置失败的NPU模组Id数组
+
+---
 
 
-**`PowerCapConfigsItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| NpuId | U8 |NPU模组Id |
-| Power | S16 |封顶功耗调整幅度，正数表示上调，负数表示下调 |
+**==自定义类型==**
+
+---
+`PowerCapConfigsItem`: 结构体类型
+- `NpuId`: U8 \- NPU模组Id
+- `Power`: S16 \- 封顶功耗调整幅度，正数表示上调，负数表示下调
 
 # bmc.kepler.Systems.Board.Unit
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UID` | `String` |只读 | 变更广播 | 组件唯一标识 |
@@ -8306,7 +9881,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.BootOptions
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BootSourceOverrideMode` | `String` |只读 | 变更广播 | 系统启动模式，Legacy或UEFI |
@@ -8316,121 +9891,127 @@ title: 资源协作接口
  | `BootOrder` | `String[]` |只读 | 变更广播 | 系统启动项启动顺序 |
  | `BootModeSupport` | `Boolean` |只读 | 变更广播 | BIOS启动模式是否支持设置 |
  | `BootModeIpmiSettable` | `Boolean` |只读 | 变更广播 | BIOS启动模式是否支持通过IPMI设置 |
+ | `BootOptionPolicy` | `U8` |读写 | 变更广播 | 定制化启动项策略，0：不定制；1：设置永久启动项联动修改启动顺序，设置的永久启动项不被单次启动项覆盖 |
+ | `PreviousBootSourceOverrideTarget` | `String` |只读 | 变更广播 | 上次设置的永久启动项类型 |
 
-## 方法
-### `ShieldIpmiModifyBootModeSupport`
+**==方法==**
 
-**描述：** 屏蔽是否可以通过ipmi设置启动模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ModeSwitch` | `Boolean` |屏蔽启动模式的开关 |
+`ShieldIpmiModifyBootModeSupport`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RespCode` | `S32` |屏蔽结果 |
-### `ImportCertificate`
+屏蔽是否可以通过ipmi设置启动模式
 
-**描述：** 导入Bios的Https启动证书
+**参数**
+- `ModeSwitch`: Boolean \- 屏蔽启动模式的开关
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertString` | `String` |Https启动证书内容 |
-| `CertType` | `String` |Https启动证书类型 |
-### `ImportCrl`
+**返回值**
+- `RespCode`: S32 \- 屏蔽结果
 
-**描述：** 导入Bios的Https启动证书吊销列表
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertString` | `String` |Https启动吊销证书内容 |
-| `CertType` | `String` |Https启动吊销证书类型 |
-### `ResetCrl`
+`ImportCertificate`
 
-**描述：** 重置Bios的Https启动证书吊销列表
+导入Bios的Https启动证书
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResetType` | `String` |Bios的Https证书吊销类型 |
-### `ResetCertificate`
+**参数**
+- `CertString`: String \- Https启动证书内容
+- `CertType`: String \- Https启动证书类型
 
-**描述：** 重置Bios的Https启动证书
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResetType` | `String` |Bios的Https启动证书类型 |
-### `GetCertificate`
+`ImportCrl`
 
-**描述：** 获取Bios的Https启动证书
+导入Bios的Https启动证书吊销列表
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertInfo` | `String` |Bios的Https启动证书类型 |
-### `SetBootOrder`
+**参数**
+- `CertString`: String \- Https启动吊销证书内容
+- `CertType`: String \- Https启动吊销证书类型
 
-**描述：** 设置Bios启动顺序
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BootOrderJson` | `String` |Bios启动顺序 |
+`ResetCrl`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `OutCode` | `S32` |Bios启动顺序返回码 |
-| `ErrName` | `String` |Bios启动顺序错误名 |
-| `ErrValue` | `String` |Bios启动顺序错误值 |
-### `SetStartOption`
+重置Bios的Https启动证书吊销列表
 
-**描述：** 设置Bios启动项
+**参数**
+- `ResetType`: String \- Bios的Https证书吊销类型
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartOption` | `String` |Bios启动项 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置Bios启动项结果 |
-### `SetStartOptionFlag`
+`ResetCertificate`
 
-**描述：** 设置Bios启动项生效次数
+重置Bios的Https启动证书
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartOptionFlag` | `String` |Bios启动项次数 |
+**参数**
+- `ResetType`: String \- Bios的Https启动证书类型
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置Bios启动项生效次数 |
-### `SetBootMode`
+---
 
-**描述：** 设置Bios启动模式
+`GetCertificate`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `mode` | `String` |Bios启动模式 |
+获取Bios的Https启动证书
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RespCode` | `S32` |设置Bios启动模式结果 |
+
+**返回值**
+- `CertInfo`: String \- Bios的Https启动证书类型
+
+---
+
+`SetBootOrder`
+
+设置Bios启动顺序
+
+**参数**
+- `BootOrderJson`: String \- Bios启动顺序
+
+**返回值**
+- `OutCode`: S32 \- Bios启动顺序返回码
+- `ErrName`: String \- Bios启动顺序错误名
+- `ErrValue`: String \- Bios启动顺序错误值
+
+---
+
+`SetStartOption`
+
+设置Bios启动项
+
+**参数**
+- `StartOption`: String \- Bios启动项
+
+**返回值**
+- `Result`: S32 \- 设置Bios启动项结果
+
+---
+
+`SetStartOptionFlag`
+
+设置Bios启动项生效次数
+
+**参数**
+- `StartOptionFlag`: String \- Bios启动项次数
+
+**返回值**
+- `Result`: S32 \- 设置Bios启动项生效次数
+
+---
+
+`SetBootMode`
+
+设置Bios启动模式
+
+**参数**
+- `mode`: String \- Bios启动模式
+
+**返回值**
+- `RespCode`: S32 \- 设置Bios启动模式结果
+
+---
+
 
 # bmc.kepler.Systems.Component
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FruId` | `U8` |只读 | 变更广播 | 关联所在的Fru的Fruid |
@@ -8453,40 +10034,47 @@ title: 资源协作接口
  | `ReplaceFlag` | `U8` |只读 | 变更广播 | 部件是否发生了更换,用于产生SEL日志 |
  | `NodeId` | `String` |只读 | 变更广播 | 节点的ID |
 
-## 方法
-### `UpdateHealth`
+**==方法==**
 
-**描述：** 更新组件健康状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Health` | `U8` |健康状态 |
+`UpdateHealth`
+
+更新组件健康状态
+
+**参数**
+- `Health`: U8 \- 健康状态
+
+---
+
 
 # bmc.kepler.Systems.Components
 
-## 方法
-### `GetComponentTypes`
+**==方法==**
 
-**描述：** 获取当前存在的所有对象的部件类型
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ComponentTypes` | `Array` |所有对象的部件类型列表 |
+`GetComponentTypes`
 
-## 自定义类型
+获取当前存在的所有对象的部件类型
 
 
-**`ComponentTypes`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ComponentType | U8 |部件类型 |
-| ComponentName | String |部件名称 |
+**返回值**
+- `ComponentTypes`: Array \- 所有对象的部件类型列表
+
+---
+
+
+**==自定义类型==**
+
+---
+`ComponentTypes`: 结构体类型
+- `ComponentType`: U8 \- 部件类型
+- `ComponentName`: String \- 部件名称
 
 # bmc.kepler.Systems.ComputerSystem
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 系统Id |
@@ -8501,7 +10089,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.ComputerSystem.Metrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `TotalSystemMemoryGiB` | `Double` |只读 | 变更广播 | 总系统内存容量 |
@@ -8511,7 +10099,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Contact
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `OfficalWeb` | `String` |读写 | 变更广播 | 官网 |
@@ -8524,14 +10112,14 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.ContainedPort
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `NodeId` | `String` |只读 | 变更广播 | 包含物理网口ID |
 
 # bmc.kepler.Systems.CoolingArea
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AreaId` | `U8` |只读 | 变更广播 | 调速域Id |
@@ -8541,7 +10129,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.CoolingConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SmartCoolingState` | `String` |只读 | 变更广播 | 智能调速使能状态 |
@@ -8553,78 +10141,114 @@ title: 资源协作接口
  | `LevelPercentRange` | `U8[]` |只读 | 变更广播 | 手动设置转速级别允许范围 |
  | `SensorLocationSupported` | `Boolean` |只读 | 变更广播 | 是否支持温度海洋界面显示 |
  | `MinAllowedFanSpeedPercent` | `U8` |读写 | 变更广播 | 失联状态场景风扇转速级别 |
+ | `MixedModeSupported` | `Boolean` |只读 | 变更广播 | 是否支持混合模式场景，true：支持混合模式，false：不支持混合模式 |
 
-## 方法
-### `SetSmartCoolingMode`
+**==方法==**
 
-**描述：** 设置智能调速模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `String` |智能调速模式，取值为：Custom、HighPerformance、LowNoise、EnergySaving或LiquidCooling |
-### `SetMedium`
+`SetSmartCoolingMode`
 
-**描述：** 设置散热介质类型
+设置智能调速模式
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Medium` | `String` |散热介质类型：Air或Liquid |
-### `SetManualLevel`
+**参数**
+- `Mode`: String \- 智能调速模式，取值为：Custom、HighPerformance、LowNoise、EnergySaving或LiquidCooling
 
-**描述：** 设置手动模式冷却级别
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UnitId` | `U8` |冷却单元Id |
-| `Level` | `U8` |设置的转速级别 |
-### `SetCtrlMode`
+`SetMedium`
 
-**描述：** 设置冷却单元控制模式
+设置散热介质类型
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CtrlMode` | `String` |冷却单元控制模式 |
-| `Timeout` | `U32` |超时时长 |
-### `GetCustomTargetTemperatures`
+**参数**
+- `Medium`: String \- 散热介质类型：Air或Liquid
 
-**描述：** 获取自定义目标温度点
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CustomTargetTemperatures` | `Array` |自定义目标温度点数组 |
-### `GetAbnormalPolicyEffectiveStatus`
+`SetManualLevel`
 
-**描述：** 获取异常调速策略生效状态
+设置手动模式冷却级别
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PolicyType` | `String` |异常调速类型, Fan, Pump, Temperature, All |
+**参数**
+- `UnitId`: U8 \- 冷却单元Id
+- `Level`: U8 \- 设置的转速级别
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EffectiveStatus` | `Boolean` |异常调速策略生效状态, true:触发异常调速, false:未触发异常调速 |
+---
 
-## 自定义类型
+`SetCtrlMode`
+
+设置冷却单元控制模式
+
+**参数**
+- `CtrlMode`: String \- 冷却单元控制模式
+- `Timeout`: U32 \- 超时时长
+
+---
+
+`GetCustomTargetTemperatures`
+
+获取自定义目标温度点
 
 
-**`CustomTargetTemperatureItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| TemperatureType | U32 |温度点类型 1:Cpu 2:Outlet 3:Disk 4:Memory 5:PCH 6:VRD 7:VDDQ 8:NPUHbm 9:NPUAiCore 10:NPUBoard |
-| TargetTemperatureCelsius | U8 |目标调速温度值 |
-| MinTargetTemperatureCelsius | U8 |目标温度调速温度值的最小值 |
-| MaxTargetTemperatureCelsius | U8 |目标温度调速温度值的最大值 |
+**返回值**
+- `CustomTargetTemperatures`: Array \- 自定义目标温度点数组
+
+---
+
+`GetAbnormalPolicyEffectiveStatus`
+
+获取异常调速策略生效状态
+
+**参数**
+- `PolicyType`: String \- 异常调速类型, Fan, Pump, Temperature, All
+
+**返回值**
+- `EffectiveStatus`: Boolean \- 异常调速策略生效状态, true:触发异常调速, false:未触发异常调速
+
+---
+
+`SetMinPWM`
+
+设置转速下限值
+
+**参数**
+- `DeviceType`: String \- 散热设备类型
+- `DeviceIds`: U8[] \- 散热设备Id数组
+- `DeviceSpeeds`: U8[] \- 散热设备转速数组
+
+---
+
+`GetComponentThermalZone`
+
+获取指定温度点器件类型与散热器件对应关系
+
+**参数**
+- `ComponentType`: String \- 温度器件类型
+
+**返回值**
+- `ComponentThermalZone`: Array \- 指定温度器件对应散热器件数组
+
+---
+
+
+**==自定义类型==**
+
+---
+`CustomTargetTemperatureItem`: 结构体类型
+- `TemperatureType`: U32 \- 温度点类型 1:Cpu 2:Outlet 3:Disk 4:Memory 5:PCH 6:VRD 7:VDDQ 8:NPUHbm 9:NPUAiCore 10:NPUBoard
+- `TargetTemperatureCelsius`: U8 \- 目标调速温度值
+- `MinTargetTemperatureCelsius`: U8 \- 目标温度调速温度值的最小值
+- `MaxTargetTemperatureCelsius`: U8 \- 目标温度调速温度值的最大值
+
+---
+`ComponentThermalZone`: 结构体类型
+- `Slot`: U8 \- 器件id
+- `FanIds`: U8[] \- 器件对应风扇id
+- `PumpIds`: U8[] \- 器件对应泵id
 
 # bmc.kepler.Systems.CoolingFan
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FanId` | `U8` |只读 | 变更广播 | 风扇Id |
@@ -8636,10 +10260,12 @@ title: 资源协作接口
  | `FrontSpeed` | `U16` |只读 | 变更广播 | 前转子转速 |
  | `RearSpeed` | `U16` |只读 | 变更广播 | 后转子转速 |
  | `Level` | `U8` |只读 | 变更广播 | 风扇转速级别 |
+ | `ManualSpeedPercentResetPersist` | `U8` |只读 | 变更广播 | 复位持久化的手动模式下的转速级别 |
+ | `ManualSpeedPercentPoweroffPersist` | `U8` |只读 | 变更广播 | 掉电持久化的手动模式下的转速级别 |
 
 # bmc.kepler.Systems.CoolingPolicy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PolicyIdx` | `U8` |只读 | 变更广播 | 线性调速策略ID |
@@ -8655,20 +10281,33 @@ title: 资源协作接口
  | `SpeedRangeLow` | `S16[]` |只读 | 变更广播 | 线性调速策略转速区间左值 |
  | `SpeedRangeHigh` | `S16[]` |只读 | 变更广播 | 线性调速策略温度区间右值 |
 
-## 方法
-### `SetCustomCoolingPolicy`
+**==方法==**
 
-**描述：** 设置自定义调速策略
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TemperatureArray` | `U8[]` |温度数组 |
-| `FanSpeedArray` | `U8[]` |风扇速度数组 |
+`SetCustomCoolingPolicy`
+
+设置自定义调速策略
+
+**参数**
+- `TemperatureArray`: U8[] \- 温度数组
+- `FanSpeedArray`: U8[] \- 风扇速度数组
+
+---
+
+`SetHysteresis`
+
+设置迟滞量
+
+**参数**
+- `Hysteresis`: U8 \- 迟滞量
+
+---
+
 
 # bmc.kepler.Systems.CoolingPump
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U16` |只读 | 变更广播 | 泵Id |
@@ -8681,7 +10320,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.CoolingRequirement
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RequirementId` | `U64` |只读 | 变更广播 | 目标调速策略Id |
@@ -8697,36 +10336,80 @@ title: 资源协作接口
  | `FailedValue` | `U64` |只读 | 变更广播 | 温度点失效调速值 |
  | `ThresholdValue` | `U8[]` |只读 | 变更广播 | 温度点告警阈值 |
  | `AlarmSpeed` | `U8[]` |只读 | 变更广播 | 告警调速策略 |
+ | `SmartCoolingTargetTemperatureCelsius` | `S16[]` |读写 | 变更广播 | SmartCooling目标值数组 |
+ | `SensorName` | `String` |只读 | 变更广播 | 目标调速策略关联的传感器名称 |
 
-## 方法
-### `SetTargetTemperature`
+**==方法==**
 
-**描述：** 自定义目标温度
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TemperatureCelsius` | `U8` |目标温度值 |
-### `SetBackupTemperatureCelsius`
+`SetTargetTemperature`
 
-**描述：** 设置备用温度点温度值
+自定义目标温度
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TemperatureCelsius` | `Double` |目标温度值 |
-### `SetBackupTemperatureStatus`
+**参数**
+- `TemperatureCelsius`: U8 \- 目标温度值
 
-**描述：** 设置备用温度点状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |目标温度值 |
+`SetBackupTemperatureCelsius`
+
+设置备用温度点温度值
+
+**参数**
+- `TemperatureCelsius`: Double \- 目标温度值
+
+---
+
+`SetBackupTemperatureStatus`
+
+设置备用温度点状态
+
+**参数**
+- `Status`: U8 \- 目标温度值
+
+---
+
+`SetMaxAllowedTemperature`
+
+设置全速阈值
+
+**参数**
+- `MaxAllowedTemperature`: U8 \- 全速阈值
+
+---
+
+`SetFailedValue`
+
+设置温度失效转速
+
+**参数**
+- `FailedValue`: U64 \- 温度失效转速
+
+---
+
+`SetSmartCoolingTargetTemperature`
+
+设置SmartCooling目标值数组
+
+**参数**
+- `SmartCoolingTargetTemperature`: S16[] \- SmartCooling目标值数组
+
+---
+
+`SetBasicCoolingTargetTemperature`
+
+设置目标温度
+
+**参数**
+- `BasicCoolingTargetTemperature`: U8 \- 目标温度值
+
+---
+
 
 # bmc.kepler.Systems.DPUCard
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BootSourceOverrideMode` | `U8` |只读 | 变更广播 | 系统启动项0：未设置1：PXE启动2：本地磁盘启动 |
@@ -8744,7 +10427,7 @@ title: 资源协作接口
  | `PfMacInfo` | `Array` |只读 | 变更广播 | 扩展卡的Physical Function Port信息、Physical Function Id信息和永久物理地址信息 |
  | `BootSourceOverrideEnabled` | `U8` |只读 | 变更广播 | 系统启动固化选项，0：单次生效1：永久生效 |
  | `Model` | `String` |只读 | 变更广播 | DPU卡名称，如IT21SHSK |
- | `SystemLoadedStatus` | `U8` |只读 | 变更广播 | DPU卡的OS启动状态 |
+ | `SystemLoadedStatus` | `Enum` |只读 | 变更广播 | DPU卡的OS启动状态 |
  | `MRCLogLevel` | `U8` |读写 | 变更广播 | DPU卡BIOS MRC日志等级 |
  | `UEFILogLevel` | `U8` |读写 | 变更广播 | DPU卡BIOS UEFI日志等级 |
  | `LogicVersion` | `String` |只读 | 变更广播 | Cpld版本 |
@@ -8753,63 +10436,83 @@ title: 资源协作接口
  | `MPUBusyStatus` | `U8` |读写 | 变更广播 | MPU繁忙状态 0: 空闲 1: 繁忙 |
  | `OSSupported` | `Boolean` |只读 | 变更广播 | 用来识别是否开启与OS相关的功能，比如QT100n卡没有诊断中断功能 |
 
-## 方法
-### `SetDpuNmi`
+**==方法==**
 
-**描述：** 设置SDI卡诊断中断
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SlotId` | `U8` |槽位号 |
-### `Reset`
+`SetDpuNmi`
 
-**描述：** 复位DPU卡
-### `SetPowerState`
+设置SDI卡诊断中断
 
-**描述：** 设置DPU电源状态
+**参数**
+- `SlotId`: U8 \- 槽位号
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerState` | `U8` |DPU电源状态 |
-### `SetBootOption`
+---
 
-**描述：** 设置系统启动项
+`Reset`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `U8` |DPU系统启动项,0:未设置、1:PXE启动、2:本地磁盘启动 |
-| `Enabled` | `U8` |DPU系统启动固化选项,0:单次生效、1:永久生效 |
-### `ImportPublicKey`
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |传入证书方式，URI：文件格式上传，text：字符串格式上传 |
-| `Content` | `String` |传入内容，当Type是URI时，传入文件路径，Type是text时，传入证书内容 |
-
-## 自定义类型
+复位DPU卡
 
 
-**`PfMacInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Port | U16 | |
-| PfId | U16 | |
-| PermanentMac | String | |
+---
+
+`SetPowerState`
+
+设置DPU电源状态
+
+**参数**
+- `PowerState`: U8 \- DPU电源状态
+
+---
+
+`SetBootOption`
+
+设置系统启动项
+
+**参数**
+- `Mode`: U8 \- DPU系统启动项,0:未设置、1:PXE启动、2:本地磁盘启动
+- `Enabled`: U8 \- DPU系统启动固化选项,0:单次生效、1:永久生效
+
+---
+
+`ImportPublicKey`
+
+导入证书
+
+**参数**
+- `Type`: String \- 传入证书方式，URI：文件格式上传，text：字符串格式上传
+- `Content`: String \- 传入内容，当Type是URI时，传入文件路径，Type是text时，传入证书内容
+
+---
+
+
+**==自定义类型==**
+
+---
+`PfMacInfoItem`: 结构体类型
+- `Port`: U16 
+- `PfId`: U16 
+- `PermanentMac`: String 
+
+---
+`SystemBootStatus`: 枚举类型
+- 0: `OSBootNotStarted`
+- 1: `OSBootStarting`
+- 2: `OSBootFailed`
+- 3: `OSBootCompleted`
+- 4: `OSBootTimeout`
+- 5: `NoBootableDevice`
 
 # bmc.kepler.Systems.DPUCard.Fault
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HeartBeatLoss` | `U8` |只读 | 变更广播 | 是否发生心跳丢失 |
 
 # bmc.kepler.Systems.DPUCard.Metrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CPUTemperatureCelsius` | `S16` |只读 | 变更广播 | SDI卡CPU温度(单位摄氏度，精度为1摄氏度，有小数点则四舍五入。) |
@@ -8822,7 +10525,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DPUCard.Processor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Architecture` | `String` |只读 | 变更广播 | DPU 的CPU架构 |
@@ -8830,50 +10533,64 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DPUCard.System
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BIOSVersion` | `String` |只读 | 变更广播 | 板卡的BIOS版本号 |
+ | `BiosBootStage` | `Enum` |只读 | 变更广播 | DPU卡的BIOS启动状态 |
  | `MemorySizeGiB` | `U16` |只读 | 变更广播 | DPU内存大小 |
  | `DiskCapacityGiB` | `U16` |只读 | 变更广播 | DPU存储大小 |
  | `SecureBootOptionEnabled` | `Boolean` |读写 | 变更广播 | 是否开启安全启动项 |
 
+**==自定义类型==**
+
+---
+`BiosBootStatus`: 枚举类型
+- 0: `BiosBootNotStarted`
+- 1: `BiosBootStarting`
+- 2: `BiosBootCompleted`
+- 3: `BiosBootTimeout`
+
 # bmc.kepler.Systems.DataAcquisitionService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `U8` |读写 | 变更广播 | 数据采集开关使能状态 |
 
-## 方法
-### `GetHistoryData`
+**==方法==**
 
-**描述：** 根据Component、MetricType、时间筛选Tag、Metric、DataPoint表信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Component` | `String` |采集主体名称 |
-| `MetricType` | `String` |采集类型 |
-| `StartTime` | `U64` |开始时间 |
-| `EndTime` | `U64` |结束时间 |
+`GetHistoryData`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `String` |数据采集信息 |
-### `ClearHistoryData`
+根据Component、MetricType、时间筛选Tag、Metric、DataPoint表信息
 
-**描述：** 清除采集到的数据
+**参数**
+- `Component`: String \- 采集主体名称
+- `MetricType`: String \- 采集类型
+- `StartTime`: U64 \- 开始时间
+- `EndTime`: U64 \- 结束时间
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
+**返回值**
+- `Data`: String \- 数据采集信息
+
+---
+
+`ClearHistoryData`
+
+清除采集到的数据
+
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
 
 # bmc.kepler.Systems.DelayedPowerOnPolicy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Mode` | `String` |读写 | 变更广播 | 延迟上电策略 |
@@ -8881,7 +10598,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DiscreteEvent
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Property` | `U32` |只读 | 变更广播 | 离散事件监听的属性，如果监听类型是组合侦听则代表 IPMI SEL产生使用的数据和方向 |
@@ -8890,7 +10607,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DiscreteSensor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EntityId` | `U8` |只读 | 变更广播 | 传感器对应的实体，来自于IPMI规范，具体需要关联传感器对应的Entity.Id |
@@ -8907,7 +10624,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DiscreteSensorDisplay
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Status` | `String` |只读 | 变更广播 | 传感器当前状态：Enabled：传感器使能；Disabled：传感器禁用；InTest：传感器测试中；Starting：传感器更新中 |
@@ -8916,7 +10633,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.DiskCoolingConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DiskRowTemperatureAvailable` | `Boolean` |只读 | 变更广播 | 背板上硬盘温度是否能正常获取 |
@@ -8927,26 +10644,30 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.EnergyEfficiencyOptimization
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Mode` | `String` |读写 | 变更广播 | 智能节能模式 |
  | `BusinessLoad` | `String` |读写 | 变更广播 | 业务负载 |
 
-## 方法
-### `SetConfiguration`
+**==方法==**
 
-**描述：** 保存节能配置
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BusinessLoad` | `String` |业务负载 |
-| `Configuration` | `String` |节能配置 |
+`SetConfiguration`
+
+保存节能配置
+
+**参数**
+- `BusinessLoad`: String \- 业务负载
+- `Configuration`: String \- 节能配置
+
+---
+
 
 # bmc.kepler.Systems.EnergyMetric
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemPower` | `U32` |只读 | 变更广播 | 系统总输入功率(单位W) |
@@ -8970,102 +10691,109 @@ title: 资源协作接口
  | `PowerPredictStatus` | `U8` |只读 | 变更广播 | 功耗预测模型状态 |
  | `PowerPredictDescription` | `String` |只读 | 变更广播 | 功耗预测工作状态描述 |
  | `HistoryPowerAverageWatts` | `U32` |只读 | 变更广播 | 节能特性开启前平均功率 |
+ | `MinPowerWatts` | `U32` |只读 | 变更广播 | 服务器的最小功耗 |
+ | `MaxPowerWatts` | `U32` |只读 | 变更广播 | 服务器的最大功耗 |
 
-## 方法
-### `PowerResetStatistics`
+**==方法==**
 
-**描述：** 重置功耗统计数据
-### `CollectPowerHistoryData`
+---
 
-**描述：** 收集历史功率数据
+`PowerResetStatistics`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |文件导出路径 |
-| `Domain` | `String` |数据域 |
-| `DomainId` | `U32` |域Id |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务Id |
-### `ResetPowerHistoryData`
-
-**描述：** 清空历史功率数据
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Domain` | `String` |数据域 |
-| `DomainId` | `U32` |域Id |
-### `GetPowerHistoryData`
-
-**描述：** 获取历史功耗统计数据
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Domain` | `String` |数据域 |
-| `DomainId` | `U32` |域Id |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerHistoryData` | `Array` |收集历史功耗数据 |
-### `SetHighPowerThresholdWatts`
-
-**描述：** 设置功耗告警阈值
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `HighPowerThresholdWatts` | `Double` |功耗告警阈值 |
-### `GetPredictedPowerData`
-
-**描述：** 获取功耗预测数据
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PredictedPowerData` | `Array` |预测的未来整机功耗 |
-### `GetPredictedPowerSavedData`
-
-**描述：** 获取节能收益预测数据
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PredictedPowerSavedData` | `Array` |开启节能功能后模型预测的未来整机功耗 |
-
-## 自定义类型
+重置功耗统计数据
 
 
-**`PowerHistoryDataItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Time | String |统计时间 |
-| PowerWatts | U32 |系统功率 |
-| PowerAverageWatts | U32 |系统平均功率 |
-| PowerPeakWatts | U32 |系统峰值功率 |
+---
+
+`CollectPowerHistoryData`
+
+收集历史功率数据
+
+**参数**
+- `FilePath`: String \- 文件导出路径
+- `Domain`: String \- 数据域
+- `DomainId`: U32 \- 域Id
+
+**返回值**
+- `TaskId`: U32 \- 任务Id
+
+---
+
+`ResetPowerHistoryData`
+
+清空历史功率数据
+
+**参数**
+- `Domain`: String \- 数据域
+- `DomainId`: U32 \- 域Id
+
+---
+
+`GetPowerHistoryData`
+
+获取历史功耗统计数据
+
+**参数**
+- `Domain`: String \- 数据域
+- `DomainId`: U32 \- 域Id
+
+**返回值**
+- `PowerHistoryData`: Array \- 收集历史功耗数据
+
+---
+
+`SetHighPowerThresholdWatts`
+
+设置功耗告警阈值
+
+**参数**
+- `HighPowerThresholdWatts`: Double \- 功耗告警阈值
+
+---
+
+`GetPredictedPowerData`
+
+获取功耗预测数据
 
 
-**`PredictedPowerDataItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Time | String |预测时间 |
-| PredictedPowerWatts | U32 |预测时间的整机功耗 |
+**返回值**
+- `PredictedPowerData`: Array \- 预测的未来整机功耗
+
+---
+
+`GetPredictedPowerSavedData`
+
+获取节能收益预测数据
 
 
-**`PredictedPowerSavedDataItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Time | String |预测时间 |
-| PredictedPowerSavedWatts | U32 |开启节能功能后模型预测的未来整机功耗 |
+**返回值**
+- `PredictedPowerSavedData`: Array \- 开启节能功能后模型预测的未来整机功耗
+
+---
+
+
+**==自定义类型==**
+
+---
+`PowerHistoryDataItem`: 结构体类型
+- `Time`: String \- 统计时间
+- `PowerWatts`: U32 \- 系统功率
+- `PowerAverageWatts`: U32 \- 系统平均功率
+- `PowerPeakWatts`: U32 \- 系统峰值功率
+
+---
+`PredictedPowerDataItem`: 结构体类型
+- `Time`: String \- 预测时间
+- `PredictedPowerWatts`: U32 \- 预测时间的整机功耗
+
+---
+`PredictedPowerSavedDataItem`: 结构体类型
+- `Time`: String \- 预测时间
+- `PredictedPowerSavedWatts`: U32 \- 开启节能功能后模型预测的未来整机功耗
 
 # bmc.kepler.Systems.Entity
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | Entity Id，IPMI 规范 43.14 |
@@ -9078,7 +10806,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.EventSummary
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MinorCount` | `U32` |只读 | 变更广播 | 当前system的一般事件的汇总数量 |
@@ -9087,7 +10815,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Events
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Health` | `String` |只读 | 变更广播 | 系统健康状态,取值有0：Normal，1：Minor，2：Major，3：Critical |
@@ -9104,204 +10832,212 @@ title: 资源协作接口
  | `AuxVersion` | `String` |只读 | 变更广播 | 告警语言配置的辅助版本 |
  | `EventMode` | `U8` |读写 | 变更广播 | 事件的记录模式，0: 默认模式，记录达到最大数量后转储； 1： 记录达到最大数量后环形记录 |
 
-## 方法
-### `MockEvent`
+**==方法==**
 
-**描述：** 事件模拟接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventCode` | `String` |事件码 |
-| `Enabled` | `U8` |模拟状态标识，1：开启模拟，0：关闭模拟 |
-| `ObjectIndex` | `U16` |事件下标 |
-| `MockState` | `U8` |事件状态，1：生成告警，0：恢复告警 |
-### `GetAlarmList`
+`MockEvent`
 
-**描述：** 查询当前告警接口
+事件模拟接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartId` | `U16` |事件索引 |
-| `Count` | `U16` |事件条数 |
-| `QueryParameters` | `Array` |带查询参数列表 |
+**参数**
+- `EventCode`: String \- 事件码
+- `Enabled`: U8 \- 模拟状态标识，1：开启模拟，0：关闭模拟
+- `ObjectIndex`: U16 \- 事件下标
+- `MockState`: U8 \- 事件状态，1：生成告警，0：恢复告警
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Total` | `U16` |事件总条数 |
-| `EventList` | `Array` |事件详细信息列表 |
-### `GetEventList`
+---
 
-**描述：** 查询历史事件接口
+`GetAlarmList`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StartId` | `U16` |事件索引 |
-| `Count` | `U16` |事件条数 |
-| `QueryParameters` | `Array` |可选参数包括:1.语言(en:英文  zh:中文  默认英文)2.SelLevel日志级别(Informational/Minor/Major/Critical)3.SelObjectType主体类型4.SelBeginTime开始事件戳(yyyy-MM-dd HH:mm:ss)5.SelEndTime结束时间戳6.SelSearchString关键字,用于模糊匹配事件描述、事件码,ASCII范围(0x20~0x7E),长度0~20字符 |
+查询当前告警接口
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Total` | `U16` |事件总条数 |
-| `EventList` | `Array` |事件详细信息列表 |
-### `ClearEventList`
+**参数**
+- `StartId`: U16 \- 事件索引
+- `Count`: U16 \- 事件条数
+- `QueryParameters`: Array \- 带查询参数列表
 
-**描述：** 清除全部事件
-### `GetEventInfo`
+**返回值**
+- `Total`: U16 \- 事件总条数
+- `EventList`: Array \- 事件详细信息列表
 
-**描述：** 查询系统信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Version` | `String` |事件配置版本 |
-| `CurEventCount` | `U16` |当前事件数量 |
-| `MaxEventCount` | `U16` |最大事件数量 |
-### `MaskEvent`
+`GetEventList`
 
-**描述：** 屏蔽事件接口
+查询历史事件接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventCode` | `String` |事件码 |
-| `MaskState` | `U8` |屏蔽状态, 0:开启屏蔽  1:关闭屏蔽 |
-| `Mode` | `U8` |屏蔽模式, 1:NONE,不保存屏蔽状态,重启失效  2:RESET,重启后保持屏蔽  3:AC后保持屏蔽 |
-### `GetMaskedEventList`
+**参数**
+- `StartId`: U16 \- 事件索引
+- `Count`: U16 \- 事件条数
+- `QueryParameters`: Array \- 可选参数包括:1.语言(en:英文  zh:中文  默认英文)2.SelLevel日志级别(Informational/Minor/Major/Critical)3.SelObjectType主体类型4.SelBeginTime开始事件戳(yyyy-MM-dd HH:mm:ss)5.SelEndTime结束时间戳6.SelSearchString关键字,用于模糊匹配事件描述、事件码,ASCII范围(0x20~0x7E),长度0~20字符
 
-**描述：** 查询屏蔽事件列表
+**返回值**
+- `Total`: U16 \- 事件总条数
+- `EventList`: Array \- 事件详细信息列表
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MaskedEventList` | `Array` |屏蔽事件列表信息 |
-### `AddEvent`
+---
 
-**描述：** 添加软件事件接口
+`ClearEventList`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventInfo` | `Array` |必选参数:(ComponentName:事件主体名称  State:事件状态  EventKeyId:事件标识  EventName:事件名称  MessageArgs:动态参数列表  SystemId:事件归属的SystemId  ManagerId:事件归属的ManagerId  ChassisId:事件归属的ChassisId  NodeId:事件对应的对象) 可选参数:(SubjectType:事件主体类型) |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RecordId` | `String` |添加事件的记录标识 |
-### `ExportEvent`
-
-**描述：** 导出历史事件记录
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |导出历史事件的路径 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |Task标识, 用于拼接任务路径 |
-### `CheckEventName`
-
-**描述：** 校验Eventname集合
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventName` | `String[]` |需要校验的EventName列表 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `Boolean[]` |校验的结果列表 |
-### `SetAlarmName`
-
-**描述：** 定制告警名称
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AlarmName` | `String` |定制的告警名称 |
-### `SetEventSeverity`
-
-**描述：** 设置事件的严重等级
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventCode` | `String` |告警码 |
-| `Severity` | `U8` |设置的告警级别(0:Normal  1:Minor  2:Major  3:Critical) |
-### `SetEventAction`
-
-**描述：** 设置事件产生后的动作
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventKeyId` | `String` |告警定义 |
-| `Action` | `U8` |设置的事件动作(0:无动作  1:下电0S  2:复位OS  3:下电后上电) |
-### `AddSel`
-
-**描述：** 动态添加oem的sel生成对应的event
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `EventInfo` | `Array` |必选参数:(EventCode:事件码  State:事件状态  Severity:事件严重等级  Description:事件描述  OldEventCode:旧事件码)等 |
-
-## 自定义类型
+清除全部事件
 
 
-**`EventInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| MappingTable | Array |事件信息键值表,键的值包括:严重程度，事件关联的组件名称，事件状态，事件码，事件产生时间戳，事件描述，事件建议，事件原因，事件影响，事件动作，事件策略标识，事件上报通道掩码，事件触发模式，led显示故障码，旧事件码，事件主体类型，事件名称，事件动态参数，事件归属的SystemId，事件归属的ManagerId，事件归属的ChassisId，事件对应的对象 |
+---
+
+`GetEventInfo`
+
+查询系统信息
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+**返回值**
+- `Version`: String \- 事件配置版本
+- `CurEventCount`: U16 \- 当前事件数量
+- `MaxEventCount`: U16 \- 最大事件数量
+
+---
+
+`MaskEvent`
+
+屏蔽事件接口
+
+**参数**
+- `EventCode`: String \- 事件码
+- `MaskState`: U8 \- 屏蔽状态, 0:开启屏蔽  1:关闭屏蔽
+- `Mode`: U8 \- 屏蔽模式, 1:NONE,不保存屏蔽状态,重启失效  2:RESET,重启后保持屏蔽  3:AC后保持屏蔽
+
+---
+
+`GetMaskedEventList`
+
+查询屏蔽事件列表
 
 
-**`MaskedEventInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| EventCode | String |被屏蔽事件的事件码 |
-| EventName | String |被屏蔽事件的事件标识 |
+**返回值**
+- `MaskedEventList`: Array \- 屏蔽事件列表信息
+
+---
+
+`AddEvent`
+
+添加软件事件接口
+
+**参数**
+- `EventInfo`: Array \- 必选参数:(ComponentName:事件主体名称  State:事件状态  EventKeyId:事件标识  EventName:事件名称  MessageArgs:动态参数列表  SystemId:事件归属的SystemId  ManagerId:事件归属的ManagerId  ChassisId:事件归属的ChassisId  NodeId:事件对应的对象) 可选参数:(SubjectType:事件主体类型)
+
+**返回值**
+- `RecordId`: String \- 添加事件的记录标识
+
+---
+
+`ExportEvent`
+
+导出历史事件记录
+
+**参数**
+- `Path`: String \- 导出历史事件的路径
+
+**返回值**
+- `TaskId`: U32 \- Task标识, 用于拼接任务路径
+
+---
+
+`CheckEventName`
+
+校验Eventname集合
+
+**参数**
+- `EventName`: String[] \- 需要校验的EventName列表
+
+**返回值**
+- `Result`: Boolean[] \- 校验的结果列表
+
+---
+
+`SetAlarmName`
+
+定制告警名称
+
+**参数**
+- `AlarmName`: String \- 定制的告警名称
+
+---
+
+`SetEventSeverity`
+
+设置事件的严重等级
+
+**参数**
+- `EventCode`: String \- 告警码
+- `Severity`: U8 \- 设置的告警级别(0:Normal  1:Minor  2:Major  3:Critical)
+
+---
+
+`SetEventAction`
+
+设置事件产生后的动作
+
+**参数**
+- `EventKeyId`: String \- 告警定义
+- `Action`: U8 \- 设置的事件动作(0:无动作  1:下电0S  2:复位OS  3:下电后上电)
+
+---
+
+`AddSel`
+
+动态添加oem的sel生成对应的event
+
+**参数**
+- `EventInfo`: Array \- 必选参数:(EventCode:事件码  State:事件状态  Severity:事件严重等级  Description:事件描述  OldEventCode:旧事件码)等
+
+---
+
+
+**==自定义类型==**
+
+---
+`EventInfo`: 结构体类型
+- `MappingTable`: Array \- 事件信息键值表,键的值包括:严重程度，事件关联的组件名称，事件状态，事件码，事件产生时间戳，事件描述，事件建议，事件原因，事件影响，事件动作，事件策略标识，事件上报通道掩码，事件触发模式，led显示故障码，旧事件码，事件主体类型，事件名称，事件动态参数，事件归属的SystemId，事件归属的ManagerId，事件归属的ChassisId，事件对应的对象
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String 
+- `Value`: String 
+
+---
+`MaskedEventInfo`: 结构体类型
+- `EventCode`: String \- 被屏蔽事件的事件码
+- `EventName`: String \- 被屏蔽事件的事件标识
 
 # bmc.kepler.Systems.ExceptionInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CaterrDiagnoseResult` | `U8` |只读 | 变更广播 | 根据CATERR诊断结果触发对应事件 |
  | `LocalSystemId` | `U8` |只读 | 变更广播 | 故障所在系统的物理编号,主系统编号0,同一个主系统内的子系统依次编号,从1开始 |
 
-## 方法
-### `DumpProcessorLog`
+**==方法==**
 
-**描述：** 宕机收集
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LogType` | `String` |宕机收集支持的类型,当前只支持'RAS', 预留扩展'ALL'、'RAS' |
-| `Path` | `String` |宕机收集的文件路径,指定目录'/tmp'或缺省，缺省情况下目录是'/tmp' |
+`DumpProcessorLog`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |Dump Processor Log Task Id |
+宕机收集
+
+**参数**
+- `LogType`: String \- 宕机收集支持的类型,当前只支持RAS,预留扩展ALL、RAS
+- `Path`: String \- 宕机收集的文件路径,指定目录/tmp或缺省,缺省情况下目录是/tmp
+
+**返回值**
+- `TaskId`: U32 \- Dump Processor Log Task Id
+
+---
+
 
 # bmc.kepler.Systems.FDMDomain.CPURAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | CPU所在的系统的Id |
@@ -9319,10 +11055,12 @@ title: 资源协作接口
  | `InterConnectionLaneFault` | `U8` |只读 | 变更广播 | CPU互联链路异常 |
  | `InterConnectionLaneErrorMask` | `U8` |只读 | 变更广播 | CPU互联总线(HCCS)故障Lane编号/位图,举例:bit0:Lane0;bit1:Lane1 |
  | `CacheWayErrorMask` | `U8` |只读 | 变更广播 | CacheWay异常状态，0表示正常，bit位：0表示L1，1表示L2，2表示L3 |
+ | `CurrentPeriodCacheUncorrectableECCErrorCount` | `U32` |只读 | 变更广播 | 统计CPU Cache模块运行周期内发生的不可纠正错误次数，取值范围：0~0xFFFFFFFF。系统上下电/复位/更换部件时，统计次数清零。 |
+ | `LifeTimeCacheUncorrectableECCErrorCount` | `U32` |只读 | 变更广播 | 统计CPU Cache模块生命周期内发生的不可纠正错误次数，取值范围：0~0xFFFFFFFF。更换部件时，统计次数清零。 |
 
 # bmc.kepler.Systems.FDMDomain.MemoryOnChipRAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CorrectableECC` | `U8` |只读 | 变更广播 | MemoryOnChip发生可纠正错误, 取值: 0-未发生,1-发生 |
@@ -9331,10 +11069,11 @@ title: 资源协作接口
  | `ParityError` | `U8` |只读 | 变更广播 | MemoryOnChip发生奇偶校验错误, 取值：0-未发生，1-发生 |
  | `CorrectableECCStorm` | `U8` |只读 | 变更广播 | MemoryOnChip发生CE风暴错误, 取值：0-未发生，1-发生 |
  | `CorrectableECCOverflow` | `U8` |只读 | 变更广播 | MemoryOnChip发生CE漏斗溢出错误, 取值：0-未发生，1-发生 |
+ | `IsolationStatus` | `U8` |只读 | 变更广播 | 内存隔离自愈执行状态，取值范围：0（未执行隔离）、1（已成功执行隔离）、其他（预留）。系统上下电/复位时，恢复到未执行隔离状态。 |
 
 # bmc.kepler.Systems.FDMDomain.MemoryRAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 内存所在系统的id |
@@ -9357,10 +11096,15 @@ title: 资源协作接口
  | `ErrorStormCount` | `U32` |只读 | 变更广播 | 内存条的CE风暴次数 |
  | `CorrectableECCStorm` | `U8` |只读 | 变更广播 | 内存发生CE风暴, 取值: 0-未发生,1-非定制规则下发生CE风暴,其他-定制规则下发生CE风暴 |
  | `CorrectableECCOverflow` | `U8` |只读 | 变更广播 | 内存发生CE漏斗溢出, 取值: 0-未发生,其他-发生 |
+ | `CurrentPeriodUncorrectableECCErrorCount` | `U32` |只读 | 变更广播 | 统计内存运行周期内发生的不可纠正错误次数，取值范围：0~0xFFFFFFFF。系统上下电/复位/更换部件时，统计次数清零。 |
+ | `LifeTimeUncorrectableECCErrorCount` | `U32` |只读 | 变更广播 | 统计内存生命周期内发生的不可纠正错误次数，取值范围：0~0xFFFFFFFF。更换部件时，统计次数清零。 |
+ | `CorrectableECCStormBurstCount` | `U32` |只读 | 变更广播 | 统计内存发生超级CE风暴的次数，取值范围：0~0xFFFFFFFF。系统下电/复位时，统计次数清零。 |
+ | `DataPoisoned` | `U8` |只读 | 变更广播 | 内存检测到Data Poisoning。从0到1表示故障事件发生，从1到0不表示故障事件恢复。 |
+ | `CorrectableECCOverfrequencyCount` | `U32` |只读 | 变更广播 | 系统运行期间，内存CE故障发生频率超门限的次数。取值范围：0~0xFFFFFFFF。系统上下电/复位时，统计次数清零。 |
 
 # bmc.kepler.Systems.FDMDomain.NPURAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CarrierBoardId` | `U8` |只读 | 变更广播 | NPU载板Id |
@@ -9372,7 +11116,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FDMDomain.PCIeRASCollector
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CorrectableError` | `U8` |只读 | 变更广播 | PCIe设备发生可纠正错误, 取值: 0-未发生, 1-发生 |
@@ -9389,7 +11133,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FDMDomain.SystemRAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
@@ -9397,9 +11141,27 @@ title: 资源协作接口
  | `MemoryConfigErrorType` | `U8` |只读 | 变更广播 | 系统内存配置错误类型 |
  | `MemoryConfigErrorCode` | `String` |只读 | 变更广播 | 系统内存配置错误具体错误码(十六进制字符串格式) |
 
+# bmc.kepler.Systems.FDMDomain.UnknownPCIeRASCollector
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `CorrectableError` | `U8` |只读 | 变更广播 | PCIe设备发生可纠正错误，取值: 0-未发生，1-发生，默认值0。 |
+ | `CorrectableErrorStorm` | `U8` |只读 | 变更广播 | PCIe设备发生可纠正错误风暴，取值: 0-未发生，1-发生，默认值0。 |
+ | `UncorrectableError` | `U8` |只读 | 变更广播 | PCIe设备发生不可纠正错误，取值: 0-未发生，1-发生，默认值0。 |
+ | `FatalError` | `U8` |只读 | 变更广播 | PCIe设备发生致命错误，取值: 0-未发生，1-发生，默认值0。 |
+ | `ParityError` | `U8` |只读 | 变更广播 | PCIe设备发生奇偶校验错误，取值: 0-未发生，1-发生，默认值0。 |
+ | `SystemError` | `U8` |只读 | 变更广播 | PCIe设备发生系统错误，取值: 0-未发生，1-发生，默认值0。 |
+ | `BandwidthReduction` | `U8` |只读 | 变更广播 | PCIe设备发生降带宽事件，取值: 0-未发生，1-发生，默认值0。 |
+ | `LinkSpeedReduced` | `U8` |只读 | 变更广播 | PCIe设备发生降速率事件，取值: 0-未发生，1-发生，默认值0。 |
+ | `DevSegment` | `U8` |只读 | 变更广播 | PCIe设备的root port Segment，默认值：255。发生错误的PCIe设备Segment号，随错误上报赋值。 |
+ | `DevBus` | `U8` |只读 | 变更广播 | PCIe设备的root port Bus，默认值：255。发生错误的PCIe设备Bus号，随错误上报赋值。 |
+ | `DevDevice` | `U8` |只读 | 变更广播 | PCIe设备的root port Device，默认值：255。发生错误的PCIe设备Device号，随错误上报赋值。 |
+ | `DevFunction` | `U8` |只读 | 变更广播 | PCIe设备的root port Function，默认值：255。发生错误的PCIe设备Function号，随错误上报赋值。 |
+
 # bmc.kepler.Systems.FDMService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UnknownCaterrPolicy` | `String` |读写 | 变更广播 | FDM CATERR诊断失败处理策略。NoAction：不做任何处理；Reset：热复位；PowerOff：下电 |
@@ -9420,76 +11182,79 @@ title: 资源协作接口
  | `HbmACLSEnabled` | `Boolean` |读写 | 变更广播 | CPU HBM ACLS开关 |
  | `HbmSoftPPREnabled` | `Boolean` |读写 | 变更广播 | CPU HBM SPPR开关 |
 
-## 方法
-### `SetMemFaultIsolationEnabled`
+**==方法==**
 
-**描述：** 设置内存故障隔离总开关状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `Boolean` |内存故障隔离总开关状态 |
-### `GetFPCMemoryRecords`
+`SetMemFaultIsolationEnabled`
 
-**描述：** 返回所有内存条基础信息、隔离状态与健康分值
+设置内存故障隔离总开关状态
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FPCMemoryRecords` | `Array` |内存条信息，包括内存条基础信息、隔离状态与健康分值 |
-### `GetPendingMemIsolation`
+**参数**
+- `Status`: Boolean \- 内存故障隔离总开关状态
 
-**描述：** 获取联动模式下一次上电期间所有内存待隔离的颗粒信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PendingList` | `Array` |一次上电期间所有内存待隔离的颗粒信息 |
-### `ExecuteMemIsolation`
+`GetFPCMemoryRecords`
 
-**描述：** 联动模式下执行对应id的隔离任务
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SequenceNumList` | `U32[]` |待执行内存隔离记录集合 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务标识 |
-
-## 自定义类型
+返回所有内存条基础信息、隔离状态与健康分值
 
 
-**`FPCMemoryItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SystemId | String | |
-| TimeStamp | U32 | |
-| TimeZone | S32 | |
-| Socket | U8 | |
-| Channel | U8 | |
-| Slot | U8 | |
-| DeviceLocator | String | |
-| SerialNumber | String | |
-| HealthScore | U8 | |
-| IsolationStatus | U8 | |
+**返回值**
+- `FPCMemoryRecords`: Array \- 内存条信息，包括内存条基础信息、隔离状态与健康分值
+
+---
+
+`GetPendingMemIsolation`
+
+获取联动模式下一次上电期间所有内存待隔离的颗粒信息
 
 
-**`IsolationItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| SystemId | String | |
-| SequenceNum | U32 | |
-| TimeStamp | U64 | |
-| ExecutionStatus | U8 | |
-| FailureMode | String | |
-| AddressInfo | String | |
+**返回值**
+- `PendingList`: Array \- 一次上电期间所有内存待隔离的颗粒信息
+
+---
+
+`ExecuteMemIsolation`
+
+联动模式下执行对应id的隔离任务
+
+**参数**
+- `SequenceNumList`: U32[] \- 待执行内存隔离记录集合
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务标识
+
+---
+
+
+**==自定义类型==**
+
+---
+`FPCMemoryItem`: 结构体类型
+- `SystemId`: String 
+- `TimeStamp`: U32 
+- `TimeZone`: S32 
+- `Socket`: U8 
+- `Channel`: U8 
+- `Slot`: U8 
+- `DeviceLocator`: String 
+- `SerialNumber`: String 
+- `HealthScore`: U8 
+- `IsolationStatus`: U8 
+
+---
+`IsolationItem`: 结构体类型
+- `SystemId`: String 
+- `SequenceNum`: U32 
+- `TimeStamp`: U64 
+- `ExecutionStatus`: U8 
+- `FailureMode`: String 
+- `AddressInfo`: String 
 
 # bmc.kepler.Systems.Fan
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FanId` | `U16` |只读 | 变更广播 | 风扇ID |
@@ -9524,47 +11289,52 @@ title: 资源协作接口
  | `FunctionDesc` | `String` |只读 | 变更广播 | 功能描述 |
  | `DeviceName` | `String` |只读 | 变更广播 | 部件名称 |
 
-## 方法
-### `SetFanPWM`
+**==方法==**
 
-**描述：** 设置风扇转速
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PWM` | `Double` |风扇转速占空比 |
+`SetFanPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |返回结果，0：设置成功；1：设置失败 |
+设置风扇转速
+
+**参数**
+- `PWM`: Double \- 风扇转速占空比
+
+**返回值**
+- `Result`: U8 \- 返回结果，0：设置成功；1：设置失败
+
+---
+
 
 # bmc.kepler.Systems.FanSnapshot
 
-## 方法
-### `GetActivatedPolicyFactors`
+**==方法==**
 
-**描述：** 获取已激活的风扇转速最高的调速策略因子
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RetData` | `Struct` |返回的数据，数据内容包括：ValidFlag、ActivatedType、PWM和FactorName |
+`GetActivatedPolicyFactors`
 
-## 自定义类型
+获取已激活的风扇转速最高的调速策略因子
 
 
-**`FanSnapshot`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| ValidFlag | Boolean |表示Cooling组件是否有获取到风扇信息，true表示获取成功，false表示获取失败 |
-| ActivatedType | U8 |策略激活类型，1表示触发异常调速，0表示无异常调速 |
-| PWM | U8 |风扇转速百分比 |
-| FactorName | String |当前转速生效的调速因子名称 |
+**返回值**
+- `RetData`: Struct \- 返回的数据，数据内容包括：ValidFlag、ActivatedType、PWM和FactorName
+
+---
+
+
+**==自定义类型==**
+
+---
+`FanSnapshot`: 结构体类型
+- `ValidFlag`: Boolean \- 表示Cooling组件是否有获取到风扇信息，true表示获取成功，false表示获取失败
+- `ActivatedType`: U8 \- 策略激活类型，1表示触发异常调速，0表示无异常调速
+- `PWM`: U8 \- 风扇转速百分比
+- `FactorName`: String \- 当前转速生效的调速因子名称
 
 # bmc.kepler.Systems.FanType
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 风扇型号名 |
@@ -9585,30 +11355,32 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Fans
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
- | `WorkInStandby` | `U8` |只读 | 变更广播 | standby下风扇是否可以运转 |
+ | `WorkInStandby` | `U8` |只读 | 变更广播 | standby下风扇是否可以运转, 1:可以,0:不可以 |
  | `EstimatedTotalPowerWatts` | `U16` |只读 | 变更广播 | 估算的整机风扇总功耗 |
 
-## 方法
-### `SetPWM`
+**==方法==**
 
-**描述：** 设置所有风扇转速
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PWM` | `Double[]` |风扇转速占空比数组 |
+`SetPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |返回结果，0：设置成功；1：设置失败 |
+设置所有风扇转速
+
+**参数**
+- `PWM`: Double[] \- 风扇转速占空比数组
+
+**返回值**
+- `Result`: U8 \- 返回结果，0：设置成功；1：设置失败
+
+---
+
 
 # bmc.kepler.Systems.Fru
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PcbId` | `U8` |只读 | 变更广播 | PcbId, 需要关联到硬件, 从硬件读取Id |
@@ -9627,7 +11399,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FruCtrl
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerState` | `String` |只读 | 变更广播 | 反映实时电源状态 |
@@ -9652,69 +11424,68 @@ title: 资源协作接口
  | `PowerCycleType` | `U8` |只读 | 变更广播 | 0: 无power cycle任务;1: 有power cycle任务;2: 有force power cycle任务 |
  | `PreviousPowerState` | `String` |只读 | 变更广播 | 表示上次通电状态 On: 上电状态;Off: 下电状态 |
 
-## 方法
-### `PowerCtrl`
+**==方法==**
 
-**描述：** 上下电操作
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerCtrlType` | `String` |操作类型 |
-| `RestartCause` | `String` |重启原因 |
+`PowerCtrl`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `S32` |命令执行结果 |
-### `SetPowerOnStrategyExceptions`
+上下电操作
 
-**描述：** 配置例外通电开机策略
+**参数**
+- `PowerCtrlType`: String \- 操作类型
+- `RestartCause`: String \- 重启原因
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Reason` | `String` |调用原因描述 |
-| `Execute` | `String` |例外通电开机策略 Yes: 下次重启执行通电开机 No:  下次重启不执行通电开机策略 None:下次重启清除额外的通电开机策略 |
-| `EffectivePeriod` | `String` |生效周期 Once:单次  Continuous:永久 |
-| `Priority` | `U8` |生效优先级 1-10  1:redfish(外部)  2:内部调用 |
+**返回值**
+- `CmdResult`: S32 \- 命令执行结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U32` |命令执行结果 |
-### `SetACLost`
+---
 
-**描述：** 通知fructrl组件发生整框掉电
+`SetPowerOnStrategyExceptions`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |整框掉电类型, 1:powerdrop引起的AClost |
+配置例外通电开机策略
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U32` |命令执行结果 |
-### `FruPowerCtrl`
+**参数**
+- `Reason`: String \- 调用原因描述
+- `Execute`: String \- 例外通电开机策略 Yes: 下次重启执行通电开机 No:  下次重启不执行通电开机策略 None:下次重启清除额外的通电开机策略
+- `EffectivePeriod`: String \- 生效周期 Once:单次  Continuous:永久
+- `Priority`: U8 \- 生效优先级 1-10  1:redfish(外部)  2:内部调用
 
-**描述：** 根据FruID进行上下电操作
+**返回值**
+- `CmdResult`: U32 \- 命令执行结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerCtrlType` | `String` |操作类型 On:上电 ForceOff:强制下电 GracefulShutDown:安全下电 ForceRestart:强制重启 ForcePowerCycle:强制下电再上电 PowerCycle:安全下电再上电 ACCycle:整框掉电 |
-| `RestartCause` | `String` |重启原因, 详见fructrl组件readme |
-| `FruID` | `U8` |FruID类型 0:计算域 4:交换域 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `S32` |命令执行结果 0:表示执行成功 -1:表示执行失败 |
+`SetACLost`
+
+通知fructrl组件发生整框掉电
+
+**参数**
+- `Type`: U8 \- 整框掉电类型, 1:powerdrop引起的AClost
+
+**返回值**
+- `CmdResult`: U32 \- 命令执行结果
+
+---
+
+`FruPowerCtrl`
+
+根据FruID进行上下电操作
+
+**参数**
+- `PowerCtrlType`: String \- 操作类型 On:上电 ForceOff:强制下电 GracefulShutDown:安全下电 ForceRestart:强制重启 ForcePowerCycle:强制下电再上电 PowerCycle:安全下电再上电 ACCycle:整框掉电
+- `RestartCause`: String \- 重启原因, 详见fructrl组件readme
+- `FruID`: U8 \- FruID类型 0:计算域 4:交换域
+
+**返回值**
+- `CmdResult`: S32 \- 命令执行结果 0:表示执行成功 -1:表示执行失败
+
+---
+
 
 # bmc.kepler.Systems.FruData.Board
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MfgDate` | `String` |只读 | 变更广播 | 生产日期 |
@@ -9727,7 +11498,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FruData.Chassis
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ChassisType` | `String` |只读 | 变更广播 | 关联的Chassis类型 |
@@ -9737,7 +11508,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FruData.Overview
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FruId` | `U8` |只读 | 变更广播 | 关联所在的Fru的Fruid |
@@ -9746,7 +11517,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FruData.Product
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ManufacturerName` | `String` |只读 | 变更广播 | 制造商名称 |
@@ -9760,7 +11531,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.FruData.System
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemManufacturer` | `String` |只读 | 变更广播 | 系统制造商 |
@@ -9772,7 +11543,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.HBM
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LogicTemperatureCelsius` | `Double` |只读 | 变更广播 | HBM Logic区域温度 |
@@ -9780,43 +11551,51 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.HddBackplane
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `StartSlot` | `U8` |只读 | 变更广播 | 指定硬盘起始槽位号 |
 
 # bmc.kepler.Systems.HistoryTemperature
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
- | `TemperatureType` | `U32` |只读 | 变更广播 | 温度类型, 11:进风口 |
+ | `TemperatureType` | `U32` |只读 | 变更广播 | 温度类型, 1:CPU, 2:出风口, 11:进风口, 0xFFFFFFFF:无效值（默认） |
+ | `TemperatureName` | `String` |只读 | 变更广播 | 温度点名称 |
 
-## 方法
-### `GetData`
+**==方法==**
 
-**描述：** 获取温度点历史温度数据
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RetData` | `Array` |返回的温度点历史温度数据 |
-### `ClearData`
+`GetData`
 
-**描述：** 清空温度点历史温度数据
-
-## 自定义类型
+获取温度点历史温度数据
 
 
-**`TemperatureDataItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Time | String |统计时间 |
-| InletTempCelsius | S32 |温度值 |
+**返回值**
+- `RetData`: Array \- 返回的温度点历史温度数据
+
+---
+
+`ClearData`
+
+清空温度点历史温度数据
+
+
+---
+
+
+**==自定义类型==**
+
+---
+`TemperatureDataItem`: 结构体类型
+- `Time`: String \- 统计时间
+- `InletTempCelsius`: S32 \- 温度值
 
 # bmc.kepler.Systems.IPMIEvent
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SensorType` | `U8` |只读 | 变更广播 | IPMI 事件的传感器类型 |
@@ -9825,7 +11604,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.IPv4Address
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Address` | `String` |只读 | 变更广播 | IP地址 |
@@ -9835,7 +11614,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.IPv6Address
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Address` | `String` |只读 | 变更广播 | IP地址 |
@@ -9846,7 +11625,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Led
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | Led灯的名称 |
@@ -9862,27 +11641,29 @@ title: 资源协作接口
  | `OverrideStateColor` | `String` |只读 | 变更广播 | 超驰状态下的颜色 |
  | `Mode` | `U8` |只读 | 变更广播 | Led模式 |
 
-## 方法
-### `SetState`
+**==方法==**
 
-**描述：** 设置Led灯的状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |Led灯的状态 |
-| `Interval` | `U8` |闪烁状态持续时长 |
+`SetState`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |Led灯的状态 |
-| `OnDuration` | `U8` |闪烁状态下亮灯持续时长 |
-| `OffDuration` | `U8` |闪烁状态下关灯持续时长 |
+设置Led灯的状态
+
+**参数**
+- `State`: U8 \- Led灯的状态
+- `Interval`: U8 \- 闪烁状态持续时长
+
+**返回值**
+- `State`: U8 \- Led灯的状态
+- `OnDuration`: U8 \- 闪烁状态下亮灯持续时长
+- `OffDuration`: U8 \- 闪烁状态下关灯持续时长
+
+---
+
 
 # bmc.kepler.Systems.Led.Policy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Normal` | `U16[]` |读写 | 变更广播 | Normal等级亮灯策略 |
@@ -9892,37 +11673,43 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.LiquidCoolingConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CtrlMode` | `String` |只读 | 变更广播 | 冷却单元的控制模式（自动/手动/混合） |
  | `TimeOut` | `U32` |只读 | 变更广播 | 手动模式下的超时时间 |
  | `ManualLevel` | `U8` |只读 | 变更广播 | 手动模式下的转速级别 |
  | `LevelPercentRange` | `U8[]` |只读 | 变更广播 | 手动设置转速级别允许范围 |
+ | `ActiveAlgorithm` | `String` |只读 | 变更广播 | 当前实时生效的算法 |
 
-## 方法
-### `SetManualLevel`
+**==方法==**
 
-**描述：** 设置手动模式冷却级别
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `UnitId` | `U8` |冷却单元Id |
-| `Level` | `U8` |设置的转速级别 |
-### `SetCtrlMode`
+`SetManualLevel`
 
-**描述：** 设置冷却单元控制模式
+设置手动模式冷却级别
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CtrlMode` | `String` |冷却单元控制模式 |
-| `Timeout` | `U32` |超时时长 |
+**参数**
+- `UnitId`: U8 \- 冷却单元Id
+- `Level`: U8 \- 设置的转速级别
+
+---
+
+`SetCtrlMode`
+
+设置冷却单元控制模式
+
+**参数**
+- `CtrlMode`: String \- 冷却单元控制模式
+- `Timeout`: U32 \- 超时时长
+
+---
+
 
 # bmc.kepler.Systems.MPCConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Enabled` | `Boolean` |读写 | 变更广播 | MPC是否使能，默认为false |
@@ -9932,7 +11719,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Mctp
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DiscoverFlag` | `U8` |只读 | 变更广播 | 发现的标志 |
@@ -9945,7 +11732,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Mctp.MctpBinding.PCIe
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `OwnerEid` | `U8` |只读 | 变更广播 | ME的Eid |
@@ -9957,7 +11744,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Mctp.MctpBinding.SMBus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BmcEid` | `U8` |只读 | 变更广播 | SMBus协议使用的BMC的Eid |
@@ -9965,7 +11752,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Mctp.PCIeEndpoint
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ServiceName` | `String` |只读 | 变更广播 | 注册通道的模块名 |
@@ -9975,52 +11762,51 @@ title: 资源协作接口
  | `MediumType` | `U8` |只读 | 变更广播 | 物理介质类型, 0x02:SMBus 2.0 or I2C 100 kHz compatible, 0x0f:PCI compatible (PCI 1.0, 2.0, 2.1, 2.2, 2.3, 3.0, PCI-X 1.0, PCI-X 2.0), 0x80:SMBus 2.0 + I2C 100 kHz OEM master binding |
  | `Status` | `U8` |只读 | 变更广播 | Endpoint状态, 0:初始状态, 1:Endpoint对象发现完成; |
 
-## 方法
-### `Request`
+**==方法==**
 
-**描述：** 发送消息并接收响应的方法
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `U8[]` |请求数据 |
-| `TimeoutMs` | `S32` |超时时间 |
-| `ReqHeaderFileds` | `ReqHeaderFileds` |mctp上层协议请求报文头字段, 完成协议请求报文头的填充。目前支持, NCSI协议: 数据包类型 PacketType, 通道标识 ChannelId, 数据包标识 PackageId; NVME协议: 数据完整校验标识 IC, NVME消息类型 MsgType, 命令插槽标识 CmdSlot; PLDM协议: 报文类型 PldmType, 命令代码 CommandCode |
-| `RspHeaderValidators` | `RspHeaderValidators` |对mctp上层协议返回报文头的校验。支持校验项: NCSI: NCSI协议返回数据包类型 PacketType; PLDM协议: 返回命令代码 CommandCode |
+`Request`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `U8[]` |响应数据 |
-### `Send`
+发送消息并接收响应的方法
 
-**描述：** 发送消息的方法
+**参数**
+- `Data`: U8[] \- 请求数据
+- `TimeoutMs`: S32 \- 超时时间
+- `ReqHeaderFileds`: ReqHeaderFileds \- mctp上层协议请求报文头字段, 完成协议请求报文头的填充。目前支持, NCSI协议: 数据包类型 PacketType, 通道标识 ChannelId, 数据包标识 PackageId; NVME协议: 数据完整校验标识 IC, NVME消息类型 MsgType, 命令插槽标识 CmdSlot; PLDM协议: 报文类型 PldmType, 命令代码 CommandCode
+- `RspHeaderValidators`: RspHeaderValidators \- 对mctp上层协议返回报文头的校验。支持校验项: NCSI: NCSI协议返回数据包类型 PacketType; PLDM协议: 返回命令代码 CommandCode
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Data` | `U8[]` |请求数据 |
-| `ReqHeaderFileds` | `ReqHeaderFileds` |mctp上层协议请求报文头字段, 完成协议请求报文头的填充。目前支持, NCSI协议: 数据包类型 PacketType, 通道标识 ChannelId, 数据包标识 PackageId; NVME协议: 数据完整校验标识 IC, NVME消息类型 MsgType, 命令插槽标识 CmdSlot; PLDM协议: 报文类型 PldmType, 命令代码 CommandCode |
+**返回值**
+- `Data`: U8[] \- 响应数据
 
-## 自定义类型
+---
 
+`Send`
 
-**`ReqHeaderFileds`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+发送消息的方法
+
+**参数**
+- `Data`: U8[] \- 请求数据
+- `ReqHeaderFileds`: ReqHeaderFileds \- mctp上层协议请求报文头字段, 完成协议请求报文头的填充。目前支持, NCSI协议: 数据包类型 PacketType, 通道标识 ChannelId, 数据包标识 PackageId; NVME协议: 数据完整校验标识 IC, NVME消息类型 MsgType, 命令插槽标识 CmdSlot; PLDM协议: 报文类型 PldmType, 命令代码 CommandCode
+
+---
 
 
-**`RspHeaderValidators`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`ReqHeaderFileds`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+---
+`RspHeaderValidators`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.Mctp.PCIeRoutingEntry
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EidRangeSize` | `U8` |只读 | 变更广播 | MCTP标准定义的路由表字段 Eid范围 |
@@ -10032,7 +11818,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Mctp.PCIeTransport
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ServiceName` | `String` |只读 | 变更广播 | 注册通道的模块名 |
@@ -10042,7 +11828,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Memory
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
@@ -10084,10 +11870,11 @@ title: 资源协作接口
  | `TemperatureCelsius` | `Double` |只读 | 变更广播 | 内存温度 |
  | `SilkText` | `String` |只读 | 变更广播 | 内存的板上丝印 |
  | `ErrorCorrection` | `String` |只读 | 变更广播 | 内存设备支持的纠错信息，取值有AddressParity、MultiBitECC、NoECC、SingleBitECC |
+ | `Technology` | `String` |只读 | 变更广播 | 内存的内存技术 |
 
 # bmc.kepler.Systems.Memory.MemoryMetrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BandwidthPercent` | `U8` |只读 | 变更广播 | 占用率 |
@@ -10097,35 +11884,43 @@ title: 资源协作接口
  | `SystemMemoryCachedGiB` | `Double` |只读 | 变更广播 | 内存的缓冲区容量 |
  | `TotalSystemMemoryGiB` | `Double` |只读 | 变更广播 | 内存的总容量 |
 
-## 方法
-### `SetBandwidthThreshold`
+**==方法==**
 
-**描述：** 设置内存占用率门限
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BandwidthThresholdPercent` | `U8` |内存占用率门限 |
+`SetBandwidthThreshold`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置内存占用率门限结果 |
-### `GetBandwidthHistory`
+设置内存占用率门限
 
-**描述：** 获取内存占用率的历史数据
+**参数**
+- `BandwidthThresholdPercent`: U8 \- 内存占用率门限
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `History` | `String` |内存占用率的历史数据 |
-### `ClearBandwidthHistory`
+**返回值**
+- `Result`: S32 \- 设置内存占用率门限结果
 
-**描述：** 清除内存占用率的历史数据
+---
+
+`GetBandwidthHistory`
+
+获取内存占用率的历史数据
+
+
+**返回值**
+- `History`: String \- 内存占用率的历史数据
+
+---
+
+`ClearBandwidthHistory`
+
+清除内存占用率的历史数据
+
+
+---
+
 
 # bmc.kepler.Systems.MemoryChannel
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 内存通道名 |
@@ -10134,10 +11929,11 @@ title: 资源协作接口
  | `LogicalChannelId` | `U8` |只读 | 变更广播 | 逻辑内存通道Id |
  | `DiagnosticFault` | `U8` |读写 | 变更广播 | 严重故障诊断告警状态 |
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
+ | `CorrectableECCStormBurstEvent` | `U8` |读写 | 变更广播 | 内存发生超级CE风暴，取值: 0-未发生，1-发生。系统下电/复位时，恢复到未发生状态。 |
 
 # bmc.kepler.Systems.NCSICapabilities
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PCIeNCSIEnabled` | `U8` |只读 | 变更广播 | PCIE标卡NCSI线缆在位标记 |
@@ -10145,7 +11941,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NPUCard
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerWatts` | `U16` |只读 | 变更广播 | 功耗 |
@@ -10167,7 +11963,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NPUFDMService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `HbmFPCEnabled` | `Boolean` |读写 | 变更广播 | NPU HBM FPC总开关 |
@@ -10176,7 +11972,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkAdapter
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ID` | `String` |只读 | 变更广播 | 网卡ID |
@@ -10217,6 +12013,7 @@ title: 资源协作接口
  | `PreviousSerialNumber` | `String` |只读 | 变更广播 | 更换前的序列号 |
  | `TemperatureCelsius` | `S16` |只读 | 变更广播 | 芯片温度 |
  | `TemperatureStatus` | `U8` |只读 | 变更广播 | 芯片温度状态：0 - 正常；1 - 失效 |
+ | `MaxOperatingTemperatureCelsius` | `U16` |只读 | 变更广播 | 网卡在稳态下支持的最大温度 |
  | `LLDPSupported` | `Boolean` |只读 | 变更广播 | 网卡是否支持LLDP |
  | `FruId` | `U8` |只读 | 变更广播 | 网卡电子标签 |
  | `PredictiveFault` | `U8` |读写 | 变更广播 | 预测故障标志位 |
@@ -10228,42 +12025,43 @@ title: 资源协作接口
  | `BandwidthThresholdPercent` | `U16` |只读 | 变更广播 | 网络带宽占用率门限 |
  | `NodeId` | `String` |只读 | 变更广播 | 网卡NodeId |
 
-## 方法
-### `StartRemovingDevice`
+**==方法==**
 
-**描述：** 启动设备热拔
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ID` | `String` |设备号 |
-### `DumpBlackBox`
+`StartRemovingDevice`
 
-**描述：** 收集黑匣子日志,当前仅SDI 5.1的网络卡支持
+启动设备热拔
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Path` | `String` |日志保存路径 |
+**参数**
+- `ID`: String \- 设备号
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
+---
 
-## 自定义类型
+`DumpBlackBox`
+
+收集黑匣子日志,当前仅SDI 5.1的网络卡支持
+
+**参数**
+- `Path`: String \- 日志保存路径
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
 
 
-**`PfMacInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Port | U16 |Physical Function Port信息 |
-| PfId | U16 |Physical Function Id信息 |
-| PermanentMac | String |永久物理地址信息 |
+**==自定义类型==**
+
+---
+`PfMacInfoItem`: 结构体类型
+- `Port`: U16 \- Physical Function Port信息
+- `PfId`: U16 \- Physical Function Id信息
+- `PermanentMac`: String \- 永久物理地址信息
 
 # bmc.kepler.Systems.NetworkAdapter.NetworkAdapterMetrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LinkWidthCapability` | `String` |只读 | 变更广播 | 网卡支持的最大带宽能力 |
@@ -10274,7 +12072,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkAdapter.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Health` | `U8` |只读 | 变更广播 | 网卡健康状态, 0:OK, 1:Minor, 2:Major, 3:Critical |
@@ -10283,88 +12081,95 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkAdapters
 
-## 方法
-### `GetNetCardPortNum`
+**==方法==**
 
-**描述：** 获取网卡端口资源数量
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |网口类型 |
-| `SystemID` | `U8` |系统系列号 |
-| `SlotID` | `U8` |槽位号 |
+`GetNetCardPortNum`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NetcardExist` | `U8` |网卡在位信息 |
-| `PortNum` | `U8` |网口数量 |
-### `GetPortSpeed`
+获取网卡端口资源数量
 
-**描述：** 获取网口速率
+**参数**
+- `Type`: U8 \- 网口类型
+- `SystemID`: U8 \- 系统系列号
+- `SlotID`: U8 \- 槽位号
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `U8` |网口类型 |
-| `Slot` | `U8` |槽位号 |
-| `PortID` | `U8` |网卡端口号 |
+**返回值**
+- `NetcardExist`: U8 \- 网卡在位信息
+- `PortNum`: U8 \- 网口数量
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |网口连接状态 |
-| `Speed` | `U32` |网口速率 |
-### `GetNetworkAdapterNum`
+---
 
-**描述：** 获取网卡数量
+`GetPortSpeed`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NetworkAdapterNum` | `U8` |网卡数量 |
-### `GetNetworkPortNum`
+获取网口速率
 
-**描述：** 获取网口总数量
+**参数**
+- `Type`: U8 \- 网口类型
+- `Slot`: U8 \- 槽位号
+- `PortID`: U8 \- 网卡端口号
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NetworkPortNum` | `U8` |网口数量 |
-### `GetBandwidthHistory`
+**返回值**
+- `Status`: U8 \- 网口连接状态
+- `Speed`: U32 \- 网口速率
 
-**描述：** 获取各个网卡的端口带宽占用率历史数据
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `History` | `String` |网口占用率历史数据 |
-### `ClearBandwidthHistory`
+`GetNetworkAdapterNum`
 
-**描述：** 清空各个网卡的端口带宽占用率历史数据
+获取网卡数量
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BWUWaveTitle` | `String` |网卡名称 |
-### `SetBandwidthThreshold`
 
-**描述：** 设置网络带宽占用率门限
+**返回值**
+- `NetworkAdapterNum`: U8 \- 网卡数量
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BandwidthThresholdPercent` | `U8` |占用率阈值，用于设置网口历史占用率 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |函数调用结果 |
+`GetNetworkPortNum`
+
+获取网口总数量
+
+
+**返回值**
+- `NetworkPortNum`: U8 \- 网口数量
+
+---
+
+`GetBandwidthHistory`
+
+获取各个网卡的端口带宽占用率历史数据
+
+
+**返回值**
+- `History`: String \- 网口占用率历史数据
+
+---
+
+`ClearBandwidthHistory`
+
+清空各个网卡的端口带宽占用率历史数据
+
+**参数**
+- `BWUWaveTitle`: String \- 网卡名称
+
+---
+
+`SetBandwidthThreshold`
+
+设置网络带宽占用率门限
+
+**参数**
+- `BandwidthThresholdPercent`: U8 \- 占用率阈值，用于设置网口历史占用率
+
+**返回值**
+- `Result`: S32 \- 函数调用结果
+
+---
+
 
 # bmc.kepler.Systems.NetworkBonding
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | Bonding ID, 由BMA获取bonding资源时生成 |
@@ -10372,60 +12177,58 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkBondings
 
-## 方法
-### `CreateBond`
+**==方法==**
 
-**描述：** 创建新Bond
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `Object` |创建bond需要的参数, 如port、BondingType等 |
+`CreateBond`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务Id |
-### `DeleteBond`
+创建新Bond
 
-**描述：** 删除指定Bond
+**参数**
+- `Request`: Object \- 创建bond需要的参数, 如port、BondingType等
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |待删除的Bond Id |
+**返回值**
+- `TaskId`: U32 \- 创建的任务Id
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务Id |
-### `SetLinkMonitorPeriodMS`
+---
 
-**描述：** 设置Bond的链路监控周期
+`DeleteBond`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |待设置的Bond Id |
-| `LinkMonitorPeriodMS` | `U32` |链路监控周期 |
+删除指定Bond
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |创建的任务Id |
+**参数**
+- `Id`: String \- 待删除的Bond Id
 
-## 自定义类型
+**返回值**
+- `TaskId`: U32 \- 创建的任务Id
+
+---
+
+`SetLinkMonitorPeriodMS`
+
+设置Bond的链路监控周期
+
+**参数**
+- `Id`: String \- 待设置的Bond Id
+- `LinkMonitorPeriodMS`: U32 \- 链路监控周期
+
+**返回值**
+- `TaskId`: U32 \- 创建的任务Id
+
+---
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.NetworkBridge
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | 网桥ID |
@@ -10433,7 +12236,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkPort
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemID` | `U8` |只读 | 变更广播 | 系统ID |
@@ -10465,33 +12268,33 @@ title: 资源协作接口
  | `UUID` | `String` |只读 | 变更广播 | 网口全球唯一标识，用于IB卡。只读属性，默认为空。 |
  | `WorkloadType` | `U8` |只读 | 变更广播 | 工作负载类型，0：负载服务器os；1：负载智能网卡的os；2：服务器os及智能网卡os均卸载 |
 
-## 方法
-### `Configure`
+**==方法==**
 
-**描述：** 配置网口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `Object` |配置网口时传入的参数列表,如连接状态、地址、掩码等 |
+`Configure`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
+配置网口
 
-## 自定义类型
+**参数**
+- `Request`: Object \- 配置网口时传入的参数列表,如连接状态、地址、掩码等
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.NetworkPort.DataCenterBridging
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Up2cos` | `U8[]` |只读 | 变更广播 | DCB 信息中的 Up2cos |
@@ -10502,7 +12305,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkPort.FibreChannel
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FCId` | `String` |只读 | 变更广播 | FC ID信息 |
@@ -10514,7 +12317,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkPort.LLDPReceive
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ChassisId` | `String` |只读 | 变更广播 | 从网络交换机接收到的Chassis ID |
@@ -10526,7 +12329,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkPort.Metrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RXFrames` | `String` |只读 | 变更广播 | 收到的帧数量 |
@@ -10550,7 +12353,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.NetworkPort.VLAN
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `VLANId` | `U16` |只读 | 变更广播 | VLAN ID |
@@ -10558,67 +12361,69 @@ title: 资源协作接口
  | `VLANPriority` | `U8` |只读 | 变更广播 | VLAN优先级 |
  | `AutoConnectOnBoot` | `Boolean` |只读 | 变更广播 | VLAN是否在系统启动时自动创建和启用 |
 
-## 方法
-### `ConfigureVLAN`
+**==方法==**
 
-**描述：** 配置网口VLAN
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `Object` |配置参数列表 |
+`ConfigureVLAN`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `DeleteVLAN`
+配置网口VLAN
 
-**描述：** 删除网口VLAN
+**参数**
+- `Request`: Object \- 配置参数列表
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
+**返回值**
+- `TaskId`: U32 \- 任务ID
 
-## 自定义类型
+---
+
+`DeleteVLAN`
+
+删除网口VLAN
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.NetworkPort.VLANs
 
-## 方法
-### `CreateVLAN`
+**==方法==**
 
-**描述：** 创建VLAN
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `Object` |创建vlan参数列表 |
+`CreateVLAN`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
+创建VLAN
 
-## 自定义类型
+**参数**
+- `Request`: Object \- 创建vlan参数列表
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.Systems.OSConfiguration
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CpuFrequencyMHz` | `Array` |只读 | 变更广播 | 设置CPU Numa/Core频率(MHZ) |
@@ -10630,90 +12435,100 @@ title: 资源协作接口
  | `Swappiness` | `U8` |只读 | 变更广播 | swap的物理内存剩余空间百分比阈值 |
  | `DirtyRatio` | `U8` |只读 | 变更广播 | 脏数据提交阈值 |
 
-## 方法
-### `SetCpuFrequencyMHz`
+**==方法==**
 
-**描述：** 设置设置CPU Numa/Core频率(MHZ)
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CpuFrequencyMHz` | `Array` |设置CPU Numa/Core频率(MHZ) |
-### `SetMsgMax`
+`SetCpuFrequencyMHz`
 
-**描述：** 设置消息队列中单个消息的最大字节数
+设置设置CPU Numa/Core频率(MHZ)
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MsgMax` | `U32` |消息队列中单个消息的最大字节数 |
-### `SetCFSBandwidthSliceUS`
+**参数**
+- `CpuFrequencyMHz`: Array \- 设置CPU Numa/Core频率(MHZ)
 
-**描述：** 设置CFS带宽控制
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CFSBandwidthSliceUS` | `U32` |CFS带宽控制 |
-### `SetNrMigrate`
+`SetMsgMax`
 
-**描述：** 设置负载平衡可跨处理器迁移的任务数
+设置消息队列中单个消息的最大字节数
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NrMigrate` | `U32` |负载平衡可跨处理器迁移的任务数 |
-### `SetMigrationCostNS`
+**参数**
+- `MsgMax`: U32 \- 消息队列中单个消息的最大字节数
 
-**描述：** 设置任务迁移阈值
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MigrationCostNS` | `U32` |任务迁移阈值 |
-### `SetMinGranularityNS`
+`SetCFSBandwidthSliceUS`
 
-**描述：** 设置CPU上进程的最短运行时间
+设置CFS带宽控制
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MinGranularityNS` | `U32` |CPU上进程的最短运行时间 |
-### `SetSwappiness`
+**参数**
+- `CFSBandwidthSliceUS`: U32 \- CFS带宽控制
 
-**描述：** 设置swap的物理内存剩余空间百分比阈值
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Swappiness` | `U8` |swap的物理内存剩余空间百分比阈值 |
-### `SetDirtyRatio`
+`SetNrMigrate`
 
-**描述：** 设置脏数据提交阈值
+设置负载平衡可跨处理器迁移的任务数
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DirtyRatio` | `U8` |脏数据提交阈值 |
+**参数**
+- `NrMigrate`: U32 \- 负载平衡可跨处理器迁移的任务数
 
-## 自定义类型
+---
+
+`SetMigrationCostNS`
+
+设置任务迁移阈值
+
+**参数**
+- `MigrationCostNS`: U32 \- 任务迁移阈值
+
+---
+
+`SetMinGranularityNS`
+
+设置CPU上进程的最短运行时间
+
+**参数**
+- `MinGranularityNS`: U32 \- CPU上进程的最短运行时间
+
+---
+
+`SetSwappiness`
+
+设置swap的物理内存剩余空间百分比阈值
+
+**参数**
+- `Swappiness`: U8 \- swap的物理内存剩余空间百分比阈值
+
+---
+
+`SetDirtyRatio`
+
+设置脏数据提交阈值
+
+**参数**
+- `DirtyRatio`: U8 \- 脏数据提交阈值
+
+---
 
 
-**`CpuFrequencyData`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| NUMA | U8 | |
-| CORE | U32[] | |
+**==自定义类型==**
+
+---
+`CpuFrequencyData`: 结构体类型
+- `NUMA`: U8 
+- `CORE`: U32[] 
 
 # bmc.kepler.Systems.OpticalModule
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 名称 |
  | `Manufacturer` | `String` |只读 | 变更广播 | 厂商名称 |
  | `PartNumber` | `String` |只读 | 变更广播 | 厂商部件名称 |
  | `SerialNumber` | `String` |只读 | 变更广播 | 序列号 |
+ | `RevisionNumber` | `String` |只读 | 变更广播 | 产品修订版本号, ASCII字符串, 长度为2字符 |
  | `ProductionDate` | `String` |只读 | 变更广播 | 生产日期 |
  | `TransceiverType` | `String` |只读 | 变更广播 | 收发器类型 |
  | `FiberConnectionType` | `String` |只读 | 变更广播 | 传输模式 |
@@ -10740,10 +12555,11 @@ title: 资源协作接口
  | `HostSNR` | `Double[]` |只读 | 变更广播 | 主机侧信噪比 |
  | `MediaSNR` | `Double[]` |只读 | 变更广播 | 介质侧信噪比 |
  | `Accessible` | `U8` |只读 | 变更广播 | 光模块是否可访问,0为不可访问,1为可访问 |
+ | `ModuleState` | `U8` |只读 | 变更广播 | 光模块当前运行状态, 默认值为255, 1: ModuleLowPwr, 2: ModulePwrUp, 3: ModuleReady, 4: ModulePwrDn, 5: ModuleFault, 其余取值为光模块厂家自定义状态 |
 
 # bmc.kepler.Systems.OpticalModule.BiasCurrent
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `TXBiasCurrentMilliAmps` | `Double[]` |只读 | 变更广播 | 读取的电流，单位毫安 |
@@ -10763,7 +12579,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.OpticalModule.Channel
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 光模块RX/TX通道号 |
@@ -10773,7 +12589,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.OpticalModule.Diagnose
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RxLossOfLock` | `U8` |只读 | 变更广播 | 接受方向的CDR失败状态 |
@@ -10797,7 +12613,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.OpticalModule.Power
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RXInputPowerMilliWatts` | `Double[]` |只读 | 变更广播 | 读取的接收功率，单位毫瓦 |
@@ -10812,10 +12628,12 @@ title: 资源协作接口
  | `PowerTXLowerThresholdWarning` | `Double` |只读 | 变更广播 | 发送功率警告下限阈值 |
  | `PowerRXUpperThresholdWarning` | `Double` |只读 | 变更广播 | 接收功率警告上限阈值 |
  | `PowerRXLowerThresholdWarning` | `Double` |只读 | 变更广播 | 接收功率警告下限阈值 |
+ | `PowerClass` | `U8` |只读 | 变更广播 | 光模块功耗分类, 默认值为255, 分类对应功耗由光模块协议定义 |
+ | `PowerCapacityWatts` | `Double` |只读 | 变更广播 | 光模块允许的最大额定功耗 |
 
 # bmc.kepler.Systems.OpticalModule.Temperature
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ReadingCelsius` | `Double` |只读 | 变更广播 | 读取的芯片温度 |
@@ -10828,7 +12646,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.OpticalModule.Voltage
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SupplyVoltage` | `Double` |只读 | 变更广播 | 供电电压 |
@@ -10841,159 +12659,156 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.PCIeDevices
 
-## 方法
-### `SetPcieErrorStatus`
+**==方法==**
 
-**描述：** 根据错误类型设置不同错误事件属性状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `SocketID` | `U8` |PCIe设备所属CPU ID |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `ErrorType` | `String` |错误类型：CorrectableError可纠正错误、UncorrectableError不可纠正错误、FatalError致命错误、ParityError奇偶校验错误、SystemError系统错误 |
-| `Value` | `U8` |PCIe设备是否发生错误, 取值: 0-未发生,1-发生 |
+`SetPcieErrorStatus`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |错误事件属性状态 |
-### `SetBandwidthReduction`
+根据错误类型设置不同错误事件属性状态
 
-**描述：** 设置PCIE降带宽事件属性
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `SocketID`: U8 \- PCIe设备所属CPU ID
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `ErrorType`: String \- 错误类型：CorrectableError可纠正错误、UncorrectableError不可纠正错误、FatalError致命错误、ParityError奇偶校验错误、SystemError系统错误
+- `Value`: U8 \- PCIe设备是否发生错误, 取值: 0-未发生,1-发生
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `Value` | `U8` |带宽事件属性值 |
+**返回值**
+- `Status`: U8 \- 错误事件属性状态
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |设置降带宽事件属性状态 |
-### `SetUCEByBIOS`
+---
 
-**描述：** 设置PCIE设备BIOS上报的UCE故障
+`SetBandwidthReduction`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `Value` | `U8` |上报的UCE故障值 |
+设置PCIE降带宽事件属性
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |设置上报的UCE故障状态 |
-### `SetDiagnosticFault`
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `Value`: U8 \- 带宽事件属性值
 
-**描述：** 设置故障标志位
+**返回值**
+- `Status`: U8 \- 设置降带宽事件属性状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `SocketID` | `U8` |PCIe设备所属CPU ID |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `Value` | `U8` |故障标志位值 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |设置故障标志位状态 |
-### `SetPredictiveFault`
+`SetUCEByBIOS`
 
-**描述：** 设置预故障告警标志位
+设置PCIE设备BIOS上报的UCE故障
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `SocketID` | `U8` |PCIe设备所属CPU ID |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `Value` | `U8` |预故障告警标志位值 |
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `Value`: U8 \- 上报的UCE故障值
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |预故障告警标志位状态 |
-### `GetDeviceName`
+**返回值**
+- `Status`: U8 \- 设置上报的UCE故障状态
 
-**描述：** 根据SSBDF获取设备丝印名
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `SocketID` | `U8` |PCIe设备所属CPU ID |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
+`SetDiagnosticFault`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |获取设备丝印名状态 |
-| `DeviceName` | `String` |设备丝印名称 |
-### `GetPCIeCardNum`
+设置故障标志位
 
-**描述：** 获取pcie卡数量
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `SocketID`: U8 \- PCIe设备所属CPU ID
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `Value`: U8 \- 故障标志位值
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PCIeCardNum` | `U32` |PCIe卡数量 |
-### `SetFaultByBios`
+**返回值**
+- `Status`: U8 \- 设置故障标志位状态
 
-**描述：** 设置PCIERAID卡BIOS上报故障状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `FaultStatus` | `U8` |PCIe 卡故障状态 |
+`SetPredictiveFault`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |设置PCIERAID卡BIOS上报故障状态 |
-### `SetLinkSpeedReduced`
+设置预故障告警标志位
 
-**描述：** 设置PCIe设备降速率事件属性
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `SocketID`: U8 \- PCIe设备所属CPU ID
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `Value`: U8 \- 预故障告警标志位值
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Segment` | `U8` |用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间 |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
-| `Value` | `U8` |PCIe设备降速率事件属性值 |
+**返回值**
+- `Status`: U8 \- 预故障告警标志位状态
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `U8` |设置PCIe设备降速率事件属性状态 |
+---
+
+`GetDeviceName`
+
+根据SSBDF获取设备丝印名
+
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `SocketID`: U8 \- PCIe设备所属CPU ID
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+
+**返回值**
+- `Status`: U8 \- 获取设备丝印名状态
+- `DeviceName`: String \- 设备丝印名称
+
+---
+
+`GetPCIeCardNum`
+
+获取pcie卡数量
+
+
+**返回值**
+- `PCIeCardNum`: U32 \- PCIe卡数量
+
+---
+
+`SetFaultByBios`
+
+设置PCIERAID卡BIOS上报故障状态
+
+**参数**
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `FaultStatus`: U8 \- PCIe 卡故障状态
+
+**返回值**
+- `Status`: U8 \- 设置PCIERAID卡BIOS上报故障状态
+
+---
+
+`SetLinkSpeedReduced`
+
+设置PCIe设备降速率事件属性
+
+**参数**
+- `Segment`: U8 \- 用于多PCI Bridge场景的编号，每一个Segment对应一个PCI Bus空间
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+- `Value`: U8 \- PCIe设备降速率事件属性值
+
+**返回值**
+- `Status`: U8 \- 设置PCIe设备降速率事件属性状态
+
+---
+
 
 # bmc.kepler.Systems.PCIeDevices.EthDevice
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PortId` | `U8` |只读 | 变更广播 | 网口的物理编号，每张网卡从0开始 |
@@ -11008,7 +12823,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.PCIeDevices.PCIeCard
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 产品名称（SP580等） |
@@ -11044,7 +12859,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.PCIeDevices.PCIeDevice
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SlotID` | `U8` |只读 | 变更广播 | 槽位号 |
@@ -11069,11 +12884,16 @@ title: 资源协作接口
  | `FunctionProtocol` | `String` |只读 | 变更广播 | PCIe功能协议 |
  | `FunctionType` | `String` |只读 | 变更广播 | PCIe功能类型 |
  | `PCIeType` | `String` |只读 | 变更广播 | PCIe设备所在槽位使用的规范版本 |
+ | `MaxPCIeType` | `String` |只读 | 变更广播 | PCIe设备本身能支持的最高协议版本 |
+ | `NegotiatedPCIeType` | `String` |只读 | 变更广播 | PCIe设备实际协商的协议版本 |
  | `PCIeDeviceType` | `String` |只读 | 变更广播 | PCIe设备类型 |
+ | `BaseClassCode` | `U8` |只读 | 变更广播 | PCIe设备功能的基类码 |
+ | `SubClassCode` | `U8` |只读 | 变更广播 | PCIe设备功能的子类码 |
+ | `ProgrammingInterface` | `U8` |只读 | 变更广播 | PCIe设备功能的编程接口 |
 
 # bmc.kepler.Systems.PCIeDevices.PCIeDevice.RAS
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CorrectableError` | `U8` |只读 | 变更广播 | PCIe设备发生可纠正错误, 取值: 0-未发生, 1-发生 |
@@ -11081,10 +12901,12 @@ title: 资源协作接口
  | `FatalError` | `U8` |只读 | 变更广播 | PCIe设备发生致命错误, 取值: 0-未发生,1-发生 |
  | `ParityError` | `U8` |只读 | 变更广播 | PCIe设备发生奇偶校验错误, 取值: 0-未发生,1-发生 |
  | `SystemError` | `U8` |只读 | 变更广播 | PCIe设备发生系统错误, 取值: 0-未发生,1-发生 |
+ | `FatalErrorCount` | `U32` |读写 | 变更广播 | PCIe设备致命错误计数 |
+ | `NonFatalErrorCount` | `U32` |读写 | 变更广播 | PCIe设备非致命错误计数 |
 
 # bmc.kepler.Systems.PcieAddrInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `GroupID` | `U8` |只读 | 变更广播 | 逻辑组ID |
@@ -11103,7 +12925,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Pmu
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
@@ -11112,64 +12934,75 @@ title: 资源协作接口
  | `PmuVersion` | `String` |只读 | 变更广播 | Pmu版本 |
  | `SFPMaxTemperature` | `U16` |只读 | 变更广播 | 光模块最大温度 |
 
-## 方法
-### `Reset`
+**==方法==**
 
-**描述：** 复位Imu
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |复位Imu结果 |
-### `GetPcieVidDid`
+`Reset`
 
-**描述：** 获取PCIe设备的制造商ID和设备ID
+复位Imu
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `U8` |系统Id |
-| `IsLocal` | `Boolean` |是否访问PCI本地空间 |
-| `CpuId` | `U8` |CPU索引号 |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VendorId` | `U16` |返回制造商ID |
-| `DeviceId` | `U16` |返回设备ID |
-### `GetPcieSubVidDid`
+**返回值**
+- `Result`: U8 \- 复位Imu结果
 
-**描述：** 获取PCIe设备的子制造商ID和子设备ID
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `U8` |系统Id |
-| `IsLocal` | `Boolean` |是否访问PCI本地空间 |
-| `CpuId` | `U8` |CPU索引号 |
-| `Bus` | `U8` |PCIe设备的总线号 |
-| `Device` | `U8` |PCIe设备的设备号 |
-| `Function` | `U8` |PCIe设备的功能号 |
+`GetPcieVidDid`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VendorId` | `U16` |返回制造商ID |
-| `DeviceId` | `U16` |返回设备ID |
+获取PCIe设备的制造商ID和设备ID
+
+**参数**
+- `SystemId`: U8 \- 系统Id
+- `IsLocal`: Boolean \- 是否访问PCI本地空间
+- `CpuId`: U8 \- CPU索引号
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+
+**返回值**
+- `VendorId`: U16 \- 返回制造商ID
+- `DeviceId`: U16 \- 返回设备ID
+
+---
+
+`GetPcieSubVidDid`
+
+获取PCIe设备的子制造商ID和子设备ID
+
+**参数**
+- `SystemId`: U8 \- 系统Id
+- `IsLocal`: Boolean \- 是否访问PCI本地空间
+- `CpuId`: U8 \- CPU索引号
+- `Bus`: U8 \- PCIe设备的总线号
+- `Device`: U8 \- PCIe设备的设备号
+- `Function`: U8 \- PCIe设备的功能号
+
+**返回值**
+- `VendorId`: U16 \- 返回制造商ID
+- `DeviceId`: U16 \- 返回设备ID
+
+---
+
 
 # bmc.kepler.Systems.PowerAction
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerOnTimeoutFlag` | `U8` |读写 | 变更广播 | 上电超时状态 |
 
+# bmc.kepler.Systems.PowerMgmt
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `IsManufacturerMismatch` | `Boolean` |只读 | 变更广播 | 服务器多个输入电源模块的厂商是否一致匹配 |
+ | `IsModelMismatch` | `Boolean` |只读 | 变更广播 | 服务器多个输入电源模块的型号是否一致匹配 |
+
 # bmc.kepler.Systems.PowerMgmt.OnePower
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SlotNumber` | `U32` |只读 | 变更广播 | 槽位号 |
@@ -11192,25 +13025,43 @@ title: 资源协作接口
  | `DMTFPowerSupplyType` | `U8` |只读 | 变更广播 | DMTF电源类型: 1 Other;2 Unknown;3 Linear; 4 Switching; 5 Battery; 6 UPS; 7 Converter; 8 Regulator |
  | `SourceType` | `U8` |只读 | 变更广播 | 功率读数来源，0：chip（功率传感器芯片，如INA220）; 1：PSU（电源MCU） |
  | `IsPartOfSysPower` | `Boolean` |只读 | 变更广播 | 是否参与整机功耗计算,true:功耗纳入整机功耗计算,false:功耗不纳入整机功耗计算 |
+ | `LineInputVoltageType` | `String` |只读 | 变更广播 | 电源模块支持的供电类型 |
 
-## 方法
-### `SetPowerWorkMode`
+**==方法==**
 
-**描述：** 设置电源工作模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerWorkMode` | `U8` |电源工作模式，1：设置为备用，0：设置为主用 |
+`SetPowerWorkMode`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U8` |命令执行结果，0：设置成功，1：设置失败 |
+设置电源工作模式
+
+**参数**
+- `PowerWorkMode`: U8 \- 电源工作模式，1：设置为备用，0：设置为主用
+
+**返回值**
+- `CmdResult`: U8 \- 命令执行结果，0：设置成功，1：设置失败
+
+---
+
+
+# bmc.kepler.Systems.PowerMgmt.OnePower.EfficiencyCurve
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `EfficiencyCurve` | `Array` |只读 | 变更广播 | 电源转换效率曲线，键值表示电源负载百分比，值表示对应负载下的转换效率 |
+ | `PowerLevel` | `String` |只读 | 变更广播 | 电源模块等级, 80PLUS:白牌；80PLUS Bronze:铜牌；80PLUS Silver:银牌；80PLUS Gold:金牌；80PLUS Platinum:白金牌；80PLUS Titanium:钛金牌；N/A：未知 |
+
+**==自定义类型==**
+
+---
+`EfficiencyCurveObject`: 结构体类型
+- `LoadPercent`: U8 \- 电源负载百分比
+- `EfficiencyValue`: Double \- 电源转换效率
 
 # bmc.kepler.Systems.PowerMgmt.OnePower.Metrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Rate` | `U16` |只读 | 变更广播 | 额定功率 |
@@ -11225,7 +13076,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.PowerMgmt.OnePower.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Health` | `U8` |只读 | 变更广播 | 电源模块状态 |
@@ -11246,25 +13097,28 @@ title: 资源协作接口
  | `ScanStatus` | `U8` |只读 | 变更广播 | 电源信息采集任务执行情况（bit0：电源功率轮询，bit1：电源输入/输出 电流/电压查询，bit2：电源模式查询）0表示该属性未获取过，1表示获取过 |
  | `InputVoltageStatus` | `U8` |只读 | 变更广播 | 输入电压过欠压、掉电状态，0x00：表示正常(默认)；0x01：表示过压；0x02：表示欠压；0x03：表示掉电； |
  | `CommunicationStatus` | `U8` |只读 | 变更广播 | 电源通信状态，0：正常，1：故障 |
+ | `EquipmentMode` | `U8` |只读 | 变更广播 | 电源装备模式, 0: 装备模式, 1: 非装备模式, 255: 未知（默认） |
 
-## 方法
-### `SetSleepMode`
+**==方法==**
 
-**描述：** 设置电源休眠模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SleepMode` | `String` |电源休眠模式：Normal或DeepSleep |
+`SetSleepMode`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U8` |命令执行结果，0：设置成功，1：设置失败 |
+设置电源休眠模式
+
+**参数**
+- `SleepMode`: String \- 电源休眠模式：Normal或DeepSleep
+
+**返回值**
+- `CmdResult`: U8 \- 命令执行结果，0：设置成功，1：设置失败
+
+---
+
 
 # bmc.kepler.Systems.PowerMgmt.OnePower.Temperatures
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `InletTemperatureCelsius` | `Double` |只读 | 变更广播 | 进风口温度 |
@@ -11275,33 +13129,35 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.PowerOnLock
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PwrOnLocked` | `Boolean` |只读 | 变更广播 | 是否满足上电条件 |
  | `Reasons` | `String[]` |只读 | 变更广播 | 不允许上电的原因，KVM呈现，记录所有原因 |
 
-## 方法
-### `SetPowerOnLock`
+**==方法==**
 
-**描述：** 系统上电锁
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PwrOnLocked` | `Boolean` |是否上电锁定:true:锁定 false:解锁 |
-| `Timeout` | `U32` |有效的超时时间(单位1s)范围10~3600s |
-| `AppName` | `String` |模块App名 |
-| `Reason` | `String` |增加上电锁的原因描述 |
+`SetPowerOnLock`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CmdResult` | `U8` |函数执行结果 |
+系统上电锁
+
+**参数**
+- `PwrOnLocked`: Boolean \- 是否上电锁定:true:锁定 false:解锁
+- `Timeout`: U32 \- 有效的超时时间(单位1s)范围10~3600s
+- `AppName`: String \- 模块App名
+- `Reason`: String \- 增加上电锁的原因描述
+
+**返回值**
+- `CmdResult`: U8 \- 函数执行结果
+
+---
+
 
 # bmc.kepler.Systems.PowerStrategy
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerWorkingMode` | `String` |只读 | 变更广播 | 电源工作模式 |
@@ -11334,56 +13190,69 @@ title: 资源协作接口
  | `PowerLimitMode` | `String` |只读 | 变更广播 | 功耗封顶模式 |
  | `PSUsUnavailableOfflineCause` | `U32` |只读 | 变更广播 | 电源不可用原因,bit0:电源输入丢失,京东定制电源线未插报电源冗余告警时使用 |
  | `PSUsOutputCurrentImbalance` | `Boolean` |只读 | 变更广播 | 电源均流不平衡 |
+ | `RedundancyMode` | `U16` |只读 | 变更广播 | 系统电源冗余模式, 高字节代表主用电源数, 低字节代表冗余电源数量, 例:0x0301表示3+1冗余 |
 
-## 方法
-### `SetPowerWorkingMode`
+**==方法==**
 
-**描述：** 设置电源工作模式
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerWorkingMode` | `String` |电源工作模式 |
-| `ActivePowerSuppliesList` | `U8[]` |主用电源列表 |
-### `SetPowerLimitValue`
+`SetPowerWorkingMode`
 
-**描述：** 设置功耗封顶值
+设置电源工作模式
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerLimitValue` | `U32` |功耗封顶值 |
-### `SetPowerLimitEnabled`
+**参数**
+- `PowerWorkingMode`: String \- 电源工作模式
+- `ActivePowerSuppliesList`: U8[] \- 主用电源列表
 
-**描述：** 设置功耗封顶使能
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerLimitEnabled` | `Boolean` |功耗封顶使能 |
-### `SetNormalAndRedundancy`
+`SetPowerLimitValue`
 
-**描述：** 设置N+R使能
+设置功耗封顶值
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NormalAndRedundancy` | `String` |N+R使能 |
-### `UpdateGetPowerInfoTimeStamp`
+**参数**
+- `PowerLimitValue`: U32 \- 功耗封顶值
 
-**描述：** 更新最近一次iRM功耗管理请求时间
-### `SetPowerLimitMode`
+---
 
-**描述：** 设置功耗封顶模式
+`SetPowerLimitEnabled`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PowerLimitMode` | `String` |功耗封顶模式 |
+设置功耗封顶使能
+
+**参数**
+- `PowerLimitEnabled`: Boolean \- 功耗封顶使能
+
+---
+
+`SetNormalAndRedundancy`
+
+设置N+R使能
+
+**参数**
+- `NormalAndRedundancy`: String \- N+R使能
+
+---
+
+`UpdateGetPowerInfoTimeStamp`
+
+更新最近一次iRM功耗管理请求时间
+
+
+---
+
+`SetPowerLimitMode`
+
+设置功耗封顶模式
+
+**参数**
+- `PowerLimitMode`: String \- 功耗封顶模式
+
+---
+
 
 # bmc.kepler.Systems.Processor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ProcessorType` | `String` |只读 | 变更广播 | 处理器类型 |
@@ -11407,14 +13276,15 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Processor.CPU
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PhysicalId` | `U8` |只读 | 变更广播 | 物理ID |
  | `LogicalId` | `U8` |只读 | 变更广播 | 逻辑ID |
  | `MaxSpeedMHz` | `U32` |只读 | 变更广播 | 最大转速 |
  | `CurrentSpeedMHz` | `U32` |只读 | 变更广播 | 当前转速 |
- | `ProcessorID` | `U32` |只读 | 变更广播 | cpu处理器id |
+ | `ProcessorID` | `U32` |只读 | 变更广播 | 处理器标识数据，按照SMBIOS规范定义，处理器标识数据长度为8字节，此属性位宽不足，因此已被弃用，改用此接口下的ProcessorIDString属性 |
+ | `ProcessorIDString` | `String` |只读 | 变更广播 | 处理器标识数据，字符串格式为XX-XX-XX-XX-XX-XX-XX-XX，X表示16进制数字 |
  | `TotalCores` | `U32` |只读 | 变更广播 | 总核数 |
  | `TotalEnabledCores` | `U32` |只读 | 变更广播 | 可用核数 |
  | `TotalThreads` | `U32` |只读 | 变更广播 | 总线程 |
@@ -11424,6 +13294,7 @@ title: 资源协作接口
  | `Characteristics` | `String` |只读 | 变更广播 | 特性 |
  | `TemperatureCelsius` | `Double` |读写 | 变更广播 | 温度（摄氏度） |
  | `MaxMemoryTemperatureCelsius` | `Double` |读写 | 变更广播 | 最大温度 |
+ | `MaxMemoryTSensorTemperatureCelsius` | `S16` |读写 | 变更广播 | 最大TSensor温度（摄氏度） |
  | `MaxMemoryTemperatureName` | `String` |读写 | 变更广播 | CPU下挂的最高温度内存标识 |
  | `DiagnosticFault` | `U8` |读写 | 变更广播 | 严重故障诊断告警状态 |
  | `PredictiveFault` | `U8` |读写 | 变更广播 | 预故障告警状态 |
@@ -11440,7 +13311,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Processor.GPU
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `InfoRomVersion` | `String` |只读 | 变更广播 | InfoRom版本 |
@@ -11456,10 +13327,11 @@ title: 资源协作接口
  | `MemoryPartNumber` | `String` |只读 | 变更广播 | 内存部件号 |
  | `BuildDate` | `String` |只读 | 变更广播 | 构建时间 |
  | `UUID` | `String` |只读 | 变更广播 | 通用唯一标识符 |
+ | `PrimaryGPUTemperatureCelsius` | `Double` |只读 | 变更广播 | 主处理器温度 |
 
 # bmc.kepler.Systems.Processor.GPU.Power
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PowerWatts` | `U16` |只读 | 变更广播 | 功率 |
@@ -11468,7 +13340,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Processor.GPU.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ECCModeEnabled` | `U8` |只读 | 变更广播 | ECC模式当前使能状态 |
@@ -11478,21 +13350,19 @@ title: 资源协作接口
  | `SingleBitErrorPageCount` | `U32` |只读 | 变更广播 | 单bit失效故障页个数 |
  | `NvLinkInfo` | `Array` |只读 | 变更广播 | 连接状态、Replay错误计数、Recovery错误计数、流控CRC错误计数、数据CRC错误计数 |
 
-## 自定义类型
+**==自定义类型==**
 
-
-**`NvLinkInfoItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| LinkStatus | String |连接状态 |
-| ReplayErrorCount | U32 |Replay错误计数 |
-| RecoveryErrorCount | U32 |Recovery错误计数 |
-| FlowControlCRCErrorCount | U32 |流控CRC错误计数 |
-| DataCRCErrorCount | U32 |数据CRC错误计数 |
+---
+`NvLinkInfoItem`: 结构体类型
+- `LinkStatus`: String \- 连接状态
+- `ReplayErrorCount`: U32 \- Replay错误计数
+- `RecoveryErrorCount`: U32 \- Recovery错误计数
+- `FlowControlCRCErrorCount`: U32 \- 流控CRC错误计数
+- `DataCRCErrorCount`: U32 \- 数据CRC错误计数
 
 # bmc.kepler.Systems.Processor.NPU
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `TotalMemoryKiB` | `U32` |只读 | 变更广播 | 片上内存-总内存大小 |
@@ -11540,80 +13410,107 @@ title: 资源协作接口
  | `Location` | `String` |只读 | 变更广播 | NPU所属抽屉信息 |
  | `FlashIds` | `U64[]` |只读 | 变更广播 | NPU的flashid列表 |
  | `Slot` | `U8` |只读 | 变更广播 | NPU的物理槽位信息 |
+ | `HBMSingleBitIsolatedPages` | `U32` |只读 | 变更广播 | HBM 单Bit错误隔离次数 |
+ | `HBMMultiBitIsolatedPages` | `U32` |只读 | 变更广播 | HBM 多Bit错误隔离次数 |
 
-## 方法
-### `GetEccInfo`
+**==方法==**
 
-**描述：** 获取NPU HBM Ecc信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `U8` |NPU编号，和硬件丝印匹配 |
+`GetEccInfo`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SingleBitEcc` | `String` |单bit Ecc信息, Json字符串格式 |
-| `MultiBitEcc` | `String` |多bit Ecc信息, Json字符串格式 |
-| `SingleBitIsolatedPages` | `String` |单bit 隔离页信息, Json字符串格式 |
-| `MultiBitIsolatedPages` | `String` |多bit 隔离页信息, Json字符串格式 |
+获取NPU HBM Ecc信息
+
+**参数**
+- `Id`: U8 \- NPU编号，和硬件丝印匹配
+
+**返回值**
+- `SingleBitEcc`: String \- 单bit Ecc信息, Json字符串格式
+- `MultiBitEcc`: String \- 多bit Ecc信息, Json字符串格式
+- `SingleBitIsolatedPages`: String \- 单bit 隔离页信息, Json字符串格式
+- `MultiBitIsolatedPages`: String \- 多bit 隔离页信息, Json字符串格式
+
+---
+
+`DumpLog`
+
+收集NPU运行或者黑匣子日志
+
+**参数**
+- `LogType`: String[] \- 日志类型，支持的日志类型包括：Blackbox、Device
+- `OutputFilePath`: String \- 日志导出路径，支持本地导出、远程导出
+
+**返回值**
+- `TaskId`: U32 \- 收集日志的任务ID
+
+---
+
 
 # bmc.kepler.Systems.Processor.NPUs
 
-## 方法
-### `DumpNpuLog`
+**==方法==**
 
-**描述：** 收集NPU日志
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NpuId` | `U8` |NPU芯片编号 |
+`DumpNpuLog`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |收集日志的任务ID |
+收集NPU日志
+
+**参数**
+- `NpuId`: U8 \- NPU芯片编号
+
+**返回值**
+- `TaskId`: U32 \- 收集日志的任务ID
+
+---
+
 
 # bmc.kepler.Systems.Processor.ProcessorMetrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BandwidthPercent` | `U8` |只读 | 变更广播 | 占用率 |
  | `BandwidthThresholdPercent` | `U8` |只读 | 变更广播 | 占用率门限 |
  | `ConsumedPowerWatt` | `U32` |只读 | 变更广播 | 功耗 |
 
-## 方法
-### `SetBandwidthThreshold`
+**==方法==**
 
-**描述：** 设置Cpu占用率门限
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BandwidthThresholdPercent` | `U8` |Cpu占用率门限 |
+`SetBandwidthThreshold`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `S32` |设置Cpu占用率门限结果 |
-### `GetBandwidthHistory`
+设置Cpu占用率门限
 
-**描述：** 获取Cpu占用率的历史数据
+**参数**
+- `BandwidthThresholdPercent`: U8 \- Cpu占用率门限
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `History` | `String` |Cpu占用率的历史数据 |
-### `ClearBandwidthHistory`
+**返回值**
+- `Result`: S32 \- 设置Cpu占用率门限结果
 
-**描述：** 清除Cpu占用率的历史数据
+---
+
+`GetBandwidthHistory`
+
+获取Cpu占用率的历史数据
+
+
+**返回值**
+- `History`: String \- Cpu占用率的历史数据
+
+---
+
+`ClearBandwidthHistory`
+
+清除Cpu占用率的历史数据
+
+
+---
+
 
 # bmc.kepler.Systems.Product
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ProductName` | `String` |只读 | 变更广播 | 产品名称 |
@@ -11625,53 +13522,56 @@ title: 资源协作接口
  | `ProductVersion` | `String` |读写 | 变更广播 | 产品版本 |
  | `LanguageSet` | `String[]` |读写 | 变更广播 | 当前开启的语言集 |
 
-## 方法
-### `RetireSystem`
+**==方法==**
 
-**描述：** 产品报废处置
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PreserveLog` | `Boolean` |是否保存报警、维护和故障诊断日志 |
+`RetireSystem`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务标识 |
-### `GetRetirementStatus`
+产品报废处置
 
-**描述：** 获取报废处置任务状态信息
+**参数**
+- `PreserveLog`: Boolean \- 是否保存报警、维护和故障诊断日志
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Status` | `String` |整体任务状态 |
-| `Progress` | `U8` |整体任务进度 |
-| `Details` | `TaskStateDict` |子任务状态信息 |
+**返回值**
+- `TaskId`: U32 \- 任务标识
 
-## 自定义类型
+---
+
+`GetRetirementStatus`
+
+获取报废处置任务状态信息
 
 
-**`TaskStateDict`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String |子任务名称 |
-| value | String |子任务状态 |
+**返回值**
+- `Status`: String \- 整体任务状态
+- `Progress`: U8 \- 整体任务进度
+- `Details`: TaskStateDict \- 子任务状态信息
+
+---
+
+
+**==自定义类型==**
+
+---
+`TaskStateDict`: 结构体类型
+- `key`: String \- 子任务名称
+- `value`: String \- 子任务状态
 
 # bmc.kepler.Systems.Product.Custom
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `OemData` | `U8[]` |读写 | 变更广播 | 第三方共享信息,对外提供设置和查询接口 |
  | `Manufacturer` | `String` |读写 | 变更广播 | 定制化厂商名称, redfish接口OEM厂商字段, 默认为Huawei, 中移动定制修改为Public |
  | `SmsName` | `String` |读写 | 变更广播 | 带内管理软件名称, 默认iBMA |
  | `ManufacturerOid` | `String` |读写 | 变更广播 | 定制化厂商Oid, snmp接口Oid厂商字段, 默认为2011.2.235.1.1 |
+ | `CustomerRedfishVersion` | `String` |读写 | 变更广播 | 客户Redfish规范版本信息,默认为空 |
 
 # bmc.kepler.Systems.Product.Device
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 设备名称 |
@@ -11680,7 +13580,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Product.DigitalWarranty
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `StartPoint` | `String` |读写 | 变更广播 | 服务起始时间, 用户可配置, 默认生产日期生成的服务起始时间为1996-04-10 |
@@ -11689,7 +13589,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Pump
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U16` |只读 | 变更广播 | 泵ID |
@@ -11706,29 +13606,31 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Pumps
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `WorkInStandby` | `U8` |只读 | 变更广播 | standby下是否可以运转 |
 
-## 方法
-### `SetPWM`
+**==方法==**
 
-**描述：** 设置所有泵转速
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PWM` | `Double[]` |要设置的转速占空比数组 |
+`SetPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |返回结果，0：设置成功；1：设置失败 |
+设置所有泵转速
+
+**参数**
+- `PWM`: Double[] \- 要设置的转速占空比数组
+
+**返回值**
+- `Result`: U8 \- 返回结果，0：设置成功；1：设置失败
+
+---
+
 
 # bmc.kepler.Systems.Retimer
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ChipName` | `String` |只读 | 变更广播 | 芯片名称 |
@@ -11741,44 +13643,51 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.SecureBootOptions
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
  | `CertificateExpired` | `U8` |只读 | 变更广播 | 证书过期标记 |
 
-## 方法
-### `ImportCertificate`
+**==方法==**
 
-**描述：** 导入Bios的安全启动证书
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DatabseType` | `String` |数据库类型 db、dbx |
-| `CertString` | `String` |Bios的安全启动证书内容 |
-| `CertType` | `String` |Bios的安全启动证书类型 |
-### `ResetCertificate`
+`ImportCertificate`
 
-**描述：** 重置Bios安全启动证书
+导入Bios的安全启动证书
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DatabseType` | `String` |数据库类型 db、dbx |
-| `ResetType` | `String` |重置Bios安全启动证书类型 |
-### `GetCertificate`
+**参数**
+- `DatabseType`: String \- 数据库类型 db、dbx
+- `CertString`: String \- Bios的安全启动证书内容
+- `CertType`: String \- Bios的安全启动证书类型
 
-**描述：** 获取Bios安全启动证书
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CertInfo` | `String` |Bios安全启动证书内容 |
+`ResetCertificate`
+
+重置Bios安全启动证书
+
+**参数**
+- `DatabseType`: String \- 数据库类型 db、dbx
+- `ResetType`: String \- 重置Bios安全启动证书类型
+
+---
+
+`GetCertificate`
+
+获取Bios安全启动证书
+
+
+**返回值**
+- `CertInfo`: String \- Bios安全启动证书内容
+
+---
+
 
 # bmc.kepler.Systems.SecurityModule
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Presence` | `U8` |只读 | 变更广播 | 在位情况 |
@@ -11790,7 +13699,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.SmBios
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SerialNumber` | `String` |只读 | 变更广播 | SmBios序列号 |
@@ -11806,7 +13715,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.SmartProvision
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MajorVersion` | `String` |只读 | 变更广播 | SmartProvision主版本号 |
@@ -11815,7 +13724,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Sms
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ChannelType` | `U8` |只读 | 变更广播 | 通道类型，0：虚拟网卡 1：字符设备 2：USB |
@@ -11829,96 +13738,96 @@ title: 资源协作接口
  | `DriverVersion` | `String` |只读 | 变更广播 | 带内代理驱动版本号，主要用于前端显示 |
  | `CdevChannelEnabled` | `Boolean` |只读 | 变更广播 | 字符设备通道打开关闭,默认ture |
 
-## 方法
-### `SetForwardWhiteList`
+**==方法==**
 
-**描述：** 设置BMC直接访问BMA资源的白名单
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `String` |白名单列表 |
+`SetForwardWhiteList`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Response` | `String` |函数调用结果 |
-### `ForwardRequest`
+设置BMC直接访问BMA资源的白名单
 
-**描述：** BMC请求BMA资源透传转发接口
+**参数**
+- `Request`: String \- 白名单列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Request` | `String` |请求参数,如url等 |
-| `RetryTimes` | `U8` |请求重试次数 |
+**返回值**
+- `Response`: String \- 函数调用结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Response` | `String` |函数调用结果 |
-### `ForwardEvent`
+---
 
-**描述：** BMC订阅BMA资源变更事件后,事件上报接口
+`ForwardRequest`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `RequestMethod` | `String` |请求方法, GET、POST等 |
-| `RequestToken` | `String` |带内token |
-| `RequestBody` | `String` |BMA传入的请求体 |
+BMC请求BMA资源透传转发接口
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResponseStatusCode` | `U32` |HTTP请求返回码 |
-### `UpdateSpecificResource`
+**参数**
+- `Request`: String \- 请求参数,如url等
+- `RetryTimes`: U8 \- 请求重试次数
 
-**描述：** 更新指定类型的资源
+**返回值**
+- `Response`: String \- 函数调用结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ResourceType` | `String` |资源类型 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Response` | `String` |资源更新处理结果 |
-### `SetChannelType`
+`ForwardEvent`
 
-**描述：** 设置BOB通道类型,以及是否需要持久化
+BMC订阅BMA资源变更事件后,事件上报接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ChannelType` | `U8` |通道类型, 0:虚拟网卡 1:字符设备 2:USB |
-| `IsPowerOffPer` | `Boolean` |是否持久化 |
-### `GetChannelType`
+**参数**
+- `RequestMethod`: String \- 请求方法, GET、POST等
+- `RequestToken`: String \- 带内token
+- `RequestBody`: String \- BMA传入的请求体
 
-**描述：** 获取BOB channel类型
+**返回值**
+- `ResponseStatusCode`: U32 \- HTTP请求返回码
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IsPowerOffPer` | `Boolean` |是否获取持久化属性 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ChannelType` | `U8` |通道类型 |
-### `SetCdevChannelEnabled`
+`UpdateSpecificResource`
 
-**描述：** 带外设置cdev通道使能
+更新指定类型的资源
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Enabled` | `Boolean` |是否使能 |
+**参数**
+- `ResourceType`: String \- 资源类型
+
+**返回值**
+- `Response`: String \- 资源更新处理结果
+
+---
+
+`SetChannelType`
+
+设置BOB通道类型,以及是否需要持久化
+
+**参数**
+- `ChannelType`: U8 \- 通道类型, 0:虚拟网卡 1:字符设备 2:USB
+- `IsPowerOffPer`: Boolean \- 是否持久化
+
+---
+
+`GetChannelType`
+
+获取BOB channel类型
+
+**参数**
+- `IsPowerOffPer`: Boolean \- 是否获取持久化属性
+
+**返回值**
+- `ChannelType`: U8 \- 通道类型
+
+---
+
+`SetCdevChannelEnabled`
+
+带外设置cdev通道使能
+
+**参数**
+- `Enabled`: Boolean \- 是否使能
+
+---
+
 
 # bmc.kepler.Systems.Sms.AgentPort
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LocalPort` | `U16` |只读 | 变更广播 | BMC作为客户端，且通道不为Veth时，net_nat服务监听的本地回环口的端口 |
@@ -11927,7 +13836,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Sms.AgentPorts
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ServerMaxPort` | `U16` |读写 | 变更广播 | BMC作为客户端，通道为VETH时，BMA为服务端的最大端口号 |
@@ -11935,7 +13844,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Sms.SmsStatus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `RunningState` | `String` |只读 | 变更广播 | Sms运行状态，用于前端页面展示 |
@@ -11945,7 +13854,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Sms.Veth
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Port` | `U32` |只读 | 变更广播 | 带内代理支持的虚拟网口端口 |
@@ -11954,7 +13863,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Battery
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | BBU名称 |
@@ -11966,7 +13875,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Controller
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U8` |只读 | 变更广播 | 控制器Id, 由软件生成，默认值0xFF |
@@ -12003,100 +13912,126 @@ title: 资源协作接口
  | `WorkMode` | `String` |只读 | 变更广播 | 控制器的工作模式, 包括RAID、HBA、JBOD和MIXED四种 |
  | `RefDrives` | `String[]` |只读 | 变更广播 | 控制器下挂载的所有硬盘名 |
  | `CryptoEraseSupported` | `Boolean` |只读 | 变更广播 | 驱动器是否支持加密盘数据擦除 |
+ | `EpdSupported` | `Boolean` |只读 | 变更广播 | 控制器是否支持启用硬盘模式增强 |
  | `TypeId` | `U8` |只读 | 变更广播 | 控制器的类型Id |
  | `DeviceName` | `String` |只读 | 变更广播 | 对应的PCIeDevice的设备名 |
  | `BOMNumber` | `String` |只读 | 变更广播 | BOM编码 |
  | `Position` | `String` |只读 | 变更广播 | 对应的PCIeDevice的位置 |
 
-## 方法
-### `SetBootDevices`
+**==方法==**
 
-**描述：** 设置控制器的启动盘设备
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PriorityDriveName` | `String` |设备1名称 |
-| `SecondaryDriveName` | `String` |设备2名称 |
-### `SetJBODState`
+`SetBootDevices`
 
-**描述：** 设置控制器的JBOD功能状态
+设置控制器的启动盘设备
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |状态 0:Disable  1:Enable |
-### `SetSmarterCopyBackState`
+**参数**
+- `PriorityDriveName`: String \- 设备1名称
+- `SecondaryDriveName`: String \- 设备2名称
 
-**描述：** 设置RAID控制器在检测到物理盘SMART错误之后是否自动进行Copyback
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |状态 0:Disable  1:Enable |
-### `RestoreDefaultSettings`
+`SetJBODState`
 
-**描述：** 恢复控制器的默认配置
-### `SetCopybackState`
+设置控制器的JBOD功能状态
 
-**描述：** 设置控制器的回拷功能
+**参数**
+- `State`: U8 \- 状态 0:Disable  1:Enable
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `State` | `U8` |状态 0:Disable  1:Enable |
-### `SetWorkMode`
+---
 
-**描述：** 设置控制器的工作模式
+`SetSmarterCopyBackState`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Mode` | `U8` |工作模式: Mode的取值为0:RAID, 1:HBA, 2:RAID, 3:MIXED |
-| `ProfileId` | `U8` |配置文件的IP, 取值为0 |
-### `ImportForeignConfig`
+设置RAID控制器在检测到物理盘SMART错误之后是否自动进行Copyback
 
-**描述：** 一键导入外部配置
-### `DumpLog`
+**参数**
+- `State`: U8 \- 状态 0:Disable  1:Enable
 
-**描述：** 收集RAID控制器信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `ClearForeignConfig`
+`RestoreDefaultSettings`
 
-**描述：** 一键清除外部配置
-### `SetNoBatteryWriteCache`
+恢复控制器的默认配置
 
-**描述：** 设置控制器无电池写缓存状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NoBatteryWriteCacheEnabled` | `U8` |0-Disable, 1-Enable |
-### `SetReadCachePercent`
+---
 
-**描述：** 设置控制器读缓存百分比
+`SetCopybackState`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ReadCachePercent` | `U8` |取值范围：0~100 |
-### `SetWriteCachePolicy`
+设置控制器的回拷功能
 
-**描述：** 设置控制器写缓存策略
+**参数**
+- `State`: U8 \- 状态 0:Disable  1:Enable
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Type` | `String` |RAID卡下的硬盘管理类型 |
-| `WriteCachePolicy` | `String` |写缓存策略 |
+---
+
+`SetWorkMode`
+
+设置控制器的工作模式, Mode的取值为0:RAID, 1:HBA, 2:RAID, 3:MIXED; ProfileId的取值为0
+
+**参数**
+- `Mode`: U8 \- 工作模式: Mode的取值为0:RAID, 1:HBA, 2:RAID, 3:MIXED
+- `ProfileId`: U8 \- 配置文件的IP, 取值为0
+
+---
+
+`ImportForeignConfig`
+
+一键导入外部配置
+
+
+---
+
+`DumpLog`
+
+收集RAID控制器信息
+
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+`ClearForeignConfig`
+
+一键清除外部配置
+
+
+---
+
+`SetNoBatteryWriteCache`
+
+设置控制器无电池写缓存状态
+
+**参数**
+- `NoBatteryWriteCacheEnabled`: U8 \- 0-Disable, 1-Enable
+
+---
+
+`SetReadCachePercent`
+
+设置控制器读缓存百分比
+
+**参数**
+- `ReadCachePercent`: U8 \- 取值范围：0~100
+
+---
+
+`SetWriteCachePolicy`
+
+设置控制器写缓存策略
+
+**参数**
+- `Type`: String \- RAID卡下的硬盘管理类型
+- `WriteCachePolicy`: String \- 写缓存策略
+
+---
+
 
 # bmc.kepler.Systems.Storage.Controller.BatteryStatus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `BatteryPresence` | `U8` |只读 | 变更广播 | 控制器下挂载的电池在位信息 |
@@ -12105,7 +14040,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Controller.Chip
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Model` | `String` |只读 | 变更广播 | raid卡芯片型号 |
@@ -12113,7 +14048,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Controller.ConsistencyCheck
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `State` | `U8` |只读 | 变更广播 | RAID控制器一致性校验功能状态 |
@@ -12125,35 +14060,44 @@ title: 资源协作接口
  | `CompletedVolumeCounts` | `U16` |只读 | 变更广播 | RAID控制器一致性校验运行已经完成的数量 |
  | `DelayToStart` | `U32` |只读 | 变更广播 | RAID控制器一致性校验任务的等待开始时间，取值范围[0:24]，时间单位：h |
 
-## 方法
-### `Enable`
+**==方法==**
 
-**描述：** 打开控制器的一致性校验功能
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Period` | `U16` |RAID控制器一致性校验周期，单位(小时), 取值范围[1:1440] |
-| `Rate` | `U8` |RAID控制器一致性校验速率 |
-| `AutoRepairedEnabled` | `U8` |自动修复启用使能 |
-| `DelayToStart` | `U32` |RAID控制器一致性校验任务的等待开始时间，取值范围[0:24]，时间单位：h |
-### `Disable`
+`Enable`
 
-**描述：** 关闭控制器的一致性校验功能
-### `SetParameters`
+打开控制器的一致性校验功能
 
-**描述：** 设置控制器的一致性校验信息
+**参数**
+- `Period`: U16 \- RAID控制器一致性校验周期，单位(小时), 取值范围[1:1440]
+- `Rate`: U8 \- RAID控制器一致性校验速率
+- `AutoRepairedEnabled`: U8 \- 自动修复启用使能
+- `DelayToStart`: U32 \- RAID控制器一致性校验任务的等待开始时间，取值范围[0:24]，时间单位：h
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Period` | `U16` |RAID控制器一致性校验周期，单位(小时), 取值范围[1:1440] |
-| `Rate` | `U8` |RAID控制器一致性校验速率 |
-| `AutoRepairedEnabled` | `U8` |自动修复启用使能 |
+---
+
+`Disable`
+
+关闭控制器的一致性校验功能
+
+
+---
+
+`SetParameters`
+
+设置控制器的一致性校验信息
+
+**参数**
+- `Period`: U16 \- RAID控制器一致性校验周期，单位(小时), 取值范围[1:1440]
+- `Rate`: U8 \- RAID控制器一致性校验速率
+- `AutoRepairedEnabled`: U8 \- 自动修复启用使能
+
+---
+
 
 # bmc.kepler.Systems.Storage.Controller.ControllerStatus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FaultCode` | `U16` |只读 | 变更广播 | 控制器的故障码 |
@@ -12163,7 +14107,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Controller.Driver
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | 控制器驱动器名称 |
@@ -12171,7 +14115,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Controller.VolumeManage
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `CreateVolumeSupported` | `Boolean` |只读 | 变更广播 | 控制器是否支持创建逻辑盘 |
@@ -12191,98 +14135,97 @@ title: 资源协作接口
  | `DefaultDriveCachePolicy` | `String` |只读 | 变更广播 | 默认的逻辑盘硬盘缓存策略 |
  | `DriveCachePolicyWritable` | `Boolean` |只读 | 变更广播 | 支持修改逻辑盘硬盘缓存策略 |
 
-## 方法
-### `CreateVolumeInNewArray`
+**==方法==**
 
-**描述：** 用全新阵列创建逻辑盘
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DriveLists` | `U8[]` |设备列表 |
-| `RaidType` | `U8` |raid卡类型 |
-| `SpanDepth` | `U8` |阵列的数量 |
-| `Name` | `String` |创建逻辑盘的名称 |
-| `Capacity` | `U32` |容量 |
-| `CapacityUnit` | `U8` |容量单位 |
-| `StripSize` | `U8` |条带大小 |
-| `ReadPolicy` | `U8` |逻辑盘读策略 |
-| `WritePolicy` | `U8` |逻辑盘写策略 |
-| `IOPolicy` | `U8` |逻辑盘IO策略 |
-| `AccessPolicy` | `U8` |逻辑盘访问策略 |
-| `DiskCachePolicy` | `U8` |硬盘Cache策略 |
-| `InitType` | `U8` |初始化类型 |
-| `Accelerator` | `U8` |加速方法 |
+`CreateVolumeInNewArray`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `DeleteVolume`
+用全新阵列创建逻辑盘
 
-**描述：** 删除指定逻辑盘
+**参数**
+- `DriveLists`: U8[] \- 设备列表
+- `RaidType`: U8 \- raid卡类型
+- `SpanDepth`: U8 \- 阵列的数量
+- `Name`: String \- 创建逻辑盘的名称
+- `Capacity`: U32 \- 容量
+- `CapacityUnit`: U8 \- 容量单位
+- `StripSize`: U8 \- 条带大小
+- `ReadPolicy`: U8 \- 逻辑盘读策略
+- `WritePolicy`: U8 \- 逻辑盘写策略
+- `IOPolicy`: U8 \- 逻辑盘IO策略
+- `AccessPolicy`: U8 \- 逻辑盘访问策略
+- `DiskCachePolicy`: U8 \- 硬盘Cache策略
+- `InitType`: U8 \- 初始化类型
+- `Accelerator`: U8 \- 加速方法
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `VolumeId` | `U16` |存储卷ID |
+**返回值**
+- `TaskId`: U32 \- 任务ID
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `CreateVolumeInExisingtArray`
+---
 
-**描述：** 在已有阵列上创建逻辑盘
+`DeleteVolume`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ArrayId` | `U16` |阵列ID |
-| `BlockIndex` | `U8` |块索引 |
-| `RaidType` | `U8` |raid卡类型 |
-| `SpanDepth` | `U8` |阵列的数量 |
-| `Name` | `String` |创建逻辑盘的名称 |
-| `Capacity` | `U32` |容量 |
-| `CapacityUnit` | `U8` |容量单位 |
-| `StripSize` | `U8` |条带大小 |
-| `ReadPolicy` | `U8` |逻辑盘读策略 |
-| `WritePolicy` | `U8` |逻辑盘写策略 |
-| `IOPolicy` | `U8` |逻辑盘IO策略 |
-| `AccessPolicy` | `U8` |逻辑盘访问策略 |
-| `DiskCachePolicy` | `U8` |硬盘Cache策略 |
-| `InitType` | `U8` |初始化类型 |
-| `Accelerator` | `U8` |加速方法 |
+删除指定逻辑盘
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `CreateCachecadeVolume`
+**参数**
+- `VolumeId`: U16 \- 存储卷ID
 
-**描述：** 创建cachecade逻辑盘
+**返回值**
+- `TaskId`: U32 \- 任务ID
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DriveLists` | `U8[]` |设备列表 |
-| `RaidType` | `U8` |raid卡类型 |
-| `Name` | `String` |创建逻辑盘的名称 |
-| `WritePolicy` | `U8` |逻辑盘写策略 |
-| `ArrayId` | `U16` |阵列ID |
-| `Capacity` | `U32` |容量 |
-| `CapacityUnit` | `U8` |容量单位 |
-| `AssociateLd` | `U16` |关联逻辑盘 |
-| `CacheLineSize` | `U8` |缓存行大小 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
+`CreateVolumeInExisingtArray`
+
+在已有阵列上创建逻辑盘
+
+**参数**
+- `ArrayId`: U16 \- 阵列ID
+- `BlockIndex`: U8 \- 块索引
+- `RaidType`: U8 \- raid卡类型
+- `SpanDepth`: U8 \- 阵列的数量
+- `Name`: String \- 创建逻辑盘的名称
+- `Capacity`: U32 \- 容量
+- `CapacityUnit`: U8 \- 容量单位
+- `StripSize`: U8 \- 条带大小
+- `ReadPolicy`: U8 \- 逻辑盘读策略
+- `WritePolicy`: U8 \- 逻辑盘写策略
+- `IOPolicy`: U8 \- 逻辑盘IO策略
+- `AccessPolicy`: U8 \- 逻辑盘访问策略
+- `DiskCachePolicy`: U8 \- 硬盘Cache策略
+- `InitType`: U8 \- 初始化类型
+- `Accelerator`: U8 \- 加速方法
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+`CreateCachecadeVolume`
+
+创建cachecade逻辑盘
+
+**参数**
+- `DriveLists`: U8[] \- 设备列表
+- `RaidType`: U8 \- raid卡类型
+- `Name`: String \- 创建逻辑盘的名称
+- `WritePolicy`: U8 \- 逻辑盘写策略
+- `ArrayId`: U16 \- 阵列ID
+- `Capacity`: U32 \- 容量
+- `CapacityUnit`: U8 \- 容量单位
+- `AssociateLd`: U16 \- 关联逻辑盘
+- `CacheLineSize`: U8 \- 缓存行大小
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
 
 # bmc.kepler.Systems.Storage.Diagnose
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PhyErrorEnabled` | `Boolean` |读写 | 变更广播 | PHY误码诊断使能 |
@@ -12294,7 +14237,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.DiskArray
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U16` |只读 | 变更广播 | RAID组的序号，由RAID卡读到 |
@@ -12310,7 +14253,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.DiskPartition
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |只读 | 变更广播 | os盘符 |
@@ -12320,7 +14263,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drive
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `NodeId` | `String` |只读 | 变更广播 | 资源的唯一Id |
@@ -12367,63 +14310,76 @@ title: 资源协作接口
  | `DeviceName` | `String` |只读 | 变更广播 | 表示当前盘的设备名称 |
  | `ResourceId` | `U8` |只读 | 变更广播 | 表示当前盘的资源归属 |
 
-## 方法
-### `SetLocationIndicatorState`
+**==方法==**
 
-**描述：** 设置物理盘的定位灯状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `LocationIndicatorState` | `U8` |定位指示灯状态 0 = Off 1 = Blinking |
-### `SetFaultIndicatorState`
+`SetLocationIndicatorState`
 
-**描述：** 设置物理盘的故障灯状态
+设置物理盘的定位灯状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FaultIndicatorState` | `U8` |故障指示灯状态 0 = Off 1 = Blinking |
-### `SetFirmwareStatus`
+**参数**
+- `LocationIndicatorState`: U8 \- 定位指示灯状态 0 = Off 1 = Blinking
 
-**描述：** 设置物理盘的固件状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FirmwareStatus` | `U8` |固件状态 |
-### `SetHotspareType`
+`SetFaultIndicatorState`
 
-**描述：** 设置物理盘是否为热备盘
+设置物理盘的故障灯状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `HotspareType` | `U8` |驱动器的热备状态 0 = None  1 = Global  2 = Dedicated |
-| `VolumeId` | `U16` |存储卷ID |
-### `SetBootPriority`
+**参数**
+- `FaultIndicatorState`: U8 \- 故障指示灯状态 0 = Off 1 = Blinking
 
-**描述：** 设置物理盘的启动优先级
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BootPriority` | `U8` |启动优先级 0 = None  1 = Primary |
-### `SetPatrolState`
+`SetFirmwareStatus`
 
-**描述：** 设置物理盘的巡检状态
+设置物理盘的固件状态
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `PatrolState` | `U8` |巡检状态 0 = stop  1 = run |
-### `CryptoErase`
+**参数**
+- `FirmwareStatus`: U8 \- 固件状态
 
-**描述：** 支持设置物理盘被加密擦除
+---
+
+`SetHotspareType`
+
+设置物理盘是否为热备盘
+
+**参数**
+- `HotspareType`: U8 \- 驱动器的热备状态 0 = None  1 = Global  2 = Dedicated
+- `VolumeId`: U16 \- 存储卷ID
+
+---
+
+`SetBootPriority`
+
+设置物理盘的启动优先级
+
+**参数**
+- `BootPriority`: U8 \- 启动优先级 0 = None  1 = Primary
+
+---
+
+`SetPatrolState`
+
+设置物理盘的巡检状态
+
+**参数**
+- `PatrolState`: U8 \- 巡检状态 0 = stop  1 = run
+
+---
+
+`CryptoErase`
+
+支持设置物理盘被加密擦除
+
+
+---
+
 
 # bmc.kepler.Systems.Storage.Drive.AddrInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Type` | `String` |只读 | 变更广播 | 硬盘的丝印类型 |
@@ -12434,7 +14390,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drive.DriveStatus
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Missing` | `U16` |只读 | 变更广播 | 硬盘丢失标志 |
@@ -12447,7 +14403,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drive.DriveSubHealth
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EstimatedRemainingLifespanInsufficient` | `U8` |只读 | 变更广播 | 硬盘预估剩余寿命不足 |
@@ -12458,14 +14414,72 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drive.NVMe
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `LifeUsedPercentage` | `U8` |只读 | 变更广播 | 驱动器寿命百分比 |
 
+**==方法==**
+
+---
+
+`GetSmartInfo`
+
+通过标准NVMe-mi协议获取SMART/Health Information
+
+**参数**
+- `Vendor`: U16 \- 指定smart信息为标准协议还是自定义,标准格式传0,自定义传厂商自定义标识
+
+**返回值**
+- `MessageResponse`: U8[] \- 响应报文, 小端字节序排列
+
+---
+
+`SendNvmeMICommand`
+
+按照标准NVMe-mi协议发送NVMe-MI Command格式命令,请求参数可以参照协议第5章Management Interface Command Set的请求报文填充
+
+**参数**
+- `Opcode`: U8 \- 该字段指定要处理的NVMe-MI Command格式的操作码
+- `Dword0`: U32 \- 该字段为特定命令的 Dword 0
+- `Dword1`: U32 \- 该字段为特定命令的 Dword 1
+- `RequestData`: U8[] \- 预留请求字节, 小端字节序排列
+
+**返回值**
+- `Status`: U8 \- 该字段为命令的响应码
+- `NVMeResponse`: U32 \- 该字段为特定命令响应
+- `ResponseData`: U8[] \- 预留响应字节, 小端字节序排列
+
+---
+
+`GetTelemetryData`
+
+通过标准NVMe-mi协议获取Telemetry Host/Controller-initiated
+
+**参数**
+- `DataType`: String \- 指定收集硬盘host或controller的日志,取值范围:Host/Controller
+
+**返回值**
+- `TaskId`: U32 \- 任务标识
+
+---
+
+`GetIdentifyData`
+
+通过标准NVMe-mi协议获取Identify command信息
+
+**参数**
+- `CNSValue`: U8 \- 指定Controller or Namespace Structure决定该命令返回的数据结构,参考协议的Identify – CNS Values图表定义
+
+**返回值**
+- `MessageResponse`: U8[] \- 响应报文, 小端字节序排列
+
+---
+
+
 # bmc.kepler.Systems.Storage.Drive.NVMe.SMART
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `AvailableSpare` | `U8` |只读 | 变更广播 | 驱动器可用冗余空间的百分比（0到100） |
@@ -12475,7 +14489,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drive.SAS.SMART
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `StripTemperatureCelsius` | `U32` |只读 | 变更广播 | 驱动器条带温度(摄氏度) |
@@ -12489,89 +14503,100 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Drives
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MaxTemperatureCelsius` | `U8` |只读 | 变更广播 | 驱动器最高温度，用于风扇调速 |
+ | `LogAutoCollectEnable` | `Boolean` |读写 | 变更广播 | 硬盘日志自动收集开启状态 |
+ | `LogAutoCollectInterval` | `U8` |读写 | 变更广播 | 硬盘日志自动收集周期 |
 
-## 方法
-### `CollectIODeteriorationDiagInfo`
+**==方法==**
 
-**描述：** 设置启动收集硬盘IO性能诊断信息
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务Id |
-### `GetDrivesSubHealthDiagInfo`
+`CollectIODeteriorationDiagInfo`
 
-**描述：** 获取硬盘IO性能诊断信息列表
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubHealthType` | `String` |硬盘亚健康数据类型 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubHealthDiagInfoList` | `Array` |硬盘亚健康诊断信息列表 |
-### `GetNvmeDriveRawData`
-
-**描述：** 获取NVMe盘的信息
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `index` | `U16` |Nvme盘序号 |
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NvmeDriveData` | `String` |Nvme盘信息数据 |
-### `GetNvmeDriveCount`
-
-**描述：** 获取NVMe盘的数量
-
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `NvmeDriveCount` | `U16` |Nvme盘数量 |
-### `SetDriveSubHealthDiagResult`
-
-**描述：** 设置硬盘IO性能健康码
-
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SubHealthDiagResult` | `Array` |硬盘亚健康信息诊断结果列表，必选参数：（DriveName：硬盘名称）可选参数：（EstimatedRemainingLifespan：硬盘预估寿命告警码，EstimatedRemainingLifespan：硬盘预估剩余寿命，IODeteriorationHealthCode：硬盘I/O性能健康码） |
-
-## 自定义类型
+设置启动收集硬盘IO性能诊断信息
 
 
-**`DriveList`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | U32 | |
-| value | DiagInfoList | |
+**返回值**
+- `TaskId`: U32 \- 任务Id
+
+---
+
+`GetDrivesSubHealthDiagInfo`
+
+获取硬盘IO性能诊断信息列表
+
+**参数**
+- `SubHealthType`: String \- 硬盘亚健康数据类型
+
+**返回值**
+- `SubHealthDiagInfoList`: Array \- 硬盘亚健康诊断信息列表
+
+---
+
+`GetNvmeDriveRawData`
+
+获取NVMe盘的信息
+
+**参数**
+- `index`: U16 \- Nvme盘序号
+
+**返回值**
+- `NvmeDriveData`: String \- Nvme盘信息数据
+
+---
+
+`GetNvmeDriveCount`
+
+获取NVMe盘的数量
 
 
-**`DiagInfoList`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**返回值**
+- `NvmeDriveCount`: U16 \- Nvme盘数量
+
+---
+
+`SetDriveSubHealthDiagResult`
+
+设置硬盘IO性能健康码
+
+**参数**
+- `SubHealthDiagResult`: Array \- 硬盘亚健康信息诊断结果列表，必选参数：（DriveName：硬盘名称）可选参数：（EstimatedRemainingLifespan：硬盘预估寿命告警码，EstimatedRemainingLifespan：硬盘预估剩余寿命，IODeteriorationHealthCode：硬盘I/O性能健康码）
+
+---
+
+`StartCollectLog`
+
+手动触发收集硬盘日志
+
+**参数**
+- `DriveName`: String \- 硬盘名称
+
+---
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+**==自定义类型==**
+
+---
+`DriveList`: 结构体类型
+- `key`: U32 
+- `value`: DiagInfoList 
+
+---
+`DiagInfoList`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String 
+- `Value`: String 
 
 # bmc.kepler.Systems.Storage.PhyError
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PhyId` | `U8` |只读 | 变更广播 | PHY误码Id |
@@ -12582,7 +14607,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.SASMetrics
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `ControllerId` | `U8` |只读 | 变更广播 | 关联的控制器序号 |
@@ -12593,7 +14618,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.StorageConfig
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `StorageConfigReady` | `U8` |只读 | 变更广播 | 用于控制器配置导入导出场景,标志了所有控制器的状态 |
@@ -12602,7 +14627,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.Storage.Volume
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U16` |只读 | 变更广播 | 逻辑盘的Id |
@@ -12642,129 +14667,145 @@ title: 资源协作接口
  | `SpanCount` | `U8` |只读 | 变更广播 | 逻辑盘包含的子组数 |
  | `MaxResizableSizeBytes` | `U64` |只读 | 变更广播 | 逻辑盘的最大可设置的容量 |
 
-## 方法
-### `SetName`
+**==方法==**
 
-**描述：** 设置逻辑盘的名称
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Name` | `String` |名称 |
-### `SetReadPolicy`
+`SetName`
 
-**描述：** 设置逻辑盘的读策略
+设置逻辑盘的名称
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ReadPolicy` | `U8` |读策略 |
-### `SetWritePolicy`
+**参数**
+- `Name`: String \- 名称
 
-**描述：** 设置逻辑盘的写策略
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `WritePolicy` | `U8` |写策略 |
-### `SetBootable`
+`SetReadPolicy`
 
-**描述：** 设置逻辑盘是否启动盘
+设置逻辑盘的读策略
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BootPriority` | `U8` |启动优先级 |
-### `SetIOPolicy`
+**参数**
+- `ReadPolicy`: U8 \- 读策略
 
-**描述：** 设置逻辑盘的IO策略
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IOPolicy` | `U8` |IO策略 |
-### `SetBGIEnable`
+`SetWritePolicy`
 
-**描述：** 设置逻辑盘的后台初始化
+设置逻辑盘的写策略
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `BGIEnabled` | `U8` |是否后台初始化 |
-### `SetAccessPolicy`
+**参数**
+- `WritePolicy`: U8 \- 写策略
 
-**描述：** 设置逻辑盘的获取策略
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AccessPolicy` | `U8` |获取策略 |
-### `SetDiskCachePolicy`
+`SetBootable`
 
-**描述：** 设置逻辑盘的硬盘Cache策略
+设置逻辑盘是否启动盘
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `DiskCachePolicy` | `U8` |硬盘Cache策略 |
-### `StartForegroundInit`
+**参数**
+- `BootPriority`: U8 \- 启动优先级
 
-**描述：** 开始前台初始化
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `InitType` | `U8` |初始化类型 |
+`SetIOPolicy`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `CancelForegroundInit`
+设置逻辑盘的IO策略
 
-**描述：** 取消前台初始化
+**参数**
+- `IOPolicy`: U8 \- IO策略
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务ID |
-### `SetCachecadeEnable`
+---
 
-**描述：** 设置Cache使能状态
+`SetBGIEnable`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `AssociateCachecade` | `U8` |关联Cache号 |
-### `SetAccelerator`
+设置逻辑盘的后台初始化
 
-**描述：** 设置逻辑盘的加速方法
+**参数**
+- `BGIEnabled`: U8 \- 是否后台初始化
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Accelerator` | `U8` |加速方法 |
-### `SetCapacitySize`
+---
 
-**描述：** 设置逻辑盘的容量
+`SetAccessPolicy`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `CapacitySize` | `U32` |容量大小 |
-| `CapacityUnit` | `U8` |容量单位，0:MB,1:GB,2:TB |
-### `SetStripSize`
+设置逻辑盘的获取策略
 
-**描述：** 设置逻辑盘的条带大小
+**参数**
+- `AccessPolicy`: U8 \- 获取策略
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `StripSize` | `U8` |条带大小 |
+---
+
+`SetDiskCachePolicy`
+
+设置逻辑盘的硬盘Cache策略
+
+**参数**
+- `DiskCachePolicy`: U8 \- 硬盘Cache策略
+
+---
+
+`StartForegroundInit`
+
+开始前台初始化
+
+**参数**
+- `InitType`: U8 \- 初始化类型
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+`CancelForegroundInit`
+
+取消前台初始化
+
+
+**返回值**
+- `TaskId`: U32 \- 任务ID
+
+---
+
+`SetCachecadeEnable`
+
+设置Cache使能状态
+
+**参数**
+- `AssociateCachecade`: U8 \- 关联Cache号
+
+---
+
+`SetAccelerator`
+
+设置逻辑盘的加速方法
+
+**参数**
+- `Accelerator`: U8 \- 加速方法
+
+---
+
+`SetCapacitySize`
+
+设置逻辑盘的容量
+
+**参数**
+- `CapacitySize`: U32 \- 容量大小
+- `CapacityUnit`: U8 \- 容量单位，0:MB,1:GB,2:TB
+
+---
+
+`SetStripSize`
+
+设置逻辑盘的条带大小
+
+**参数**
+- `StripSize`: U8 \- 条带大小
+
+---
+
 
 # bmc.kepler.Systems.SystemFirmwareProgress.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `KBCError` | `U8` |只读 | 变更广播 | KBC Controller自检错误 |
@@ -12772,41 +14813,62 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.SystemLockDown
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemLockDownSupport` | `String` |读写 | 变更广播 | 产品是否支持系统锁定功能，通过license控制其状态 |
  | `SystemLockDownStatus` | `String` |读写 | 变更广播 | 系统锁定开关状态 |
 
+# bmc.kepler.Systems.TPCM.Component
+
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `ActualManufacturer` | `String` |只读 | 变更广播 | 实际部件厂商 |
+ | `ActualModel` | `String` |只读 | 变更广播 | 实际部件型号 |
+ | `ActualUniqueIdentifier` | `String` |只读 | 变更广播 | 实际部件唯一标识 |
+ | `StandardManufacturer` | `String` |只读 | 变更广播 | 基准部件厂商 |
+ | `StandardModel` | `String` |只读 | 变更广播 | 基准部件型号 |
+ | `StandardUniqueIdentifier` | `String` |只读 | 变更广播 | 基准部件唯一标识 |
+ | `Status` | `U8` |只读 | 变更广播 | 部件状态，0-正常，1-新增，2-移除，3-变更 |
+
 # bmc.kepler.Systems.TemperatureManagement
 
-## 方法
-### `GetTemperaturesInfo`
+**==属性==**
+| 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
+|-------|------|-------|---------|------|
+ | `SensorLocationSupported` | `Boolean` |只读 | 变更广播 | 是否支持温度海洋界面显示 |
 
-**描述：** 获取温度点信息
+**==方法==**
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TemperaturesInfo` | `Array` |温度点信息 |
+---
 
-## 自定义类型
+`GetTemperaturesInfo`
+
+获取温度点信息
 
 
-**`TemperaturesInfo`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Name | String |温度点名称 |
-| ReadingValue | Double |温度值 |
-| Status | String |告警状态 |
-| UpperThreshold | U8[] |告警阈值上限(轻微/严重/致命) |
-| LowerThreshold | U8[] |告警阈值下限(轻微/严重/致命) |
-| CoordinateX | U8 |温度点横坐标 |
-| CoordinateY | U8 |温度点纵坐标 |
+**返回值**
+- `TemperaturesInfo`: Array \- 温度点信息
+
+---
+
+
+**==自定义类型==**
+
+---
+`TemperaturesInfo`: 结构体类型
+- `Name`: String \- 温度点名称
+- `ReadingValue`: Double \- 温度值
+- `Status`: String \- 告警状态
+- `UpperThreshold`: U8[] \- 告警阈值上限(轻微/严重/致命)
+- `LowerThreshold`: U8[] \- 告警阈值下限(轻微/严重/致命)
+- `CoordinateX`: U8 \- 温度点横坐标
+- `CoordinateY`: U8 \- 温度点纵坐标
 
 # bmc.kepler.Systems.ThresholdSensor
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `EntityId` | `U8` |只读 | 变更广播 | 传感器对应的实体，来自于IPMI规范，具体需要关联传感器对应的Entity.Id |
@@ -12832,7 +14894,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.ThresholdSensorDisplay
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UpperNonrecoverableDisplay` | `String` |只读 | 变更广播 | 传感器紧急门限上限可读描述，精度3位有效数字 |
@@ -12851,18 +14913,18 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.UnitConfigError
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Port1LinkInfo` | `String` |读写 | 变更广播 | 端口1连接信息 |
- | `Port1Status` | `U8` |读写 | 变更广播 | 端口1状态（0：正常、1：组件配置错误） |
+ | `Port1Status` | `U8` |读写 | 变更广播 | 端口1状态（0: 初始状态、1: 匹配成功、2: 线缆连接错误、3: 组件不在白名单、4: 组件uid无法获取、5: 组件连接不完整、255: 不告警） |
  | `Port2LinkInfo` | `String` |读写 | 变更广播 | 端口2连接信息 |
- | `Port2Status` | `U8` |读写 | 变更广播 | 端口2状态 |
+ | `Port2Status` | `U8` |读写 | 变更广播 | 端口2状态（0: 初始状态、1: 匹配成功、2: 线缆连接错误、3: 组件不在白名单、4: 组件uid无法获取、5: 组件连接不完整、255: 不告警） |
  | `AbsenceAllowed` | `U8` |只读 | 变更广播 | 是否允许组件设备不在位（0：不允许不在位，当不在位时产生该告警、1：允许不在位，不产生告警） |
 
 # bmc.kepler.Systems.VrdChip
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Name` | `String` |读写 | 变更广播 | 芯片名称 Type+No |
@@ -12872,7 +14934,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.VrdMgmt
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统Id |
@@ -12898,7 +14960,7 @@ title: 资源协作接口
 
 # bmc.kepler.Systems.VrdPower
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `SystemId` | `U8` |只读 | 变更广播 | 系统id |
@@ -12911,7 +14973,7 @@ title: 资源协作接口
 
 # bmc.kepler.TaskService.Task
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `U32` |只读 | 变更广播 | 任务id |
@@ -12927,67 +14989,70 @@ title: 资源协作接口
 
 # bmc.kepler.TelemetryService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `MaxReports` | `U8` |只读 | 变更广播 | TelemetryService服务支持的最大MetricReport数 |
  | `MinCollectionInterval` | `String` |只读 | 变更广播 | TelemetryService服务支持最小采集间隔 |
  | `ServiceEnabled` | `Boolean` |读写 | 变更广播 | TelemetryService服务使能状态 |
 
-## 方法
-### `SubmitTestMetricReport`
+**==方法==**
 
-**描述：** 上报测试的MetricReport
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricReports` | `Array` |上报测试的MetricReport请求体的键值表,键的值包括:MetricDefinition、MetricId、MetricProperty、MetricValue、Timestamp |
-| `MetricReportName` | `String` |上报测试的MetricReport的名称 |
+`SubmitTestMetricReport`
 
-## 自定义类型
+上报测试的MetricReport
+
+**参数**
+- `MetricReports`: Array \- 上报测试的MetricReport请求体的键值表,键的值包括:MetricDefinition、MetricId、MetricProperty、MetricValue、Timestamp
+- `MetricReportName`: String \- 上报测试的MetricReport的名称
+
+---
 
 
-**`MetricReportObject`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**==自定义类型==**
+
+---
+`MetricReportObject`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.TelemetryService.MetricDefinitions
 
-## 方法
-### `GetMetricDefinitionById`
+**==方法==**
 
-**描述：** 根据Id获取指定的MetricDefinition信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |MetricDefinition的Id |
+`GetMetricDefinitionById`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricDefinition` | `String` |MetricDefinition的json字符串 |
-### `GetMetricDefinitions`
+根据Id获取指定的MetricDefinition信息
 
-**描述：** 获取所有的MetricDefinition信息
+**参数**
+- `Id`: String \- MetricDefinition的Id
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Skip` | `U16` |跳过MetricDefinition的数目 |
-| `Top` | `U16` |获取MetricDefinition的数目 |
+**返回值**
+- `MetricDefinition`: String \- MetricDefinition的json字符串
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricDefinitions` | `String[]` |MetricDefinitions的Id集合信息 |
+---
+
+`GetMetricDefinitions`
+
+获取所有的MetricDefinition信息
+
+**参数**
+- `Skip`: U16 \- 跳过MetricDefinition的数目
+- `Top`: U16 \- 获取MetricDefinition的数目
+
+**返回值**
+- `MetricDefinitions`: String[] \- MetricDefinitions的Id集合信息
+
+---
+
 
 # bmc.kepler.TelemetryService.MetricReportDefinition
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | MetricReportDefinition的Id |
@@ -13004,74 +15069,92 @@ title: 资源协作接口
  | `MaxOccurrences` | `U32` |读写 | 变更广播 | Schedule配置，最大采集次数 |
  | `RecurrenceInterval` | `String` |读写 | 变更广播 | Schedule配置，收集数据的时间间隔 |
 
-## 方法
-### `DeleteMetricReportDefinition`
+**==方法==**
 
-**描述：** 删除MetricReportDefinition信息
+---
 
-## 自定义类型
+`DeleteMetricReportDefinition`
+
+删除MetricReportDefinition信息
 
 
-**`MetricsItem`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| CollectionDuration | String |对原始指标进行统计计算的持续时间 |
-| CollectionFunction | String |对MetricProperties中指定的原始指标在CollectionDuration时间范围内进行的统计计算算法,Average-求平均值;Maximum-求最大值;Minimum-求最小值;Summation-求和. |
-| CollectionTimeScope | String |统计计算作用的时间范围,Interval-周期性采集，通过CollectionDuration指定进行统计计算时作用的周期;Point-指定某个时间点进行采集 |
-| MetricId | String |采集项的标识符 |
+---
+
+
+**==自定义类型==**
+
+---
+`MetricsItem`: 结构体类型
+- `CollectionDuration`: String \- 对原始指标进行统计计算的持续时间
+- `CollectionFunction`: String \- 对MetricProperties中指定的原始指标在CollectionDuration时间范围内进行的统计计算算法,Average-求平均值;Maximum-求最大值;Minimum-求最小值;Summation-求和.
+- `CollectionTimeScope`: String \- 统计计算作用的时间范围,Interval-周期性采集，通过CollectionDuration指定进行统计计算时作用的周期;Point-指定某个时间点进行采集
+- `MetricId`: String \- 采集项的标识符
 
 # bmc.kepler.TelemetryService.MetricReportDefinitions
 
-## 方法
-### `NewMetricReportDefinition`
+**==方法==**
 
-**描述：** 创建MetricReportDefinition
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricReportDefinition` | `String` |创建MetricReportDefinition的入参json字符串 |
-### `ResetToDefaults`
+`NewMetricReportDefinition`
 
-**描述：** 恢复所有MetricReportDefinition到预设状态
+创建MetricReportDefinition
+
+**参数**
+- `MetricReportDefinition`: String \- 创建MetricReportDefinition的入参json字符串
+
+---
+
+`ResetToDefaults`
+
+恢复所有MetricReportDefinition到预设状态
+
+
+---
+
 
 # bmc.kepler.TelemetryService.MetricReports
 
-## 方法
-### `ClearMetricReports`
+**==方法==**
 
-**描述：** 清除所有的MetricReport
-### `GetMetricReportById`
+---
 
-**描述：** 根据Id获取指定的MetricReport信息
+`ClearMetricReports`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |MetricReport的Id |
+清除所有的MetricReport
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricReport` | `String` |MetricReport的json字符串 |
-### `GetMetricReports`
 
-**描述：** 获取所有的MetricReport信息
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Skip` | `U16` |跳过MetricReport的数目 |
-| `Top` | `U16` |获取MetricReport的数目 |
+`GetMetricReportById`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `MetricReports` | `String[]` |MetricReports的Id集合信息 |
+根据Id获取指定的MetricReport信息
+
+**参数**
+- `Id`: String \- MetricReport的Id
+
+**返回值**
+- `MetricReport`: String \- MetricReport的json字符串
+
+---
+
+`GetMetricReports`
+
+获取所有的MetricReport信息
+
+**参数**
+- `Skip`: U16 \- 跳过MetricReport的数目
+- `Top`: U16 \- 获取MetricReport的数目
+
+**返回值**
+- `MetricReports`: String[] \- MetricReports的Id集合信息
+
+---
+
 
 # bmc.kepler.TelemetryService.Triggers
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | Triggers的Id |
@@ -13095,256 +15178,362 @@ title: 资源协作接口
  | `TriggerActions` | `String[]` |只读 | 变更广播 | Triggers触发时的操作 |
  | `TriggerEnabled` | `Boolean` |读写 | 变更广播 | Triggers的使能状态 |
 
-## 方法
-### `DeleteTriggers`
+**==方法==**
 
-**描述：** 删除Triggers信息
+---
+
+`DeleteTriggers`
+
+删除Triggers信息
+
+
+---
+
 
 # bmc.kepler.TelemetryService.TriggersCollection
 
-## 方法
-### `NewTriggers`
+**==方法==**
 
-**描述：** 创建Triggers
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Triggers` | `String` |创建Triggers的入参json字符串 |
-### `ResetToDefaults`
+`NewTriggers`
 
-**描述：** 恢复所有Triggers到预设状态
+创建Triggers
+
+**参数**
+- `Triggers`: String \- 创建Triggers的入参json字符串
+
+---
+
+`ResetToDefaults`
+
+恢复所有Triggers到预设状态
+
+
+---
+
 
 # bmc.kepler.ThermalMgmt
 
-## 方法
-### `SetFanPWM`
+**==方法==**
 
-**描述：** 设置风扇转速
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `U8` |系统Id |
-| `FanId` | `U8` |风扇Id |
-| `PWM` | `Double` |风扇转速占空比 |
+`SetFanPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |返回结果，0：设置成功；1：设置失败 |
+设置风扇转速
+
+**参数**
+- `SystemId`: U8 \- 系统Id
+- `FanId`: U8 \- 风扇Id
+- `PWM`: Double \- 风扇转速占空比
+
+**返回值**
+- `Result`: U8 \- 返回结果，0：设置成功；1：设置失败
+
+---
+
 
 # bmc.kepler.UpdateService
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `UpgradeKeyDomainId` | `U32` |只读 | 变更广播 | 固件升级解包使用的密钥的domain id |
  | `UpgradingFlag` | `Boolean` |只读 | 变更广播 | 标识当前是否存在升级任务 |
  | `ParallelSupported` | `Boolean` |只读 | 变更广播 | 标识当前版本是否支持并行升级 |
+ | `UpgradeMode` | `String` |只读 | 变更广播 | 标识当前升级模式 |
 
-## 方法
-### `StartUpgrade`
+**==方法==**
 
-**描述：** 启动固件升级接口
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |升级包路径 |
-| `Parameters` | `Object` |固件升级可选参数，用于各种子固件扩展场景 |
+`StartUpgrade`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |升级任务ID |
-### `PrepareReply`
+启动固件升级接口
 
-**描述：** 回复prepare动作结果
+**参数**
+- `FilePath`: String \- 升级包路径
+- `AdditionalOptions`: Object \- 固件升级可选参数，用于各种升级扩展场景
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `VersionStr` | `String` |版本字符串 |
-| `PrepareResult` | `S32` |准备结果 |
-### `ProcessReply`
+**返回值**
+- `TaskId`: U32 \- 升级任务ID
 
-**描述：** 回复process动作结果
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `ProcessResult` | `S32` |处理结果 |
-### `FinishReply`
+`ParallelUpdate`
 
-**描述：** 回复finish动作结果
+启动固件并行升级接口
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `FinishResult` | `S32` |完成结果 |
-### `UpdateUpgradeStatus`
+**参数**
+- `UpgradeOptions`: Object \- 固件并行升级可选参数，对所有Package都生效
+- `Packages`: Array \- 固件并行升级请求列表，每个元素描述一个升级子任务
 
-**描述：** 固件子模块上报升级状态
+**返回值**
+- `TaskId`: U32 \- 并行升级主任务ID
+- `SubTaskIds`: U32[] \- 并行升级子升级任务ID列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `ResultCode` | `S32` |int32 结果码，取值：0-OK，-1代表失败，其他值统一规划 |
-| `Progress` | `S32` |升级进度，为0到100的值 |
-| `ResultDetail` | `String` |结果详细表述，对结果码进行更详细的解释 |
-### `GetUpgradeStatus`
+---
 
-**描述：** 获取升级状态
+`PrepareReply`
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |任务标识 |
+回复prepare动作结果
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `ResultCode` | `S32` |成功为0，失败为-1 |
-| `Progress` | `S32` |进度0-100 |
-| `ResultDetail` | `String` |结果详细表述，对结果码进行更详细的解释 |
-### `Rollback`
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `VersionStr`: String \- 版本字符串
+- `PrepareResult`: S32 \- 准备结果
+- `AdditionalOptions`: Object \- 固件升级扩展可选参数字典，用于并行升级等扩展场景
 
-**描述：** 回滚特定固件
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `Id` | `String` |固件名称，同类型固件名称相同 |
-### `Export`
+`ProcessReply`
 
-**描述：** 导出特定固件
+回复process动作结果
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `Id` | `String` |固件名称，同类型固件名称相同 |
-### `CheckFirmwareType`
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `ProcessResult`: S32 \- 处理结果
+- `AdditionalOptions`: Object \- 固件升级扩展可选参数字典，用于并行升级等扩展场景
 
-**描述：** 校验升级包的固件类型是否符合预期
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |升级包的路径 |
-| `FirmwareType` | `String` |升级包的预期固件类型 |
+`FinishReply`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `IsMatch` | `Boolean` |升级包与预期固件类型是否匹配 |
-### `ParseFirmwarePackage`
+回复finish动作结果
 
-**描述：** 完成FilePath下的hpm包的完整性校验以及CMS验签
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `FinishResult`: S32 \- 完成结果
+- `AdditionalOptions`: Object \- 固件升级扩展可选参数字典，用于并行升级等扩展场景
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FilePath` | `String` |需要解压的hpm包的地址 |
+---
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FirmwareType` | `String` |解压后的固件包的type |
-| `FirmwareDirectory` | `String` |解压后的固件升级文件的位置 |
+`UpdateUpgradeStatus`
 
-## 自定义类型
+固件子模块上报升级状态
+
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `ResultCode`: S32 \- int32 结果码，取值：0-OK，-1代表失败，其他值统一规划
+- `Progress`: S32 \- 升级进度，为0到100的值
+- `ResultDetail`: String \- 结果详细表述，对结果码进行更详细的解释
+- `AdditionalOptions`: Object \- 固件升级扩展可选参数字典，用于并行升级等扩展场景
+
+---
+
+`GetUpgradeStatus`
+
+获取升级状态
+
+**参数**
+- `TaskId`: U32 \- 任务标识
+
+**返回值**
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `ResultCode`: S32 \- 成功为0，失败为-1
+- `Progress`: S32 \- 进度0-100
+- `ResultDetail`: String \- 结果详细表述，对结果码进行更详细的解释
+
+---
+
+`GetUpdateProgress`
+
+获取所有升级任务的进度信息
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**返回值**
+- `UpgradeMode`: String \- 当前升级模式
+- `UpgradeTasks`: Array \- 升级任务的进度信息
+
+---
+
+`GetPendingFirmwareList`
+
+获取所有所有待生效固件信息
+
+
+**返回值**
+- `PendingFirmwareList`: Array \- 待生效固件信息
+
+---
+
+`Rollback`
+
+回滚特定固件
+
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `Id`: String \- 固件名称，同类型固件名称相同
+
+---
+
+`Export`
+
+导出特定固件
+
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `Id`: String \- 固件名称，同类型固件名称相同
+
+---
+
+`CheckFirmwareType`
+
+校验升级包的固件类型是否符合预期
+
+**参数**
+- `FilePath`: String \- 升级包的路径
+- `FirmwareType`: String \- 升级包的预期固件类型
+
+**返回值**
+- `IsMatch`: Boolean \- 升级包与预期固件类型是否匹配
+
+---
+
+`ParseFirmwarePackage`
+
+完成FilePath下的hpm包的完整性校验以及CMS验签
+
+**参数**
+- `FilePath`: String \- 需要解压的hpm包的地址
+
+**返回值**
+- `FirmwareType`: String \- 解压后的固件包的type
+- `FirmwareDirectory`: String \- 解压后的固件升级文件的位置
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+---
+`ParallelUpgradePackages`: 结构体类型
+- `FilePath`: String \- 升级包路径
+- `AdditionalOptions`: Object \- 固件升级可选参数，用于升级需要的参数扩展
+
+---
+`UpdateProgress`: 结构体类型
+- `TaskName`: String \- 升级任务名
+- `Firmware`: String \- 升级固件描述
+- `FirmwareInstance`: String \- 升级固件实例
+- `FileName`: String \- 升级包名称
+- `Percentage`: String \- 升级进度
+- `TaskState`: String \- 升级状态
+- `ErrorCode`: S32 \- 升级任务错误码
+
+---
+`PendingFirmware`: 结构体类型
+- `SystemId`: U8 \- 系统ID
+- `Firmware`: String \- 待生效固件描述
+- `FirmwareInstance`: String \- 待生效固件实例
+- `ActiveStatus`: String \- 生效状态，当前可有的取值有：'ToBeActivated', 'Activating', 'Activated'
+- `ActiveAction`: String \- 生效动作
 
 # bmc.kepler.UpdateService.Certificate
 
-## 方法
-### `ImportCRL`
+**==方法==**
 
-**描述：** 导入自定义的固件版本签名证书的CRL列表，导入之后持久化保存；导入的CRL用作固件升级时CMS签名的证书吊销校验
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `URI` | `String` |导入自定义的吊销列表的路径，支持远程传输和本地传输 |
+`ImportCRL`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |Import Crl Task Id |
+导入自定义的固件版本签名证书的CRL列表，导入之后持久化保存；导入的CRL用作固件升级时CMS签名的证书吊销校验
+
+**参数**
+- `URI`: String \- 导入自定义的吊销列表的路径，支持远程传输和本地传输
+
+**返回值**
+- `TaskId`: U32 \- Import Crl Task Id
+
+---
+
 
 # bmc.kepler.UpdateService.FirmwareActive
 
-## 方法
-### `StartActive`
+**==方法==**
 
-**描述：** 启动固件生效
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
+`StartActive`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `TaskId` | `U32` |生效任务标识 |
-### `RegisterActiveAction`
+启动固件生效
 
-**描述：** 注册生效动作
+**参数**
+- `SystemId`: S32 \- 系统ID
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ActiveAction` | `Array` |各固件调用此方法向firmware_mgmt注册生效条件、生效动作 |
-### `UpdateActiveStatus`
+**返回值**
+- `TaskId`: U32 \- 生效任务标识
 
-**描述：** 更新生效状态
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `ActiveStatus` | `Array` |各固件调用此方法向firmware_mgmt更新生效状态 |
-### `ActiveProcessReply`
+`StartActiveWithPolicy`
 
-**描述：** 回复生效处理结果
+根据策略启动固件生效
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `S32` |系统ID |
-| `FirmwareType` | `String` |固件的类型信息，由固件管理统一分配管理 |
-| `ProcessResult` | `S32` |处理结果 |
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `AdditionalOptions`: Object \- 固件生效可选参数字典，用于传递生效策略
 
-## 自定义类型
+**返回值**
+- `TaskId`: U32 \- 生效任务标识
+
+---
+
+`RegisterActiveAction`
+
+注册生效动作
+
+**参数**
+- `ActiveAction`: Array \- 各固件调用此方法向firmware_mgmt注册生效条件、生效动作
+
+---
+
+`UpdateActiveStatus`
+
+更新生效状态
+
+**参数**
+- `ActiveStatus`: Array \- 各固件调用此方法向firmware_mgmt更新生效状态
+
+---
+
+`ActiveProcessReply`
+
+回复生效处理结果
+
+**参数**
+- `SystemId`: S32 \- 系统ID
+- `FirmwareType`: String \- 固件的类型信息，由固件管理统一分配管理
+- `ProcessResult`: S32 \- 处理结果
+
+---
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+**==自定义类型==**
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String 
+- `Value`: String 
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.UpdateService.FirmwareActiveInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `FirmwareId` | `String` |只读 | 变更广播 | SystemId+固件类型(FirmwareType) |
@@ -13356,7 +15545,7 @@ title: 资源协作接口
 
 # bmc.kepler.UpdateService.FirmwareInfo
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `Id` | `String` |只读 | 变更广播 | 固件名称，同类型固件名称相同 |
@@ -13376,71 +15565,134 @@ title: 资源协作接口
  | `Severity` | `String` |读写 | 变更广播 | 固件或硬件的健康状态 |
  | `MaxPackageSizeMiB` | `S32` |只读 | 变更广播 | 固件升级所需tmp目录最小空间，单位（MB） |
 
-## 自定义类型
+**==自定义类型==**
 
-
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
 
 # bmc.kepler.UpdateService.FirmwareInventory
 
-## 方法
-### `Add`
+**==方法==**
 
-**描述：** 添加固件列表
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `FirmwareInfoTable` | `Object` |固件基本信息 |
-| `Updateable` | `Boolean` |固件是否支持更新 |
-| `Capability` | `U16` |固件支持的能力，每个bit标识一种能力，1 支持，0 不支持：固件信息查询、固件升级生效、固件回滚、固件导出、升级生效分离 |
-| `MaxPackageSizeMiB` | `S32` |此固件升级所需tmp目录最小空间，单位（MB） |
-### `Delete`
+`Add`
 
-**描述：** 删除固件
+添加固件列表
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Id` | `String` |固件名称，同类型固件名称相同 |
+**参数**
+- `FirmwareInfoTable`: Object \- 固件基本信息
+- `Updateable`: Boolean \- 固件是否支持更新
+- `Capability`: U16 \- 固件支持的能力，每个bit标识一种能力，1 支持，0 不支持：固件信息查询、固件升级生效、固件回滚、固件导出、升级生效分离
+- `MaxPackageSizeMiB`: S32 \- 此固件升级所需tmp目录最小空间，单位（MB）
 
-## 自定义类型
+---
+
+`Delete`
+
+删除固件
+
+**参数**
+- `Id`: String \- 固件名称，同类型固件名称相同
+
+---
+
+`GetAllFirmwareInfo`
+
+获取所有固件信息
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | String | |
+**返回值**
+- `FirmwareInfoList`: Array 
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+---
+`FirmwareInfoItem`: 结构体类型
+- `FirmwareId`: String \- 固件标识
+- `FirmwareInfo`: Object \- 固件信息
 
 # bmc.kepler.UpdateService.FirmwareMatchRules
 
-## 方法
-### `AddMatchRules`
+**==方法==**
 
-**描述：** 机型校验需要获取系统的ProductId、BoardId、Uid
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Rules` | `Array` |product_mgmt调用此方法给firmware_mgmt发送属性值 |
+`AddMatchRules`
 
-## 自定义类型
+机型校验需要获取系统的ProductId、BoardId、Uid
+
+**参数**
+- `Rules`: Array \- product_mgmt调用此方法给firmware_mgmt发送属性值
+
+---
 
 
-**`KeyValueTable`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| Key | String | |
-| Value | String | |
+**==自定义类型==**
+
+---
+`KeyValueTable`: 结构体类型
+- `Key`: String 
+- `Value`: String 
+
+# bmc.kepler.UpdateService.FirmwareRestore
+
+**==方法==**
+
+---
+
+`InitiateRestoreAction`
+
+用于注册固件修复任务
+
+**参数**
+- `ComponentID`: U8 \- 固件ID
+- `ComponentIDEx`: U32 \- 固件扩展ID
+- `AdditionalOptions`: Object \- 其他扩展选项
+
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: String 
+
+# bmc.kepler.UpdateService.Maintenance
+
+**==方法==**
+
+---
+
+`Import`
+
+导入固件
+
+**参数**
+- `ComponentIdentifier`: String \- 待导入固件的组件标识
+- `FilePath`: String \- 固件路径
+
+**返回值**
+- `TaskId`: U32 \- 异步任务ID
+
+---
+
 
 # bmc.kepler.UpdateService.ManagerVersion
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `PlatformMajorVersion` | `String` |只读 | 变更广播 | BMC的平台软件主版本号，只读属性，不会随着定制版本发生变化，V3版本统一默认为5 |
@@ -13448,9 +15700,26 @@ title: 资源协作接口
  | `MinorVersion` | `String` |只读 | 变更广播 | 次要版本 |
  | `Version` | `String` |只读 | 变更广播 | 组件版本 |
 
+**==方法==**
+
+---
+
+`GetReleaseVersion`
+
+获取原始版本号
+
+
+**返回值**
+- `ActiveReleaseVersion`: String \- 主分区版本号
+- `BackupReleaseVersion`: String \- 备份分区版本号
+- `AvailableReleaseVersion`: String \- 可用分区版本号
+
+---
+
+
 # bmc.kepler.UpdateService.UpdateMgmt
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DowngradeAllowed` | `Boolean` |读写 | 变更广播 | 降级允许使能开关 |
@@ -13461,39 +15730,46 @@ title: 资源协作接口
  | `LastAction` | `U8` |只读 | 变更广播 | 记录上一次触发BMC重启的动作；0x00：NoAction，0x01：Upgrade，0x02：Rollback |
  | `LastUpgradeResult` | `U8` |只读 | 变更广播 | 标识上一次升级是否升级并重启成功；0x00：未执行升级，0x01：升级成功，0x02：升级失败 |
 
-## 方法
-### `AddRevokedVersions`
+**==方法==**
 
-**描述：** 增加需要吊销的版本号
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Versions` | `String[]` |需要增加的吊销的版本列表，版本号单个版本长度限制为32，仅允许字符串、下划线、分隔符‘.’ |
-### `RemoveRevokedVersions`
+`AddRevokedVersions`
 
-**描述：** 删除需要吊销的版本号
+增加需要吊销的版本号
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Versions` | `String[]` |需要删除的吊销的版本列表，版本号单个版本长度限制为32，仅允许字符串、下划线、分隔符‘.’ |
-### `ClearRevokedVersions`
+**参数**
+- `Versions`: String[] \- 需要增加的吊销的版本列表，版本号单个版本长度限制为32，仅允许字符串、下划线、分隔符‘.’
 
-**描述：** 清空所有的吊销的版本
+---
 
-## 自定义类型
+`RemoveRevokedVersions`
+
+删除需要吊销的版本号
+
+**参数**
+- `Versions`: String[] \- 需要删除的吊销的版本列表，版本号单个版本长度限制为32，仅允许字符串、下划线、分隔符‘.’
+
+---
+
+`ClearRevokedVersions`
+
+清空所有的吊销的版本
 
 
-**`Object`** 结构：
-|字段名|类型| 描述 |
-|-------|-----|-----|
-| key | String | |
-| value | Boolean | |
+---
+
+
+**==自定义类型==**
+
+---
+`Object`: 结构体类型
+- `key`: String 
+- `value`: Boolean 
 
 # bmc.kepler.Watchdog2.Status
 
-## 属性
+**==属性==**
 | 属性名 | 类型 | 可读写 | 信号通知 | 描述 |
 |-------|------|-------|---------|------|
  | `DoNotLog` | `U8` |只读 | 变更广播 | 是否记录日志 |
@@ -13518,19 +15794,20 @@ title: 资源协作接口
 
 # bmc.kepler.thermal_mgmt
 
-## 方法
-### `SetFanPWM`
+**==方法==**
 
-**描述：** 设置风扇转速
+---
 
-**输入参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `SystemId` | `U8` |系统Id |
-| `FanId` | `U8` |风扇Id |
-| `PWM` | `Double` |风扇转速占空比 |
+`SetFanPWM`
 
-**输出参数：**
-| 参数名 | 类型 | 描述 |
-|-------|-----|-----|
-| `Result` | `U8` |返回结果，0：设置成功；1：设置失败 |
+设置风扇转速
+
+**参数**
+- `SystemId`: U8 \- 系统Id
+- `FanId`: U8 \- 风扇Id
+- `PWM`: Double \- 风扇转速占空比
+
+**返回值**
+- `Result`: U8 \- 返回结果，0：设置成功；1：设置失败
+
+---
