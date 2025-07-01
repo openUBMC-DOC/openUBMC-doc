@@ -660,6 +660,20 @@
             }
           },
           {
+            "id": "lru",
+            "label": {
+              "zh": "mc.lru",
+              "en": "mc.lru"
+            }
+          },
+          {
+            "id": "privilege",
+            "label": {
+              "zh": "mc.privilege",
+              "en": "mc.privilege"
+            }
+          },
+          {
             "id": "utils",
             "label": {
               "zh": "mc.utils",
@@ -671,13 +685,6 @@
             "label": {
               "zh": "mc.utils_core",
               "en": "mc.utils_core"
-            }
-          },
-          {
-            "id": "privilege",
-            "label": {
-              "zh": "mc.privilege",
-              "en": "mc.privilege"
             }
           },
           {

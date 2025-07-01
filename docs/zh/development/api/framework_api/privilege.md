@@ -1,6 +1,6 @@
 ---
 date: 2025/06/27
-title: mc.privilege权限控制
+title: mc.privilege 权限控制库
 ---
 ---
 
