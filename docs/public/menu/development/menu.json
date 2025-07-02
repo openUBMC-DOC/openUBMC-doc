@@ -428,6 +428,13 @@
         }
       },
       {
+        "id": "board_integration_guide",
+        "label": {
+          "zh": "BMC Studio板卡适配指南",
+          "en": "BMC Studio Board Integration Guide"
+        }
+      },
+      {
         "id": "plugin_usage",
         "label": {
           "zh": "BMC Studio插件使用指南",
