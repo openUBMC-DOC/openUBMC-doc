@@ -14,7 +14,7 @@ local utils_core = require 'mc.utils_core'
 
 # 接口说明
 
-## `utils.getcwd`
+## `utils_core.getcwd`
 
 **描述**
 - 获取当前工作目录的路径。它使用了C语言的getcwd函数来获取当前工作目录，并将结果以字符串的形式压入栈中返回
@@ -36,7 +36,7 @@ local data_dir = utils_core.getcwd()
 
 ---
 
-## `utils.chdir`
+## `utils_core.chdir`
 
 **描述**
 - 改变当前工作目录。使用C语言的chdir函数来改变当前工作目录。如果chdir函数返回非零值，表示目录切换失败，函数会抛出一个lua错误，错误信息包含了具体的错误描述和错误码。
@@ -60,7 +60,7 @@ local ok = pcall(utils_core.chdir, dir)
 
 ---
 
-## `utils.stat`
+## `utils_core.stat`
 
 **描述**
 - 获取指定文件的状态信息（如文件类型、权限、大小、修改时间等），并将这些信息以Lua table的形式返回给调用者。
@@ -84,7 +84,7 @@ local ok, file_stat = pcall(utils_core.stat, file_name)
 
 ---
 
-## `utils.stat_s`
+## `utils_core.stat_s`
 
 **描述**
 - `stat`方法的安全实现。获取指定文件的状态信息（如文件类型、权限、大小、修改时间等），并将这些信息以Lua table的形式返回给调用者。
@@ -108,7 +108,7 @@ local ok, file_stat_s = pcall(utils_core.stat_s, file_name)
 
 ---
 
-## `utils.statfs`
+## `utils_core.statfs`
 
 **描述**
 - 获取指定文件路径的文件系统信息`statfs`，并将获取到的信息以Lua table的形式返回给调用者，返回的table包含了文件系统类型、块大小、总块数、可用块数、可用块数（非超级用户）、总文件数和可用文件数。
@@ -132,7 +132,7 @@ local ok, file_statfs = pcall(utils_core.statfs, file_name)
 
 ---
 
-## `utils.setenv`
+## `utils_core.setenv`
 
 **描述**
 - 设置环境变量
@@ -158,7 +158,7 @@ utils_core.setenv(name, value, overwrite)
 
 ---
 
-## `utils.getenv`
+## `utils_core.getenv`
 
 **描述**
 - 获取操作系统环境变量的值
@@ -182,7 +182,7 @@ local env = utils_core.getenv(name)
 
 ---
 
-## `utils.setgid`
+## `utils_core.setgid`
 
 **描述**
 - 设置进程的有效组ID(Effective Group ID)
@@ -206,7 +206,7 @@ utils_core.setgid(id)
 
 ---
 
-## `utils.setuid`
+## `utils_core.setuid`
 
 **描述**
 - 设置用户ID（User ID）
@@ -230,7 +230,7 @@ utils_core.setuid(id)
 
 ---
 
-## `utils.getgid`
+## `utils_core.getgid`
 
 **描述**
 - 获取当前进程的组ID(Group ID)
@@ -252,7 +252,7 @@ local gid = utils_core.getgid()
 
 ---
 
-## `utils.getuid`
+## `utils_core.getuid`
 
 **描述**
 - 获取当前进程的用户ID(User ID)
@@ -274,7 +274,7 @@ local uid = utils_core.getuid()
 
 ---
 
-## `utils.gettid`
+## `utils_core.gettid`
 
 **描述**
 - 获取当前线程的线程ID(Thread ID)
@@ -296,7 +296,7 @@ local tid = utils_core.gettid()
 
 ---
 
-## `utils.getpid`
+## `utils_core.getpid`
 
 **描述**
 - 获取当前进程的进程ID(Process ID)
@@ -318,7 +318,7 @@ local pid = utils_core.getpid()
 
 ---
 
-## `utils.is_dir`
+## `utils_core.is_dir`
 
 **描述**
 - 判断指定路径是否为目录
@@ -342,7 +342,7 @@ lu.assertEquals(utils_core.is_dir(path), true)
 
 ---
 
-## `utils.is_file`
+## `utils_core.is_file`
 
 **描述**
 - 判断指定路径是否为文件
@@ -366,7 +366,7 @@ lu.assertEquals(utils_core.is_file(path), true)
 
 ---
 
-## `utils.dir`
+## `utils_core.dir`
 
 **描述**
 - 打开指定路径的目录
@@ -390,7 +390,7 @@ local is, file_list = pcall(utils_core.dir, path)
 
 ---
 
-## `utils.file_set_contents`
+## `utils_core.file_set_contents`
 
 **描述**
 - 将字符串内容写入文件
@@ -415,7 +415,7 @@ local ok = pcall(utils_core.file_set_contents, path, data)
 
 ---
 
-## `utils.inflate`
+## `utils_core.inflate`
 
 **描述**
 - 数据解压缩，使用了`zlib`库中的`inflate`函数对输入的数据进行解压缩，并将解压缩后的数据作为Lua字符串返回
@@ -440,7 +440,7 @@ local ok, str = pcall(utils_core.inflate, data)
 
 ---
 
-## `utils.g_regex_match`
+## `utils_core.g_regex_match`
 
 **描述**
 - 正则表达式匹配
@@ -465,7 +465,7 @@ local matched = utils_core.g_regex_match(regex, str)
 
 ---
 
-## `utils.str_hash`
+## `utils_core.str_hash`
 
 **描述**
 - 计算字符串的哈希值
@@ -489,7 +489,7 @@ local value = utils_core.str_hash(str)
 
 ---
 
-## `utils.signal_exit`
+## `utils_core.signal_exit`
 
 **描述**
 - 处理指定信号的退出操作
@@ -513,7 +513,7 @@ utils_core.signal_exit(signum)
 
 ---
 
-## `utils.mallopt`
+## `utils_core.mallopt`
 
 **描述**
 - 设置内存分配参数
@@ -542,7 +542,7 @@ utils_core.mallopt(M_TRIM_THRESHOLD, 4 * 1024)
 
 ---
 
-## `utils.malloc_trim`
+## `utils_core.malloc_trim`
 
 **描述**
 - 释放内存碎片
@@ -566,7 +566,7 @@ utils_core.malloc_trim(0)
 
 ---
 
-## `utils.tzset`
+## `utils_core.tzset`
 
 **描述**
 - 设置时区信息，调用C标准库的`tzset()`方法
@@ -587,7 +587,7 @@ utils_core.tzset()
 ```
 ---
 
-## `utils.get_uid_gid_by_name`
+## `utils_core.get_uid_gid_by_name`
 
 **描述**
 - 根据用户名获取uid、gid
@@ -614,7 +614,7 @@ assert(ok == false)
 
 ---
 
-## `utils.get_bmc_uptime`
+## `utils_core.get_bmc_uptime`
 
 **描述**
 - 获取BMC系统的启动时间，不包括boot阶段时间信息
@@ -636,7 +636,7 @@ local ok, uptime = pcall(utils_core.get_bmc_uptime)
 
 ---
 
-## `utils.fork`
+## `utils_core.fork`
 
 **描述**
 - 创建子进程
@@ -658,7 +658,7 @@ local pid = utils_core.fork()
 
 ---
 
-## `utils.utf8_validate`
+## `utils_core.utf8_validate`
 
 **描述**
 - 验证一个字符串是否为有效的UTF-8编码
@@ -682,7 +682,7 @@ local is_utf8 = utils_core.utf8_validate(str)
 
 ---
 
-## `utils.utf8_make_valid`
+## `utils_core.utf8_make_valid`
 
 **描述**
 - 将一个字符串转换为有效的UTF-8编码
@@ -706,7 +706,7 @@ local ok, valid_str = pcall(utils_core.utf8_make_valid, str)
 
 ---
 
-## `utils.strtoull`
+## `utils_core.strtoull`
 
 **描述**
 - 将字符串转换为无符号长长整型`（unsigned long long int）`
@@ -755,7 +755,7 @@ lu.assertEquals(num, 15)
 
 ---
 
-## `utils.strtoll`
+## `utils_core.strtoll`
 
 **描述**
 - 将字符串转换为有符号长长整型`（long long int）`
@@ -799,7 +799,7 @@ lu.assertEquals(num, 15)
 
 ---
 
-## `utils.build_type_is_release`
+## `utils_core.build_type_is_release`
 
 **描述**
 - 判断是否为release版本
