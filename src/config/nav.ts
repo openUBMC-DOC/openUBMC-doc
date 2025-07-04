@@ -18,6 +18,7 @@ export const NAVS = [
       {
         label: t('header.communityReleases'),
         href: '/download',
+        tag: 'new',
         tagExpire: '2025-08-01',
       },
       {
