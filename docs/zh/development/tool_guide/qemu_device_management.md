@@ -13,6 +13,7 @@ title: BMC Studio Qemu设备管理使用指南
 
 - 准备镜像文件
 
+
     - 通过openUBMC应用市场下载预制镜像：在“Qemu设备管理”配置虚拟机参数时，仿真镜像来源选择“应用市场”。
 
     - 本地下载：单击[Qemu镜像](https://www.openubmc.cn/marketplace/QEMU)，下载对应版本的镜像文件到本地（镜像文件通常以`.cpio.gz`为后缀）。
@@ -20,7 +21,13 @@ title: BMC Studio Qemu设备管理使用指南
 # 配置Qemu虚拟机
 
 1. 在BMC Studio首页，单击右上角“设备管理”按钮，进入“接入设备管理”界面。
+
+    ![接入设备管理按钮](../images/qemu_device_management/接入设备管理按钮.png)
+
 2. 在“Qemu设备管理”区域单击“配置”。
+
+    ![QEMU配置页面](../images/qemu_device_management/QEMU配置页面.png)
+
 3. 参考以下内容设置虚拟机参数。
 
     - **机型**：自定义标识名称，例如：`MyUbuntuVM`。
@@ -41,7 +48,12 @@ title: BMC Studio Qemu设备管理使用指南
 
 1. 在BMC Studio首页，单击右上角第一个图标“设备管理”按钮，进入“接入设备管理”界面。
 2. 在“Qemu设备管理”区域选择虚拟机，单击“启动”，启动时间预计需要3~5分钟左右。
-3. 等待状态显示为绿灯时，表示启动成功。启动完成后，相关参数含义请参考以下内容：
+
+    ![QEMU启动中](../images/qemu_device_management/QEMU启动中.png)
+
+3. 等待状态显示为蓝色时，表示启动成功。启动完成后，相关参数含义请参考以下内容：
+
+    ![QEMU已启动](../images/qemu_device_management/QEMU已启动.png)
 
     - **重新启动**：重启虚拟机。
     - **停止**：强制关闭虚拟机。长时间不使用虚拟机时，可以使用此功能释放CUP/内存。
