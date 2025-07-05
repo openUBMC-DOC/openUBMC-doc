@@ -122,7 +122,7 @@ Windows系统也可按上述步骤安装`Docker Desktop`使用Docker，但更推
 1. 打开命令行，运行`docker pull`拉取镜像
 
     ```bash
-    docker pull swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.1
+    docker pull swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.2_25.06
     ```
 
 2. 运行`docker image ls`查看镜像是否加载成功
@@ -130,7 +130,7 @@ Windows系统也可按上述步骤安装`Docker Desktop`使用Docker，但更推
     ```bash
     > docker image ls
     REPOSITORY                                         TAG       IMAGE ID       CREATED       SIZE
-    swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu   24.04.1   --   3 days ago    2.33GB
+    swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu   24.04.2_25.06   --   3 days ago    2.33GB
     ```
 
 # 创建Container实例
@@ -145,7 +145,7 @@ Windows系统也可按上述步骤安装`Docker Desktop`使用Docker，但更推
 2. 运行`docker run`创建Container实例`openubmc`
 
     ```bash
-    docker run -d --privileged=true --mount type=bind,source=/root/workspace,target=/home/workspace  --name openubmc swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.1 conan_server &
+    docker run -d --privileged=true --mount type=bind,source=/root/workspace,target=/home/workspace  --name openubmc swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.2_25.06 conan_server &
     ```
 
     参数说明：  
@@ -157,8 +157,8 @@ Windows系统也可按上述步骤安装`Docker Desktop`使用Docker，但更推
 
     ```bash
     > docker ps
-    CONTAINER ID   IMAGE                                                      COMMAND          CREATED              STATUS              PORTS     NAMES
-    7e83bed8fcfe   swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.1   "conan_server"   About a minute ago   Up About a minute             openubmc
+    CONTAINER ID   IMAGE                                                              COMMAND          CREATED              STATUS              PORTS     NAMES
+    7e83bed8fcfe   swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.2_25.06   "conan_server"   About a minute ago   Up About a minute             openubmc
     ```
 
 4. 通过`docker exec -it`进入Container进行操作
@@ -190,8 +190,8 @@ docker start openubmc
 
 ```bash
 > docker ps
-CONTAINER ID   IMAGE                                                      COMMAND          CREATED              STATUS              PORTS     NAMES
-7e83bed8fcfe   swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.1   "conan_server"   About a minute ago   Up About a minute             openubmc
+CONTAINER ID   IMAGE                                                              COMMAND          CREATED              STATUS              PORTS     NAMES
+7e83bed8fcfe   swr.cn-north-4.myhuaweicloud.com/openubmc/ubuntu:24.04.2_25.06  "conan_server"   About a minute ago   Up About a minute             openubmc
 ```
 
 # Container内部署远程conan服务
