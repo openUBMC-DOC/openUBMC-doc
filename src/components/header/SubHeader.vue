@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { OIcon } from '@opensig/opendesign';
 import DocTools from '@/components/doc/DocTools.vue';
-import IconShouqi from '~icons/app/icon-shouqi.svg';
-import IconZhankai from '~icons/app/icon-zhankai.svg';
+import IconCollapse from '~icons/app/icon-collapse.svg';
+import IconExpand from '~icons/app/icon-expand.svg';
 import { storeToRefs } from 'pinia';
 import { useCommonStore } from '@/stores/common.ts';
 
@@ -29,8 +29,8 @@ const { showMobileNav } = storeToRefs(commonStore);
   >
     <div class="sub-header-left">
       <OIcon @click="toggleMenu">
-        <IconShouqi v-if="open"></IconShouqi>
-        <IconZhankai v-else></IconZhankai>
+        <IconCollapse v-if="open"></IconCollapse>
+        <IconExpand v-else></IconExpand>
       </OIcon>
       <div class="doc-title">{{ title }}</div>
     </div>
