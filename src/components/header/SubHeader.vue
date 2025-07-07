@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { OIcon } from '@opensig/opendesign';
 import DocTools from '@/components/doc/DocTools.vue';
-import IconShouqi from '~icons/app/icon-shouqi.svg';
-import IconZhankai from '~icons/app/icon-zhankai.svg';
+import IconCollapse from '~icons/app/icon-collapse.svg';
+import IconExpand from '~icons/app/icon-expand.svg';
 import { storeToRefs } from 'pinia';
 import { useCommonStore } from '@/stores/common.ts';
 
@@ -11,32 +11,35 @@ const commonStore = useCommonStore();
 defineProps<{
   title: string;
   open: boolean;
-}>()
+}>();
 const emits = defineEmits(['toggle-menu']);
 const toggleMenu = () => {
   emits('toggle-menu');
-}
+};
 
 const { showMobileNav } = storeToRefs(commonStore);
 </script>
 
 <template>
-<div class="sub-header" :style="{
-  '--z-index': showMobileNav ? -2 : 0,
-}">
-  <div class="sub-header-left">
-   <OIcon @click="toggleMenu">
-     <IconShouqi v-if="open"></IconShouqi>
-     <IconZhankai v-else></IconZhankai>
-   </OIcon>
-    <div class="doc-title">{{ title }}</div>
+  <div
+    class="sub-header"
+    :style="{
+      '--z-index': showMobileNav ? -2 : 0,
+    }"
+  >
+    <div class="sub-header-left">
+      <OIcon @click="toggleMenu">
+        <IconCollapse v-if="open"></IconCollapse>
+        <IconExpand v-else></IconExpand>
+      </OIcon>
+      <div class="doc-title">{{ title }}</div>
+    </div>
+    <div class="sub-header-right">
+      <ClientOnly>
+        <DocTools></DocTools>
+      </ClientOnly>
+    </div>
   </div>
-  <div class="sub-header-right">
-    <ClientOnly>
-      <DocTools></DocTools>
-    </ClientOnly>
-  </div>
-</div>
 </template>
 
 <style scoped lang="scss">
@@ -54,11 +57,6 @@ const { showMobileNav } = storeToRefs(commonStore);
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--grid--layout-padding);
-  :deep(.o-icon) {
-    path {
-      fill: currentColor;
-    }
-  }
   &::before {
     top: 0;
     bottom: 0;
@@ -89,7 +87,6 @@ const { showMobileNav } = storeToRefs(commonStore);
   :deep(.sub-header-right) {
     .o-icon {
       font-size: 16px;
-
     }
   }
 }

@@ -7,3 +7,11 @@
     --tag-bd-color: var(--o-color-control1);
   }
 }
+.o-tag {
+  &.o-tag-small {
+    --tag-padding: 0 2px;
+    .o-tag-label {
+      transform: scale(0.8888888888);
+    }
+  }
+}
