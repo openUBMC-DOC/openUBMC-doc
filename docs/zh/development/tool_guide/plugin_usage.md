@@ -10,7 +10,7 @@ title: BMC Studio插件使用指南
 
 - 下载BMC Studio插件。进入[openUBMC应用市场](https://openubmc.cn/marketplace)，在“开发工具”模块中下载格式为`.vsix`的BMC Studio插件。
 
-- 确保本地已安装VS Code(全称：Visual Studio Code，以下简称：VS Code)。
+- 确保本地已安装VS Code(全称：Visual Studio Code，以下简称：VS Code)， 且已经通过Remote插件连接到开发使用的Ubuntu/docker环境。
 
 # 环境要求
 
@@ -27,6 +27,8 @@ BMC Studio需要在Ubuntu24环境上运行，使用前须先搭建环境，具�
     > 选择前，请先确定`.vsix`文件存放的操作系统，Windows或wsl。<br>
     > 插件安装成功后，VS Code左侧工具栏中会出现ü图标。
 
+3. 也可以在开发环境中使用命令`code --install-extension `
+
 # 安装和使用工具
 
 1. 单击VS Code左侧工具栏中的ü图标打开BMC Studio的插件。
@@ -40,17 +42,14 @@ BMC Studio需要在Ubuntu24环境上运行，使用前须先搭建环境，具�
 4. 勾选“同意《BMC软件许可协议》协议”，单击“继续安装”。插件将开始下载并安装您缺失的工具和依赖。安装时间根据网络情况，预计在1~10分钟不等。
 5. （可选）如果下载时间过长，您可以在VS Code上方导航栏中选择“终端 > 新建终端”，在新建的终端中选择“输出”，右侧下拉框选择“Debug Logs”，打开日志查看是否报错，如果存在报错，请根据日志的实际情况处理。
 
-    ![输入](../images/plugin_usage/type.png)
+    ![查看日志信息](../images/plugin_usage/type.png)
 
 6. 安装成功后“一键安装工具”的按钮变为“开始使用”。
 7. 单击“开始使用”，即可启动BMC Studio。
 
 # 插件实时模型检查
 
-BMC Stduio启动后，在VS Code中编辑CSR文件或任意BMC Studio工作空间内的MDS、资源协作接口、映射接口文件，保存后会触发插件进行模型检查。检查完成后，在控制台窗口会显示检查结果。查看检查结果操作如下：
+BMC Stduio启动后，在VS Code中编辑CSR文件或任意BMC Studio工作空间内的MDS、资源协作接口、映射接口文件，保存后会触发插件进行模型检查。检查完成后，在控制台窗口会显示检查结果。
 
-1. 在VS Code导航栏选择“终端 > 新建终端”。
-2. 在新建的终端中选择“输出”，右侧的下拉框选择“Model Check Result”查看检查结果。
-
-    ![输入](../images/plugin_usage/type.png)
+![检查结果](../images/plugin_usage/check.png)
 
