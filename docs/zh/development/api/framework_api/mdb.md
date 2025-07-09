@@ -930,3 +930,161 @@ assert(create, create_code.TASK_CREATE_SUCCESSFUL)
 -- 当创建不成功时，接口返回错误对象err，可以用来抛错
 error(err)
 ```
+
+### `update_task(id, data)`
+
+**描述**
+- 更新任务信息
+
+**参数**
+|参数|类型|描述|是否必选|
+|-|-|-|-|
+|bus|userdata|dbus服务|必选|
+|id|integer|任务id|必选|
+|data|table|任务信息，包含了State、Progress、Parameters等信息|必选|
+
+**返回**
+- 执行成功时，返回TASK_CREATE_SECCESSFUL
+  TASK_CREATE_SECCESSFUL类型为integer，值为0
+
+**异常**
+- 若id对应的task不存在，则输出错误日志，返回错误码
+- 若data类型不为table，则输出错误日志，返回错误码
+- 若data的数据，如State、Progress、Parameters等类型不符合要求，则输出错误日志，返回错误码
+
+|元素|类型|
+|-|-|
+|Progress|number，范围0~100|
+|State|string|
+|Status|string|
+|Parameters|table|
+|MessageId|string|
+|MessageArgs|table|
+
+**示例**
+```lua
+local task_mgmt = require 'mc.mdb.task_mgmt'
+
+local task_state = task_mgmt.state
+local task_status = task_mgmt.status
+local update_code = task_mgmt.update_code
+
+-- data表中可更新任意部分数据，不一定要全部字段一并更新
+local data = {
+    Progress = 50, -- 进度为0-100
+    -- 任务执行状态包括：New(默认)、Starting、Running、Suspended、Interrupted、Pending、Stopping、Completed、Killed、Exception、Cancelled
+    State = task_state.Running,
+    -- 任务状况包括：OK（默认）、Warning、Error、Critical
+    Status = task_status.OK,
+    Parameters = { -- 填写任务附加信息
+        key1 = 1,
+        key2 = 2
+    },
+    MessageId = 'IncorrectImageLength', -- 可以从错误引擎中获取
+    MessageArgs = {'1', '2', '3'} -- 错误参数参照错误引擎输入
+}
+
+local update = task_mgmt.update_task(id, data) -- 返回的update是错误码，具体见下
+assert(update, update_code.TASK_UPDATE_SUCCESSFUL)
+```
+
+update_code中的枚举包括：
+- TASK_UPDATE_SUCCESSFUL：0，成功
+- TASK_ID_DO_NOT_EXIST：-1，id不存在
+- TASK_DATA_IS_NOT_TABLE：-2，data不是表
+- TASK_PROGRESS_OUTOFRANGE：-3，Progress进度更新超出0-100
+- TASK_STATE_OUTOFRANGE：-4，State更新超范围
+- TASK_STATUS_OUTOFRANGE：-5，Status更新超范围
+- TASK_PARAMETERS_IS_NOT_TABLE：-6，Parameters不是表
+- TASK_MESSAGEID_IS_NOT_STRING：-7，MessageId不是字符串
+- TASK_MESSAGEARGS_IS_NOT_TABLE：-8，MessageArgs不是表
+- TASK_ENDED：-9，任务已结束
+
+**正常结束任务示例**
+```lua
+local task_mgmt = require 'mc.mdb.task_mgmt'
+local task_state = task_mgmt.state
+local task_status = task_mgmt.status
+
+-- 当Progress为100，或State为'Completed'时，将在10分钟后销毁任务
+data = {
+    Progress = 100, -- 设置Progress或State都可以结束任务
+    State = task_state.Completed,
+    Parameters = {…},
+    …
+}
+
+update = task_mgmt.update_task(id, data)
+```
+
+**异常结束任务示例**
+```lua
+local task_mgmt = require 'mc.mdb.task_mgmt'
+local task_state = task_mgmt.state
+local task_status = task_mgmt.status
+
+-- 当State为'Exception'或'Cancelled'时，同样会结束任务
+data = {
+    State = task_state.Exception, -- 或者设置为task_state.Cancelled
+    Status = task_status.Critical
+    Parameters = {…},
+    …
+}
+
+update = task_status.update_task(id, data)
+```
+
+### `destroy_task(id)`
+
+**描述**
+- 获取与销毁任务资源树对象
+
+**参数**
+|参数|类型|描述|是否必选|
+|-|-|-|-|
+|id|integer|任务id|必选|
+
+**返回**
+- 执行成功时，返回true
+
+**异常**
+- 无
+
+**示例**
+```lua
+local task_mgmt = require 'mc.mdb.task_mgmt'
+-- 只能获取到本服务的任务，不能获取到其他服务
+local obj = task_mgmt.get_task_obj(id)
+
+print('Progress: ', obj.Progress)
+
+-- 只能销毁本服务的任务资源树对象
+task_mgmt.destroy_task(id)
+```
+
+### task_mgmt使用注意事项
+
+在资源树接口中使用时，为了使任务信息能够先返回，请使用异步机制执行任务
+
+**示例**
+```lua
+local task_mgmt = require 'mc.mdb.task_mgmt'
+local create_code = task_mgmt.create_code
+
+local name = 'test'
+local path = '/bmc/kepler/UpdateService'
+local timeout = 30
+
+-- 假设这个是资源树的执行回调
+local function upgrade()
+    -- 任务创建后会注册一个资源树对象
+    -- /bmc/kepler/UpdateService/TaskService/Tasks/:id
+    local create, err, id = task_mgmt.create_task(dbus, name, path, timeout)
+    -- 业务处理放到协程中处理，因为任务本身就是并行场景，而且还会涉及抛错或其他异常的场景，可能导致无法给前端接口返回任务id
+    skynet.fork_once(function()
+        task_mgmt.update_task(...) -- 更新任务信息
+    end)
+    -- 需要确保资源树接口的返回是任务id
+    return id
+end
+```
