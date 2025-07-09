@@ -1,5 +1,5 @@
 ---
-date: 2025/06/28
+date: 2025/07/09
 title: BMC Studio插件使用指南
 ---
 ---
@@ -49,7 +49,7 @@ BMC Studio需要在Ubuntu24环境上运行，使用前须先搭建环境，具�
 
 # 插件实时模型检查
 
-BMC Stduio启动后，在VS Code中编辑CSR文件或任意BMC Studio工作空间内的MDS、资源协作接口、映射接口文件，保存后会触发插件进行模型检查。检查完成后，在控制台窗口会显示检查结果。
+BMC Studio启动后，在VS Code中编辑CSR文件或任意BMC Studio工作空间内的MDS、资源协作接口、映射接口文件，保存后会触发插件进行模型检查。检查完成后，在控制台窗口会显示检查结果。查看检查结果操作如下：
 
 ![检查结果](../images/plugin_usage/check.png)
 
