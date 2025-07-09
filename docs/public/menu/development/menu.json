@@ -375,17 +375,10 @@
             }
           },
           {
-            "id": "trace",
+            "id": "observability",
             "label": {
-              "zh": "Trace跟踪数据采集",
-              "en": "Trace Point Collection"
-            }
-          },
-          {
-            "id": "metrics",
-            "label": {
-              "zh": "Metrics度量数据采集",
-              "en": "Metrics Measurement"
+              "zh": "可观测技术",
+              "en": "Observability"
             }
           }
         ]

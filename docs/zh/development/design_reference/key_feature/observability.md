@@ -30,7 +30,7 @@ title: 可观测技术
     [Span C········································]
          [Span E·······]        [Span F··]
 ```
-## 指标（Metric)
+## 指标（Metric）
 指标是是对系统行为、性能或状态的量化测量，可以是任何可测量的数值，例如CPU使用率、内存占用率、请求延迟、错误率等。记录测量值主要涉及计量仪（Meter）、仪表（Instrument）和测量值（Measurement）：
 - 计量器（Meter）：主要负责创建和管理仪表（Instrument）。
 - 仪表（Instrument）：具有名称、类型、描述和单位等标识，主要用于捕捉和记录测量值。
@@ -111,6 +111,8 @@ title: 可观测技术
 - CONSUMER 表示跨度代表由生产者启动的操作的处理，生产者不等待结果。
 - INTERNAL 默认值。表示跨度代表应用程序内的内部操作，而不是具有远程父级或子级的操作。
 
+---
+
 ## 指标
 ### 指标的数据模型
 ```text
@@ -174,6 +176,8 @@ title: 可观测技术
 - time - 一种测量时间流逝的工具应称为 entity.time。例如，system.cpu.time 带有属性 state = idle | user | system |… 时间测量不一定是墙钟时间，可能小于或大于测量之间的实际墙钟时间。
 - io - 一种测量双向数据流的工具应称为 entity.io，并具有方向属性。例如，system.network.io。
 
+---
+
 ## 属性
 属性在跟踪、指标和日志中都有使用。属性是一个键值对，必须具有以下要求：
 - 属性键必须是一个非空的字符串。键的大小写敏感，大小写不同的键被视为不同的键。
@@ -190,6 +194,8 @@ title: 可观测技术
 - 对于名称中每个多词的点分隔组件，使用下划线分隔单词（即使用 snake_case）。例如，http.response.status_code 表示 http 命名空间中的状态码。仅在点（命名空间）的使用没有意义或改变名称的语义意义时使用下划线。例如，使用 rate_limiting 而不是 rate.limiting。
 - 属性、事件、指标和其他名称应具有描述性和明确性。在引入描述对象某个属性的名称时，包含属性名称。例如，使用 file.owner.name 而不是 file.owner，以及 system.network.packet.dropped 而不是 system.network.dropped。避免引入在不同约定或工具中使用时含义不同的名称和命名空间。例如，使用 security_rule 而不是 rule。
 - 在不影响清晰度的情况下使用更短的名称。在多词组件中删除不必要的命名空间组件或单词。例如，vcs.change.id 与 vcs.repository.change.id 一样精确地描述拉取请求 ID。
+
+---
 
 # 可观测架构
 ## 可观测数据流图
@@ -240,12 +246,11 @@ flowchart BT
 
 # 应用接口
 ## 跟踪
-本模块用于Trace相关能力接口的lua层隔离，以实现Lua层、封装层、开源引入层，Lua层与封装层、开源引入层隔离，Lua层与封装层之间通过弱引用隔离，在无法`require`到封装库时，Lua层提供空对象空接口保护业务不受影响
-
+本模块用于Trace相关能力接口的lua层隔离，以实现Lua层、封装层、开源引入层，Lua层与封装层、开源引入层隔离，Lua层与封装层之间通过弱引用隔离，在无法`require`到封装库时，Lua层提供空对象空接口保护业务不受影响。
 
 ### `tracer`创建
 
-`tracer`是Trace能力构建中最初一环，业务需要持有`tracer`用于创建`span`，利用`span`的记录存储上报能力构建跨服务跟踪链路，目前组件初始化过程中自动以组件名作为`tracer name`创建`tracer`并存储，组件后续调用`get_tracer()`将直接返回`tracer`，组件也可以通过传入参数`name`新建`tracer`.
+`tracer`是Trace能力构建中最初一环，业务需要持有`tracer`用于创建`span`，利用`span`的记录存储上报能力构建跨服务跟踪链路，目前组件初始化过程中自动以组件名作为`tracer name`创建`tracer`并存储，组件后续调用`get_tracer()`将直接返回`tracer`，组件也可以通过传入参数`name`新建`tracer`。
 
 ```lua
 -- 方法原型
@@ -264,9 +269,11 @@ local trace_default = tracer.get_tracer()
 - **`tracer`**: `userdata`类型，有业务持有并调用`start_span`进行`span`创建，然后进行后续操作;
 - **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
+
 ### `span`创建
 
-`span`是跟踪链路中的最小功能单元，生命周期一般为单个函数或代码块，业务在需要跟踪的位置创建`span`，并通过`span`提供的能力进行数据跟踪，在生命周期结束后进行上报，后台根据上报`span`间的关联将不同服务上报的`span`整合为一条完整的跟踪链路.
+`span`是跟踪链路中的最小功能单元，生命周期一般为单个函数或代码块，业务在需要跟踪的位置创建`span`，并通过`span`提供的能力进行数据跟踪，在生命周期结束后进行上报，后台根据上报`span`间的关联将不同服务上报的`span`整合为一条完整的跟踪链路。
 
 ```lua
 -- 方法原型
@@ -285,14 +292,16 @@ end
 - **`span_context`**: 可选参数，字段类型，只能使用由`span:get_context()`导出的`spancontext`数据，传入时创建为`child span`，继承上级的`trace_id`, 不传入时创建为`root span`，作为整条跟踪链路的起始。
 
 **`rsp`**:
-- **span**: `userdata`类型，有业务持有并调用相关方法完成跟踪链路的构建，Lua层未引用到封装层或创建失败会返回一个`noop span`，进行的任何操作都不会生效，数据也不会上报;
-- **msg**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
+- **`span`**: `userdata`类型，有业务持有并调用相关方法完成跟踪链路的构建，Lua层未引用到封装层或创建失败会返回一个`noop span`，进行的任何操作都不会生效，数据也不会上报;
+- **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
+
+---
 
 ### `span`操作
 
 #### `set_attribute` 设置`span`属性
 
-`span`属性后续跟随`span`数据导出，可用于链路标记，数据筛选等
+`span`属性后续跟随`span`数据导出，可用于链路标记，数据筛选等。
 
 ```lua
 -- 方法原型
@@ -315,12 +324,13 @@ end
 - **`value`**: 必选参数，支持`string`、`bool`、`int`、`double`类型，对应属性名的属性值。
 
 **`rsp`**:
-**`msg`**: string类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
+- **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
 
 #### `add_link` 添加关联`span`
 
-在`span`之间建立非父子关系的关联，一般为异步场景使用
+在`span`之间建立非父子关系的关联，一般为异步场景使用。
 
 ```lua
 -- 方法原型
@@ -346,6 +356,7 @@ end
 **`rsp`**:
 - **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
 
 #### `add_event` 添加span事件
 
@@ -375,6 +386,7 @@ end
 **`rsp`**:
 - **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
 
 #### `set_status` 设置当前`span`状态
 
@@ -396,13 +408,14 @@ function get_object()
     end
 end
 ```
-`req`\
+**`req`**:
 - **`status`**: 必选参数，`string`类型，`span`状态，仅可设置`description`. e.g. `"ok"`;
 - **`description`**: 必选参数，`string`类型，状态补充描述. e.g. `"get object successed"`。
 
-`rsp`\
+**`rsp`**:
 - **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
 
 #### `get_context` 获取当前`span`的上下文信息
 
@@ -429,6 +442,7 @@ end
 - **`context`**: `span`的上下文信息，字典类型，组成字段为`trace_id`, `span_id`, `trace_state`, `is_remoting`, `trace_flags`, 业务不感知具体信息，仅用来传递，禁止修改`context`内容，否则会导致下级`span`链接失败；
 - **`msg`**: `string`类型，错误信息，由业务选择是否接收，会返回失败的具体信息，若成功则不返回。
 
+---
 
 #### `is_recording` 检查当前`span`是否可操作
 
@@ -452,6 +466,8 @@ end
 **`rsp`**:
 - **`is_recording`**: `bool`类型，反应当前`span`是否可操作，发生错误时则返回`false`
 
+---
+
 #### `finish` 结束当前`span`
 
 结束当前`span`，自动触发存储或上报等操作。
@@ -470,6 +486,8 @@ function get_object()
     span:finish()
 end
 ```
+
+---
 
 ## 指标
 本模块用于`metrics`相关能力接口的Lua层隔离，以实现Lua层、封装层、开源引入层隔离，Lua层与封装层之间通过弱引用隔离，在无法`require`到封装库时，Lua层提供空对象空接口保护业务不受影响
@@ -512,14 +530,18 @@ local meter_custom = metrics.get_meter(name)
 ```
 
 **`req`**:
-- **`name`**: 必选参数, `string`类型, `meter`名称
-- **`version`**: 可选参数, 版本号
-- **`schema_url`**: 可选参数, 关联的语义约定的URL
+- **`name`**: 必选参数, `string`类型, `meter`名称；
+- **`version`**: 可选参数, 版本号；
+- **`schema_url`**: 可选参数, 关联的语义约定的URL。
+
+---
 
 ### `instrument`创建
 
 `instrument`是负责采集和上报具体的测量数据的载体，业务根据需要选择创建不同类型的`instrument`。
-仪器命名呈现在最终可视化系统中，直接体现了数据上报的易读性，需要着重审视命名合理性
+
+> [!NOTE]
+> 仪器命名呈现在最终可视化系统中，直接体现了数据上报的易读性，需要着重审视命名合理性。
 
 ```lua
 -- 方法原型
@@ -533,16 +555,18 @@ meter:create_observable_gauge(name, description, unit)
 local counter = meter:create_counter("counter_data", "count some data for test", "kb")
 ```
 
-- `create_counter`：创建一个单调递增的计数器counter
-- `create_updowncounter`：创建一个可递增递减的计数器counter
-- `create_observable_counter`：创建一个异步的单调递增的计数器observable_counter
-- `create_observable_updowncounter`：创建一个异步的可递增递减的计数器observable_updowncounter
-- `create_observable_gauge`：创建一个异步的瞬时仪表observable_gauge
+- `create_counter`：创建一个单调递增的计数器counter；
+- `create_updowncounter`：创建一个可递增递减的计数器counter；
+- `create_observable_counter`：创建一个异步的单调递增的计数器observable_counter；
+- `create_observable_updowncounter`：创建一个异步的可递增递减的计数器observable_updowncounter；
+- `create_observable_gauge`：创建一个异步的瞬时仪表observable_gauge。
 
 **`req`**:
-- **`name`**: 必选参数, `string`类型, `instrument`名称
-- **`description`**: 可选参数, `instrument`的相关描述信息
-- **`unit`**: 可选参数, 采集数据的单位，e.g. `"kb"`
+- **`name`**: 必选参数, `string`类型, `instrument`名称；
+- **`description`**: 可选参数, `instrument`的相关描述信息；
+- **`unit`**: 可选参数, 采集数据的单位，e.g. `"kb"`。
+
+---
 
 ### `instrument`方法调用
 
@@ -578,8 +602,10 @@ flash_io_counter:add(data_size, {file_type="persisitence", mc_name="xx"})
 ```
 
 在实际业务的度量采样中，添加标签可以从多个维度去分析同一个指标，可视化系统支持通过标签筛选和聚合指标。例如：
-`otelcol_flash_io_total{file_type = "log"}`可查看指标在写入类型为日志的`flash`写入量数值变化；
-`sum(otelcol_flash_io_total{file_type = "persisitence"})`可查看指标在写入类型为持久化的`flash`写入总量的数值变化
+- `otelcol_flash_io_total{file_type = "log"}`可查看指标在写入类型为日志的`flash`写入量数值变化；
+- `sum(otelcol_flash_io_total{file_type = "persisitence"})`可查看指标在写入类型为持久化的`flash`写入总量的数值变化。
+
+---
 
 #### 异步仪器
 异步仪器包括`observable_counter`，`observable_updowncounter`，`observable_gauge`，也称为观察仪器，则是通过注册回调函数来采集数据。这些回调函数会在收集指标时被调用，这些数据需要定期轮询获取。
