@@ -1,5 +1,5 @@
 ---
-date: 2025/06/28
+date: 2025/07/09
 title: BMC Studio Qemu设备管理使用指南
 ---
 ---
@@ -7,7 +7,7 @@ title: BMC Studio Qemu设备管理使用指南
 
 # 使用前准备
 
-- 安装QEemu
+- 安装Qemu
 
     - 使用VS Code插件安装。具体操作方法请参考[BMC Studio插件使用说明](plugin_usage.md)。
 
