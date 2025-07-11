@@ -741,7 +741,9 @@ local current_time = utils.time()
 - 使用C语言的 `usleep` 函数来实现让当前线程休眠指定的微秒数
 
 **参数**
-无
+|参数|类型|描述|是否必选|
+|-|-|-|-|
+|time|integer|线程休眠指定的微秒数|必选|
 
 **返回**
 - 成功时返回0，失败时返回-1
@@ -755,7 +757,6 @@ local current_time = utils.time()
 local utils = require 'mc.utils'
 utils.usleep(100000)
 ```
-参数类型为integer
 
 --- 
 
@@ -765,7 +766,9 @@ utils.usleep(100000)
 - 让当前线程休眠指定毫秒
 
 **参数**
-无
+|参数|类型|描述|是否必选|
+|-|-|-|-|
+|time|integer|线程休眠指定的毫秒数|必选|
 
 **返回**
 - 成功时返回0，失败时返回-1
@@ -779,7 +782,6 @@ utils.usleep(100000)
 local utils = require 'mc.utils'
 utils.sleep(100)
 ```
-参数类型为integer
 
 ---
 
