@@ -486,6 +486,29 @@
             }
           }
         ]
+      },
+      {
+        "id": "csr_conf_dict",
+        "label": {
+          "zh": "CSR配置字典",
+          "en": "CSR Configuration Dictionary"
+        },
+        "children": [
+          {
+            "id": "csr_spec_intro",
+            "label": {
+              "zh": "CSR配置字典总览",
+              "en": "CSR Configuration Introduction"
+            }
+          },
+          {
+            "id": "CSR配置字典模板",
+            "label": {
+              "zh": "CSR配置字典模板",
+              "en": "CSR Configuration Template"
+            }
+          }
+        ]
       }
     ]
   },
