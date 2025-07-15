@@ -1,16 +1,22 @@
 ---
-date: 2025/6/9
-title: IPMI OEM自定义命令
+date: 2025/6/27
+title: 更新OEM命令部分索引
 ---
 ---
 
-当前 OEM 类命令统一使用 NetFN 为 **30h**，根据不同的命令字进行区分。
+# 修订记录
+|openUBMC版本号|修订日期|修订人|修订内容|
+|--|--|--|--|
+|25.6|2025/06/09|pengqiang-gs|初稿，IPMI OEM自定义命令索引|
+|25.6|2025/06/27|pengqiang-gs|增加命令 Write MAC Address 详细链接|
+
+当前 OEM 类命令统一使用 NetFn 为 **30h**，根据不同的命令字进行区分。
 
 # 装备类命令（Cmd：90h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
-|Write MAC Address|30h|90h|00h||
+|[Write MAC Address](./details/OEM-30h/Cmd-90h/00h.md)|30h|90h|00h||
 |Read MAC Address|30h|90h|01h||
 |Physical Led Test|30h|90h|02h||
 |Clear E-lable Data|30h|90h|03h||
@@ -105,7 +111,7 @@ title: IPMI OEM自定义命令
 
 # 通用类命令（Cmd：91h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Set Fan Mode|30h|91h|01h||
 |Get Fan Mode|30h|91h|02h||
@@ -137,7 +143,7 @@ title: IPMI OEM自定义命令
 
 # BIOS 类命令（Cmd：92h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Set CPU Tcontrol|30h|92h|01h||
 |Set BIOS Version|30h|92h|02h||
@@ -230,7 +236,7 @@ title: IPMI OEM自定义命令
 
 # 通用类命令（Cmd：93h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Send Trap Event|30h|93h|01h||
 |Get Sensor Name|30h|93h|02h||
@@ -363,7 +369,7 @@ title: IPMI OEM自定义命令
 
 # SMM和多节点 类命令（Cmd：94h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Get Blade Configuration|30h|94h|01h||
 |Get Switch Info Parameters Command|30h|94h|02h||
@@ -426,7 +432,7 @@ title: IPMI OEM自定义命令
 
 # SMM和交换类命令（Cmd：95h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Get Upgrade Support|30h|95h|01h||
 |Get Upgrade File Size|30h|95h|02h||
@@ -443,7 +449,7 @@ title: IPMI OEM自定义命令
 
 # SMM内部通信类命令（Cmd：96h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Set CPLD Register|30h|96h|01h||
 
@@ -451,7 +457,7 @@ title: IPMI OEM自定义命令
 
 ## 特定主从限制类命令（Cmd：97h，禁用）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Get Multi-host Parameter|30h|97h|02h|禁用|
 |Get expander mode Command|30h|97h|03h|禁用|
@@ -475,7 +481,7 @@ title: IPMI OEM自定义命令
 
 ## 其他限制类命令（禁用）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|子命令字（SubCmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|子命令字（SubCmd）|备注|
 |:--|:--|:--|:--|:--|
 |Get Components Version Info|30h|15h|--|禁用|
 |Set Info|30h|40h|--|禁用|

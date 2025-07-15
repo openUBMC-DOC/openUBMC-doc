@@ -1,15 +1,21 @@
 ---
-date: 2025/6/9
-title: IPMI 标准命令
+date: 2025/6/27
+title: 更新标准命令部分索引
 ---
 ---
 
-# App 类命令（NetFN：06h）
+# 修订记录
+|openUBMC版本号|修订日期|修订人|修订内容|
+|--|--|--|--|
+|25.6|2025/06/09|pengqiang-gs|初稿，IPMI 标准命令索引|
+|25.6|2025/06/27|pengqiang-gs|增加 Get Device ID/Cold Reset 详细实现链接以及IPMI标准完成码|
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+# App 类命令（NetFn：06h）
+
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
-|Get Device ID|App 06h|01h||
-|Cold Reset|App 06h|02h||
+|[Get Device ID](./details/App-06h/01h.md)|App 06h|01h||
+|[Cold Reset](./details/App-06h/02h.md)|App 06h|02h||
 |Get Self Test Results|App 06h|04h||
 |Set ACPI Power State|App 06h|06h||
 |Get ACPI Power State|App 06h|07h||
@@ -59,9 +65,9 @@ title: IPMI 标准命令
 |Set Commands Enables|App 06h|60h|ipmitool firewall 使用|
 |Get Commands Enables|App 06h|61h|ipmitool firewall 使用|
 
-# Chassis 类命令（NetFN：00h）
+# Chassis 类命令（NetFn：00h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
 |Get Chassis Capabilities|Chassis 00h|00h|
 |Get Chassis Status|Chassis 00h|01h|
@@ -75,9 +81,9 @@ title: IPMI 标准命令
 |Set Front Panel Button Enables|Chassis 00h|0Ah|
 |Set Power Cycle Interval|Chassis 00h|0Bh|
 
-# S/E 类命令（NetFN：04h）
+# S/E 类命令（NetFn：04h）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
 |Set Event Receiver|S/E 04h|00h|
 |Get Event Receiver|S/E 04h|01h|
@@ -105,9 +111,9 @@ title: IPMI 标准命令
 |Get Sensor Reading|S/E 04h|2Dh|
 |Get Sensor Type|S/E 04h|2Fh|
 
-# Storage 类命令（NetFN：0Ah）
+# Storage 类命令（NetFn：0Ah）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
 |Get FRU Inventory Area Info|Storage 0Ah|10h|
 |Read FRU Data|Storage 0Ah|11h|
@@ -136,18 +142,18 @@ title: IPMI 标准命令
 |Get SEL Time UTC Offset|Storage 0Ah|5Ch|
 |Set SEL Time UTC Offset|Storage 0Ah|5Dh|
 
-# Transport 类命令（NetFN：0Ch）
+# Transport 类命令（NetFn：0Ch）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
 |Set LAN Configuration Patameters|Transport 0Ch|01h|
 |Get LAN Configuration Patameters|Transport 0Ch|02h|
 |Set SOL Configuration Patameters|Transport 0Ch|21h|
 |Get COL Configuration Patameters|Transport 0Ch|22h|
 
-# PICMG 类命令（NetFN：2Ch）
+# PICMG 类命令（NetFn：2Ch）
 
-|命令描述|网络功能码（NetFN）|命令字（Cmd）|备注|
+|命令描述|网络功能码（NetFn）|命令字（Cmd）|备注|
 |:--|:--|:--|:--|
 |Get PICMG Properties|PICMG 2Ch|00h|
 |Get Address Info|PICMG 2Ch|01h|
@@ -183,3 +189,31 @@ title: IPMI 标准命令
 |Query Rollback Status|PICMG 2Ch|37h|
 |Initiate Manual Rollback|PICMG 2Ch|38h|
 
+# 标准完成码
+|IPMI 完成码|说明|
+|--|--|
+|00h|Command completed normally|
+|C0h|Node busy|
+|C1h|Invalid command|
+|C2h|Invalid command on LUN|
+|C3h|Timeout|
+|C4h|Out of space|
+|C5h|Reservation cancelled or invalid|
+|C6h|Request data truncated|
+|C7h|Request data length invalid|
+|C8h|Request data field length limit exceeded|
+|C9h|Parameter out of range|
+|CAh|Cannot return number of requested data bytes|
+|CBh|Request sensor, data, or record not found|
+|CCh|Invalid data field in request|
+|CDh|Command illegal for specified sensor or record type|
+|CEh|Command response could not be provided|
+|CFh|Cannot execute duplicated request|
+|D0h|SDR Repository in update mode|
+|D1h|Device firmware in update mode|
+|D2h|BMC initialization in progress|
+|D3h|Destination unavailable|
+|D4h|Insufficient privilege level|
+|D5h|Command not supported in present state|
+|D6h|Cannot execute command, command disabled|
+|FFh|Unspecified error| 
