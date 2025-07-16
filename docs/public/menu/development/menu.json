@@ -239,6 +239,13 @@
             }
           },
           {
+            "id": "power_integration",
+            "label": {
+              "zh": "电源适配指南",
+              "en": "Power Integration"
+            }
+          },
+          {
             "id": "interface_customization",
             "label": {
               "zh": "接口定制",
