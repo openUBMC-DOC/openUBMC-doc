@@ -279,6 +279,13 @@
               "zh": "MDS模型插件机制",
               "en": "MDS plugin"
             }
+          },
+          {
+            "id": "Redfish_customization_guide",
+            "label": {
+              "zh": "Redfish定制指南",
+              "en": "Redfish customization guide"
+            }
           }
         ]
       }
