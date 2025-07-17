@@ -23,6 +23,17 @@ import { GITCODE_URL } from '@/config/url-config';
     --icon-size: 16px;
     margin-left: 4px;
   }
+  :deep(.o-icon) {
+    path {
+      fill: currentColor;
+      stroke: transparent;
+    }
+    path[fill='none'] {
+      fill: transparent;
+      stroke: currentColor;
+    }
+  }
+
   :deep(.code) {
     .o-link-main {
       display: flex;
@@ -34,5 +45,4 @@ import { GITCODE_URL } from '@/config/url-config';
     }
   }
 }
-
 </style>

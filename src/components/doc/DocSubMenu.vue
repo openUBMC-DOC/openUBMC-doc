@@ -26,7 +26,7 @@ const changeSidebar = (href: string | undefined) => {
 const goToPage = (href: string | undefined) => {
   changeSidebar(href);
   // 滚动到最上方
-  scrollToTop()
+  scrollToTop();
 };
 </script>
 
@@ -59,7 +59,6 @@ const goToPage = (href: string | undefined) => {
     --sub-menu-secondary-text-height: 24px;
   }
 }
-
 
 .o-menu-item {
   --menu-item-color: var(--o-color-info2);
@@ -102,7 +101,7 @@ const goToPage = (href: string | undefined) => {
         top: 4px;
         right: 100%;
         transform: translateX(-2px) scaleX(0.75);
-        z-index: 100010;
+        z-index: 10;
         border-radius: 4px;
       }
     }
