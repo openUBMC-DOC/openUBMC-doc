@@ -206,7 +206,7 @@ const { showMobileNav } = storeToRefs(commonStore);
   }
 
   .layout-doc-aside {
-    width: var(--layout-doc-menu-width);
+    width: calc(var(--layout-doc-menu-width) + var(--grid-column-gutter));
     position: fixed;
     top: calc(var(--layout-header-height) + var(--layout-doc-padding-top));
     z-index: 35;
@@ -304,7 +304,6 @@ const { showMobileNav } = storeToRefs(commonStore);
     padding-right: calc(var(--layout-doc-anchor-width) + var(--grid-column-gutter));
 
     @include respond-to('<=laptop') {
-      padding-left: calc(var(--layout-doc-menu-width) + var(--grid-column-gutter));
       padding-right: 0;
     }
     @include respond-to('<=pad') {

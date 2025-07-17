@@ -21,7 +21,7 @@ watch(
   () => searchStore.keyword,
   () => {
     searchValue.value = searchStore.keyword;
-  },
+  }
 );
 // -------------------- 回车搜索文档 --------------------
 const searchHistoryStore = useSearchHistoryStore();
@@ -44,7 +44,7 @@ const inputSearch = useDebounceFn(async () => {
   searchData.value = list.map((v) => {
     return {
       ...v,
-      str: v.key.replaceAll(searchValue.value, `<span class="highlight">${ searchValue.value }</span>`),
+      str: v.key.replaceAll(searchValue.value, `<span class="highlight">${searchValue.value}</span>`),
     };
   });
 }, 300);
@@ -61,33 +61,45 @@ const focusInput = () => {
   if (searchValue.value) {
     showPanel.value = true;
   }
-}
+};
 </script>
 
 <template>
   <div class="doc-search">
-    <OInput v-model="searchValue" size="large" :placeholder="'在本文档内搜索'" @keyup.enter="enterSearchDoc"
-            @clear="clearInput" clearable @input="inputSearch" v-out-click="clickOutside" @focus="focusInput">
+    <OInput
+      v-model="searchValue"
+      size="large"
+      :placeholder="'在本文档内搜索'"
+      @keyup.enter="enterSearchDoc"
+      @clear="clearInput"
+      clearable
+      @input="inputSearch"
+      v-out-click="clickOutside"
+      @focus="focusInput"
+    >
       <template #prefix>
         <OIcon :style="{ fontSize: '24px' }">
           <IconSearch />
         </OIcon>
       </template>
     </OInput>
-    <div :class="showPanel ? 'search-panel' : ''" ref="target">
-      <template v-if="showPanel">
-        <OScroller class="scroll" showType="always">
-          <template v-for="item in searchData" :key="item.key" v-if="searchData.length">
-            <div class="panel-item highlight-wrapper" @click="clickSearchWord(item.key)"
-                 v-dompurify-html="item.str"></div>
-          </template>
-          <template v-else>
-            <AppEmpty size="small">
-              <template #description>暂无数据</template>
-            </AppEmpty>
-          </template>
-        </OScroller>
-      </template>
+    <div :class="showPanel ? 'search-panel visible' : 'search-panel'" ref="target">
+      <OScroller class="scroll" showType="always" size="small">
+        <template v-if="searchData.length">
+          <div
+            v-for="item in searchData"
+            :key="item.key"
+            class="panel-item highlight-wrapper"
+            @click="clickSearchWord(item.key)"
+            v-dompurify-html="item.str"
+          ></div>
+        </template>
+        <template v-else>
+          <AppEmpty size="small">
+            <template #description>暂无数据</template>
+          </AppEmpty>
+        </template>
+      </OScroller>
     </div>
   </div>
 </template>
@@ -114,12 +126,23 @@ const focusInput = () => {
 .search-panel {
   width: 90%;
   background-color: var(--o-color-fill2);
-  padding: 12px 16px;
-  box-shadow: var(--o-shadow-1);
+  padding: 0;
+  box-shadow: none;
   border-radius: var(--o-radius-s);
-  z-index: 99;
+  position: relative;
+  z-index: 101;
   margin-top: 4px;
   color: var(--o-color-info1);
+  .scroll {
+    display: none;
+  }
+  &.visible {
+    padding: 12px 0 12px 16px;
+    box-shadow: var(--o-shadow-1);
+    .scroll {
+      display: flex;
+    }
+  }
 }
 
 .panel-item {
@@ -143,5 +166,6 @@ const focusInput = () => {
 .scroll {
   transition: height var(--o-easing-standard-in) var(--o-duration-m2);
   max-height: 300px;
+  padding-right: 16px;
 }
 </style>

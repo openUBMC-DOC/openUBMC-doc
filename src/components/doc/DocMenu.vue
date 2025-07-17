@@ -20,7 +20,6 @@ const searchValue = ref('');
 const lastSearchValue = ref('');
 const emit = defineEmits(['switchVisible']);
 
-
 const menuStore = useMenuStore();
 const { tree, currentCategory } = storeToRefs(menuStore);
 // 当前选中id
@@ -28,10 +27,9 @@ const activeVal = ref('');
 // 当前展开id
 const expandedArr: Ref<Array<string>> = ref([]);
 
-
 const treeList = computed(() => {
   return [new DocMenuTree(currentCategory.value.config || [], currentCategory.value.base || '')];
-})
+});
 
 const getData = () => {
   const arr = decodeURIComponent(route.path).split('.');
@@ -43,19 +41,19 @@ const getData = () => {
       expandedArr.value = [];
       expand(node);
     }
-  })
-}
+  });
+};
 
 watch(
   () => route.path,
   () => {
     getData();
-  },
+  }
 );
 
 onMounted(() => {
   getData();
-})
+});
 
 const expand = (val: DocMenuNodeT) => {
   if (val && val.parent) {
@@ -100,7 +98,7 @@ onUnmounted(() => {
 const goToPage = (href: string | undefined) => {
   if (href) {
     if (href.startsWith('http')) {
-      openWindow(href)
+      openWindow(href);
     } else {
       router.go(href);
       useSearchingStore().isSearching = false;
@@ -141,6 +139,10 @@ const goToPage = (href: string | undefined) => {
 
 .menu-wrapper {
   height: 100%;
+  padding-right: calc(var(--grid-column-gutter) / 2);
+  .o-scroller {
+    padding-right: calc(var(--grid-column-gutter) / 2);
+  }
 }
 
 .chapter-item {
@@ -159,7 +161,6 @@ const goToPage = (href: string | undefined) => {
     }
   }
 }
-
 
 .o-menu {
   --menu-padding-v: 7px;
@@ -188,7 +189,4 @@ const goToPage = (href: string | undefined) => {
     padding-left: var(--menu-padding-h) !important;
   }
 }
-
-
-
 </style>
