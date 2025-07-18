@@ -36,6 +36,8 @@ export const NAVS = [
       {
         label: t('header.sig'),
         href: '/sig',
+        tag: 'new',
+        tagExpire: '2025-08-17',
       },
       {
         label: 'CLA签署',
