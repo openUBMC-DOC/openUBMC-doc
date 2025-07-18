@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted, watch } from 'vue';
-import { Content, inBrowser, useData, useRoute } from 'vitepress';
+import { computed, ref, onMounted, onUnmounted, watch, type FunctionDirective } from 'vue';
+import { Content, inBrowser, useData, useRoute, useRouter } from 'vitepress';
 import { ODivider, OIcon, OLink, vLoading } from '@opensig/opendesign';
 import DocBreadCrumb from '@/components/doc/DocBreadCrumb.vue';
 import DocMenu from '@/components/doc/DocMenu.vue';
@@ -21,6 +21,7 @@ import DocTools from '@/components/doc/DocTools.vue';
 import { scrollToTop } from '@/utils/common.ts';
 import IconOutlink2 from '~icons/app/icon-outlink2.svg';
 import { GITCODE_URL } from '@/config/url-config';
+import { oaReport } from '@/shared/analytics';
 const commonStore = useCommonStore();
 
 const { lePad, isPhone } = useScreen();
@@ -77,6 +78,164 @@ onUnmounted(() => {
 });
 
 const { showMobileNav } = storeToRefs(commonStore);
+
+// ----------------埋点----------------
+
+// 上报跳转链接点击事件
+const reportLink = (e: MouseEvent) => {
+  let el = e.target as HTMLElement;
+  if (el === e.currentTarget) return;
+  while (el.tagName !== 'A') {
+    el = el.parentElement!;
+    if (!el || el === e.currentTarget) {
+      return;
+    }
+  }
+  return {
+    service: 'docs',
+    properties: {
+      $url: location.href,
+      target: el.textContent,
+      detail: (el as HTMLAnchorElement).href,
+      type: 'link',
+    },
+  };
+};
+
+// ----------------各章节阅读时长埋点----------------
+let obs: IntersectionObserver | null = null;
+type Section = { start: HTMLElement; end: HTMLElement | null; startTime: number | null };
+let sections: Section[];
+const currentReadingSections = new Set<Section>();
+
+// 文档内容更新时触发
+const vContentUpdated: FunctionDirective<HTMLElement> = (el) => {
+  updateObserver(el);
+  reportReadEvent();
+};
+
+// 上报阅读时长
+const reportReadEvent = () => {
+  // 如果当前阅读的章节中有内容,就上报阅读时长
+  for (const section of currentReadingSections) {
+    if (!section.startTime) continue;
+    const duration = Date.now() - section.startTime;
+    oaReport(
+      'sectionDuration',
+      {
+        section: section.start.id,
+        duration: duration,
+        $url: location.href,
+      },
+      'docs'
+    );
+    section.startTime = null;
+  }
+  currentReadingSections.clear();
+};
+
+// 上报滚动高度
+const reportScrollHeight = () => {
+  const container = document.querySelector<HTMLElement>('.o-scroller-container');
+  if (!container) return;
+  oaReport('scroll', {
+    scrollTop: container.scrollTop,
+    $url: location.href,
+    perentage: ((container.scrollTop * 100) / (container.scrollHeight - container.clientHeight)).toFixed(2) + '%',
+  }, 'docs');
+};
+
+const router = useRouter();
+let visibilityChangeCb: () => void;
+
+onMounted(() => {
+  router.onBeforeRouteChange = () => {
+    reportScrollHeight();
+  };
+  // [离开/关闭]页面的时候上报[文档滚动高度/当前正在阅读的章节停留时长]
+  document.addEventListener(
+    'visibilitychange',
+    (visibilityChangeCb = () => {
+      if (document.visibilityState === 'hidden') {
+        reportReadEvent();
+        reportScrollHeight();
+      }
+    })
+  );
+});
+
+const updateObserver = (contentEl: HTMLElement) => {
+  if (!obs) {
+    setupObs();
+  }
+  obs!.disconnect();
+  // 搜集文档中所有标题元素，算作章节
+  const titles = contentEl.firstElementChild?.querySelectorAll('h1');
+  if (!titles?.length) return;
+  sections = [];
+  for (const el of titles) {
+    if (sections.length > 0) {
+      sections[sections.length - 1].end = el.previousElementSibling as HTMLElement;
+    }
+    sections.push({ start: el as HTMLElement, end: null, startTime: null });
+  }
+  sections.forEach((section) => {
+    obs?.observe(section.start);
+    if (section.end) {
+      obs?.observe(section.end);
+    }
+  });
+};
+
+const setupObs = () => {
+  obs = new IntersectionObserver(
+    (entries) => {
+      for (const ent of entries) {
+        // 如果某个章节标题出现在视口，则算开始阅读，记录开始阅读时刻
+        if (ent.intersectionRatio >= 1 && ent.isIntersecting && ent.target.tagName === 'H1') {
+          const section = sections.find((section) => section.start === ent.target);
+          if (!section) continue;
+          currentReadingSections.add(section);
+          section.startTime = Date.now();
+          continue;
+        }
+        // 标题元素的前一个元素作为他的上一个章节的结尾，从页面顶部消失时算上一个章节阅读结束
+        if (!ent.isIntersecting && ent.intersectionRatio <= 0 && ent.target.tagName !== 'H1' && ent.boundingClientRect.top < ent.rootBounds!.top) {
+          const section = sections.find((section) => section.end === ent.target);
+          if (!section || !section.startTime) continue;
+          const duration = Date.now() - section.startTime;
+          section.startTime = null;
+          currentReadingSections.delete(section);
+          oaReport(
+            'sectionDuration',
+            {
+              section: section.start.id,
+              duration: duration,
+              $url: location.href,
+            },
+            'docs'
+          );
+          continue;
+        }
+        // 当某个标题元素从页面底部消失，将这一章从“当前正在阅读的章节”中移除
+        if (!ent.isIntersecting && ent.intersectionRatio <= 0 && ent.target.tagName === 'H1' && ent.boundingClientRect.top >= window.innerHeight) {
+          const section = sections.find((section) => section.start === ent.target);
+          if (!section) continue;
+          currentReadingSections.delete(section);
+        }
+      }
+    },
+    { threshold: [0, 1.0], rootMargin: '-72px 0px 0px 0px' }
+  );
+};
+
+onUnmounted(() => {
+  obs?.disconnect();
+  sections = [];
+  currentReadingSections.clear();
+  router.onBeforeRouteChange = undefined;
+  document.removeEventListener('visibilitychange', visibilityChangeCb);
+});
 </script>
 
 <template>
@@ -87,7 +246,15 @@ const { showMobileNav } = storeToRefs(commonStore);
     <ClientOnly>
       <div class="layout-doc-aside" :class="[lePad && isSidebarHidden ? 'is-closed' : '']" v-if="!showMobileNav">
         <DocSearch />
-        <DocMenu @switchVisible="isSidebarHidden = true" />
+        <DocMenu
+          v-analytics.catchBubble.addUrl="{
+            service: 'docs',
+            properties: {
+              type: 'menu',
+            },
+          }"
+          @switchVisible="isSidebarHidden = true"
+        />
         <div class="menu-opener" @click="switchMenu">
           <div class="opener-thumb"></div>
         </div>
@@ -116,6 +283,7 @@ const { showMobileNav } = storeToRefs(commonStore);
                     :href="`${GITCODE_URL}docs/blob/main/docs/${page.filePath}`"
                     target="_blank"
                     rel="noopener noreferrer"
+                    v-analytics.addUrl="{ service: 'docs', properties: { target: '在Gitcode上查看源码', type: 'link' } }"
                   >
                     <span>在Gitcode上查看源码</span>
                     <OIcon><IconOutlink2></IconOutlink2></OIcon>
@@ -128,7 +296,7 @@ const { showMobileNav } = storeToRefs(commonStore);
                 </ClientOnly>
               </div>
             </div>
-            <Content class="markdown-body docs-content"></Content>
+            <Content v-content-updated v-analytics="reportLink" class="markdown-body docs-content"></Content>
           </template>
           <template v-else>
             <SearchResult />

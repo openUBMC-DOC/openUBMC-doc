@@ -18,8 +18,8 @@
     "@braintree/sanitize-url": "^7.1.1",
     "@eslint/js": "^9.15.0",
     "@tsconfig/node18": "^18.2.4",
-    "@types/node": "^22.9.1",
     "@types/js-cookie": "2.2.7",
+    "@types/node": "^22.9.1",
     "@vitejs/plugin-basic-ssl": "^1.1.0",
     "@vitejs/plugin-vue": "^4.4.0",
     "@vitejs/plugin-vue-jsx": "^3.0.2",
@@ -37,8 +37,7 @@
     "vitepress-plugin-mermaid": "^2.0.17"
   },
   "dependencies": {
-    "markdown-it-mathjax3": "^4.3.2",
-    "markdown-it-textual-uml": "^0.17.1",
+    "@opensig/open-analytics": "^0.0.9",
     "@opensig/opendesign": "0.0.75",
     "axios": "1.8.2",
     "dayjs": "1.11.13",
@@ -48,6 +47,8 @@
     "html2canvas": "1.4.1",
     "js-cookie": "3.0.5",
     "lodash": "4.17.21",
+    "markdown-it-mathjax3": "^4.3.2",
+    "markdown-it-textual-uml": "^0.17.1",
     "pinia": "2.2.2",
     "vue": "3.4.38",
     "vue-dompurify-html": "3.1.2",

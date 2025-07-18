@@ -16,11 +16,14 @@ interface AnchorDataT {
 const anchorData = ref<AnchorDataT[]>([]);
 const route = useRoute();
 
-withDefaults(defineProps<{
-  selector: string;
-}>(), {
-  selector: '#app > .o-scroller > .o-scroller-container',
-});
+withDefaults(
+  defineProps<{
+    selector: string;
+  }>(),
+  {
+    selector: '#app > .o-scroller > .o-scroller-container',
+  }
+);
 
 const emits = defineEmits(['get-anchor-data', 'anchor-changed']);
 
@@ -69,7 +72,7 @@ watch(
       getAnchorData();
     });
   },
-  { immediate: true },
+  { immediate: true }
 );
 
 const anchorChanged = (e) => {
@@ -77,22 +80,30 @@ const anchorChanged = (e) => {
 };
 
 const { isPhone } = useScreen();
-
 </script>
 
 <template>
   <div class="doc-anchor-content">
     <OAnchor v-if="anchorData.length" :targetOffset="80 + (isPhone ? 48 : 0)" :container="selector" @change="anchorChanged">
       <div v-for="item in anchorData" :key="item.id" :title="item.id">
-        <OAnchorItem :title="item.id" :href="item.href" :key="item.id">
+        <OAnchorItem
+          v-analytics.addUrl="{ service: 'docs', properties: { target: item.id, type: 'anchor' } }"
+          :title="item.id"
+          :href="item.href"
+          :key="item.id"
+        >
           <div v-for="subItem in item.children" :key="subItem.id" :title="subItem.id">
-            <OAnchorItem :href="subItem.href" :title="subItem.id" :key="subItem.id" />
+            <OAnchorItem
+              v-analytics.addUrl.stop="{ service: 'docs', properties: { target: subItem.id, type: 'anchor' } }"
+              :href="subItem.href"
+              :title="subItem.id"
+              :key="subItem.id"
+            />
           </div>
         </OAnchorItem>
       </div>
     </OAnchor>
   </div>
-
 </template>
 
 <style scoped lang="scss">
