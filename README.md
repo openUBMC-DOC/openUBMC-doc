@@ -25,6 +25,10 @@ npm run docs:dev
 
 网页访问[http://localhost:5174/docs/zh/development/quick_start/explore_openubmc.html](http://localhost:5174/docs/zh/development/quick_start/explore_openubmc.html)即可。
 
+## vscode插件介绍
+
+推荐使用[Doc Tools](https://marketplace.visualstudio.com/items?itemName=gzbang.doc-tools)作为markdown linter。
+
 # 文档格式介绍
 
 ## 目录定义
