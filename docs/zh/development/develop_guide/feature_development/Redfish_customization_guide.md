@@ -1,6 +1,6 @@
 ---
-date: 2025/07/17
-title: Redfish定制指南
+date: 2025/07/22
+title: Redfish定制指南(开发中)
 ---
 ---
 
