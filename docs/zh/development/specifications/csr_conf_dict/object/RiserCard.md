@@ -1,6 +1,11 @@
-# CSR配置字典之RiserCard类
+---
+title: CSR配置字典之RiserCard类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | RiserCard类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建RiserCard类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### RiserCard 类
+## RiserCard 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `RiserCard` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U8 | 0 | U8 | - | 槽位号 | BMC接口展示 | `1` | 硬件提供 | 硬件 |
@@ -59,7 +67,10 @@
 | `SerialNumber` | String | "" | String | FruData_SEU | 序列号 | BMC接口展示 | `"<=/FruData_SEU.BoardSerialNumber"` | BMC内部设置 | 软件 |
 | `PowerWatts` | U16 | - | U16 | - | 单板功率 | BMC接口展示 | `50` | 硬件提供 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `LogicVersion` | String | "" | String | - | CPLD版本号，只会多片CPLD版本展示 | BMC接口展示 | `""` | BMC内部设置 | 软件 |
@@ -77,9 +88,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用多种动态关联语法：
 
 ```yaml
@@ -110,7 +122,10 @@ Position: "SEU${Slot}"
 NodeId: "SEU${Slot}DiskBP${Slot}"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **FRU数据关联**: Manufacturer、PartNumber、SerialNumber通过FruData对象获取
 - **寄存器关联**: PcbID、LogicVersionID通过Accessor对象获取
 - **芯片关联**: RefSMCChip、RefMCUChip关联到对应的芯片对象
@@ -119,23 +134,28 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与Riser卡硬件特性和物理信息直接相关的参数
 - **特点**：槽位信息、UID、硬件版本、功率等物理特性
 - **示例**：`Slot`, `UID`, `Name`, `Manufacturer`, `Type`, `Description`, `PartNumber`, `LogicUnit`, `PcbID`, `PowerWatts`, `LogicVersionID`, `RefSMCChip`, `RefMCUChip`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：由软件管理和维护的Riser卡参数
 - **特点**：版本信息、状态监控、配置管理和接口展示
 - **示例**：`SRVersion`, `BoardID`, `BoardType`, `DeviceName`, `Position`, `NodeId`, `FruID`, `SerialNumber`, `LogicVersion`, `PcbVersion`, `Number`, `Container`, `RefComponent`, `MCUVersion`, `RunningStatus`, `CpldTestNum`, `CpldStatus`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 基础Riser卡配置
+## 基础Riser卡配置
+
 ```json
 {
   "RiserCard_SEU1": {
@@ -161,7 +181,10 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 }
 ```
 
-### 完整Riser卡配置（含可选属性）
+---
+
+## 完整Riser卡配置（含可选属性）
+
 ```json
 {
   "RiserCard_SEU_Full": {
@@ -199,7 +222,10 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 }
 ```
 
-### 多槽位Riser卡配置
+---
+
+## 多槽位Riser卡配置
+
 ```json
 {
   "RiserCard_SEU2": {
@@ -231,9 +257,10 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基础信息配置**：设置Slot、UID、Name、Type等基本信息
 2. **厂商信息配置**：配置Manufacturer、PartNumber、Description等厂商信息
 3. **硬件关联配置**：设置PcbID、LogicVersionID等硬件寄存器关联
@@ -241,29 +268,44 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 5. **接口展示配置**：设置DeviceName、Position、NodeId等展示信息
 6. **状态监控配置**：配置RunningStatus、CpldTestNum等监控参数
 
-### UID编码规范
+---
+
+## UID编码规范
+
 - **Vendor ID**: 固定为00000001（华为）
 - **单板类型**: 2位十六进制，如03表示SEU
 - **单板编码**: 10位十六进制，唯一标识单板
 - **完整格式**: vendor(8位) + 单板类型(2位) + 单板编码(10位)
 
-### 单板类型说明
+---
+
+## 单板类型说明
+
 - **SEU**: 存储扩展单元（Storage Expansion Unit）
 - **HddBackplane**: 硬盘背板类型
 - **其他类型**: 根据实际硬件定义
 
-### 动态属性生成
+---
+
+## 动态属性生成
+
 - **DeviceName**: 格式为"DiskBP${Slot}"，如DiskBP1
 - **Position**: 格式为"SEU${Slot}"，如SEU1
 - **NodeId**: 格式为"SEU${Slot}DiskBP${Slot}"，如SEU1DiskBP1
 
-### 注意事项
+---
+
+## 注意事项
+
 - **槽位唯一性**: 确保每个Riser卡的Slot在系统中唯一
 - **UID唯一性**: 确保每个Riser卡的UID唯一
 - **FRU数据关联**: 确保FruData对象存在且正确配置
 - **芯片关联**: RefSMCChip、RefMCUChip必须指向有效的芯片对象
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **信息获取失败**：
    - 检查FruData对象是否存在且正确配置
    - 验证Accessor对象是否正确关联
@@ -279,14 +321,18 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
    - 确认RunningStatus检测机制是否正常
    - 验证CpldTestNum、CpldStatus配置是否合理
 
-### 性能优化
+---
+
+## 性能优化
+
 - **信息缓存**: 合理缓存FRU数据，减少重复读取
 - **状态监控**: 优化RunningStatus检测频率和机制
 - **CPLD自检**: 合理配置CpldTestNum，平衡检测效果和系统负载
 
 ---
 
-## 📚 相关文档
+# 📚 相关文档
+
 - [FruData配置](./FruData.md)
 - [Accessor配置](./Accessor.md)
 - [Chip配置](./Chip.md)

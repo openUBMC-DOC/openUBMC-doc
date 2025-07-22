@@ -1,6 +1,11 @@
-# CSR配置字典之ExpBoard类
+---
+title: CSR配置字典之ExpBoard类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | ExpBoard类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建ExpBoard类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### ExpBoard 类
+## ExpBoard 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `ExpBoard` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U8 | 0 | U8 | - | 槽位号 | BMC接口展示 | `1` | 硬件提供 | 硬件 |
@@ -59,7 +67,10 @@
 | `PowerWatts` | U32 | - | U32 | - | 单板功率 | BMC接口展示 | - | 硬件提供 | 硬件 |
 | `CpldTestReg` | Mixed | - | U32 | Accessor_CpldTest | CPLD自检关联寄存器 | CPLD自检 | `"#/Accessor_CpldTest.Value"` | 硬件提供 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `LogicVersion` | String | "" | String | - | CPLD版本号，只会多片CPLD版本展示 | BMC接口展示 | `""` | BMC内部设置 | 软件 |
@@ -81,9 +92,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用多种动态关联语法：
 
 ```yaml
@@ -109,7 +121,10 @@ RefSMCChip: "#/Smc_ExpBoardSMC"
 RefMCUChip: "#/Chip_MCU1"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **FRU关联**: 通过FruData对象获取厂商、部件编号等信息
 - **寄存器关联**: 通过Accessor对象获取硬件寄存器数据
 - **变量替换**: 使用${变量名}实现动态配置
@@ -117,23 +132,28 @@ RefMCUChip: "#/Chip_MCU1"
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与扩展板硬件直接相关的参数
 - **特点**：反映硬件设计和物理特性
 - **示例**：`Slot`, `UID`, `Name`, `Manufacturer`, `Type`, `Description`, `PartNumber`, `LogicUnit`, `PcbID`, `PowerWatts`, `CpldTestReg`, `LogicVersionID`, `CPLD2VersionID`, `FPGAVersionID`, `MultiLogicVersion`, `MultiLogicUnit`, `RefSMCChip`, `RefMCUChip`
 
-### 软件属性  
+---
+
+## 软件属性
+
 - **定义**：由软件管理和维护的参数
 - **特点**：配置管理、状态监控和接口展示
 - **示例**：`SRVersion`, `BoardID`, `BoardType`, `DeviceName`, `Position`, `NodeId`, `FruID`, `LogicVersion`, `PcbVersion`, `MCUVersion`, `Number`, `RunningStatus`, `Container`, `CpldTestNum`, `SyncTimeSupport`, `CpldStatus`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准扩展板配置
+## 标准扩展板配置
+
 ```json
 {
   "ExpBoard_1": {
@@ -164,7 +184,10 @@ RefMCUChip: "#/Chip_MCU1"
 }
 ```
 
-### 多CPLD扩展板配置
+---
+
+## 多CPLD扩展板配置
+
 ```json
 {
   "ExpBoard_2": {
@@ -202,9 +225,10 @@ RefMCUChip: "#/Chip_MCU1"
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基本信息配置**：设置槽位号、UID、名称等基本信息
 2. **关联FRU对象**：配置厂商、部件编号等FRU相关信息
 3. **寄存器关联**：配置PcbID、LogicVersionID等硬件寄存器
@@ -212,27 +236,37 @@ RefMCUChip: "#/Chip_MCU1"
 5. **功能配置**：配置CPLD自检、时间同步等功能
 6. **对象引用**：关联SMC、MCU等相关对象
 
-### 注意事项
+---
+
+## 注意事项
+
 - **UID唯一性**：确保每个扩展板的UID全局唯一
 - **槽位管理**：合理分配和管理槽位号
 - **版本同步**：保持CSR版本与实际固件版本同步
 - **关联完整性**：确保所有引用的对象都已正确定义
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **版本获取失败**：检查LogicVersionID寄存器关联
 2. **FRU信息缺失**：确认FruData对象配置正确
 3. **CPLD自检异常**：检查CpldTestReg寄存器和测试配置
 4. **时间同步问题**：确认RefSMCChip对象关联正确
 
-### 性能优化
+---
+
+## 性能优化
+
 - **合理配置扫描周期**：避免过频繁的硬件访问
 - **优化表达式计算**：简化复杂的动态关联表达式
 - **资源管理**：合理管理CPLD、MCU等硬件资源
 
 ---
 
-## 📚 相关文档
-- [FRU数据管理](FruData.md)
-- [SMC通信配置](Smc.md)
-- [MCU固件管理](MCUFirmware.md)
-- [CPLD管理配置](Cpld.md) 
+# 📚 相关文档
+
+- [FRU数据管理](./FruData.md)
+- [SMC通信配置](./Smc.md)
+- [MCU固件管理](./MCUFirmware.md)
+- [CPLD管理配置](./Cpld.md) 

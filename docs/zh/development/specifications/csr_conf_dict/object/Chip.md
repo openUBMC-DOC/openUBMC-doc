@@ -1,6 +1,11 @@
-# CSR配置字典之Chip类
+---
+title: CSR配置字典之Chip类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Chip类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Chip类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Chip 类
+## Chip 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Chip` |
@@ -35,16 +42,20 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `OffsetWidth` | U8 | - | U8 | - | 偏移宽度 | 器件访问参数 | `1` | CSR配置 | 硬件 |
 | `AddrWidth` | U8 | - | U8 | - | 地址宽度 | 器件访问参数 | `1` | CSR配置 | 硬件 |
 | `Address` | U32 | - | U32 | - | 器件总线地址<br/>十进制，如0xC8的地址对应十进制200 | 器件访问参数 | `200` | CSR配置 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `BusType` | U8 | 0 | U8 | - | 通用Chip访问使用的总线协议<br/>0：默认协议（总线直出场景跟随对应的总线协议）<br/>1：I2C协议<br/>2：I3C协议 | 使用I3cOverLocalbus进行访问时，使用I2C协议时配置成1，使用I3C协议时配置成2。其他场景可不配 | `0` | CSR配置 | 硬件 |
@@ -63,9 +74,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用多种动态关联语法：
 
 ```yaml
@@ -85,7 +97,10 @@ Period: 100
 DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= '1.12' ? 0 : 1)"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **基础访问参数**: Address、OffsetWidth、AddrWidth配置芯片的基本访问参数
 - **汇聚数据访问**: 通过Supported、BaseOffset、Length、Period配置汇聚数据访问能力
 - **动态延时**: DrvWriteDelay支持基于版本的动态延时配置
@@ -93,23 +108,28 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与芯片硬件访问直接相关的参数
 - **特点**：控制芯片的通信协议、地址配置和汇聚数据访问
 - **示例**：`OffsetWidth`, `AddrWidth`, `Address`, `BusType`, `WriteTmout`, `ReadTmout`, `Supported`, `BaseOffset`, `Length`, `Period`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：由软件管理和维护的参数
 - **特点**：状态监控、重试机制和驱动控制
 - **示例**：`PowerStatus`, `SelfTestResult`, `HealthStatus`, `WriteRetryTimes`, `ReadRetryTimes`, `DrvWriteDelay`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准芯片访问配置
+## 标准芯片访问配置
+
 ```json
 {
   "Chip_MCU1": {
@@ -128,7 +148,10 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 }
 ```
 
-### 汇聚数据访问配置
+---
+
+## 汇聚数据访问配置
+
 ```json
 {
   "Chip_FPGA1": {
@@ -147,7 +170,10 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 }
 ```
 
-### I3C协议配置
+---
+
+## I3C协议配置
+
 ```json
 {
   "Chip_I3C1": {
@@ -164,7 +190,10 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 }
 ```
 
-### Riser卡MCU配置
+---
+
+## Riser卡MCU配置
+
 ```json
 {
   "Chip_RiserMCU": {
@@ -184,7 +213,10 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 }
 ```
 
-### CAN总线芯片配置
+---
+
+## CAN总线芯片配置
+
 ```json
 {
   "Chip_CAN1": {
@@ -205,9 +237,10 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基础参数配置**：设置OffsetWidth、AddrWidth、Address等基本访问参数
 2. **总线协议选择**：根据实际硬件选择合适的BusType
 3. **超时参数配置**：设置WriteTmout和ReadTmout（主要用于canbus）
@@ -215,23 +248,35 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
 5. **重试机制配置**：设置WriteRetryTimes和ReadRetryTimes
 6. **特殊延时配置**：如需要，配置DrvWriteDelay
 
-### 总线协议说明
+---
+
+## 总线协议说明
+
 - **默认协议(0)**：总线直出场景跟随对应的总线协议，如I2C直出时使用I2C协议
 - **I2C协议(1)**：明确指定使用I2C协议，用于I3cOverLocalBus场景
 - **I3C协议(2)**：明确指定使用I3C协议，用于I3cOverLocalBus场景
 
-### 汇聚数据访问说明
+---
+
+## 汇聚数据访问说明
+
 - **应用场景**：FPGA/CPLD将多个BCU模组的硬件信息进行汇聚
 - **访问方式**：BMC通过localbus进行扫描读取
 - **配置要求**：需要设置Supported为true，并配置BaseOffset、Length、Period
 
-### 注意事项
+---
+
+## 注意事项
+
 - **地址格式**：Address使用十进制配置，如0xC8对应200
 - **汇聚数据**：Length与SmcDfxInfo的Size保持一致
 - **版本依赖**：DrvWriteDelay支持基于版本的动态配置
 - **协议选择**：I3cOverLocalBus场景需要明确指定协议类型
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **通信失败**：
    - 检查Address配置是否正确
    - 确认BusType选择是否合适
@@ -247,15 +292,19 @@ DrvWriteDelay: "<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= 
    - 检查BaseOffset表达式计算
    - 验证Length和Period配置
 
-### 性能优化
+---
+
+## 性能优化
+
 - **重试机制**：合理配置重试次数，避免过度重试
 - **扫描周期**：优化Period配置，平衡数据实时性和系统负载
 - **延时控制**：根据硬件特性配置合适的延时参数
 
 ---
 
-## 📚 相关文档
-- [总线通信协议](../hardware/bus_protocol.md)
+# 📚 相关文档
+
+<!-- - [总线通信协议](../hardware/bus_protocol.md)
 - [FPGA/CPLD配置](../hardware/fpga_cpld.md)
 - [I3C协议配置](../hardware/i3c_protocol.md)
-- [汇聚数据访问](../hardware/aggregated_data.md) 
+- [汇聚数据访问](../hardware/aggregated_data.md)  -->

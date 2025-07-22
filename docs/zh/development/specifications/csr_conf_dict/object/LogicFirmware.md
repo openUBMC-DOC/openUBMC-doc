@@ -1,6 +1,11 @@
-# CSR配置字典之LogicFirmware类
+---
+title: CSR配置字典之LogicFirmware类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | LogicFirmware类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建LogicFirmware类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### LogicFirmware 类
+## LogicFirmware 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `LogicFirmware` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `UId` | String | NA | String | - | 单板UID<br/>vendor（00000001）+单板类型（02）+单板编码（0302031825） | 不应该固化，应该关联对应单板的UID，工具自动关联到单板对象 | `"00000001020302031825"` | 硬件提供 | 硬件 |
@@ -58,7 +66,10 @@
 | `ComponentType` | U8 | NA | U8 | - | JTAG装备命令对应单板的ComponentType | JTAG装备命令 | `8` | 单板类型配置 | 软件 |
 | `ComponentSlot` | U8 | NA | U8 | - | JTAG装备命令对应单板的ComponentSlot | JTAG装备命令 | `0` | 单板类型配置 | 软件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `ValidMode` | U8 | NA | U8 | - | 最新版本属性已废弃 | CPLD升级 | `1` | 硬件提供 | 软件 |
@@ -71,9 +82,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `#/xxx` 格式实现属性间的动态关联：
 
 ```yaml
@@ -91,7 +103,10 @@ FpgaTestRegR: "#/Accessor_FpgaTestR.Value"     # 关联FPGA测试读寄存器
 FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Version**: 关联版本访问器，获取实时固件版本
 - **ChipInfo**: 关联CPLD芯片对象，获取厂商信息和bypass状态
 - **Routes**: 关联JTAG切换访问器，控制升级链路
@@ -101,23 +116,28 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与物理器件直接相关的参数
 - **特点**：通常与硬件BOM表和器件规格对应
 - **示例**：`UId`, `Location`, `ChipInfo`, `Routes`, `DefaultRoute`, `FirmwareRoute`, `ValidAction`, `SmcChip`, `I2CUpgradeChip`, `I2CUpgradeLockChip`, `UpgradeChip`, `UpgradeLockChip`, `FpgaTestRegR`, `FpgaTestRegW`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于逻辑控制和软件管理的参数
 - **特点**：由BMC固件管理和配置
 - **示例**：`Name`, `Manufacturer`, `Version`, `ValidMode`, `SoftwareId`, `ComponentType`, `ComponentSlot`, `ComponentID`, `ComponentIDEx`, `FpgaCount`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准CPLD配置
+## 标准CPLD配置
+
 ```json
 {
   "LogicFirmware": {
@@ -144,7 +164,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 }
 ```
 
-### 带FPGA自检的配置
+---
+
+## 带FPGA自检的配置
+
 ```json
 {
   "LogicFirmware": {
@@ -172,7 +195,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 }
 ```
 
-### 简化配置（仅基本信息）
+---
+
+## 简化配置（仅基本信息）
+
 ```json
 {
   "LogicFirmware": {
@@ -194,9 +220,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **确定固件信息**：设置UId、Name、Manufacturer等基本信息
 2. **配置版本管理**：通过Version属性关联版本访问器
 3. **设置升级参数**：配置升级相关的芯片和链路信息
@@ -204,7 +231,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 5. **可选功能配置**：根据需要配置FPGA自检等功能
 6. **验证配置**：确保所有引用的对象都已正确定义
 
-### 注意事项
+---
+
+## 注意事项
+
 - **UID格式**：必须按照vendor+单板类型+单板编码的格式
 - **SoftwareId格式**：按照'固件类型-单板名称'的格式配置
 - **升级链路**：DefaultRoute和FirmwareRoute需要与Routes配合使用
@@ -213,7 +243,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 - **FPGA自检**：FpgaTestRegR和FpgaTestRegW必须成对配置
 - **废弃属性**：ValidMode和ValidAction在最新版本中已废弃
 
-### 升级流程说明
+---
+
+## 升级流程说明
+
 1. **准备阶段**：检查ChipInfo获取厂商信息
 2. **链路切换**：通过Routes切换到FirmwareRoute指定的链路
 3. **固件传输**：使用I2CUpgradeChip或UpgradeChip进行数据传输
@@ -221,7 +254,10 @@ FpgaTestRegW: "#/Accessor_FpgaTestW.Value"     # 关联FPGA测试写寄存器
 5. **恢复阶段**：升级完成后切换回DefaultRoute指定的链路
 6. **版本验证**：通过Version属性验证升级结果
 
-### 性能建议
+---
+
+## 性能建议
+
 - **升级安全**：确保升级过程中电源稳定
 - **版本兼容**：验证固件版本与硬件的兼容性
 - **总线管理**：正确配置总线锁避免冲突

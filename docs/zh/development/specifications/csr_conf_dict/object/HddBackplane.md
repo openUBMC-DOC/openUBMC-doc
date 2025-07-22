@@ -1,6 +1,11 @@
-# CSR配置字典之HddBackplane类
+---
+title: CSR配置字典之HddBackplane类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | HddBackplane类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建HddBackplane类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### HddBackplane 类
+## HddBackplane 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `HddBackplane` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U8 | 0 | U8 | - | 槽位号 | BMC接口展示 | `1` | 硬件提供 | 硬件 |
@@ -62,7 +70,10 @@
 | `PowerWatts` | U16 | - | U16 | - | 单板功率 | BMC接口展示 | `50` | 硬件提供 | 硬件 |
 | `CpldTestReg` | String | - | String | Accessor_CpldTest | CPLD自检关联寄存器 | CPLD自检 | `"#/Accessor_CpldTest.Value"` | 硬件提供 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `LogicVersion` | String | "" | String | - | CPLD版本号，只会多片CPLD版本展示 | BMC接口展示 | `""` | BMC内部设置 | 软件 |
@@ -80,9 +91,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用多种动态关联语法：
 
 ```yaml
@@ -117,7 +129,10 @@ NodeId: "SEU${Slot}DiskBP${Slot}"
 Container: "${Container}"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **FRU数据关联**: Manufacturer、PartNumber、SerialNumber通过FruData对象获取
 - **寄存器关联**: PcbID、LogicVersionID、CpldTestReg通过Accessor对象获取
 - **芯片关联**: RefSMCChip、RefMCUChip关联到对应的芯片对象
@@ -126,23 +141,28 @@ Container: "${Container}"
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬盘背板硬件特性和物理信息直接相关的参数
 - **特点**：槽位信息、UID、硬件版本、功率、CPLD自检等物理特性
 - **示例**：`Slot`, `UID`, `Name`, `Manufacturer`, `Type`, `Description`, `PartNumber`, `LogicUnit`, `PcbID`, `PowerWatts`, `CpldTestReg`, `LogicVersionID`, `RefSMCChip`, `RefMCUChip`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：由软件管理和维护的背板参数
 - **特点**：版本信息、状态监控、配置管理和接口展示
 - **示例**：`SRVersion`, `BoardID`, `BoardType`, `DeviceName`, `Position`, `NodeId`, `FruID`, `Container`, `SerialNumber`, `StartSlot`, `LogicVersion`, `PcbVersion`, `Number`, `RefComponent`, `SilkText`, `MCUVersion`, `RunningStatus`, `CpldTestNum`, `CpldStatus`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 基础背板配置
+## 基础背板配置
+
 ```json
 {
   "HddBackplane_1": {
@@ -171,7 +191,10 @@ Container: "${Container}"
 }
 ```
 
-### 完整背板配置（含可选属性）
+---
+
+## 完整背板配置（含可选属性）
+
 ```json
 {
   "HddBackplane_Full": {
@@ -212,7 +235,10 @@ Container: "${Container}"
 }
 ```
 
-### 前置背板配置
+---
+
+## 前置背板配置
+
 ```json
 {
   "HddBackplane_Front": {
@@ -243,7 +269,10 @@ Container: "${Container}"
 }
 ```
 
-### 后置背板配置
+---
+
+## 后置背板配置
+
 ```json
 {
   "HddBackplane_Rear": {
@@ -276,9 +305,10 @@ Container: "${Container}"
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基础信息配置**：设置Slot、UID、Name、Type等基本信息
 2. **厂商信息配置**：配置Manufacturer、PartNumber、Description等厂商信息
 3. **硬件关联配置**：设置PcbID、LogicVersionID、CpldTestReg等硬件寄存器关联
@@ -287,39 +317,60 @@ Container: "${Container}"
 6. **槽位配置**：配置StartSlot定义硬盘起始槽位号
 7. **CPLD自检配置**：配置CpldTestReg、CpldTestNum等自检参数
 
-### UID编码规范
+---
+
+## UID编码规范
+
 - **Vendor ID**: 固定为00000001（华为）
 - **单板类型**: 2位十六进制，如03表示SEU
 - **单板编码**: 10位十六进制，唯一标识单板
 - **完整格式**: vendor(8位) + 单板类型(2位) + 单板编码(10位)
 
-### 单板类型说明
+---
+
+## 单板类型说明
+
 - **SEU**: 存储扩展单元（Storage Expansion Unit）
 - **HddBackplane**: 硬盘背板类型
 - **其他类型**: 根据实际硬件定义
 
-### 起始槽位配置
+---
+
+## 起始槽位配置
+
 - **前置背板**: StartSlot通常为0
 - **后置背板**: StartSlot根据前置背板硬盘数量设置
 - **示例**: 前置8个硬盘，后置背板StartSlot设置为8
 
-### CPLD自检机制
+---
+
+## CPLD自检机制
+
 - **CpldTestReg**: 关联到CPLD自检寄存器
 - **CpldTestNum**: 配置单次自检次数
 - **CpldStatus**: 记录自检失败次数，用于告警
 
-### 动态属性生成
+---
+
+## 动态属性生成
+
 - **DeviceName**: 格式为"DiskBP${Slot}"，如DiskBP1
 - **Position**: 格式为"SEU${Slot}"，如SEU1
 - **NodeId**: 格式为"SEU${Slot}DiskBP${Slot}"，如SEU1DiskBP1
 
-### 注意事项
+---
+
+## 注意事项
+
 - **槽位唯一性**: 确保每个背板的Slot在系统中唯一
 - **UID唯一性**: 确保每个背板的UID唯一
 - **StartSlot配置**: 确保StartSlot配置正确，避免硬盘ID冲突
 - **FRU数据关联**: 确保FruData对象存在且正确配置
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **信息获取失败**：
    - 检查FruData对象是否存在且正确配置
    - 验证Accessor对象是否正确关联
@@ -335,14 +386,18 @@ Container: "${Container}"
    - 确认CpldTestNum配置是否合理
    - 验证CpldStatus统计是否正确
 
-### 性能优化
+---
+
+## 性能优化
+
 - **信息缓存**: 合理缓存FRU数据，减少重复读取
 - **状态监控**: 优化RunningStatus检测频率和机制
 - **CPLD自检**: 合理配置CpldTestNum，平衡检测效果和系统负载
 
 ---
 
-## 📚 相关文档
+# 📚 相关文档
+
 - [Drive配置](./Drive.md)
 - [FruData配置](./FruData.md)
 - [Accessor配置](./Accessor.md)
