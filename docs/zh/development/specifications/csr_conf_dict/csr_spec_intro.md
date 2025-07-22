@@ -381,4 +381,4 @@ date: 2025/7/12
 - [网卡适配指南](../../develop_guide/feature_development/nic_integration.md)
 - [PCIe配置](../../develop_guide/feature_development/pcie_configuration.md)
 <!-- - [散热管理开发指南](../../develop_guide/feature_development/thermal_management.md) -->
-<!-- - [电源管理开发指南](../../develop_guide/feature_development/power_mgmt.md)  -->
+- [电源管理开发指南](../../develop_guide/feature_development/power_integration.md) 

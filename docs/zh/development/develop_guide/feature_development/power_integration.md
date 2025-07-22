@@ -266,7 +266,7 @@ busctl --user call bmc.kepler.hwproxy /bmc/kepler/Chip/Eeprom/Eeprom_PsuChip1_01
 
 # 主要函数逻辑
 
-## `power_upgrade`
+## power_upgrade
 
 ### `is_support_upgrade(psu_obj)`
 
