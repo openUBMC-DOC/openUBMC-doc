@@ -53,7 +53,7 @@ openUBMC社区支持使用Qemu模拟BMC运行环境，减少对整机的依赖�
 
 ### 仿真包构建
 
-在构建出包阶段，需要单独构建qmeu固件包。
+在构建出包阶段，需要单独构建qemu固件包。
 
 ```shell
 bingo build -sc qemu

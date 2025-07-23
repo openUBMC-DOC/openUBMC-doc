@@ -134,9 +134,9 @@ end
 return app
 ```
 
-openUBMC基于Lua语言创建了一套面对对象编程框架，简化Lua类的创建和管理。
+openUBMC基于Lua语言创建了一套面向对象编程框架，简化Lua类的创建和管理。
 
-`ctor`函数即代表类的构造函数，用于创建具体的内存对象实列。
+`ctor`函数即代表类的构造函数，用于创建具体的内存对象实例。
 
 `init`函数用于初始化对象的属性，会在`ctor`函数调用后立即调用。
 
@@ -165,7 +165,7 @@ bingo build --stage=rc
 0.0.1
 ```
 
-从conan远程仓缓存的组件构建包也会存在`/root/.conan/data`中，需要时可以在此处查看。
+从Conan远程仓缓存的组件构建包也会存在`/root/.conan/data`中，需要时可以在此处查看。
 
 > [!NOTE]
 > 组件构建以及组件中各文件的介绍，请参考[《BMC Studio CLI (bingo)》](./../tool_guide/cli_tool.md)
@@ -264,7 +264,7 @@ org.freedesktop.DBus.Properties     interface -           -                     
 .PropertiesChanged                  signal    sa{sv}as    -                     -
 ```
 
-我们可以看到`bmc.demo.openUBMC.Community`这个资源协作接口，以及下面的属性`WelcomeMessage`。这些也恰好是我们在`mds/model.json`中定义的。在本演示中，我们一再资源协作接口中定义了`bmc.demo.OpenUBMC.Community`接口，如果您想要修改该接口下的属性或者新增一个属于您的专属接口，请参考[《MDS》](../design_reference/key_feature/MDS.md)。
+我们可以看到`bmc.demo.openUBMC.Community`这个资源协作接口，以及下面的属性`WelcomeMessage`。这些也恰好是我们在`mds/model.json`中定义的。在本演示中，我们在资源协作接口中定义了`bmc.demo.OpenUBMC.Community`接口，如果您想要修改该接口下的属性或者新增一个属于您的专属接口，请参考[《MDS》](../design_reference/key_feature/MDS.md)。
 
 细心的读者可以发现，此处并没有显示我们的另一个属性，也就是`SecretNumber`。这是因为它并没有在资源协作接口中定义，因此也无法被外部获取。我们称这种属性为mds对象的私有属性，属于组件自己的内部数据，其他组件无法感知，也无法从外部获取。如果需要添加私有属性（例如本案例中的`SecretNumber`），可以直接进行添加，无需在资源协作接口中定义。
 

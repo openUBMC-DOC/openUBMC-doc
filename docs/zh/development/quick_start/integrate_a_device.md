@@ -7,7 +7,7 @@ title: 适配一款硬件
 > [!IMPORTANT]
 > 为了保证该章节学习的完整性，请确保您已经完成了[《扩展对外接口》](./extend_bmc_api.md)
 
-BMC作为一款服务器带外管理软件，差异性的硬件适配是bmc最常见的业务场景。openUBMC SDK基于自身多年经验，提供了一系列的硬件适配能力，简化硬件适配的开发流程。
+BMC作为一款服务器带外管理软件，差异性的硬件适配是BMC最常见的业务场景。openUBMC SDK基于自身多年经验，提供了一系列的硬件适配能力，简化硬件适配的开发流程。
 
 本章节将介绍如何在已有的硬件适配上进行**增量开发**，用于帮助您理解硬件适配流程。具体的各类硬件适配细节，请参考[《开发指南》](../develop_guide/feature_development/board_integration.md)。
 
@@ -29,7 +29,7 @@ git clone git@gitcode.com:openUBMC/vpd.git
 
 打开服务机型(vendor/Huawei/Server/Kunpeng/openUBMC)的`root.sr`
 
-打开后可以发现一系列配置。首先我们需要现在硬件拓扑链路中声明一个LM75器件。
+打开后可以发现一系列配置。首先我们需要在硬件拓扑链路中声明一个LM75器件。
 
 在实际的硬件链路拓扑中，I2c_8总线下地址为`0x90`处有一个LM75温感芯片。
 
@@ -243,7 +243,7 @@ end
 
 由于修改了`my_app`仓库，因此我们需要进行构建。
 
-为了和之前版本进行区分，我们需要将手动将mds目录下的`service.json`中的`version`字段进行更新，通常会在原有版本号的最后一位上加一。随后再执行组件构建命令。
+为了和之前版本进行区分，我们需要手动将mds目录下的`service.json`中的`version`字段进行更新，通常会在原有版本号的最后一位上加一。随后再执行组件构建命令。
 
 ```bash
 bingo build --stage=rc

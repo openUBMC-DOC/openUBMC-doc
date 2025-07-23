@@ -58,7 +58,7 @@ openUBMC提供的轻量级组件开发框架，提供封装的对外接口能力
 
 ## 持久化
 
-持久化（Persistence），即把数据（如内存中的对象）保存到可永久保存的 存储设备 中（如磁盘）。
+持久化（Persistence），即把数据（如内存中的对象）保存到可永久保存的存储设备中（如磁盘）。
 
 # BMC接口
 
@@ -66,7 +66,7 @@ openUBMC提供的轻量级组件开发框架，提供封装的对外接口能力
 
 ## Redfish
 
-Redfish是一种基于HTTPs服务的管理标准，利用RESTful接口实现设备管理。
+Redfish是一种基于HTTPS服务的管理标准，利用RESTful接口实现设备管理。
 
 ## IPMI
 
@@ -74,11 +74,11 @@ Redfish是一种基于HTTPs服务的管理标准，利用RESTful接口实现设�
 
 ### SDR
 
-Sensor Data Record IPMI协议提供的获取管理平台全量传感器的方法
+Sensor Data Record IPMI协议提供的获取管理平台全量传感器的方法。
 
 ### SEL
 
-System Event List IPMI提供的获取系统管理事件的方法
+System Event List IPMI提供的获取系统管理事件的方法。
 
 ## SNMP
 
@@ -100,7 +100,7 @@ Skynet是一个轻量级游戏服务框架，openUBMC使用Skynet实现组件间
 
 ## BMCStudio
 
-openUBMC提供地一站式开发平台
+openUBMC提供一站式开发平台。
 
 ## bingo
 
@@ -112,4 +112,4 @@ Conan是一款开源、去中心化和跨平台的包管理器，openUBMC使用C
 
 ## CMake
 
-CMake 是个一个开源的跨平台自动化建构系统，用来管理软件建置的程序，并不依赖于某特定编译器，并可支持多层目录、多个应用程序与多个函数库。
+CMake是一个开源的跨平台自动化建构系统，用来管理软件建置的程序，并不依赖于某特定编译器，并可支持多层目录、多个应用程序与多个函数库。

@@ -21,8 +21,8 @@ title: 升级你的BMC
 ipmcset -d upgrade -v <filepath> [activemode]
 filepath       e.g.:/tmp/image.hpm
 activemode     e.g. 1
-    0: firmware need to reboot manually after BMC is upgraded
-    1：firmware wiil reboot after BMC is upgraded
+    0：firmware need to reboot manually after BMC is upgraded
+    1：firmware will reboot after BMC is upgraded
 ```
 ## Redfish接口升级
 - URL POST `https://<device_ip>/redfish/v1/UpdateService/Actions/UpdateService.SimpleUpdate`
@@ -47,9 +47,9 @@ activemode     e.g. 1
 |auth_value|请求消息的鉴权参数|可通过/redfish/v1/SessionService/Sessions创建会话时获得
 |header_type|请求消息的格式|支持的消息格式包括：`application/json`或者`application/json;charset=utf-8`
 |filepath|升级包所在路径|升级包的URL（支持本地tmp目录升级），本地tmp目录支持的最大长度为255个字符，远程目录支持的最大长度为1004个字符（传输协议长度不计算在内，如"**sftp://**"）
-|protocol|iBMC从原成都武器下载升级包时使用的协议|取值：`HTTP`、`SCP`、`SFTP`、`CIFS`、`NFS`。本地升级不需要该字段|
+|protocol|iBMC从远程服务器下载升级包时使用的协议|取值：`HTTP`、`SCP`、`SFTP`、`CIFS`、`NFS`。本地升级不需要该字段|
 |activemode|BMC固件的升级生效模式|取值：`Immediately`（成功升级BMC固件后BMC自动复位生效）、`ResetBMC`（成功升级BMC固件后需要手动复位BMC生效）。不加该参数默认升级后立即生效|
-|biosactivemode|bios无感升级生效区域，使用该字段使BIOS在业务侧上电状态升级，并立即生效指定区域|取值：`Default`(默认缓存BIOS升级包，下电或重启后升级并生效)、`IMU`（升级BIOS后立即复位生效IMU）、`M7`（升级BIOS后立即复位生效M7）、`All`（升级BIOS后立即复位生效IMU和M7）、`None`（仅升级BIOS，升级完成后需要手动重启或使用BIOS独立生效命令生效IMU或M7）。不加该参数默认缓存BIOS升级包，下电或重启后升级并生效|
+|biosactivemode|bios无感升级生效区域，使用该字段使BIOS在业务面上电状态升级，并立即生效指定区域|取值：`Default`(默认缓存BIOS升级包，下电或重启后升级并生效)、`IMU`（升级BIOS后立即复位生效IMU）、`M7`（升级BIOS后立即复位生效M7）、`All`（升级BIOS后立即复位生效IMU和M7）、`None`（仅升级BIOS，升级完成后需要手动重启或使用BIOS独立生效命令生效IMU或M7）。不加该参数默认缓存BIOS升级包，下电或重启后升级并生效|
 |restoresettings|是否恢复出厂设置|`true`（升级完成之后恢复出厂设置）`false`（升级完成后不恢复出厂设置）。如果不加该参数，默认升级完成后不恢复出厂设置|
 |systemid|Multi-Host场景下指定升级某host的固件|`字符串[1-N]`:表示升级第[1-N]个host上的固件，要求对应host在位|
 ## SNMP接口升级
@@ -83,4 +83,4 @@ ipmitool -H <bmc_ip> -I lanplus -p 623 -U <username> -P <password> -C 17 raw 0x3
 - **property**:`ActiveImage`
 - **description**:标识当前处于active状态的镜像。取值：0x01和0x02，表示image1和image2。
 
-如果当前使用的是image1，则备份镜像时image2。在升级成功后，当前使用的镜像将被切换成image2。
+如果当前使用的是image1，则备份镜像是image2。在升级成功后，当前使用的镜像将被切换成image2。
