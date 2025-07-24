@@ -207,6 +207,13 @@
               "zh": "新增产品",
               "en": "Add new product"
             }
+          },
+          {
+            "id": "multi_level_customization",
+            "label": {
+              "zh": "产品多层级接口定制",
+              "en": "Multilevel Product Interface Customization"
+            }
           }
         ]
       },
