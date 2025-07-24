@@ -29,7 +29,7 @@ title: BMC出厂配置定制
 - **配置项**：共享网口VLAN ID
 - **定制化接口名称**
     - `BMCSet_NCSI_VLAN_ID`
-- **说明**：设置NSCI网口的VLAN ID
+- **说明**：设置NCSI网口的VLAN ID
 - **取值**
     - `０`：关闭VLAN功能（默认）
     - `1~4094`：实际生效的VLAN ID

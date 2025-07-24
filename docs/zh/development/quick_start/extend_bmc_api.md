@@ -4,7 +4,7 @@ title: 扩展对外接口
 ---
 ---
 
-上篇章节我们学习了如何新增一个组件，并通过资源协作接口将对象和属性接入了openUBMC系统中。然而在部分场景下，我们需要将属性呈现给bmc系统外部的用户。本章节将学习如何通过bmc的对外接口将数据传递出去。
+上篇章节我们学习了如何新增一个组件，并通过资源协作接口将对象和属性接入了openUBMC系统中。然而在部分场景下，我们需要将属性呈现给BMC系统外部的用户。本章节将学习如何通过BMC的对外接口将数据传递出去。
 
 > [!IMPORTANT]
 > 本章的学习需要基于[《新增一个组件》](./create_an_app.md)章节创建的`my_app`，请确保已完成该章节的动作。
@@ -110,10 +110,10 @@ function app:register_ipmi()
     end)
     self:register_ipmi_cmd(ipmi_struct.SetSecretNumber, function(req, ctx, ...)
         if req.Data > 630 then
-            return ipmi_msg.GetSecretNumberRsp.new(ipmi.types.Cc.InvalidFieldRequest)
+            return ipmi_msg.SetSecretNumberRsp.new(ipmi.types.Cc.InvalidFieldRequest)
         end
         self.my_mds_model.SecretNumber = req.Data
-        return ipmi_msg.GetSecretNumberRsp.new(ipmi.types.Cc.Success)
+        return ipmi_msg.SetSecretNumberRsp.new(ipmi.types.Cc.Success)
     end)
 end
 ```
@@ -170,7 +170,7 @@ busctl --user tree bmc.kepler.my_app
       └─/bmc/kepler/my_app/MicroComponent
 ```
 
-这里多了一些ipmi的资源，证明我们成功的将IPMI注册到了我们组件上面，SDK在启动阶段会通过遍历这些资源，更新系统整体IPMI路由表。
+这里多了一些IPMI的资源，证明我们成功的将IPMI注册到了我们组件上面，SDK在启动阶段会通过遍历这些资源，更新系统整体IPMI路由表。
 
 通过`ipmitool`，我们可以快速测试ipmi命令是否可以访问。
 
@@ -248,7 +248,7 @@ git clone git@gitcode.com:openUBMC/rackmount.git
 }
 ```
 
-这里我们通过接口映射配置，不仅将Redfish的`uri`资源进行了具体的定义，并将redfish的`uri`资源与openUBMC资源协作接口关联了起来，开发者无需再编写Redfish的接口代码逻辑。
+这里我们通过接口映射配置，不仅将Redfish的`uri`资源进行了具体的定义，并将Redfish的`uri`资源与openUBMC资源协作接口关联了起来，开发者无需再编写Redfish的接口代码逻辑。
 
 ## 组件构建
 
