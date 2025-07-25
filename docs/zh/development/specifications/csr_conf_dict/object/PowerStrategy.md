@@ -1,6 +1,11 @@
-# CSR配置字典之PowerStrategy类
+---
+title: CSR配置字典之PowerStrategy类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | PowerStrategy类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建PowerStrategy类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### PowerStrategy 类
+## PowerStrategy 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `PowerStrategy` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `PowerWorkingMode` | String | LoadBalancing | "Active/Standby"/"LoadBalancing" | - | 电源工作模式<br/>主备供电：Active/Standby<br/>若支持电源主备功能，默认按LoadBalancing<br/>负载均衡：LoadBalancing<br/>主备供电：Active/Standby | 电源默认的工作模式 | `"LoadBalancing"` | 软件配置 | 软件 |
@@ -62,14 +70,18 @@
 | `IsSupportPowerLimitMode` | Boolean | false | true/false | - | 是否支持功耗封顶模式<br/>1、true：支持<br/>2、false：不支持 | 配置是否支持功耗封顶模式 | `false` | CSR配置 | 软件 |
 | `AllowableMinPowerLimitInWatts` | U32 | 0 | U32 | - | 功耗封顶允许设置的最小封顶值 | 配置功耗封顶允许设置的最小封顶值 | `6000` | CSR配置 | 软件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 无可选属性
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用标准配置语法：
 
 ```yaml
@@ -105,7 +117,10 @@ PSUsUnavailableOfflineCause: false
 PSUsOutputCurrentImbalance: true
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **功耗封顶**: PowerCappingSupported决定功耗封顶功能是否生效
 - **主备模式**: ActiveStandbySupported决定是否支持主备供电模式
 - **深度休眠**: DeepSleepSupported需要在支持主备模式基础上配置
@@ -113,23 +128,28 @@ PSUsOutputCurrentImbalance: true
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：当前版本无硬件属性
 - **特点**：所有属性都是软件管理相关
 - **示例**：无
 
-### 软件属性  
+---
+
+## 软件属性 
+
 - **定义**：由软件管理和维护的电源策略参数
 - **特点**：电源模式配置、功耗封顶、状态监控等
 - **示例**：所有属性都是软件属性
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 基础电源策略配置
+## 基础电源策略配置
+
 ```json
 {
   "PowerStrategy_Basic": {
@@ -158,7 +178,10 @@ PSUsOutputCurrentImbalance: true
 }
 ```
 
-### 主备供电模式配置
+---
+
+## 主备供电模式配置
+
 ```json
 {
   "PowerStrategy_ActiveStandby": {
@@ -187,7 +210,10 @@ PSUsOutputCurrentImbalance: true
 }
 ```
 
-### N+R备电模式配置
+---
+
+## N+R备电模式配置
+
 ```json
 {
   "PowerStrategy_NormalRedundancy": {
@@ -216,7 +242,10 @@ PSUsOutputCurrentImbalance: true
 }
 ```
 
-### 高级电源策略配置
+---
+
+## 高级电源策略配置
+
 ```json
 {
   "PowerStrategy_Advanced": {
@@ -247,9 +276,10 @@ PSUsOutputCurrentImbalance: true
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **电源工作模式配置**：设置PowerWorkingMode为LoadBalancing或Active/Standby
 2. **功耗封顶配置**：配置PowerCappingSupported、PowerLimitValue、PowerLimitEnabled等
 3. **电源模式支持配置**：设置ActiveStandbySupported、NormalAndRedundancySupported等
@@ -257,37 +287,55 @@ PSUsOutputCurrentImbalance: true
 5. **状态监控配置**：设置各种状态属性用于告警事件
 6. **参数调优配置**：配置ReviseParam、PowerCappingDevices等
 
-### 电源工作模式
+---
+
+## 电源工作模式
+
 - **LoadBalancing**: 负载均衡模式，多个电源平均分担负载
 - **Active/Standby**: 主备模式，一个电源工作，其他电源待机
 - **模式选择**: 根据系统需求和电源配置选择合适的工作模式
 
-### 功耗封顶机制
+---
+
+## 功耗封顶机制
+
 - **PowerCappingSupported**: 总开关，决定是否支持功耗封顶
 - **PowerLimitValue**: 功耗封顶值，单位为瓦特
 - **PowerLimitEnabled**: 功耗封顶使能开关
 - **PowerCappingDevices**: 支持封顶的设备类型，如CPU、NPU
 - **AllowableMinPowerLimitInWatts**: 允许设置的最小封顶值
 
-### 电源模式支持
+---
+
+## 电源模式支持
+
 - **ActiveStandbySupported**: 是否支持主备模式
 - **NormalAndRedundancySupported**: 是否支持N+R备电
 - **DeepSleepSupported**: 是否支持深度休眠，需要主备模式支持
 
-### 状态监控
+---
+
+## 状态监控
+
 - **PowerLimitFailed**: 功率封顶失败状态
 - **PSUsOutputVoltageLow**: 电源输出电压低告警
 - **RedundancyFailure**: 冗余失效告警
 - **PowerLimitActivated**: 封顶策略激活状态
 - **PSUsOutputCurrentImbalance**: 电源均流不平衡告警
 
-### 注意事项
+---
+
+## 注意事项
+
 - **功能依赖**: 深度休眠需要主备模式支持
 - **封顶限制**: 功耗封顶值不能低于AllowableMinPowerLimitInWatts
 - **设备支持**: PowerCappingDevices需要根据实际硬件配置
 - **参数调优**: ReviseParam影响封顶下限值计算
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **功耗封顶不生效**：
    - 检查PowerCappingSupported是否为true
    - 确认PowerLimitEnabled是否开启
@@ -303,15 +351,19 @@ PSUsOutputCurrentImbalance: true
    - 确认告警阈值设置
    - 验证状态监控机制
 
-### 性能优化
+---
+
+## 性能优化
+
 - **状态更新**: 优化状态属性的更新频率和机制
 - **封顶响应**: 优化功耗封顶的响应速度
 - **模式切换**: 优化电源模式切换的效率
 
 ---
 
-## 📚 相关文档
-- [电源管理](../power/power_management.md)
+# 📚 相关文档
+
+<!-- - [电源管理](../power/power_management.md)
 - [功耗封顶](../power/power_capping.md)
 - [电源冗余](../power/power_redundancy.md)
-- [节能管理](../power/energy_saving.md) 
+- [节能管理](../power/energy_saving.md)  -->

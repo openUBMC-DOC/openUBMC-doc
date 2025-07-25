@@ -1,6 +1,11 @@
-# CSR配置字典之CpuBoard类
+---
+title: CSR配置字典之CpuBoard类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | CpuBoard类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建CpuBoard类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### CpuBoard 类
+## CpuBoard 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `CpuBoard` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U8 | - | U8 | - | 槽位号 | bmc接口展示 | `1` | 硬件提供 | 硬件 |
@@ -59,7 +67,10 @@
 | `FruID` | Mixed | - | U8 | Fru_CpuBoard | 单板FRUID | bmc接口展示 | `"<=/Fru_CpuBoard.FruId"` | csr配置 | 软件 |
 | `CpldTestReg` | String | - | U32 | Accessor_CpldTest | cpld自检关联寄存器 | cpld自检 | `"#/Accessor_CpldTest.Value"` | 硬件提供 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `LogicVersion` | String | "" | String | - | cpld版本号，只会多片cpld版本展示 | bmc接口展示 | `""` | bmc内部设置 | 软件 |
@@ -84,9 +95,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `<=/xxx`, `#/xxx` 和变量替换语法实现动态关联：
 
 ```yaml
@@ -112,7 +124,10 @@ NodeId: "BCU${Slot}CpuBoard${Slot}"
 Container: "${Container}"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **FRU关联**: 从FRU数据中获取部件号和FRU ID
 - **硬件寄存器**: 关联各种硬件寄存器获取版本和状态信息
 - **芯片对象**: 关联SMC和MCU芯片用于状态监控
@@ -120,23 +135,28 @@ Container: "${Container}"
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬件物理特性和硬件接口直接相关的参数
 - **特点**：通常由硬件提供或与硬件寄存器关联
 - **示例**：`Slot`, `Type`, `Description`, `PartNumber`, `LogicUnit`, `PcbID`, `BmcStartFlag`, `CpldTestReg`, `LogicVersionID`, `CPLD2VersionID`, `MultiLogicUnit`, `MultiLogicVersion`, `RefSMCChip`, `PowerWatts`, `RefMCUChip`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于软件逻辑控制和信息管理的参数
 - **特点**：由CSR配置或BMC内部逻辑管理
 - **示例**：`UID`, `Name`, `Manufacturer`, `LogicVersion`, `PcbVersion`, `SRVersion`, `MCUVersion`, `BoardID`, `BoardType`, `Number`, `DeviceName`, `Position`, `NodeId`, `FruID`, `CpldStatus`, `RunningStatus`, `RefComponent`, `RefFru`, `Platform`, `BIOSVersion`, `Container`, `CpldTestNum`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准CPU板卡配置
+## 标准CPU板卡配置
+
 ```json
 {
   "CpuBoard": {
@@ -167,7 +187,10 @@ Container: "${Container}"
 }
 ```
 
-### 多CPLD版本配置
+---
+
+## 多CPLD版本配置
+
 ```json
 {
   "CpuBoard": {
@@ -205,7 +228,10 @@ Container: "${Container}"
 }
 ```
 
-### 风扇版CPU板卡配置
+---
+
+## 风扇版CPU板卡配置
+
 ```json
 {
   "CpuBoard": {
@@ -237,7 +263,10 @@ Container: "${Container}"
 }
 ```
 
-### 背板CPU板卡配置
+---
+
+## 背板CPU板卡配置
+
 ```json
 {
   "CpuBoard": {
@@ -272,9 +301,10 @@ Container: "${Container}"
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **设置基本信息**：配置Slot、UID、Name、Manufacturer等基本属性
 2. **关联FRU数据**：通过PartNumber和FruID关联FRU信息
 3. **关联硬件寄存器**：配置PcbID、BmcStartFlag、CpldTestReg等硬件关联
@@ -284,7 +314,10 @@ Container: "${Container}"
 7. **配置CPLD自检**：设置CpldTestReg、CpldTestNum等自检参数
 8. **特殊功能配置**：根据需要配置PowerWatts、Container等特殊属性
 
-### 注意事项
+---
+
+## 注意事项
+
 - **UID唯一性**：UID应该关联对应单板的实际UID，不应该固化
 - **槽位变量**：建议使用${Slot}变量实现动态槽位配置
 - **FRU关联**：PartNumber和FruID需要关联有效的FRU对象
@@ -293,13 +326,19 @@ Container: "${Container}"
 - **CPLD配置**：多CPLD场景需要配置MultiLogicUnit和对应的版本ID
 - **自检参数**：CpldTestNum应根据实际需求设置自检次数
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理设置自检**：CpldTestNum不宜过大，避免影响启动性能
 - **优化版本获取**：合理配置LogicVersionID和CPLD2VersionID
 - **状态监控**：合理配置RefSMCChip和RefMCUChip用于状态监控
 - **功率管理**：风扇版本需要正确配置PowerWatts
 
-### 故障排查
+---
+
+## 故障排查
+
 - **版本获取失败**：检查LogicVersionID和CPLD2VersionID关联的寄存器
 - **自检失败**：检查CpldTestReg关联和CpldTestNum设置
 - **状态监控异常**：检查RefSMCChip和RefMCUChip关联
@@ -307,18 +346,24 @@ Container: "${Container}"
 - **启动标志异常**：检查BmcStartFlag关联的寄存器
 - **PCB版本错误**：检查PcbID关联和转换逻辑
 
-### 版本管理
+---
+
+## 版本管理
+
 - **CPLD版本**：通过LogicVersionID和CPLD2VersionID获取
 - **MCU版本**：MCUVersion由BMC内部自动获取
 - **PCB版本**：PcbVersion由PcbID自动转换
 - **SR版本**：SRVersion建议使用${DataVersion}动态引用
 - **多版本管理**：MultiLogicVersion用于管理多片CPLD版本
 
-### 接口展示
+---
+
+## 接口展示
+
 - **基本信息**：Name、Manufacturer、Type、Description等
 - **版本信息**：LogicVersion、MCUVersion、PcbVersion、SRVersion等
 - **标识信息**：DeviceName、Position、NodeId等
 - **硬件信息**：Slot、LogicUnit、BoardID、BoardType等
 - **状态信息**：CpldStatus、RunningStatus等
 
---- 
+---

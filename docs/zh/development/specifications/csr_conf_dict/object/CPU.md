@@ -1,6 +1,11 @@
-# CSR配置字典之CPU类
+---
+title: CSR配置字典之CPU类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | CPU类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建CPU类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### CPU 类
+## CPU 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `CPU` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Id` | U8 | 无 | 1~16 | - | ID<br/>在多个Host间标识CPU | 指定CPU的编码 | `1` | CSR配置 | 软件 |
@@ -57,7 +65,10 @@
 | `PowerGood` | String | 无 | 0、1 | Scanner_PowerGd | 电源状态 | CPU上电状态 | `"<=/Scanner_PowerGd.Value"` | 硬件提供 | 硬件 |
 | `IsMemoryPresence` | U8 | 0 | 0、1 | - | 是否有关联内存在位 | 默认无关联内存在位，配置为0 | `0` | CSR配置 | 软件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `ClearThermalTrip` | String | 无 | 关联Accessor | Accessor_Cpu1ClearThermalTripAccessor | 清除过热保护状态 | CPU清除过热保护状态 | `"#/Accessor_Cpu1ClearThermalTripAccessor.Value"` | 硬件提供 | 硬件 |
@@ -82,9 +93,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `#/xxx` 和 `<=/xxx` 格式实现属性间的动态关联：
 
 ```yaml
@@ -101,7 +113,10 @@ Health: "<=/Component_ComCpu1.Health"                     # 关联健康状态�
 PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态扫描器
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Scanner关联**: 通过Scanner获取实时硬件状态信息
 - **Accessor关联**: 通过Accessor进行读写操作
 - **Component关联**: 与其他组件的状态关联
@@ -109,23 +124,28 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：直接从硬件获取或控制硬件的参数
 - **特点**：实时反映硬件状态，支持硬件控制操作
 - **示例**：`CATERR`, `ProcessorHot`, `ThermalTrip`, `ClearThermalTrip`, `PowerGood`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于软件层面的CPU管理和配置
 - **特点**：包含标识、配置、状态管理等功能
 - **示例**：`Id`, `SystemId`, `PhysicalId`, `LogicalId`, `Presence`, `Architecture`, `DiagnosticFault`, `PredictiveFault`, `Position`, `DeviceLocator`, `Health`, `IsMemoryPresence`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准单CPU配置
+## 标准单CPU配置
+
 ```json
 {
   "CPU": {
@@ -157,7 +177,10 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 }
 ```
 
-### 双CPU配置（CPU1）
+---
+
+## 双CPU配置（CPU1）
+
 ```json
 {
   "CPU1": {
@@ -187,7 +210,10 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 }
 ```
 
-### 双CPU配置（CPU2）
+---
+
+## 双CPU配置（CPU2）
+
 ```json
 {
   "CPU2": {
@@ -217,7 +243,10 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 }
 ```
 
-### 多Host场景配置
+---
+
+## 多Host场景配置
+
 ```json
 {
   "CPU_Host2": {
@@ -247,9 +276,10 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **设置基本标识**：配置Id、SystemId、PhysicalId、LogicalId
 2. **配置物理信息**：设置Position、DeviceLocator、SilkText
 3. **关联硬件信号**：配置CATERR、ProcessorHot、ThermalTrip等硬件关联
@@ -257,7 +287,10 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 5. **配置故障检测**：设置DiagnosticFault、PredictiveFault等故障属性
 6. **可选配置**：根据需要配置温度、资产信息等可选属性
 
-### 注意事项
+---
+
+## 注意事项
+
 - **ID唯一性**：Id在多Host间必须唯一，PhysicalId在单Host内唯一
 - **逻辑关系**：LogicalId = PhysicalId - 1
 - **硬件关联**：确保Scanner和Accessor对象存在且可用
@@ -265,26 +298,38 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 - **内存关联**：IsMemoryPresence影响内存温度监控
 - **故障检测**：DiagnosticFault和PredictiveFault由RAS组件自动设置
 
-### 性能建议
+---
+
+## 性能建议
+
 - **硬件监控**：合理设置Scanner的扫描频率
 - **故障响应**：及时处理CATERR和ThermalTrip信号
 - **温度管理**：配置合适的温度监控和告警阈值
 - **资源优化**：根据实际需求配置可选属性
 
-### ID体系说明
+---
+
+## ID体系说明
+
 - **Id (1-16)**: 全局唯一标识，跨Host识别
 - **SystemId (1-8)**: Host标识，区分不同主机
 - **PhysicalId (1-2)**: 物理位置标识，单Host内唯一
 - **LogicalId (0-1)**: 逻辑标识，用于软件内部管理
 
-### 故障检测机制
+---
+
+## 故障检测机制
+
 - **DiagnosticFault**: 硬件预故障检测
 - **PredictiveFault**: FDM诊断故障检测
 - **CATERR**: CPU宕机信号检测
 - **ProcessorHot**: 内核过热保护
 - **ThermalTrip**: 过热保护状态
 
-### 常见问题
+---
+
+## 常见问题
+
 - **Q**: 在位状态为什么不应该写死？
   - **A**: Presence应该反映CPU的实际在位状态，建议通过硬件检测动态获取
 - **Q**: 为什么MaxMemoryTemperatureCelsius固定为0？
@@ -294,4 +339,4 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
 - **Q**: 多Host场景如何配置？
   - **A**: 通过SystemId区分不同Host，Id保持全局唯一，PhysicalId在各Host内独立编号
 
---- 
+---

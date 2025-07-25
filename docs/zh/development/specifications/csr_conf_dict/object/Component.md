@@ -1,6 +1,11 @@
-# CSR配置字典之Component类
+---
+title: CSR配置字典之Component类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Component类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Component类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Component 类
+## Component 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Component` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `FruId` | U8 | 255 | U8 | - | 关联Fru的Fruid<br/>如果仅用于告警则配置255 | 查询电子标签 | `255` | CSR | 软件 |
@@ -47,7 +55,10 @@
 | `Presence` | U8 | - | 0或1 | - | 部件在位状态<br/>0：不在位<br/>1：在位 | 查询电子标签/查询告警 | `1` | CSR | 硬件 |
 | `PowerState` | U8 | - | 0或1 | - | 部件电源状态<br/>0：下电<br/>1：上电 | 查询电子标签/查询告警 | `1` | CSR | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Health` | U8 | - | U8 | - | 关联告警时，如果告警则会根据告警严重程度进行更新 | 查询告警 | `0` | BMC内部设置 | 软件 |
@@ -66,9 +77,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `#/xxx` 或 `<=/xxx` 格式实现属性间的动态关联：
 
 ```yaml
@@ -81,30 +93,38 @@ SerialNumber: "<=/FruData_DPUCard.BoardSerialNumber"    # 关联FRU序列号
 PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Location**: 关联PCIe设备或其他容器的位置信息
 - **SerialNumber**: 从FRU数据中动态获取序列号
 - **PartNumber**: 从FRU数据中动态获取部件号
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与物理器件直接相关的参数
 - **特点**：通常固定不变，与硬件BOM表对应
 - **示例**：`Type`, `Presence`, `PowerState`, `BoardId`, `SerialNumber`, `PartNumber`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于逻辑控制和软件管理的参数
 - **特点**：由BMC内部逻辑动态提供和管理
 - **示例**：`FruId`, `Instance`, `Name`, `Health`, `UniqueId`, `Manufacturer`, `GroupId`, `Location`, `SegmentId`, `Function`, `PreviousSN`, `ReplaceFlag`, `NodeId`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准CPU组件配置
+## 标准CPU组件配置
+
 ```json
 {
   "Component": {
@@ -124,7 +144,10 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 }
 ```
 
-### 内存组件配置
+---
+
+## 内存组件配置
+
 ```json
 {
   "Component": {
@@ -146,7 +169,10 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 }
 ```
 
-### 带FRU关联的DPU卡配置
+---
+
+## 带FRU关联的DPU卡配置
+
 ```json
 {
   "Component": {
@@ -171,7 +197,10 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 }
 ```
 
-### 热插拔组件配置
+---
+
+## 热插拔组件配置
+
 ```json
 {
   "Component": {
@@ -199,9 +228,10 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **确定组件类型**：根据硬件BOM表确定Type类型
 2. **设置基本信息**：配置FruId、Instance、Name等基本属性
 3. **配置状态属性**：设置Presence、PowerState等状态信息
@@ -210,7 +240,10 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 6. **功能描述**：根据需要配置Function功能描述
 7. **告警关联**：配置Health属性用于告警状态管理
 
-### 注意事项
+---
+
+## 注意事项
+
 - **名称唯一性**：同一个position中Name需要保证唯一
 - **FruId配置**：仅用于告警的组件可配置FruId为255
 - **动态关联**：SerialNumber和PartNumber需要确保关联的FRU数据存在
@@ -218,16 +251,22 @@ PartNumber: "<=/FruData_DPUCard.BoardPartNumber"        # 关联FRU部件号
 - **Health状态**：Health属性由BMC内部根据告警严重程度自动更新
 - **Type参考**：Type类型需要参考IDP文档中的IPMI接口说明
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理分组**：使用GroupId对相关组件进行逻辑分组
 - **状态监控**：定期检查Presence和PowerState状态
 - **告警集成**：合理配置Health属性实现告警状态同步
 - **FRU优化**：避免过度频繁的FRU数据关联更新
 
-### 故障排查
+---
+
+## 故障排查
+
 - **组件不在位**：检查Presence状态和硬件连接
 - **电源状态异常**：检查PowerState和电源管理配置
 - **告警状态错误**：检查Health属性和告警关联配置
 - **FRU数据缺失**：检查动态关联的FRU数据源是否存在
 
---- 
+---

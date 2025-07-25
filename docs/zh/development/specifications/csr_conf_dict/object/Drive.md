@@ -1,6 +1,11 @@
-# CSR配置字典之Drive类
+---
+title: CSR配置字典之Drive类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Drive类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Drive类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Drive 类
+## Drive 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Drive` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Id` | U32 | - | U32 | - | 硬盘ID，是硬盘对象的主键，不能重复<br/>计算方式：HddBackplaneStartSlot + RelativeSlot | 用于加载硬盘对象 | `0` | CSR配置 | 软件 |
@@ -55,7 +63,10 @@
 | `HddBackplaneStartSlot` | U32 | 0 | U32 | HddBackplane_1 | 硬盘背板起始槽位号<br/>硬盘ID = HddBackplaneStartSlot + RelativeSlot | 单块硬盘背板的起始槽位号，按需修改 | `"<=/HddBackplane_1.StartSlot"` | CSR配置 | 硬件 |
 | `RelativeSlot` | U32 | - | U32 | - | 槽位相对硬盘背板起始槽位的偏移量<br/>一般配置和ID相等 | 硬盘槽位相对于起始槽位的偏移量，按需修改 | `0` | CSR配置 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `TemperatureCelsius` | S16 | 255 | S16 | - | 硬盘温度（摄氏度）<br/>255是默认值-无效值 | 硬盘温度监控 | `34` | BMC内部设置 | 硬件 |
@@ -83,9 +94,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用复杂的动态关联语法：
 
 ```yaml
@@ -116,7 +128,10 @@ RelativeSlot: 0
 TemperatureCelsius: 34
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Scanner关联**: Presence、LocateLed、FaultLed、ActivationLed通过Scanner对象获取硬件状态
 - **Accessor关联**: SetLocateLed、SetFaultLed通过Accessor对象控制LED
 - **Component关联**: Health通过Component对象获取健康状态
@@ -125,23 +140,28 @@ TemperatureCelsius: 34
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬盘硬件特性和物理状态直接相关的参数
 - **特点**：在位检测、LED状态、温度监控、PCIe信息等
 - **示例**：`Presence`, `LocateLed`, `FaultLed`, `ActivationLed`, `SetLocateLed`, `SetFaultLed`, `PassThrough`, `HddBackplaneStartSlot`, `RelativeSlot`, `TemperatureCelsius`, `FirmwareStatus`, `SerialNumber`, `Type`, `SocketId`, `SlotId`, `PortId`, `RootBDF`, `CapacityError`
 
-### 软件属性  
+---
+
+## 软件属性 
+
 - **定义**：由软件管理和维护的硬盘参数
 - **特点**：对象标识、健康状态、重建状态、告警管理等
 - **示例**：`Id`, `Name`, `PhysicalLocation`, `NodeId`, `Health`, `Missing`, `RebuildState`, `PredictiveFailure`, `InAFailedArray`, `FirmwareStatusError`, `DeviceName`, `PredictedMediaLifeLeftPercent`, `Failure`, `EstimatedRemainingLifespanInsufficient`, `SLCSpareBlockPercentage`, `TLCSpareBlockPercentage`, `EstimatedRemainingLifespan`, `IODeteriorationHealthCode`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 基础硬盘配置
+## 基础硬盘配置
+
 ```json
 {
   "Drive_0": {
@@ -163,7 +183,10 @@ TemperatureCelsius: 34
 }
 ```
 
-### 完整硬盘配置（含可选属性）
+---
+
+## 完整硬盘配置（含可选属性）
+
 ```json
 {
   "Drive_1": {
@@ -201,7 +224,10 @@ TemperatureCelsius: 34
 }
 ```
 
-### NVME硬盘配置
+---
+
+## NVME硬盘配置
+
 ```json
 {
   "Drive_NVME": {
@@ -236,9 +262,10 @@ TemperatureCelsius: 34
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基础信息配置**：设置Id、Name、PhysicalLocation、NodeId等基本信息
 2. **硬件关联配置**：配置Scanner、Accessor、Component对象关联
 3. **背板关联配置**：设置HddBackplaneStartSlot、RelativeSlot关联背板
@@ -246,36 +273,54 @@ TemperatureCelsius: 34
 5. **健康监控配置**：设置Health、Temperature等监控参数
 6. **扩展信息配置**：根据硬盘类型配置PCIe信息等扩展属性
 
-### ID计算规则
+---
+
+## ID计算规则
+
 - **计算公式**：Id = HddBackplaneStartSlot + RelativeSlot
 - **示例**：背板起始槽位为0，相对槽位为3，则硬盘ID为3
 - **唯一性**：确保每个硬盘的ID在系统中唯一
 
-### 命名规范
+---
+
+## 命名规范
+
 - **Name格式**：Disk + Id，如Disk0、Disk1
 - **NVME格式**：NVMeDisk + Id，如NVMeDisk8
 - **NodeId格式**：PhysicalLocation + Name，如HDDPlaneDisk0
 
-### LED控制说明
+---
+
+## LED控制说明
+
 - **LocateLed**: 0-关闭，1-闪烁，2-常亮
 - **FaultLed**: 0-关闭，1-常亮，2-闪烁
 - **ActivationLed**: 0-关闭，1-开启
 - **SetLocateLed**: 0-关定位灯，1-开定位灯（闪烁）
 - **SetFaultLed**: 0-关故障灯，1-点故障灯（常亮）
 
-### 健康状态说明
+---
+
+## 健康状态说明
+
 - **OK(0)**：硬盘正常运行
 - **Minor(1)**：轻微告警，需要关注
 - **Major(2)**：严重告警，需要处理
 - **Critical(3)**：严重故障，需要立即处理
 
-### 注意事项
+---
+
+## 注意事项
+
 - **ID唯一性**：确保每个硬盘的Id在系统中唯一
 - **Scanner关联**：确保Scanner对象存在且正确配置
 - **Accessor关联**：确保Accessor对象存在且可控制LED
 - **背板关联**：确保HddBackplane对象存在且StartSlot正确
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **在位检测异常**：
    - 检查Scanner_Drive*PresentAccessor对象是否存在
    - 验证硬件连接是否正常
@@ -291,14 +336,18 @@ TemperatureCelsius: 34
    - 验证Health关联是否正确
    - 确认告警规则是否正确配置
 
-### 性能优化
+---
+
+## 性能优化
+
 - **状态轮询**：合理设置状态检测频率，平衡实时性和系统负载
 - **LED控制**：优化LED控制逻辑，避免频繁切换
 - **温度监控**：合理设置温度检测阈值和频率
 
 ---
 
-## 📚 相关文档
+# 📚 相关文档
+
 - [Scanner配置](./Scanner.md)
 - [Accessor配置](./Accessor.md)
 - [Component配置](./Component.md)

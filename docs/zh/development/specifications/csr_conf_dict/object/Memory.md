@@ -1,6 +1,11 @@
-# CSR配置字典之Memory类
+---
+title: CSR配置字典之Memory类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Memory类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Memory类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Memory 类
+## Memory 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Memory` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `SystemId` | U8 | 0 | 与Host个数保持一致 | - | 内存所在的HostId | 内存信息加载、显示 | `"${SystemId}"` | CSR配置 | 软件 |
@@ -55,7 +63,10 @@
 | `DeviceLocator` | String | '' | String | - | 内存的丝印 | 内存信息加载、显示 | `"${Slot} |> expr($1 * 2 - 2) |> string.format('DIMM%s50', $1)"` | CSR配置 | 软件 |
 | `Health` | U8 | 0 | U8 | Component_Memory | 内存健康状态 | 内存信息加载、显示 | `"<=/Component_Memory6.Health"` | CSR配置 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `MemoryDeviceType` | String | Unknown | String | - | 内存设备类型，只有HBM需要配置 | 内存信息加载、显示 | `"DRAM"` | CSR配置 | 软件 |
@@ -68,9 +79,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用表达式和变量替换语法实现动态关联：
 
 ```yaml
@@ -89,7 +101,10 @@ DimmName: "${Slot} |> expr($1 * 2 - 2) |> string.format('DIMM%s40', $1)"
 Health: "<=/Component_Memory6.Health"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **SystemId**: 使用系统ID变量标识内存所在的Host
 - **表达式计算**: 通过槽位计算相关ID和通道号
 - **字符串格式化**: 动态生成内存名称和DIMM名称
@@ -97,23 +112,28 @@ Health: "<=/Component_Memory6.Health"
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬件内存设备直接相关的参数
 - **特点**：反映内存硬件的物理状态和温度
 - **示例**：`Health`, `LogicTemperatureCelsius`, `DRAMTemperatureCelsius`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于软件逻辑控制和信息管理的参数
 - **特点**：由CSR配置或软件更新管理
 - **示例**：`SystemId`, `DimmNum`, `Name`, `DimmName`, `Presence`, `CpuId`, `NodeId`, `ChannelId`, `LogicalChannelId`, `DimmId`, `Position`, `SilkText`, `DeviceLocator`, `MemoryDeviceType`, `PredictiveFault`, `OriginalPartNumber`, `SerialNumber`, `DiagnosticFault`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准DIMM内存配置
+## 标准DIMM内存配置
+
 ```json
 {
   "Memory": {
@@ -136,7 +156,10 @@ Health: "<=/Component_Memory6.Health"
 }
 ```
 
-### HBM内存配置
+---
+
+## HBM内存配置
+
 ```json
 {
   "Memory": {
@@ -161,7 +184,10 @@ Health: "<=/Component_Memory6.Health"
 }
 ```
 
-### 多通道内存配置
+---
+
+## 多通道内存配置
+
 ```json
 {
   "Memory": {
@@ -188,9 +214,10 @@ Health: "<=/Component_Memory6.Health"
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **设置系统标识**：配置SystemId标识内存所在的Host
 2. **配置通道信息**：设置DimmNum、ChannelId、LogicalChannelId、DimmId
 3. **设置CPU关联**：配置CpuId和NodeId标识内存所属的CPU
@@ -199,7 +226,10 @@ Health: "<=/Component_Memory6.Health"
 6. **关联健康状态**：通过Health关联Component对象
 7. **可选配置**：根据内存类型配置温度监控和故障状态
 
-### 注意事项
+---
+
+## 注意事项
+
 - **唯一性标识**：CpuId+LogicalChannelId+DimmId必须唯一确定一块内存
 - **命名规范**：Name以Memory开头，DimmName以DIMM开头
 - **表达式计算**：合理使用表达式计算相关ID和通道号
@@ -207,30 +237,42 @@ Health: "<=/Component_Memory6.Health"
 - **健康状态关联**：确保关联的Component对象已正确定义
 - **在位状态**：Presence默认为255表示不在位状态
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理配置通道**：根据实际硬件配置合适的通道数量
 - **优化名称生成**：使用表达式动态生成规范的名称
 - **温度监控**：对于HBM内存启用温度监控功能
 - **故障预测**：合理配置预故障告警机制
 
-### 故障排查
+---
+
+## 故障排查
+
 - **内存识别失败**：检查SystemId、CpuId、NodeId配置
 - **通道冲突**：检查ChannelId、LogicalChannelId、DimmId的唯一性
 - **健康状态异常**：检查Health关联的Component对象
 - **温度监控异常**：检查HBM温度监控配置
 - **名称显示错误**：检查Name、DimmName的表达式计算
 
-### 内存管理
+---
+
+## 内存管理
+
 - **信息加载**：支持内存基本信息的加载和显示
 - **状态监控**：监控内存在位状态和健康状态
 - **故障诊断**：支持预故障告警和严重故障诊断
 - **温度监控**：支持HBM内存的Logic和DRAM区域温度监控
 - **序列号管理**：支持内存序列号和部件号的管理
 
-### HBM内存支持
+---
+
+## HBM内存支持
+
 - **设备类型**：MemoryDeviceType配置为HBM
 - **温度监控**：支持Logic和DRAM区域温度监控
 - **特殊配置**：HBM内存需要特殊的温度监控配置
 - **故障诊断**：支持HBM内存的故障诊断和告警
 
---- 
+---

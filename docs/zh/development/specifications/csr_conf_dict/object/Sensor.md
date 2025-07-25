@@ -1,6 +1,11 @@
-# CSR配置字典之Sensor类
+---
+title: CSR配置字典之Sensor类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Sensor类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Sensor类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Sensor 类系统
+## Sensor 类系统
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Sensor` (Entity + ThresholdSensor + DiscreteSensor) |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### Entity 类 - 必选属性
+## Entity 类 - 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Id` | U8 | - | U8 | - | 传感器对应的实体标识<br/>具体参照IPMI标准协议规范Table 43-, Entity ID Codes(P550) | 配置传感器实体 | `7` | CSR | 软件 |
@@ -46,12 +54,18 @@
 | `Presence` | U8 | 1 | 默认1或者关联部件在位 | - | 实体在位状态，部件不存在动态拔插则配死为1，否则应关联对应的在位信号 | 配置传感器实体 | `1` | CSR | 软件 |
 | `PowerState` | Mixed | 1 | 默认1或者关联部件在位 | Scanner_PowerGood | 实体上下电状态，若与上下电状态无关则配死为1，否则应关联上下电信号 | 配置传感器实体 | `"<=/Scanner_PowerGood.Value"` | CSR | 软件 |
 
-### Entity 类 - 可选属性
+---
+
+## Entity 类 - 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U8 | 255 | U8 | - | 实体所在的槽位，默认0xFF | 配置传感器实体 | `255` | CSR | 软件 |
 
-### ThresholdSensor 类 - 必选属性
+---
+
+## ThresholdSensor 类 - 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `OwnerId` | U8 | 32 | - | - | 传感器所有者ID | 配置传感器对象 | `32` | CSR | 软件 |
@@ -74,7 +88,10 @@
 | `Reading` | Mixed | - | 关联数据源 | Scanner_12v1、Scanner_PowerGood | 传感器原始读值 | 配置传感器对象 | `"<=/Scanner_12v1.Value;<=/Scanner_PowerGood.Value |> expr(($2 == 0) ? 0 : (($1 / 12) > 255 ? 204 : ($1 / 12)))"` | CSR | 硬件 |
 | `ReadingStatus` | Mixed | - | 关联数据源 | Scanner_12v1、Scanner_PowerGood | 传感器读值状态：0：normal | 配置传感器对象 | `"<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGood.Value |> expr((($1 == 0) && (($2 / 12) > 255) && ($3 == 1)) ? 2 : $1)"` | CSR | 硬件 |
 
-### ThresholdSensor 类 - 可选属性
+---
+
+## ThresholdSensor 类 - 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `RBExp` | U8 | 224 | U8 | - | 按需配置，无原始值缩放转换需求，则可配置 | 配置传感器对象 | `224` | CSR | 硬件 |
@@ -89,7 +106,10 @@
 | `NegativeHysteresis` | U8 | 4 | U8 | - | 按需配置，传感器下降事件恢复迟滞量 | 配置传感器对象 | `4` | CSR | 硬件 |
 | `SensorNumber` | U8 | 255 | U8 | - | 无传感器编号定制需求，则不配置或配死为255，由sensor模块分配 | 配置传感器对象 | `255` | CSR | 软件 |
 
-### DiscreteSensor 类 - 必选属性
+---
+
+## DiscreteSensor 类 - 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `EntityId` | Mixed | - | 关联Entity的Id | Entity_MainBoard | 传感器需要关联实体，关联对应实体的Id属性 | 配置传感器对象 | `"<=/Entity_MainBoard.Id"` | CSR | 软件 |
@@ -106,16 +126,20 @@
 | `BaseUnit` | U8 | 0 | U8 | - | 离散传感器无单位，配置为0 | 配置传感器对象 | `0` | CSR | 硬件 |
 | `DiscreteType` | U8 | 0 | U8 | - | 传感器离散类型，具体是什么类型参照 Table 42-, Sensor Type Codes(P505)<br/>普通离散：0<br/>数字离散：1（事件互斥） | 配置传感器对象 | `0` | CSR | 软件 |
 
-### DiscreteSensor 类 - 可选属性
+---
+
+## DiscreteSensor 类 - 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `SensorNumber` | U8 | 255 | U8 | - | 无传感器编号定制需求，则不配置或配死为255，由sensor模块分配 | 配置传感器对象 | `255` | CSR | 软件 |
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `<=/xxx` 和表达式语法实现动态关联：
 
 ```yaml
@@ -133,7 +157,10 @@ Reading: "<=/Scanner_12v1.Value;<=/Scanner_PowerGood.Value |> expr(($2 == 0) ? 0
 ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGood.Value |> expr((($1 == 0) && (($2 / 12) > 255) && ($3 == 1)) ? 2 : $1)"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Entity关联**: 传感器必须关联对应的实体对象
 - **PowerState**: 可关联电源状态信号，支持动态上下电控制
 - **Reading**: 支持复杂表达式计算，可关联多个Scanner值
@@ -141,23 +168,28 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬件特性和物理参数直接相关的属性
 - **特点**：通常与IPMI标准协议规范对应，反映硬件特性
 - **示例**：`SensorType`, `ReadingType`, `SensorName`, `AssertMask`, `DeassertMask`, `ReadingMask`, `BaseUnit`, `M`, `RBExp`, `NominalReading`, `UpperCritical`, `LowerCritical`, `UpperNoncritical`, `LowerNonCritical`, `UpperNonrecoverable`, `LowerNonrecoverable`, `PositiveHysteresis`, `NegativeHysteresis`, `MaximumReading`, `Reading`, `ReadingStatus`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于逻辑控制和软件管理的参数
 - **特点**：由CSR配置管理，用于传感器逻辑控制
 - **示例**：`Id`, `Instance`, `Slot`, `Name`, `Presence`, `PowerState`, `OwnerId`, `OwnerLun`, `EntityId`, `EntityInstance`, `Initialization`, `Capabilities`, `Unit`, `MinimumReading`, `SensorNumber`, `DiscreteType`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 温度传感器配置
+## 温度传感器配置
+
 ```json
 {
   "Entity": {
@@ -197,7 +229,10 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 }
 ```
 
-### 电压传感器配置
+---
+
+## 电压传感器配置
+
 ```json
 {
   "Entity": {
@@ -239,7 +274,10 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 }
 ```
 
-### 离散传感器配置
+---
+
+## 离散传感器配置
+
 ```json
 {
   "Entity": {
@@ -269,7 +307,10 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 }
 ```
 
-### 风扇传感器配置
+---
+
+## 风扇传感器配置
+
 ```json
 {
   "Entity": {
@@ -310,9 +351,10 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **创建实体对象**：首先配置Entity，定义传感器所属的实体
 2. **选择传感器类型**：根据需要选择ThresholdSensor或DiscreteSensor
 3. **关联实体**：通过EntityId和EntityInstance关联对应的Entity
@@ -323,7 +365,10 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 8. **设置门限**：配置UpperCritical、LowerCritical等门限值（ThresholdSensor）
 9. **配置迟滞量**：设置PositiveHysteresis、NegativeHysteresis避免抖动
 
-### 注意事项
+---
+
+## 注意事项
+
 - **IPMI标准遵循**：所有配置必须符合IPMI标准协议规范
 - **实体关联**：传感器必须关联对应的Entity对象
 - **数据格式**：注意有符号数和无符号数的MaximumReading和MinimumReading配置
@@ -332,13 +377,19 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 - **表达式语法**：使用复杂表达式时需要确保语法正确
 - **门限设置**：ThresholdSensor的门限值要在MinimumReading和MaximumReading范围内
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理设置迟滞量**：避免传感器事件频繁触发和恢复
 - **优化Reading表达式**：复杂表达式可能影响性能
 - **实体状态管理**：合理配置Presence和PowerState减少无效扫描
 - **传感器分组**：相同类型的传感器可以考虑优化配置策略
 
-### 故障排查
+---
+
+## 故障排查
+
 - **传感器不显示**：检查Entity关联和Capabilities配置
 - **读值异常**：检查Reading表达式和数据源关联
 - **事件不触发**：检查AssertMask和DeassertMask配置
@@ -346,4 +397,4 @@ ReadingStatus: "<=/Scanner_12v1.Status;<=/Scanner_12v1.Value;<=/Scanner_PowerGoo
 - **单位显示错误**：检查Unit和BaseUnit配置
 - **传感器状态异常**：检查ReadingStatus表达式和实体状态
 
---- 
+---

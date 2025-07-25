@@ -1,6 +1,11 @@
-# CSR配置字典之Event类
+---
+title: CSR配置字典之Event类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | Event类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建Event类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### Event 类
+## Event 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `Event` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `EventKeyId` | String | - | 已有EventKeyId | - | 事件标识<br/>相当于告警的身份证ID，保证唯一性即可，仅用于代码内部，用于匹配告警描述与告警定义，相当于数据库里的主键，实例化后会注册一个事件 | BMC、CSR唯一标记一类事件 | `"CpuBoard.LowerVoltage"` | BMC的事件EventKeyId | 软件 |
@@ -49,7 +57,10 @@
 | `Enabled` | Boolean | TRUE | true/false | - | 告警是否需要产生 | 决定告警是否要产生 | `TRUE` | CSR | 软件 |
 | `Component` | String | - | 已有的component | Component_CpuBoard | 关联的Component对象 | 硬件事件必须关联器件 | `"#/Component_CpuBoard"` | CSR | 软件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `DescArg` | String | - | 字符串 | CPU_2 | 事件的描述/建议参数，用于格式化参数，仅支持字符串格式，最多10个 | 需要填充告警描述信息中的参数时 | `"<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%s %s)', $1, $2, $3)"` | CSR | 硬件 |
@@ -61,9 +72,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `<=/xxx` 和表达式语法实现动态关联：
 
 ```yaml
@@ -80,7 +92,10 @@ Component: "#/Component_CpuBoard"
 DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%s %s)', $1, $2, $3)"
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Reading**: 可关联Scanner值，支持复杂表达式计算
 - **Component**: 必须关联已存在的Component对象
 - **DescArg**: 支持多值关联和字符串格式化
@@ -88,23 +103,28 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬件读取和物理器件直接相关的参数
 - **特点**：通常从硬件读取或CSR配置获得
 - **示例**：`Reading`, `DescArg`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于逻辑控制和软件管理的参数
 - **特点**：由CSR配置或BMC内部逻辑管理
 - **示例**：`EventKeyId`, `@Default`, `Condition`, `OperatorId`, `Hysteresis`, `Enabled`, `Component`, `SuggArg`, `AdditionalInfo`, `LedFaultCode`, `InvalidReadingIgnore`, `InvalidReading`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 电压告警配置
+## 电压告警配置
+
 ```json
 {
   "Event": {
@@ -126,7 +146,10 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 }
 ```
 
-### 温度告警配置
+---
+
+## 温度告警配置
+
 ```json
 {
   "Event": {
@@ -147,7 +170,10 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 }
 ```
 
-### 状态事件配置
+---
+
+## 状态事件配置
+
 ```json
 {
   "Event": {
@@ -168,7 +194,10 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 }
 ```
 
-### 风扇告警配置
+---
+
+## 风扇告警配置
+
 ```json
 {
   "Event": {
@@ -192,9 +221,10 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **定义事件标识**：设置唯一的EventKeyId作为事件身份证
 2. **配置读值源**：通过Reading关联Scanner或其他数据源
 3. **设置判断条件**：配置Condition门限值和OperatorId判断符号
@@ -203,7 +233,10 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 6. **配置描述参数**：设置DescArg和SuggArg用于告警信息格式化
 7. **可选配置**：根据需要配置LED错误码、无效值忽略等
 
-### 注意事项
+---
+
+## 注意事项
+
 - **EventKeyId唯一性**：必须在整个系统中保持唯一
 - **Reading精度**：数值精度最多支持小数点后四位
 - **OperatorId选择**：根据告警类型选择合适的判断符号
@@ -212,13 +245,19 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 - **表达式语法**：使用复杂表达式时需要确保语法正确
 - **参数限制**：DescArg和SuggArg最多支持10个参数
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理设置迟滞量**：避免告警频繁触发和恢复
 - **优化Reading表达式**：复杂表达式可能影响性能
 - **启用无效值忽略**：对于不稳定的硬件读值启用InvalidReadingIgnore
 - **合理配置Enabled**：不需要的告警及时禁用
 
-### 故障排查
+---
+
+## 故障排查
+
 - **告警不触发**：检查Reading值、Condition和OperatorId配置
 - **告警频繁抖动**：调整Hysteresis迟滞量
 - **描述参数错误**：检查DescArg和SuggArg的格式化语法
@@ -226,4 +265,4 @@ DescArg: "<=/CPU_2.Id;<=/CPU_2.Position;<=/CPU_2.SilkText |> string.format('%u(%
 - **表达式计算错误**：检查Reading中的表达式语法
 - **LED显示异常**：检查LedFaultCode配置是否正确
 
---- 
+---

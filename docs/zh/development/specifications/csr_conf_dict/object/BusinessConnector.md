@@ -1,6 +1,11 @@
-# CSR配置字典之BusinessConnector类
+---
+title: CSR配置字典之BusinessConnector类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | BusinessConnector类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建BusinessConnector类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### BusinessConnector 类
+## BusinessConnector 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `BusinessConnector` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Name` | String | "" | String | - | 连接器名称 | PCIe业务拓扑建立 | `"Up_1"` | CSR配置 | 硬件 |
@@ -47,7 +55,10 @@
 | `MaxLinkRate` | String | "" | String | - | 连接器支持的最大PCIe规范 | PCIe业务拓扑建立 | `"PCIe4.0"` | CSR配置 | 硬件 |
 | `ConnectorType` | String | "" | String | - | 连接器类型 | PCIe业务拓扑建立 | `"UBCDD"` | CSR配置 | 硬件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `UpstreamResources` | Array | [] | Array | - | 下行连接器对应的上行连接器资源<br/>根据Name字段匹配到上行连接器的Name，根据Offset字段匹配上行连接器的Port | PCIe业务拓扑建立 | `[{"Name": "Up_1", "ID": 255, "Offset": 8, "Width": 8}]` | CSR配置 | 硬件 |
@@ -56,9 +67,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用标准配置语法：
 
 ```yaml
@@ -90,7 +102,10 @@ ErrorCount: 0
 ResetCount: 0
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **连接器标识**: Name唯一标识连接器
 - **拓扑建立**: Direction、Slot、LinkWidth、MaxLinkRate定义PCIe拓扑结构
 - **资源关联**: UpstreamResources关联上行连接器资源
@@ -99,23 +114,28 @@ ResetCount: 0
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与业务连接器硬件特性和PCIe拓扑直接相关的参数
 - **特点**：连接器的物理特性、拓扑结构和对象关联
 - **示例**：`Name`, `Direction`, `Slot`, `LinkWidth`, `MaxLinkRate`, `ConnectorType`, `UpstreamResources`, `RefMgmtConnector`, `RefPCIeAddrInfo`
 
-### 软件属性  
+---
+
+## 软件属性 
+
 - **定义**：由软件管理和维护的连接器参数
 - **特点**：当前实现中所有属性都是硬件属性，用于PCIe业务拓扑建立
 - **示例**：无（当前版本无软件属性）
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 下行连接器配置
+## 下行连接器配置
+
 ```json
 {
   "BusinessConnector_Down1": {
@@ -139,7 +159,10 @@ ResetCount: 0
 }
 ```
 
-### 上行连接器配置
+---
+
+## 上行连接器配置
+
 ```json
 {
   "BusinessConnector_Up1": {
@@ -153,7 +176,10 @@ ResetCount: 0
 }
 ```
 
-### 多槽位下行连接器配置
+---
+
+## 多槽位下行连接器配置
+
 ```json
 {
   "BusinessConnector_Down2": {
@@ -177,7 +203,10 @@ ResetCount: 0
 }
 ```
 
-### 复杂拓扑连接器配置
+---
+
+## 复杂拓扑连接器配置
+
 ```json
 {
   "BusinessConnector_Complex": {
@@ -209,37 +238,53 @@ ResetCount: 0
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **基础信息配置**：设置Name、Direction、ConnectorType等基本信息
 2. **拓扑参数配置**：配置Slot、LinkWidth、MaxLinkRate等拓扑参数
 3. **资源关联配置**：设置UpstreamResources关联上行连接器资源
 4. **对象关联配置**：配置RefMgmtConnector、RefPCIeAddrInfo关联管理对象
 5. **拓扑验证**：验证PCIe业务拓扑建立的正确性
 
-### 连接器方向说明
+---
+
+## 连接器方向说明
+
 - **Downstream（下行）**：下行连接器与槽位一一对应，用于连接扩展卡
 - **Upstream（上行）**：上行连接器与基础板BCU的UBC口对应，用于上行连接
 
-### 连接器类型说明
+---
+
+## 连接器类型说明
+
 - **UBCDD**：UBC下行连接器，用于下行连接
 - **UBC**：UBC连接器，用于上行连接
 - **其他类型**：根据实际硬件定义的连接器类型
 
-### 链路宽度说明
+---
+
+## 链路宽度说明
+
 - **X16**：16通道PCIe链路，提供最大带宽
 - **X8**：8通道PCIe链路，适中带宽
 - **X4**：4通道PCIe链路，基础带宽
 - **X1**：1通道PCIe链路，最小带宽
 
-### 注意事项
+---
+
+## 注意事项
+
 - **名称唯一性**：确保每个连接器的Name在系统中唯一
 - **槽位索引**：Slot用于确定全局槽位号，必须正确配置
 - **资源匹配**：UpstreamResources中的Name必须与实际上行连接器匹配
 - **对象关联**：RefMgmtConnector和RefPCIeAddrInfo必须指向有效对象
 
-### 故障排除
+---
+
+## 故障排除
+
 1. **拓扑建立失败**：
    - 检查Name是否唯一且正确
    - 验证Direction配置是否正确
@@ -256,15 +301,18 @@ ResetCount: 0
    - 确认RefPCIeAddrInfo指向的对象是否正确
    - 验证对象关联的完整性
 
-### 性能优化
+---
+
+## 性能优化
+
 - **链路宽度优化**：根据实际需求选择合适的LinkWidth
 - **资源分配优化**：合理配置UpstreamResources，避免资源冲突
 - **拓扑结构优化**：优化PCIe拓扑结构，提高系统性能
 
 ---
 
-## 📚 相关文档
-- [PCIe拓扑管理](../hardware/pcie_topology.md)
-- [连接器管理](../hardware/connector_management.md)
+# 📚 相关文档
+<!-- - [PCIe拓扑管理](../hardware/pcie_topology.md)
+- [连接器管理](../hardware/connector_management.md) -->
 - [PCIeAddrInfo配置](./PCIeAddrInfo.md)
-- [UBC连接器](../hardware/ubc_connector.md) 
+<!-- - [UBC连接器](../hardware/ubc_connector.md)  -->

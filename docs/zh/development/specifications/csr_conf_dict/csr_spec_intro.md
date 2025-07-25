@@ -231,7 +231,7 @@ date: 2025/7/12
 | [MPCConfig](./object/MPCConfig.md) | MPC速度控制配置（已废弃） | 已完成初稿，待排版 |
 | [MPCModel](./object/MPCModel.md) | MPC速度控制模型（已废弃） | 已完成初稿，待排版 |
 | [MPCPowerFeature](./object/MPCPowerFeature.md) | MPC电源特性数据 | 已完成初稿，待排版 |
-| [SystemComponents](./object/SystemComponents.md) | 系统组件配置 | 已完成初稿，待排版 |
+<!-- | [SystemComponents](./object/SystemComponents.md) | 系统组件配置 | 已完成初稿，待排版 | -->
 
 ---
 

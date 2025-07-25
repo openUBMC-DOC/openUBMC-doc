@@ -1,6 +1,11 @@
-# CSR配置字典之CoolingRequirement类
+---
+title: CSR配置字典之CoolingRequirement类
+date: 2025/7/22
+---
 
-## 📋 文档信息
+
+# 📋 文档信息
+
 | 项目 | 内容 |
 |------|------|
 | **文档标题** | CoolingRequirement类配置字典 |
@@ -11,18 +16,20 @@
 
 ---
 
-## 📋 变更历史记录
+# 📋 变更历史记录
 
-### 文档变更记录
+## 文档变更记录
+
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
 | v1.0 | 2025-01-27 | 初始版本 | 创建CoolingRequirement类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
-## 🎯 类概览
+# 🎯 类概览
 
-### CoolingRequirement 类
+## CoolingRequirement 类
+
 | 属性 | 值 |
 |------|----| 
 | **类名称** | `CoolingRequirement` |
@@ -35,9 +42,10 @@
 
 ---
 
-## 📊 属性定义详表
+# 📊 属性定义详表
 
-### 必选属性
+## 必选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `RequirementId` | U64 | 0 | U64 | - | 目标调速策略Id<br/>Id必须全局唯一，当前Id支持有效16位，前8位baseid,后8位槽位号，主要用于硬盘，卡等存在板子上可以插很多相同硬件的场景 | 目标调速策略配置：策略Id | `22` | CSR | 软件 |
@@ -60,7 +68,10 @@
 | `LiquidFailedValue` | U64 | 0 | U64 | - | 温度点失效液冷调速值 | 目标调速策略配置：液冷环境中，涉及液冷调速的器件，在温度点状态异常时对应的泵流速。涉及液冷时同时适配CoolingMedium为Liquid | `60` | CSR | 热设计 |
 | `SensorName` | String | "" | String | - | 传感器名称 | 目标调速策略配置：1.用于MPC智能调速算法中获取温度点器件名称 2.查询当前最大转速生效的传感器 | `"PSU1 Temp"` | CSR | 软件 |
 
-### 可选属性
+---
+
+## 可选属性
+
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `ThresholdValue` | U8[] | 空数组 | U8[] | - | 告警阈值，用于告警调速，不需要告警调速不配即可 | 当前已不使用 | `[80, 90, 100]` | CSR | 硬件 |
@@ -68,9 +79,10 @@
 
 ---
 
-## 🔗 动态关联机制
+# 🔗 动态关联机制
 
-### 语法规范
+## 语法规范
+
 使用 `<=/xxx` 和表达式语法实现动态关联：
 
 ```yaml
@@ -85,7 +97,10 @@ MonitoringStatus: "<=/Scanner_InletTemp.Status"
 BackupRequirementIdx: 17  # 关联备份温度点索引
 ```
 
-### 关联说明
+---
+
+## 关联说明
+
 - **Enabled**: 可关联其他CoolingRequirement的状态，支持条件表达式
 - **MonitoringValue**: 关联温度传感器的实际温度值
 - **MonitoringStatus**: 关联温度传感器的状态信息
@@ -93,28 +108,36 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 
 ---
 
-## 📂 分类标准
+# 📂 分类标准
 
-### 硬件属性
+## 硬件属性
+
 - **定义**：与硬件温度检测和物理特性直接相关的参数
 - **特点**：通常与温度传感器和硬件热特性对应
 - **示例**：`TemperatureType`, `MonitoringStatus`, `MonitoringValue`, `ThresholdValue`, `AlarmSpeed`
 
-### 热设计属性
+---
+
+## 热设计属性
+
 - **定义**：与热管理策略和散热设计相关的参数
 - **特点**：由热设计工程师根据散热需求配置
 - **示例**：`ActiveInStandby`, `TargetTemperatureCelsius`, `MaxAllowedTemperatureCelsius`, `CustomSupported`, `CustomTargetTemperatureCelsius`, `TargetTemperatureRangeCelsius`, `FailedValue`, `Enabled`, `IsBackupRequirement`, `SmartCoolingTargetTemperature`, `ObtainTempFaildToValid`, `CoolingMedium`, `LiquidFailedValue`
 
-### 软件属性  
+---
+
+## 软件属性  
+
 - **定义**：用于逻辑控制和软件管理的参数
 - **特点**：由CSR配置管理，用于调速策略逻辑控制
 - **示例**：`RequirementId`, `BackupRequirementIdx`, `SensorName`
 
 ---
 
-## 📝 配置示例
+# 📝 配置示例
 
-### 标准风冷CPU调速配置
+## 标准风冷CPU调速配置
+
 ```json
 {
   "CoolingRequirement": {
@@ -141,7 +164,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 }
 ```
 
-### 进风口温度调速配置
+---
+
+## 进风口温度调速配置
+
 ```json
 {
   "CoolingRequirement": {
@@ -168,7 +194,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 }
 ```
 
-### 液冷NPU调速配置
+---
+
+## 液冷NPU调速配置
+
 ```json
 {
   "CoolingRequirement": {
@@ -195,7 +224,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 }
 ```
 
-### 硬盘温度调速配置
+---
+
+## 硬盘温度调速配置
+
 ```json
 {
   "CoolingRequirement": {
@@ -224,9 +256,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 
 ---
 
-## 🔧 使用指南
+# 🔧 使用指南
 
-### 配置步骤
+## 配置步骤
+
 1. **设置策略ID**：配置全局唯一的RequirementId，建议使用16位格式
 2. **选择温度类型**：根据监控对象设置TemperatureType
 3. **配置目标温度**：设置TargetTemperatureCelsius和MaxAllowedTemperatureCelsius
@@ -238,7 +271,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 9. **智能调速配置**：设置SmartCoolingTargetTemperature支持多模式
 10. **选择散热介质**：配置CoolingMedium和LiquidFailedValue
 
-### 注意事项
+---
+
+## 注意事项
+
 - **RequirementId唯一性**：必须确保全局唯一，避免调速冲突
 - **温度类型匹配**：TemperatureType需要与实际监控对象匹配
 - **目标温度合理性**：TargetTemperatureCelsius应小于MaxAllowedTemperatureCelsius
@@ -248,14 +284,20 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 - **传感器关联**：MonitoringValue和MonitoringStatus需要关联有效的传感器
 - **表达式语法**：Enabled表达式需要确保语法正确
 
-### 性能建议
+---
+
+## 性能建议
+
 - **合理设置目标温度**：避免过低导致风扇高速运转
 - **优化异常处理**：合理设置FailedValue避免过度调速
 - **智能模式配置**：根据实际需求配置SmartCoolingTargetTemperature
 - **备份策略**：关键温度点建议配置备份策略
 - **液冷优化**：液冷环境下合理设置泵流速参数
 
-### 故障排查
+---
+
+## 故障排查
+
 - **调速不生效**：检查Enabled条件和RequirementId唯一性
 - **温度读取异常**：检查MonitoringValue和MonitoringStatus关联
 - **异常调速触发**：检查FailedValue配置和温度传感器状态
@@ -264,7 +306,10 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 - **液冷调速异常**：检查CoolingMedium和LiquidFailedValue配置
 - **智能模式异常**：检查SmartCoolingTargetTemperature数组配置
 
-### 热设计指导
+---
+
+## 热设计指导
+
 - **温度目标设置**：根据器件规格和散热能力设置合理目标温度
 - **满转温度**：MaxAllowedTemperatureCelsius应设置为器件安全温度上限
 - **Standby模式**：服务器类产品建议ActiveInStandby设置为true
@@ -272,4 +317,4 @@ BackupRequirementIdx: 17  # 关联备份温度点索引
 - **异常转速**：FailedValue应设置为保证散热安全的转速值
 - **多模式适配**：SmartCoolingTargetTemperature应根据性能需求差异化设置
 
---- 
+---
