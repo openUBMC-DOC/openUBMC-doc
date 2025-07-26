@@ -1,6 +1,6 @@
 ---
 title: CSR配置字典之Contact类
-date: 2025/7/22
+date: 2025/7/29
 ---
 
 
@@ -10,8 +10,8 @@ date: 2025/7/22
 |------|------|
 | **文档标题** | Contact类配置字典 |
 | **版本** | v1.0 |
-| **创建日期** | 2025-01-27 |
-| **最后更新** | 2025-01-27 |
+| **创建日期** | 2025-07-29 |
+| **最后更新** | 2025-07-29 |
 | **维护状态** | ✅ 活跃维护 |
 
 ---
@@ -22,7 +22,7 @@ date: 2025/7/22
 
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
-| v1.0 | 2025-01-27 | 初始版本 | 创建Contact类配置字典 | 全新文档 | 系统管理员 |
+| v1.0 | 2025-07-29 | 初始版本 | 创建Contact类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
@@ -34,10 +34,9 @@ date: 2025/7/22
 |------|----| 
 | **类名称** | `Contact` |
 | **功能描述** | 联系方式对象，提供官网、技术支持、邮箱、电话等联系信息，主要用于白牌包升级和Web展示 |
-| **所属SIG组** | system |
-| **所属组件** | 联系信息 |
-| **责任人** | 系统管理组 |
-| **最后更新** | 2025-01-27 |
+| **所属SIG组** | interface |
+| **所属组件** | product_mgmt |
+| **最后更新** | 2025-07-29 |
 | **状态** | 🟢 正常运行 |
 
 ---
@@ -48,13 +47,13 @@ date: 2025/7/22
 
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
-| `OfficalWeb` | String | - | String | - | 官网 | 用于白牌包升级 | `"https://openubmc.cn/"` | CSR配置 | 软件 |
-| `SupportWeb` | String | - | String | - | 技术支持网站 | 用于白牌包升级 | `"https://openubmc.cn/"` | CSR配置 | 软件 |
-| `Email` | String | - | String | - | 邮箱 | 用于白牌包升级 | `"tc@public.openubmc.cn"` | CSR配置 | 软件 |
-| `Phone` | String | - | String | - | 电话 | 用于白牌包升级 | `""` | CSR配置 | 软件 |
-| `Copyright` | String | - | String | - | 版权 | 用于Web展示 | `"Huawei Technologies Co., Ltd. 2022-2025. All rights reserved."` | CSR配置 | 软件 |
-| `DefaultCopyright` | String | - | String | - | 默认版权 | 用于恢复CSR配置的默认版权信息 | `"Huawei Technologies Co., Ltd. 2022-2025. All rights reserved."` | CSR配置 | 软件 |
-| `QRCodeSupported` | Boolean | - | Boolean | - | Web是否支持显示文档二维码标志位 | 用于Web展示 | `true` | CSR配置 | 软件 |
+| `OfficalWeb` | String | - | String | - | BMC固件厂商官网信息 | 提供联系方式 | `"https://openubmc.cn/"` | CSR配置 | 软件 |
+| `SupportWeb` | String | - | String | - | BMC固件厂商技术支持网站 | 提供联系方式 | `"https://openubmc.cn/"` | CSR配置 | 软件 |
+| `Email` | String | - | String | - | BMC固件厂商联系邮箱 | 提供联系方式 | `"tc@public.openubmc.cn"` | CSR配置 | 软件 |
+| `Phone` | String | - | String | - | BMC固件厂商联系电话 | 提供联系方式 | `""` | CSR配置 | 软件 |
+| `Copyright` | String | - | String | - | BMC固件厂商版权信息 | 用于Web展示版权信息 | `"Huawei Technologies Co., Ltd. 2022-2025. All rights reserved."` | CSR配置 | 软件 |
+| `DefaultCopyright` | String | - | String | - | BMC固件厂商默认版权信息 | 用于恢复CSR配置的默认版权信息 | `"Huawei Technologies Co., Ltd. 2022-2025. All rights reserved."` | CSR配置 | 软件 |
+| `QRCodeSupported` | Boolean | - | Boolean | - | Web是否支持显示文档二维码标志位 | 用于Web展示文档二维码 | `true` | CSR配置 | 软件 |
 
 ---
 
@@ -62,7 +61,7 @@ date: 2025/7/22
 
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
-| `KVMClientDownloadLink` | String | - | String | - | 独立KVM客户端下载链接信息<br/>（BMCV2场景有使用，V2有独立的Java程序，可以进行账号和密码登录。V3未使用） | 用于白牌包升级 | `""` | CSR配置 | 软件 |
+| `KVMClientDownloadLink` | String | - | String | - | 独立KVM客户端下载链接信息<br/>（由厂商提供下载链接） | 提供独立KVM客户端下载链接 | `""` | CSR配置 | 软件 |
 
 ---
 
@@ -98,8 +97,8 @@ KVMClientDownloadLink: ""
 
 - **网站信息**: OfficalWeb和SupportWeb提供官网和技术支持网站
 - **联系信息**: Email和Phone提供联系方式
-- **版权信息**: Copyright用于Web展示，DefaultCopyright用于恢复默认设置
-- **功能支持**: QRCodeSupported控制二维码显示功能
+- **版权信息**: Copyright用于Web展示版权信息，DefaultCopyright用于恢复默认设置
+- **功能支持**: QRCodeSupported控制文档二维码显示功能
 
 ---
 
@@ -123,24 +122,6 @@ KVMClientDownloadLink: ""
 
 # 📝 配置示例
 
-## 基础联系信息配置
-
-```json
-{
-  "Contact_Basic": {
-    "OfficalWeb": "https://openubmc.cn/",
-    "SupportWeb": "https://openubmc.cn/",
-    "Email": "tc@public.openubmc.cn",
-    "Phone": "",
-    "Copyright": "Huawei Technologies Co., Ltd. 2022-2025. All rights reserved.",
-    "DefaultCopyright": "Huawei Technologies Co., Ltd. 2022-2025. All rights reserved.",
-    "QRCodeSupported": true
-  }
-}
-```
-
----
-
 ## 开源项目联系信息配置
 
 ```json
@@ -154,63 +135,6 @@ KVMClientDownloadLink: ""
     "DefaultCopyright": "OpenUBMC Community 2022-2025. All rights reserved.",
     "QRCodeSupported": true,
     "KVMClientDownloadLink": ""
-  }
-}
-```
-
----
-
-## 企业版联系信息配置
-
-```json
-{
-  "Contact_Enterprise": {
-    "OfficalWeb": "https://enterprise.example.com/",
-    "SupportWeb": "https://support.example.com/",
-    "Email": "support@example.com",
-    "Phone": "+1-800-123-4567",
-    "Copyright": "Example Corporation 2022-2025. All rights reserved.",
-    "DefaultCopyright": "Example Corporation 2022-2025. All rights reserved.",
-    "QRCodeSupported": true,
-    "KVMClientDownloadLink": "https://support.example.com/downloads/kvm-client.jar"
-  }
-}
-```
-
----
-
-## 多语言联系信息配置
-
-```json
-{
-  "Contact_Multilingual": {
-    "OfficalWeb": "https://global.example.com/",
-    "SupportWeb": "https://support.example.com/zh-cn/",
-    "Email": "support-cn@example.com",
-    "Phone": "+86-400-123-4567",
-    "Copyright": "示例公司 2022-2025. 保留所有权利.",
-    "DefaultCopyright": "Example Corporation 2022-2025. All rights reserved.",
-    "QRCodeSupported": true,
-    "KVMClientDownloadLink": "https://support.example.com/downloads/kvm-client-cn.jar"
-  }
-}
-```
-
----
-
-## 云服务联系信息配置
-
-```json
-{
-  "Contact_CloudService": {
-    "OfficalWeb": "https://cloud.example.com/",
-    "SupportWeb": "https://docs.cloud.example.com/",
-    "Email": "cloud-support@example.com",
-    "Phone": "+1-888-CLOUD-99",
-    "Copyright": "Cloud Services Inc. 2022-2025. All rights reserved.",
-    "DefaultCopyright": "Cloud Services Inc. 2022-2025. All rights reserved.",
-    "QRCodeSupported": true,
-    "KVMClientDownloadLink": "https://downloads.cloud.example.com/kvm/latest/client.jar"
   }
 }
 ```
@@ -267,8 +191,7 @@ KVMClientDownloadLink: ""
 ## KVM客户端支持
 
 - **KVMClientDownloadLink**: KVM客户端下载链接
-- **版本兼容**: V2版本使用，V3版本通常不使用
-- **Java程序**: 独立的Java程序，支持账号密码登录
+- **版本兼容**: 当前不支持独立KVM客户端下载
 
 ---
 

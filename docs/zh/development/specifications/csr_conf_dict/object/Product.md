@@ -1,6 +1,6 @@
 ---
 title: CSR配置字典之Product类
-date: 2025/7/22
+date: 2025/7/29
 ---
 
 
@@ -10,8 +10,8 @@ date: 2025/7/22
 |------|------|
 | **文档标题** | Product类配置字典 |
 | **版本** | v1.0 |
-| **创建日期** | 2025-01-27 |
-| **最后更新** | 2025-01-27 |
+| **创建日期** | 2025-07-29 |
+| **最后更新** | 2025-07-29 |
 | **维护状态** | ✅ 活跃维护 |
 
 ---
@@ -22,7 +22,7 @@ date: 2025/7/22
 
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
-| v1.0 | 2025-01-27 | 初始版本 | 创建Product类配置字典 | 全新文档 | 系统管理员 |
+| v1.0 | 2025-07-29 | 初始版本 | 创建Product类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
@@ -34,10 +34,9 @@ date: 2025/7/22
 |------|----| 
 | **类名称** | `Product` |
 | **功能描述** | 产品信息对象，提供整机产品的基本信息、标识信息和展示信息，用于Web展示和固件升级 |
-| **所属SIG组** | system |
-| **所属组件** | 产品信息管理 |
-| **责任人** | 系统管理组 |
-| **最后更新** | 2025-01-27 |
+| **所属SIG组** | interface |
+| **所属组件** | product_mgmt |
+| **最后更新** | 2025-07-29 |
 | **状态** | 🟢 正常运行 |
 
 ---
@@ -53,7 +52,6 @@ date: 2025/7/22
 | `ProductPicture` | String | - | String | - | 产品图片名称，软件配置 | 用于Web展示 | `"img_01"` | CSR配置 | 软件 |
 | `ProductUniqueID` | String | - | String | - | 产品唯一识别ID，BMC提供统一表格维护 | 用于固件升级 | `"0x0207be00"` | CSR配置 | 软件 |
 | `ProductVendorID` | String | - | String | - | 产品厂商ID，结合ProductUniqueID使用 | 用于固件升级 | `"0xffffffff"` | CSR配置 | 软件 |
-| `ProductId` | U32 | - | U32 | - | 产品ID，机架类统一为0——参考1711checklist<br/>V3没有用到 | 用于固件升级 | `0` | CSR配置 | 软件 |
 
 ---
 
@@ -62,6 +60,7 @@ date: 2025/7/22
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `DefaultProductAlias` | String | - | String | - | 默认产品别名，当前未使用 | 暂无 | `"VF"` | CSR配置 | 软件 |
+| `ProductId` | U32 | - | U32 | - | 产品ID，机架类统一为0，当前未使用 | 用于固件升级 | `0` | CSR配置 | 软件 |
 | `ProductVersion` | String | - | String | - | 产品版本，当前未使用 | 用于Web展示 | `"V6"` | CSR配置 | 软件 |
 | `DeviceOwnerId` | String | - | String | FruData_Fru0 | 产品序列号，标准电子标签从EEPROM读取，非标由接口进行更新 | 用于IPMI命令 | `"<=/FruData_Fru0.ProductSerialNumber"` | 组件更新 | 硬件 |
 | `DeviceSerialNumber` | String | - | String | FruData_Fru0 | 产品序列号<br/>系统序列号，标准电子标签从EEPROM读取，非标由接口进行更新 | 暂无 | `"<=/FruData_Fru0.SystemSerialNumber"` | 组件更新 | 硬件 |
@@ -135,8 +134,7 @@ ProductVersion: "V6"
     "ProductAlias": "VF",
     "ProductPicture": "img_01",
     "ProductUniqueID": "0x0207be00",
-    "ProductVendorID": "0xffffffff",
-    "ProductId": 0
+    "ProductVendorID": "0xffffffff"
   }
 }
 ```
