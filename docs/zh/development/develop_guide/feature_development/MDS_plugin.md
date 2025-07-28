@@ -220,13 +220,13 @@ title: MDS模型插件机制
     ```lua
     local RET<const> = 0
     
-    base_service:ImplPrivateProcess(function(requst1， request2)
-        log:notice('default: request1 is %s and request2 is %s'， requst1， request2)
+    base_service:ImplPrivateProcess(function(request1， request2)
+        log:notice('default: request1 is %s and request2 is %s', request1, request2)
         return RET
     end)
     ```
 2. 插件方法的实现
-    插件方法的实现需要在../plugin/Feature1/init.lua的Proccess方法中添加打印日志信息功能，进而实现插件的定制处理
+    插件方法的实现需要在../plugin/Feature1/init.lua的Process方法中添加打印日志信息功能，进而实现插件的定制处理
     ```lua
     -- 不覆写插件预处理方法的功能，无须处理
     local function PrivateProcessPreProcess(...)
@@ -238,8 +238,8 @@ title: MDS模型插件机制
     local RET<const> = 0
 
     local function PrivateProcessProcess(...)
-        return function(requst1， request2)
-            log:notice('plugin: request1 is %s and request2 is %s'， requst1， request2)
+        return function(request1， request2)
+            log:notice('plugin: request1 is %s and request2 is %s', request1, request2)
             return RET
     end
 

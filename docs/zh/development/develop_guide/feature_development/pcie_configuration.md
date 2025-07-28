@@ -78,7 +78,7 @@ openUBMC在自发现流程中采用了动态加载PCIe的模式加载各种类�
 
 ```json
 "Connector_PCIe_1": {
-  "Bom": "14140130",  // 下级器件对应的BomID
+  "Bom": "14140130",  // 下级器件对应的Bom_ID
   "Id": "xxxx", // 下级器件对应的id
   "AuxId": "xxxx", // 下级器件对应的AuxId
   "Slot": 2,  // 下级器件对应的卡槽号
@@ -121,7 +121,7 @@ openUBMC在自发现流程中采用了动态加载PCIe的模式加载各种类�
 
 建立CPU对PCIe的资源管理过程，称为PCIe Topo建立。
 
-### PCIe Topo建立 与 RootBDF计算
+### PCIe Topo建立与RootBDF计算
 
 PCIe设备中BDF（Bus, Device, Function）表示设备在PCIe总线上的位置，其中Bus表示设备所连接的PCIe总线编号，Device表示设备在该PCIe总线上的设备号，Function表示设备上具体的功能号。
 
@@ -166,7 +166,7 @@ BDF地址是由三个数字组成的，比如“05:02.1”，表示总线号是5
     "Direction": "Downstream",
     "BCUIndex": "${Slot}",
     "Slot": 8,
-    "LinkWidth": "X16",  // 带宽为x16
+    "LinkWidth": "X16",  // 带宽为X16
     "MaxLinkRate": "PCIe 4.0",
     "ConnectorType": "UBCDD",
     "SilkText": "CPU2 UBCDD2",
@@ -263,11 +263,11 @@ BDF地址是由三个数字组成的，比如“05:02.1”，表示总线号是5
 ```
 1. pcie_biz_connectors_init函数:根据IEU/SEU上行连接器(Upstream+Ports)的第一个ID，即construct_biz_topo函数中的first_target_port_id
 2. match_src_connector函数:通过first_target_port_id找到对应unitconfiguration中的SrcPortName，通过SrcPortName得到BCU上的src_connector(is_src_biz_connector函数判断)
-3. 通过src_connector和偏移得到Serdes对象中的SocketId和Device，Device即为portId，SocketId为cpuid
-4. 得到portId后通过override_root_bdf+socketId+portId可以计算得到RootBDF
+3. 通过src_connector和偏移得到Serdes对象中的SocketID和Device，Device即为portId，SocketID为cpuid
+4. 得到portId后通过override_root_bdf+SocketID+portId可以计算得到RootBDF
 ```
 
-对于以上的案例，可知`socketId`和`portId`分别为`1`和`14`，随后可以在root_bdf表中查询对应的`RootBDF`。最终找到对应的`RootBDF`为`[0xAA, 0x2, 0]`。
+对于以上的案例，可知`SocketID`和`portId`分别为`1`和`14`，随后可以在root_bdf表中查询对应的`RootBDF`。最终找到对应的`RootBDF`为`[0xAA, 0x2, 0]`。
 
 
 ### PCIe卡的加载
@@ -276,7 +276,7 @@ BDF地址是由三个数字组成的，比如“05:02.1”，表示总线号是5
 
 ![image.png](../../images/pcie_configuration/pcie_device_load.svg)
 
-PCIe Device组件在初始化的时候会向Bios发送ipmi命令，通过带内拿到PCIe卡的四元组(`DeviceID`, `VendorID`, `SubDeviceID`, `SubVendorID`)，并用四元组拼接成`AuxId`和`ID`，以完成`sr`文件名的拼接，即`Bom_{DeviceID+VendorID}_{SubDeviceID+SubVendorID}.sr`。最后完成`sr`的加载
+PCIe Device组件在初始化的时候会向Bios发送ipmi命令，通过带内拿到PCIe卡的四元组(`DeviceID`, `VendorID`, `SubDeviceID`, `SubVendorID`)，并用四元组拼接成`AuxID`和`ID`，以完成`sr`文件名的拼接，即`Bom_{DeviceID+VendorID}_{SubDeviceID+SubVendorID}.sr`。最后完成`sr`的加载
 
 ### 天池PCIe卡的加载
 
@@ -285,7 +285,7 @@ PCIe Device组件在初始化的时候会向Bios发送ipmi命令，通过带内�
 "Connector_PCIE_SLOT2TianChi": {
   "Id": "", // 下级器件对应的id
   "AuxId": "", // 下级器件对应的AuxId
-  "Bom": "14140130",  // 下级器件对应的BomID
+  "Bom": "14140130",  // 下级器件对应的Bom_ID
   "Slot": 2,  // 下级器件对应的卡槽号
   "Position": 5,  // 下级器件对应的Position
   "Presence": "<=/Scanner_Slot2Presence.Value|>expr($1 == 1? 0 : 1)",  // 天池组件的在位信号由Scanner获取

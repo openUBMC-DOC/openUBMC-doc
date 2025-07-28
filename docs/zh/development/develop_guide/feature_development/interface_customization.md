@@ -9,7 +9,7 @@ Interface，用户接口层，处于BMC架构层次的最上层，属于直接�
 
 下面以Redfish接口的配置为例说明如何进行接口定制，更多的配置需求可以参考[《接口映射配置》](../../design_reference/key_feature/interface_mapping.md)。
 ## 配置文件位置
-使用接口映射配置定制接口的的配置文件统一放在rackmount代码仓，根据接口类型不同`（Redfish、Web-Rest、CLI、SNMP）`，配置文件位于`interface_config`目录下不同的接口的文件夹中的`mapping_config`目录下，本例示范的Redfish接口配置文件在`rackmount/interface_config/redfish/mapping_config`中。实际环境上配置文件的路径为`/opt/bmc/apps/redfish/interface_config/mapping_config`。
+使用接口映射配置定制接口的配置文件统一放在rackmount代码仓，根据接口类型不同`(Redfish、Web-Rest、CLI、SNMP)`，配置文件位于`interface_config`目录下不同的接口的文件夹中的`mapping_config`目录下，本例示范的Redfish接口配置文件在`rackmount/interface_config/redfish/mapping_config`中。实际环境上配置文件的路径为`/opt/bmc/apps/redfish/interface_config/mapping_config`。
 ## 配置示例
 如下接口配置其文件路径为`rackmount/interface_config/redfish/mapping_config/AccountService/AccountLockout.json`将实现一个Redfish接口用于查询系统的登录失败锁定(失败次数)和锁定时长(分钟)
 ``` json
@@ -175,7 +175,7 @@ function AccountService:get_ipmi_account_threshold_duration(req, ctx)
     return 5, 300
 end
 ```
-正常这两个值需要在业务中读取数据库获取，但业务代码与接口配置无关，这里为了简要证明证明接口配置正确，直接硬编码返回值。
+正常这两个值需要在业务中读取数据库获取，但业务代码与接口配置无关，这里为了简要证明接口配置正确，直接硬编码返回值。
 - `user/src/lualib/account_app.lua`文件中注册回调函数
 ```lua
 function app:register_ipmi_methods()

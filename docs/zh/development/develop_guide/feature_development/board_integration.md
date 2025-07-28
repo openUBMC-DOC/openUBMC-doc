@@ -9,7 +9,7 @@ title: 板卡适配指南
 
 天池组件的板卡管理基本集成在[general_hardware](../../api/general_hardware.md)组件仓。
 
-天池协议是指通过SMC(天池管理控制)标准命令字来承载通用软硬件接口。SMC成为了对接CPU-BIOS与BMC的唯一通用接口命令字，根据SMC协议规定，为了达成望文知意的效果，命令字标准格式以【function（功能）】，【opcode（具体指令）】，【R/W（读写）】，param等多个字段划分。
+天池协议是指通过SMC(天池管理控制)标准命令字来承载通用软硬件接口。SMC成为了对接CPU-BIOS与BMC的唯一通用接口命令字，根据SMC协议规定，为了达成望文生义的效果，命令字标准格式以【function（功能）】，【opcode（具体指令）】，【R/W（读写）】，param等多个字段划分。
 
 在openUBMC中，天池组件和非天池组件的差别：
 
@@ -886,7 +886,7 @@ Riser卡是用于扩展计算机主板插槽的适配器卡。它通常用于将
 ## 环境加载板卡
 1. 采用BMC内置方式
 
-    a. 在vpd组件仓配置上面Riser板卡bom_id.sr，例如riser_00000001040302023940.sr
+    a. 在vpd组件仓配置上面Riser板卡Bom_id.sr，例如riser_00000001040302023940.sr
 
     b. 在BCU的CSR文件中配置或修改连接该Riser卡的Connector对象信息
     ```json
@@ -928,7 +928,7 @@ Riser卡是用于扩展计算机主板插槽的适配器卡。它通常用于将
     ~ ~ $ find / -name riser_00000001040302023940.sr
     ../sr/riser_00000001040302023940.sr
     ```
-2. 在环境中使用busctl命令可以查看挂在资源协作接口的RiserCard信息
+2. 在环境中使用busctl命令可以查看挂载资源协作接口的RiserCard信息
     ```
     ~ ~ $ busctl --user introspect bmc.kepler.general_hardware /bmc/kepler/Systems/1/Boards/RiserCard/RiserCard_1_01010101
     NAME                                TYPE      SIGNATURE   RESULT/VALUE           FLAGS
@@ -1098,7 +1098,7 @@ Micro Control Unit (MCU)是微控制单元，需要升级，然后在CSR文件�
 |UID|String|描述组件唯一标识，用于寻找对应的MCU固件的升级包|
 |RefChip|U8[]|描述MCU所在的寄存器|
 |Address|U32|描述MCU在寄存器的地址信息|
-|Protocol|String|描述和MCU进行通信的协议，用于传输数据等，例如"Smc"|
+|Protocol|String|描述和MCU进行通信的协议，用于传输数据等，例如"SMC"|
 |BoardType|String|描述MCU所在的板卡类型，例如"IEU"|
 |LockChip|U8[]|当升级时，需要对寄存器进行锁定|
 |SoftwareId|String|描述MCU的软件ID，例如"MCU-BC83PRUI"|
@@ -1147,7 +1147,7 @@ Chip用来描述物理寄存器
 | WriteTmout | U32 | 描述写入寄存器的超时时间 |
 | ReadTmout | U32 | 描述读取寄存器的超时时间 |
 | Supported | Boolean | 描述Chip是否具备汇聚数据访问能力, true: 具备能力, false: 默认值, 不具备能力 |
-| BaseOffset | U32 | 汇聚资源起始偏移/汇聚命令字, Smc场景下为汇聚命令字; 其他块设备场景为起始偏移, 连续读取一段数据 |
+| BaseOffset | U32 | 汇聚资源起始偏移/汇聚命令字, SMC场景下为汇聚命令字; 其他块设备场景为起始偏移, 连续读取一段数据 |
 | Length | U32 | 汇聚资源总长度 |
 | Period | U32 | 汇聚资源扫描间隔(单位ms) |
 | WriteRetryTimes | U8 | 描述写入寄存器的重试次数 |
@@ -1318,7 +1318,7 @@ Pca9545是一种I2c多路复用器，用于扩展总线的通道。它能够将�
 | 属性名 | 属性值类型 | 描述 |
 | - | - | - |
 |Chip|String|表示Scanner引用的chip，即对该chip进行周期性扫描和读取值；必填字段，而且Scanner引用的Chip对象必须在Objects中定义，可引用的Chip对象不包含Pca9544、Pca9545、Pca9548和JtagSwitch|
-|Offset|U32|表示读取的数据偏移，需要根据Smc命令来计算相关的偏移，json不支持16进制，需转换成10进制|
+|Offset|U32|表示读取的数据偏移，需要根据SMC命令来计算相关的偏移，json不支持16进制，需转换成10进制|
 |Size|U8|描述读取的数据大小；必填字段|
 |Mask|U32|描述读取的数据掩码，位读时有效，块读时无效可置0；当Type取值为0时必填|
 |Type|U8|0：位读 1：块读；必填字段，取值只能0或1|
@@ -1364,7 +1364,7 @@ Accessor适用于**不需要循环周期性获取值或需要写入硬件值**�
 | 属性名 | 属性值类型 | 描述 |
 | - | - | - |
 |Chip|string|描述Accessor引用的Chip，即对该Chip进行读写操作；必填字段|
-|Offset|U32|描述数据的偏移，需要和Smc命令字的offset一致，需要和json不支持16进制，需转换成10进制；选填字段|
+|Offset|U32|描述数据的偏移，需要和SMC命令字的offset一致，需要和json不支持16进制，需转换成10进制；选填字段|
 |Size|U8|描述Accessor读写数据的大小；必填字段|
 |Mask|U32|掩码，位读时有效，块读时无效可置0；必填字段|
 |Type|U8|0：位读 1：块读；必填字段|
