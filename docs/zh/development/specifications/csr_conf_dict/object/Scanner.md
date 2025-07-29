@@ -64,7 +64,7 @@ date: 2025/7/22
 | `Debounce` | String | "None" | "None"、"#/ContBin_H6L3"、"#/MidAvg_ADTEST_0" | ContBin_H6L3、MidAvg_ADTEST_0 | 防抖对象 | 当成功读到值时，使用配置的防抖方式获取防抖后的值 | `"None"`、`"#/ContBin_H6L3"`、`"#/MidAvg_ADTEST_0"` | CSR | 硬件 |
 | `ScanEnabled` | String | 1 | 0或1 | Scanner_PowerGd | Scanner使能<br/>ScanEnabled取值为枚举值0和1：<br/>0表示Scanner未使能<br/>1表示Scanner使能<br/>值可以通过单点值、表达式、或从其他Scanner同步值，注意不能依赖成环，表达式需要最后转换为0或1 | 某些场景不需要进行扫描，可进行配置，例如关联电源信号，下电时不扫描 | `"<=/Scanner_PowerGd.Value"` | CSR/其他对象同步 | 硬件 |
 | `NominalValue` | U8 | 0 | - | - | 默认值<br/>Scanner禁用状态，当芯片处于不可用状态时，可通过ScanEnabled属性与NominalValue属性配置Scanner的禁用状态与禁用状态下的取值 | 在hwproxy内部中存在扫描线程对所有配置的Scanner进行周期性扫描，并将值更新到资源树，属性只读，适用于V2中循环获取值的场景 | `0` | CSR | 硬件 |
-| `Status` | U8 | 4 | 0、1、2、3、4 | 硬件代理提供 | Scanner状态<br/>Scanner状态属于运行态的变量<br/>0: 正常获取值<br/>1: 获取值失败<br/>2: 获取值预失败,正在进行防抖<br/>3: 处于无效状态<br/>4: 初始状态, 暂未开始扫描 | 状态监控和管理 | `无需配置` | 硬件代理提供 | 软件 |
+| `Status` | U8 | 4 | 0、1、2、3、4 | 硬件代理提供 | Scanner状态<br/>Scanner状态属于运行态的变量<br/>0: 正常获取值<br/>1: 获取值失败<br/>2: 获取值预失败,正在进行防抖<br/>3: 处于无效状态<br/>4: 初始状态, 暂未开始扫描 | 用于状态监控和管理，Status不为0时说明数值并非从硬件上读取来的准确值，不能作为告警的依据 | `无需配置` | 硬件代理提供 | 软件 |
 | `Value` | U8 | 硬件代理提供 | - | 硬件代理提供 | 当Scanner处于无效状态（Status=3）时，Value将被置为NominalValue标称值 | Status的值默认值为（初始状态, 暂未开始扫描），则此时Value = NominalValue | `无需配置` | 硬件代理提供 | 软件 |
 | `@Default` | String | 硬件代理提供 | - | - | 指定特定属性的默认值 | 在hwproxy内部中存在扫描线程对所有配置的Scanner进行周期性扫描，并将值更新到资源树，属性只读 | `N/A` | CSR | 硬件 |
 
