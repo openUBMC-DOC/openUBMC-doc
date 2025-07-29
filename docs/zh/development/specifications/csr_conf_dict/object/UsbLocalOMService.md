@@ -1,6 +1,6 @@
 ---
 title: CSR配置字典之UsbLocalOMService类
-date: 2025/7/22
+date: 2025/7/29
 ---
 
 
@@ -10,8 +10,8 @@ date: 2025/7/22
 |------|------|
 | **文档标题** | UsbLocalOMService类配置字典 |
 | **版本** | v1.0 |
-| **创建日期** | 2025-01-27 |
-| **最后更新** | 2025-01-27 |
+| **创建日期** | 2025-07-29 |
+| **最后更新** | 2025-07-29 |
 | **维护状态** | ✅ 活跃维护 |
 
 ---
@@ -22,7 +22,7 @@ date: 2025/7/22
 
 | 版本 | 发布日期 | 变更类型 | 变更内容 | 影响范围 | 维护人员 |
 |------|----------|----------|----------|----------|----------|
-| v1.0 | 2025-01-27 | 初始版本 | 创建UsbLocalOMService类配置字典 | 全新文档 | 系统管理员 |
+| v1.0 | 2025-07-29 | 初始版本 | 创建UsbLocalOMService类配置字典 | 全新文档 | 系统管理员 |
 
 ---
 
@@ -34,10 +34,9 @@ date: 2025/7/22
 |------|----| 
 | **类名称** | `UsbLocalOMService` |
 | **功能描述** | USB近端运维服务管理，提供USB Type-C功能支持、CC芯片管理、LED状态控制和网络配置功能 |
-| **所属SIG组** | service |
-| **所属组件** | usb |
-| **责任人** | 服务管理组 |
-| **最后更新** | 2025-01-27 |
+| **所属SIG组** | interface |
+| **所属组件** | usb_entry |
+| **最后更新** | 2025-07-29 |
 | **状态** | 🟢 正常运行 |
 
 ---
@@ -202,9 +201,10 @@ RLedStatus: "#/Accessor_USBRedLed.Value"
 3. **关联CC芯片**：通过RefCcChipOn和RefCcChipSgm关联CC芯片
 4. **关联状态检测**：通过CcChipOnAttachStatus和CcChipSgmAttachStatus关联设备接入状态
 5. **关联LED控制**：通过GLedStatus和RLedStatus关联LED控制
-6. **配置网络参数**：设置RndisHostIpAddr和PortNum
-7. **可选配置**：根据需要配置Enabled和CcChipSupported
-8. **验证关联**：确保所有关联对象已正确定义
+6. **配置网络参数**：设置RndisHostIpAddr
+7. **配置USB口类型**：设置PortNum
+8. **可选配置**：根据需要配置Enabled和CcChipSupported
+9. **验证关联**：确保所有关联对象已正确定义
 
 ---
 
@@ -218,16 +218,7 @@ RLedStatus: "#/Accessor_USBRedLed.Value"
 
 ---
 
-## 性能建议
-
-- **合理配置IP**：根据网络环境配置合适的RndisHostIpAddr
-- **优化端口数量**：根据实际需求配置PortNum
-- **LED指示**：合理使用LED指示USB连接状态
-
----
-
 ## 故障排查
-
 - **USB功能不可用**：检查Supported和Enabled配置
 - **设备检测失败**：检查Presence和CcChipAttachStatus关联对象
 - **LED不亮**：检查GLedStatus和RLedStatus关联的Accessor对象
@@ -249,7 +240,7 @@ RLedStatus: "#/Accessor_USBRedLed.Value"
 
 - **厂商支持**：支持On厂商和Sgm厂商的CC芯片
 - **芯片关联**：通过RefCcChipOn和RefCcChipSgm关联不同厂商芯片
-- **状态监控**：通过CcChipAttachStatus监控芯片状态
+- **状态监控**：通过CcChipAttachStatus监控芯片接入设备状态
 - **兼容性**：通过CcChipSupported控制芯片功能使能
 
 ---
@@ -257,6 +248,7 @@ RLedStatus: "#/Accessor_USBRedLed.Value"
 ## 近端运维功能
 
 - **网络功能**：通过RndisHostIpAddr配置USB网络接口
+- **配置管理**：通过插入USB存储设备进行配置导入或导出
 - **设备管理**：支持USB复合设备管理
 - **状态监控**：实时监控USB设备连接状态
 - **故障诊断**：提供USB连接故障的诊断信息
