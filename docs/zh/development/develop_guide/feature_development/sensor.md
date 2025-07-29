@@ -24,8 +24,8 @@ title: 传感器定制与开发
 
 | 属性名称   | 属性类型 | 属性说明                                  |
 | ---------- | -------- | ---------------------------------------- |
-| Id         | uint8    | 传感器对应的实体标识<br>具体参照 *Table 43-, Entity ID Codes(P550)*     |
-| Instance   | uint8    | 传感器对应的实体实例标识，通常以 `0x60`开始配置 <br>具体参照 *Section 39.1 System- and Device-relatice Entity Instance Values(P492)* |
+| Id         | uint8    | 传感器对应的实体标识<br>具体参照 *Table 43, Entity ID Codes(P550)*     |
+| Instance   | uint8    | 传感器对应的实体实例标识，通常以 `0x60`开始配置 <br>具体参照 *Section 39.1 System- and Device-relative Entity Instance Values(P492)* |
 | Slot       | uint8    | 实体所在的槽位，默认 `0xFF`。如果槽位不是默认，则会根据槽位生成唯一的Instance      |
 | Name       | string   | 实体的名称  |
 | Presence   | uint8    | 实体的在位状态，需要关联对应的在位信号来源<br>若不存在部件动态拔插，则配置为 `1`     |
@@ -34,7 +34,7 @@ title: 传感器定制与开发
 ## 配置关键点
 
 1. `Entity Id`建议按照**IPMI规范**中的表格进行配置。
-2. `Entity Instance` 保证同一 `Entity Id` 下唯一，即确保 id+instance 能够唯一确定一个实例。
+2. `Entity Instance` 保证同一 `Entity Id` 下唯一，即确保 Id+Instance 能够唯一确定一个实例。
 
 ## 配置示例
 
@@ -114,16 +114,16 @@ title: 传感器定制与开发
 | EntityId            | uint8    | 传感器对应实体标识，关联传感器对应的 `Entity.Id`      |
 | EntityInstance      | uint8    | 传感器对应实体实例，关联传感器对应的 `Entity.Instance` |
 | Initialization      | uint8    | 传感器初始化选项，门限传感器 -`0x7F` |
-| Capabilities        | uint8    | 传感器能力，用于配置包括自动调整模式、迟滞量、阈值访问、事件控制等特性<br>具体参照 *Table 43-,Full Sensor Record -SDR Type 01h(P521)* |
-| SensorType          | uint8    | 传感器类型<br>具体参照 *Table 42-, Sensor Type Codes(P505)* |
-| ReadingType         | uint8    | 传感器读值类型，门限传感器 -`0x01` <br>具体参照 *Table 42-, Event/Reading Type Code Ranges(P503)* |
+| Capabilities        | uint8    | 传感器能力，用于配置包括自动调整模式、迟滞量、阈值访问、事件控制等特性<br>具体参照 *Table 43, Full Sensor Record -SDR Type 01h(P521)* |
+| SensorType          | uint8    | 传感器类型<br>具体参照 *Table 42, Sensor Type Codes(P505)* |
+| ReadingType         | uint8    | 传感器读值类型，门限传感器 -`0x01` <br>具体参照 *Table 42, Event/Reading Type Code Ranges(P503)* |
 | SensorName          | string   | 传感器名称，该字段超过16字符时会截断 |
 | AssertMask          | uint16   | 传感器事件产生掩码，决定是否能产生事件，需要与传感器配置的Threshold保持匹配 | 
 | DeassertMask        | uint16   | 传感器事件恢复掩码，决定是否能恢复事件，需要与传感器配置的Threshold保持匹配 |
 | ReadingMask         | uint16   | 传感器读值掩码，决定是否能对外显示门限，需要与传感器配置的Threshold保持匹配 |
-| Unit                | uint8    | 传感器单位<br>具体参照*Table 43-, Sensor Unit Type Codes(P554)* |
-| BaseUnit            | uint8    | 传感器基准单位<br>具体参照*Table 43-, Sensor Unit Type Codes(P554)* |
-| ModifierUnit        | uint8    | 传感器单位描述符<br>具体参照*Table 43-, Sensor Unit Type Codes(P554)* |
+| Unit                | uint8    | 传感器单位<br>具体参照 *Table 43, Sensor Unit Type Codes(P554)* |
+| BaseUnit            | uint8    | 传感器基准单位<br>具体参照 *Table 43, Sensor Unit Type Codes(P554)* |
+| ModifierUnit        | uint8    | 传感器单位描述符<br>具体参照 *Table 43, Sensor Unit Type Codes(P554)* |
 | Linearization       | uint8    | 传感器线性计算方程，计算方式参考<a href="#Q001">门限传感器原始值到读值的转换</a> |
 | Analog              | uint8    | 传感器模拟特性标志，通常配置为 `1` |
 | NominalReading      | uint8    | 传感器名义读值，来源于IPMI规范，在数据格式范围内即可 |
@@ -330,9 +330,9 @@ title: 传感器定制与开发
 | EntityId       | uint8    | 同 `ThresholdSensor`        |
 | EntityInstance | uint8    | 同 `ThresholdSensor`        |
 | Initialization | uint8    | 传感器初始化选项，离散传感器取值为 `0x63` |
-| Capabilities   | uint8    | 传感器能力，用于配置包括自动调整模式、迟滞量、阈值访问、事件控制等特性<br>具体参照 *Table 43-,Full Sensor Record -SDR Type 01h(P521)* |
-| SensorType     | uint8    | 传感器类型<br>具体参照 *Table 42-, Sensor Type Codes(P505)* |
-| ReadingType    | uint8    | 传感器读值类型<br>具体参照 *Table 42-, Event/Reading Type Code Ranges(P503)* |
+| Capabilities   | uint8    | 传感器能力，用于配置包括自动调整模式、迟滞量、阈值访问、事件控制等特性<br>具体参照 *Table 43, Full Sensor Record -SDR Type 01h(P521)* |
+| SensorType     | uint8    | 传感器类型<br>具体参照 *Table 42, Sensor Type Codes(P505)* |
+| ReadingType    | uint8    | 传感器读值类型<br>具体参照 *Table 42, Event/Reading Type Code Ranges(P503)* |
 | SensorName     | string   | 传感器名称           |
 | AssertMask     | uint16   | 传感器事件产生掩码，决定是否能产生事件。每bit位表示的含义为：<br>[15] - 保留，0b <br>[14:0] - 分别对应15个离散事件，配置需要与关联传感器的离散事件匹配。 <br>&emsp;&emsp;例如：当前配置EventData1分别为1、3的离散事件，则产生事件掩码的bit1、bit3需要置位。  |
 | DeassertMask   | uint16   | 传感器事件恢复掩码，决定是否能恢复事件。每bit位表示的含义为：<br>[15] - 保留，0b <br>[14:0] - 分别对应15个离散事件，配置需要与关联传感器的离散事件匹配。 <br>&emsp;&emsp;例如：当前配置EventData1分别为1、3的离散事件，且需要上报回复事件，则恢复事件掩码的 bit1、bit3 需要置位。 |
@@ -500,7 +500,7 @@ t_ipmi_sel_descs:       // 具体配置由实际业务决定
 
 + **Redfish**
 
-    openUBMC 支持 redfish 接口查询。通过 get 请求分别查询**门限传感器**和**离散传感器**。使用Postman工具向测试环境发送下列请求：
+    openUBMC 支持 Redfish 接口查询。通过 get 请求分别查询**门限传感器**和**离散传感器**。使用Postman工具向测试环境发送下列请求：
 
     - 门限传感器 uri：`redfish/v1/Chassis/:chassisid/ThresholdSensors`
         ![image.png](../../images/传感器与事件定制/Sensor_Redfish1.png)

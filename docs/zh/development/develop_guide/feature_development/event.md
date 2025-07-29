@@ -112,7 +112,7 @@ CSR配置可以理解为**告警的动态信息，这些信息都是支持配置
 | OperatorId           | 判断符号，有下列八种判断方式：<br> `1`：小于 `2`：小于等于 `3`：大于 `4`：大于等于 `5`：等于 `6`：不等于 <br>`7`：上升沿0->1产生，1->0恢复 `8`：下降沿1->0产生，0->1恢复 |
 | Hysteresis           | 迟滞量**在恢复告警时使用**，产生告警时不会使用，如果为0意味着立即恢复 可以理解为误差   |
 | Enabled              | 事件使能状态，或者称为屏蔽状态                          |
-| Component            | 关联的Component对象，component定义可参考[《frudata》](../../api/frudata.md)      |
+| Component            | 关联的Component对象，Component定义可参考[《frudata》](../../api/frudata.md)      |
 | DescArgx/SuggArgx    | (选配) 事件的描述/建议参数，用于格式化参数，仅支持字符串格式，最多10个（通过SR表达式format进行配置） |
 | AdditionalInfo       | (选配)事件的附加信息，即**第X个动态参数**，也可以是‘1,2’指向多个，用于FD上报时区分不同事件，比如完全相同的告警仅槽位不同，一般用槽位做区分，<span style="color:rgb(216,27,68)">**新增的告警**</span>需要特别注意是否需要配置本字段 |
 | LedFaultCode         | (选配) Led错误码，可为固定值或动态值，x取Component中的Instance填充部分 |
@@ -263,7 +263,7 @@ CSR配置可以理解为**告警的动态信息，这些信息都是支持配置
 
 | 防抖类型               | 含义               | 参数 | 配置实例 |
 | -------------------- | --------------- |--------------- |--------------- |
-| MidAvg          | 均值平均    | WindowSize：窗口大小<br>DefaultValue：默认值<br>IsSigned：是否有符号数  | "Median": {<br>&emsp;&emsp;"WindowSize": 6, <br>&emsp;&emsp;"DefaultValue": 11<br>&emsp;&emsp;"IsSigned": true<br>} |
+| MidAvg          | 均值平均    | WindowSize：窗口大小<br>DefaultValue：默认值<br>IsSigned：是否有符号数  | "MidAvg": {<br>&emsp;&emsp;"WindowSize": 6, <br>&emsp;&emsp;"DefaultValue": 11<br>&emsp;&emsp;"IsSigned": true<br>} |
 | Median          | 中值滤波    | WindowSize：窗口大小<br>DefaultValue：默认值 | "Median": {<br>&emsp;&emsp;"WindowSize": 6, <br>&emsp;&emsp;"DefaultValue": 11<br>} |
 | Cont      | 持续一致 | Num：防抖次数<br>DefaultValue：默认值 | "Cont": {<br>&emsp;&emsp;"Num": 6, <br>&emsp;&emsp;"DefaultValue": 11<br>}   |
 | ContBin   | 二值持续一致 | NumH：高电平防抖次数<br>NumL：低电平防抖次数<br>DefaultValue：默认值 | "ContBin": {<br>&emsp;&emsp;"NumH": 6, <br>&emsp;&emsp;"NumL": 6, <br>&emsp;&emsp;"DefaultValue": 11<br>}   |
@@ -276,8 +276,8 @@ CSR配置可以理解为**告警的动态信息，这些信息都是支持配置
 
 **电源事件** 是 openUBMC 提供的一种特殊的事件类型，针对 **某一类型但是需要不同门限以及LED显示码** 的一簇事件的集合。除了普通事件的属性之外，电源事件还包括**Mappings**字段，其含义如下：
 
-+ **Mappings.Reading**：可以认为是电源事件簇中的一个事件的 **Condition**， 只要达到该值就需要生成事件。
-+ **Mappings.LedFaultCode**: 可以认为是电源事件簇中的一个事件的 **LedFaultCode**， 只要事件生成则需要显示的 LED 编号。
++ **Mappings.Reading**：可以认为是电源事件簇中的一个事件的 **Condition**，只要达到该值就需要生成事件。
++ **Mappings.LedFaultCode**: 可以认为是电源事件簇中的一个事件的 **LedFaultCode**，只要事件生成则需要显示的 LED 编号。
 + **Mappings.DescArgs**: 可以认为是电源事件簇中的一个事件的 **DescArgs**，是一个字符串列表的形式，最多支持 **10** 个元素作为事件描述的动态参数。
 
 ### CSR配置样例
@@ -338,7 +338,7 @@ CSR配置可以理解为**告警的动态信息，这些信息都是支持配置
 
 ## 事件配置调测
 
-事件配置可以通过出包 + 上板调测的方式来验证是否成功。参考[《适配一款硬件》](../../quick_start/integrate_a_device.md) 完成组件构建、整包构建、整包升级后，上环境查看事件对象是否挂上，可手动构造错误值触发事件告警。具体做法如下：
+事件配置可以通过出包 + 上板调测的方式来验证是否成功。参考[《适配一款硬件》](../../quick_start/integrate_a_device.md) 完成组件构建、整包构建、整包升级后，上环境查看事件对象是否挂载，可手动构造错误值触发事件告警。具体做法如下：
 <!-- 缺少回显 -->
 ```powershell
 > busctl --user tree bmc.kepler.event
@@ -362,7 +362,7 @@ CSR配置可以理解为**告警的动态信息，这些信息都是支持配置
 ### 其他特性说明
 
 1. 通过ComponentName、EventKeyId、MessageArgs确定唯一事件；
-2. 软件告警复位持久化，所以是否已经添加/恢复过告警需要组件**自行维护**避免重复添加报错(如持久化信息）；
+2. 软件告警复位持久化，所以是否已经添加/恢复过告警需要组件**自行维护**避免重复添加报错（如持久化信息）；
 3. 对外接口提供的窗口期受SR分发影响，服务启动阶段有调用需求的组件需要增加重试及pcall防护。
 
 ## 配置样例
@@ -425,9 +425,9 @@ end
 
 软件告警可以通过接口调用的方式添加，在资源协作接口的`/bmc/kepler/Systems/:SystemId/Events` 路径下，调用`bmc.kepler.Systems.Events` 接口的`AddEvent` 方法，接口参数如下：
 
-| 参数           | 含义                   | 说明（字符串类型)      |
+| 参数           | 含义                   | 说明（字符串类型）      |
 | -------------- | ---------------------- | ----------------- |
-| component      | 事件主体名称           | 必选，事件关联的部件Component的名称    |
+| Component      | 事件主体名称           | 必选，事件关联的部件Component的名称    |
 | State          | 事件状态               | 必选：true/false   |
 | EventKeyId     | 事件标识               | 必选：同静态配置 |
 | SubjectType    | 事件主体类型           | 可选，不传入则根据事件码高位匹配    |
