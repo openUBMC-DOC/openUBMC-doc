@@ -283,8 +283,6 @@ Frudata_mcu --[hidden] Data_Struct
 
 ## 5 电子标签对外呈现形式
 
-
-
 ``` shell
 > busctl --user introspect bmc.kepler.frudata /bmc/kepler/Systems/1/FruDatas/FruData_Fru0_010104
 

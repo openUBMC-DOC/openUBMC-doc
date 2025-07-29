@@ -188,14 +188,14 @@ title: pcie_device
     - Device：代表SerDes对应的设备Device为14/14/15/15，这个Device就是PCIeAddrInfo中的Device
     - Socket：代表SerDes连着哪个CPU
     ```json
-    "SerDes_1_10"：{
-        "Name":"SerDes_1_10",
+    "SerDes_1_10": {
+        "Name": "SerDes_1_10",
         "ID": 10,
         "SocketID": 1,
         "LinkWidth": 4,
         "WorkMode": 1,
         "ModeConfigs":[
-            {"Mode": 1, "Device": [14, 14, 15, 15], "ControllerIndex":[1, 1, 1, 1]}
+            {"Mode": 1, "Device": [14, 14, 15, 15], "ControllerIndex": [1, 1, 1, 1]}
         ]
     },
     ```

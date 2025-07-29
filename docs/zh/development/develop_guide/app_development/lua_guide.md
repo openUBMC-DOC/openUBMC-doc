@@ -63,7 +63,7 @@ openUBMC设置了lua的加载根路径，分别为：
 
 - 同组件内加载: 如示例1中，`my_module.lua`和`my_app.lua`都在组件的`lualib`文件夹中，因此可以直接编写`require "my_module"`。
 
-- 跨组件加载： 当`another_module.lua`在`openubmc`路径下是，因此在my_app.lua要require该lua时需要添加路径`require "openubmc/another_module"`
+- 跨组件加载：当`another_module.lua`在`openubmc`路径下时，因此在my_app.lua要require该lua时需要添加路径`require "openubmc/another_module"`
 
 ## 作用域
 
@@ -202,7 +202,7 @@ end
 main()
 ```
 
-在**示例3**中，我们增加了一个`my_child_class`类，继承自`my_parent_class`。构造函数继承于父类，`init`函数扩展了父类的`init`函数，`print_message`函数覆写了父类的`print_message`函数。
+在**示例3**中，我们增加了一个`my_child_class`类，继承自`my_parent_class`。构造函数继承于父类，`init`函数扩展了父类的`init`函数，`print_message`函数重写了父类的`print_message`函数。
 
 > **注意**：<br>
 >
@@ -258,7 +258,7 @@ Lua的异常中断机制相对较轻量级，在编写业务时，往往使用�
 
 # 垃圾回收(Garbage Collection)
 
-垃圾回收是脚本语言中的利器，极大的简化了开发态是对内存的分配逻辑。在对**内存分配不敏感**的场景下，开发者不再担心内存泄露，内存踩空等内存控制代码，可以更焦距于业务逻辑的编写。
+垃圾回收是脚本语言中的利器，极大的简化了开发态是对内存的分配逻辑。在对**内存分配不敏感**的场景下，开发者不再担心内存泄露，内存踩空等内存控制代码，可以更聚焦于业务逻辑的编写。
 
 **示例5**
 
@@ -286,7 +286,7 @@ end
 
 ## 内存碎片和常驻内存
 
-垃圾回收虽然方便，但是会带来另一个风险，便是创造了很多的内存碎片，导致实际使用内存往往比需要的内存要高。因此在编码时，开发者需要设计内存的生命周期
+垃圾回收虽然方便，但是会带来另一个风险，便是创建了很多的内存碎片，导致实际使用内存往往比需要的内存要高。因此在编码时，开发者需要设计内存的生命周期
 
 针对**示例5**中频繁创建的临时对象，假设`main()`调用的次数很多，则会创建大量的对象并回收大量的对象，造成了不必要的性能浪费。
 
@@ -347,13 +347,13 @@ local c_lib = require 'mylib'
 -- 使用c_lib暴露的属性和函数
 ```
 
-当lua调用so库时，程序运行会从lua中切换至so库中，因此此处的内存管理、异常错误等无法依赖Lua虚拟机提供的能力，需要开发者自行维护。如果此处发生coredump，则会导致程序异常退出。
+当lua调用so库时，程序运行会从lua中切换至so库中，因此此处的内存管理、异常错误等无法依赖Lua虚拟机提供的能力，需要开发者自行维护。如果此处发生core-dump，则会导致程序异常退出。
 
 若使用c++语言，也可以在so库中抛出异常，在Lua中也可以使用`pcall`进行异常捕获，确保程序的稳定运行。
 
 > **注意** ：<br>
 >
-> 协程能力仅在lua层生效，C层并不具备此能力。因此在lua中调用so库的函数时将会阻塞整个虚拟机的运行，直到so库中函数返回至Lua。<br>
+> 协程能力仅在Lua层生效，C层并不具备此能力。因此在lua中调用so库的函数时将会阻塞整个虚拟机的运行，直到so库中函数返回至Lua。<br>
 >
 > so库中不应做阻塞式操作，so库的函数设计尽量精简且独立。<br>
 >
@@ -371,4 +371,4 @@ C库加载不支持多层级加载，因此建议将so放置于以上路径中�
 
 # Lua协程(coroutine)
 
-协程是Lua语言中非常强大的特性，然而在openUBMC中，并不直接使用Lua的协程，而是依赖skynet框架进行协程操作。具体介绍请参考下一篇[《Skynet开发指南》](/zh/development/develop_guide/app_development/skynet_guide.html)。
+协程是Lua语言中非常强大的特性，然而在openUBMC中，并不直接使用Lua的协程，而是依赖Skynet框架进行协程操作。具体介绍请参考下一篇[《Skynet开发指南》](/zh/development/develop_guide/app_development/skynet_guide.html)。
