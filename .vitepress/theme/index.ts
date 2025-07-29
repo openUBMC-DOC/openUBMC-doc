@@ -16,6 +16,8 @@ import '@/assets/style/grid.scss';
 import ImageWrapper from '@/components/ImageWrapper.vue'
 import CodeBlockWrapper from '@/components/CodeBlockWrapper.vue'
 
+import { vAnalytics } from  '@/shared/analytics'
+
 export default {
   // extends: DefaultTheme,
   Layout: LayoutIndex,
@@ -31,6 +33,7 @@ export default {
     Object.keys(directives).forEach((directive) => {
       app.directive(directive, directives[directive]);
     });
+    app.directive('analytics', vAnalytics)
     // 组件
     app.component('ImageWrapper', ImageWrapper);
     app.component('CodeBlockWrapper', CodeBlockWrapper);

@@ -130,6 +130,19 @@ const toDetail = (path: string) => {
     router.go('/' + path);
   }
 };
+
+// 上报点击搜索结果事件
+const reportClickResult = (e: MouseEvent) => {
+  return {
+    service: 'search_docs',
+    properties: {
+      type: 'result',
+      keyword: searchStore.keyword,
+      target: (e.currentTarget as HTMLElement).querySelector('.item-title')!.textContent,
+      $url: location.href
+    }
+  };
+};
 </script>
 
 <template>
@@ -151,7 +164,7 @@ const toDetail = (path: string) => {
     <template v-if="list.length">
       <div class="search-total">找到“{{ total }}”个结果</div>
       <div>
-        <div class="search-result-item" v-for="(item, idx) in list" :key="idx" @click="toDetail(item.path)">
+        <div class="search-result-item" v-analytics="reportClickResult" v-for="(item, idx) in list" :key="idx" @click="toDetail(item.path)">
           <div class="item-title highlight-wrapper" v-dompurify-html="item.title"></div>
           <div class="item-content">
             <ResultContent :content="item.textContent" />

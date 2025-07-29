@@ -14,10 +14,10 @@ const { page } = useData();
 
 const getPaths = (node: DocMenuT, prev: string = '') => {
   if (node.children?.length) {
-    return node.children.map((child: DocMenuT) => getPaths(child, prev ? `${ prev }/${ node.id }` : node.id));
+    return node.children.map((child: DocMenuT) => getPaths(child, prev ? `${prev}/${node.id}` : node.id));
   } else {
     return {
-      path: `${ prev }/${ node.id }`,
+      path: `${prev}/${node.id}`,
       label: node.label,
     };
   }
@@ -49,16 +49,18 @@ const config = computed(() => {
     prevLabel: prev?.label,
   };
 });
-
 </script>
 
 <template>
   <div class="doc-footer">
     <ODivider></ODivider>
     <div class="doc-footer-content">
-
       <div class="link-item" :class="[config.prevLabel && 'can-do']">
-        <a :href="`${config.prevHref}.html`" v-if="config.prevHref && config.prevLabel">
+        <a
+          v-analytics.addUrl="{ service: 'docs', properties: { type: 'link', target: '上一篇', detail: `${config.prevHref}.html` } }"
+          :href="`${config.prevHref}.html`"
+          v-if="config.prevHref && config.prevLabel"
+        >
           <OIcon>
             <OIconArrowLeft />
           </OIcon>
@@ -69,7 +71,11 @@ const config = computed(() => {
         </a>
       </div>
       <div class="link-item" :class="[config.nextLabel && 'can-do']">
-        <a :href="`${config.nextHref}.html`" v-if="config.nextHref && config.nextLabel">
+        <a
+          v-analytics.addUrl="{ service: 'docs', properties: { type: 'link', target: '下一篇', detail: `${config.nextHref}.html` } }"
+          :href="`${config.nextHref}.html`"
+          v-if="config.nextHref && config.nextLabel"
+        >
           <div class="text-btn">
             <span>下一篇</span>
             <span class="link-text">{{ config.nextLabel }}</span>

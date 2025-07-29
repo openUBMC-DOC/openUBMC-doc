@@ -7,6 +7,7 @@ import useDebounceFn from '@/composables/useDebounceFn.ts';
 import { getSearchWordApi } from '@/api/api-search.ts';
 import { useData } from 'vitepress';
 import AppEmpty from '@/components/AppEmpty.vue';
+import { oaReport } from '@/shared/analytics';
 
 const searchStore = useSearchingStore();
 const { lang } = useData();
@@ -37,6 +38,8 @@ const confirmSearch = (val: string) => {
   searchStore.setKeyword(searchValue.value);
   searchStore.setIsSearching(true);
   showPanel.value = false;
+
+  reportConfirmSearch();
 };
 const inputSearch = useDebounceFn(async () => {
   showPanel.value = true;
@@ -62,6 +65,14 @@ const focusInput = () => {
     showPanel.value = true;
   }
 };
+
+// 上报文档搜索
+const reportConfirmSearch = () => {
+  oaReport('input', {
+    keyword: searchValue.value,
+    $url: location.href,
+  }, 'search_docs')
+}
 </script>
 
 <template>

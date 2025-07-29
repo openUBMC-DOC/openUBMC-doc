@@ -4,10 +4,9 @@ import { type PropType } from 'vue';
 import { OMenuItem, OSubMenu } from '@opensig/opendesign';
 
 import { type DocMenuT } from '@/@types/type-doc-menu.ts';
-import { scrollToTop } from '@/utils/common.ts';
 const emit = defineEmits(['change-sidebar']);
 
-defineProps({
+const props = defineProps({
   data: {
     type: Object as PropType<DocMenuT>,
     defalut: () => ({}),
@@ -25,9 +24,30 @@ const changeSidebar = (href: string | undefined) => {
 
 const goToPage = (href: string | undefined) => {
   changeSidebar(href);
-  // 滚动到最上方
-  scrollToTop();
 };
+
+// 上报菜单点击事件
+const reportMenuClick = (ev: MouseEvent) => {
+  let el = ev.target as HTMLElement;
+  if (!el || el === ev.currentTarget) return;
+  const docPath = [] as string[];
+  do {
+    if (el.classList.contains('o-menu-item')) {
+      docPath.push(el.textContent!)
+    } else if (el.classList.contains('o-sub-menu')) {
+      docPath.push(el.firstChild!.textContent!)
+    }
+    el = el.parentElement!;
+  } while (el !== null && !el.classList.contains('o-menu'));
+  if (!docPath.length) return;
+  return {
+    detail: props.data?.href ?? '',
+    ...docPath.reduceRight((acc, item, index) => {
+      acc[`level${docPath.length - index}`] = item;
+      return acc;
+    }, {} as Record<string, string>)
+  }
+}
 </script>
 
 <template>
@@ -37,7 +57,7 @@ const goToPage = (href: string | undefined) => {
       <DocSubMenu :data="item" @change-sidebar="changeSidebar" :depth="depth + 1" />
     </template>
   </OSubMenu>
-  <OMenuItem v-else-if="data.label" :value="data.href" @click="goToPage(data.href)" :class="`menu-level-${depth}`">{{ data.label }}</OMenuItem>
+  <OMenuItem v-else-if="data.label" :value="data.href" v-analytics.bubble="reportMenuClick" @click="goToPage(data.href)" :class="`menu-level-${depth}`">{{ data.label }}</OMenuItem>
 </template>
 
 <style lang="scss" scoped>
