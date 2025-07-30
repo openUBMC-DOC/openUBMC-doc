@@ -78,16 +78,6 @@ date: 2025/7/22
 | `Name` | String | 无 | CPU1、CPU2 | - | 名字 | 名字 | `CPU1` | 组件更新 | 软件 |
 | `SilkText` | String | CPU1、CPU2 | CPU1、CPU2 | - | 处理器资源的板上丝印<br/>在单个Host里面标识CPU | silk text用在哪里？举例 | `CPU1` | CSR配置 | 软件 |
 | `Manufacturer` | String | "Huawei" | - | - | 硬件资产制造商 | 硬件资产制造商 | `"Huawei"` | smbios上报 | 软件 |
-| `AssetType` | String | "CPU" | - | - | 硬件资产类型 | 硬件资产类型 | `"CPU"` | 组件写死 | 软件 |
-| `AssetName` | String | 无 | CPU1~CPU16 | - | 硬件资产名称 | CPU对象在代码中初始化时有用Name赋值 | `CPU1` | CSR配置 | 软件 |
-| `SerialNumber` | String | "Unknown" | - | - | SN码<br/>每块单板加工完后的 | CPU根据smbios赋值 | `"Unknown"` | smbios上报 | 软件 |
-| `InventoryFirmwareVersion` | String | "" | - | - | 硬件资产固件版本 | CPU2就算配置了也是"" | `""` | CSR配置 | 软件 |
-| `PCBVersion` | String | "N/A" | "N/A" | - | 硬件资产PCB版本 | CPU对象在代码中初始化时写死 | `"N/A"` | 组件写死 | 软件 |
-| `InventoryManufacturer` | String | "Huawei" | - | - | 硬件资产制造商 | CPU根据smbios赋值 | `"Huawei"` | smbios上报 | 软件 |
-| `AssetTag` | String | "N/A" | "N/A" | - | 硬件资产标签 | CPU对象在代码中初始化时写死 | `"N/A"` | 组件写死 | 软件 |
-| `InventoryPartNumber` | String | "Unknown" | - | - | 硬件资产部件编号 | CPU根据smbios赋值 | `"Unknown"` | smbios上报 | 软件 |
-| `ManufactureDate` | String | "N/A" | "N/A" | - | 硬件资产生产日期 | CPU对象在代码中初始化时写死 | `"N/A"` | 组件写死 | 软件 |
-| `Slot` | U8 | 无 | 1、2 | - | 硬件槽位号 | CPU对象在代码中初始化时根据Name中的数字更新 | `1` | 组件更新 | 软件 |
 | `Enabled` | Boolean | false | true/false | - | CPU启用状态 | CPU使用状态 | `false` | 组件设置 | 软件 |
 | `Soc` | String | "HixxxV100" | - | - | 表示CPU类型，后续使用soft里面的CPUType字段 | 用于imu、hbm日志收集区分CPU类型采取不同的收集参数 | `"HixxxV100"` | CSR配置 | 软件 |
 
@@ -168,9 +158,6 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
     "Name": "CPU1",
     "SilkText": "CPU1",
     "Manufacturer": "Huawei",
-    "AssetType": "CPU",
-    "AssetName": "CPU1",
-    "SerialNumber": "Unknown",
     "Soc": "HixxxV100",
     "Enabled": true
   }
@@ -204,8 +191,7 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
     "Name": "CPU1",
     "SilkText": "CPU1",
     "Soc": "HixxxV100",
-    "Enabled": true,
-    "Slot": 1
+    "Enabled": true
   }
 }
 ```
@@ -237,8 +223,7 @@ PowerGood: "<=/Scanner_PowerGd.Value"                     # 关联电源状态�
     "Name": "CPU2",
     "SilkText": "CPU2",
     "Soc": "HixxxV100",
-    "Enabled": true,
-    "Slot": 2
+    "Enabled": true
   }
 }
 ```
