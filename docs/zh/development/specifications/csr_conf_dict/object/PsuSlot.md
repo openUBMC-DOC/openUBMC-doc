@@ -145,7 +145,7 @@ PsuChip: "#/Eeprom_PsuChip1"
 - **槽位唯一性**：SlotNumber必须唯一标识电源槽位
 - **I2C地址**：SlotI2cAddr使用10进制表示
 - **在位检测**：Presence必须关联有效的Scanner对象
-- **器件关联**：PsuChip必须关联有效的EEPROM器件
+- **器件关联**：PsuChip必须关联有效的EEPROM器件，该器件为与电源硬件通信的对象（包括偏移，地址等），其配置具体参考[配置电源槽位和电源chip](../../../develop_guide/feature_development/power_integration.md#配置电源槽位和电源chip通常位于扩展版上)
 
 ---
 
