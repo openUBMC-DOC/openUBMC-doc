@@ -69,7 +69,27 @@ date: 2025/7/22
 ## 配置步骤
 
 1. **芯片确认**: 确认PWM芯片对象已正确配置
-2. **命令字获取**: 获取正确的SMC命令字
+2. **命令字获取**: 获取正确的SMC命令字，具体为根据SMC命令字中的Function，Command，MS，RW和Param值进行计算获得
+<table>
+  <tr>
+    <td colspan="32" style="text-align: center; vertical-align:middle;">SMCcmdValue</td>
+  </tr> 
+  <tr>
+    <td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td>
+    <td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td>
+    <td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td>
+    <td>7</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td><td>0</td>
+  </tr>
+  <tr>
+    <td colspan="6" style="text-align: center; vertical-align:middle;">Function</td>
+    <td colspan="16" style="text-align: center; vertical-align:middle;">Command</td>
+    <td colspan="1" style="text-align: center; vertical-align:middle;">MS</td>
+    <td colspan="1" style="text-align: center; vertical-align:middle;">RW</td>
+    <td colspan="8" style="text-align: center; vertical-align:middle;">Parameter</td>
+  </tr>
+</table>
+以402673664为例，Fuction为6，Command为20，MS为0，RW为0，Parameter为0
+
 3. **配置设置**: 设置PWMChip关联和命令字
 4. **测试验证**: 验证批量转速设置功能
 
