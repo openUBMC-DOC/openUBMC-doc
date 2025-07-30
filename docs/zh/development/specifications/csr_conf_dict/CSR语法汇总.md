@@ -37,11 +37,11 @@ date: 2025/07/12
 
 | 语法类型 | 语法格式 | 举例 | 触发机制 | 描述 | 使用场景 | 分类 |
 |----------|----------|------|----------|------|----------|------|
-| 引用语法 | #/对象.属性 | "#/Accessor_Cpu1ClearThermalTripAccessor.Value" | 读取时触发 | 被引用者变化不会触发signal，在读取属性时触发一次被引用值访问 | 在event的Component属性引用实际Component：当读取event.Component时，软件自动访问实际对应的Component | 软件 |
-| 同步语法 | <=/对象.属性 | "<=/Scanner_Cpu1ThermalTripAccessor.Value" | 变化时触发 | 被引用者变化会触发signal，并且发给每一个该属性归属object的订阅者 | 在event/sensor的reading属性同步Scanner结果：Scanner值变化后，会自动同步到Reading | 软件 |
+| 引用语法 | #/对象.属性 | "#/Accessor_Cpu1ClearThermalTripAccessor.Value" | 读取时触发 | 引用语法用于表示某个对象的属性值直接依赖另一个对象的属性，被引用者变化不会触发signal，在读取属性时触发一次被引用值访问 | 在event的Component属性引用实际Component：当读取event.Component时，软件自动访问实际对应的Component。需要实时硬件交互的属性（如LED状态）推荐使用Accessor | 软件 |
+| 同步语法 | <=/对象.属性 | "<=/Scanner_Cpu1ThermalTripAccessor.Value" | 变化时触发 | 同步语法是基于信号和主动获取的方式来获取另一个对象的属性，被引用者变化会触发signal，并且发给每一个该属性归属object的订阅者 | 在event/sensor的reading属性同步Scanner结果：Scanner值变化后，会自动同步到Reading。需要定时采集但无需实时响应的属性（如温度、电压）推荐使用Scanner | 软件 |
 | 表达式语法 | <=/对象.属性 \|> expr(...) | "<=/Scanner_12v1.Value;<=/Scanner_PowerGood.Value \|> expr(($2 == 0) ? 0 : (($1 / 12) > 255 ? 204 : ($1 / 12)))" | 源数据变化时 | 管道操作符(\|>)和各种函数、位置参数引用，提供复杂数据处理能力 | 硬件真实数据转换，为硬件配置和状态管理提供强大的灵活计算转换能力 | 软件 |
-| 变量语法 | ${变量名} | "${Slot}", "${SystemId}", "${ManagerId}" | 加载时替换 | 支持将上级Connector对象的属性值作为参数，替换下级加载组件的SR中对象的变量 | 动态参数替换，支持模块化配置 | 软件 |
-| 默认值语法 | "@Default": {...} | "@Default": { "Reading": 1.1 } | 初始化时 | 如果同步对象属性配置默认值，当对象初始化未获取到被同步对象属性时，将设置属性值为配置的默认值 | 属性初始化和容错处理 | 软件 |
+| 变量语法 | ${变量名} | "${Slot}", "${SystemId}", "${ManagerId}"，"${Container}"，"${ChassisId}" | 加载时替换 | 支持将上级Connector对象的属性值作为参数，替换下级加载组件的SR中对象的变量 | 动态参数替换，支持硬件模块化配置 | 软件 |
+| 默认值语法 | "@Default": {...} | "@Default": { "Reading": 1.1 } | 初始化或运行时 | 默认值适用范围包括同步语法属性和表达式计算属性，如果同步对象属性配置默认值，当对象初始化未获取到被同步对象属性时，将设置属性值为配置的默认值 | 同步语法属性（如Reading属性通过@Default配置初始默认值）、表达式（计算异常时提供容错值） | 软件 |
 
 ---
 
