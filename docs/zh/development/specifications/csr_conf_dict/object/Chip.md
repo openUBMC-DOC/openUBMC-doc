@@ -70,7 +70,7 @@ date: 2025/7/22
 | `HealthStatus` | U8 | 0 | U8 | - | 硬件的健康状态，暂未使用 | 暂未启用 | `0` | 组件更新 | 软件 |
 | `WriteRetryTimes` | U8 | - | U8 | - | 写失败重试次数 | 当器件写失败时，进行重试 | `2` | CSR配置 | 软件 |
 | `ReadRetryTimes` | U8 | - | U8 | - | 读失败重试次数 | 当器件读失败时，进行重试 | `0` | CSR配置 | 软件 |
-| `DrvWriteDelay` | Mixed | - | Mixed | - | 驱动写延时<br/>Riser卡MCU升级存在帧传输超时，MCU接收错误帧后导致升级失败的问题，在Hisport驱动中写一帧数据后增加1ms延时 | Riser卡MCU升级存在帧传输超时，MCU接收错误帧后导致升级失败的问题，在Hisport驱动中写一帧数据后增加1ms延时 | `"<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= '1.12' ? 0 : 1)"` | CSR配置 | 软件 |
+| `DrvWriteDelay` | Mixed | - | Mixed | - | 驱动写延时<br/> | Riser卡MCU升级存在帧传输超时，MCU接收错误帧后导致升级失败的问题，在Hisport驱动中写一帧数据后增加1ms延时 | `"<=/RiserCard_1.MCUVersion |> string.sub($1, 1, 4) |> expr($1 >= '1.12' ? 0 : 1)"` | CSR配置 | 软件 |
 
 ---
 
