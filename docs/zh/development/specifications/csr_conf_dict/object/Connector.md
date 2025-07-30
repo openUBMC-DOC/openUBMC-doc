@@ -49,7 +49,7 @@ date: 2025/7/22
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
 | `Slot` | U32 | 1 | - | - | 槽位号<br/>给下级组件分配的槽位信息 | Slot属性是硬件配置中物理位置与逻辑资源的唯一映射标识 | `1` | CSR配置 | 硬件 |
-| `Position` | U32 | 1 | - | - | 为保证SR定义对象名称全局唯一，需要对每个（SR）硬件组件中自描述对象进行重命名<br/>重命名后的对象名称由SR定义的对象名+_${Position}后缀组成 | 是否可以胡乱配置，只要保证唯一性即可/需保证同一csr里connector的position不重复 | `1` | CSR配置 | 硬件 |
+| `Position` | U32 | 1 | - | - | 为保证SR定义对象名称全局唯一，需要对每个（SR）硬件组件中自描述对象进行重命名<br/>重命名后的对象名称由SR定义的对象名+_${Position}后缀组成 | 需保证同一csr里connector的position不重复 | `1` | CSR配置 | 硬件 |
 | `IdentifyMode` | U8 | 3 | 1,2,3 | - | 下级组件识别方式<br/>1、3对应下级组件识别方式为天池标准类型组件<br/>2、2对应下级组件识别方式为BoardId不可读（上报）类型组件<br/>3、1对应下级组件识别方式为BoardId可读类型组件 | 加载csr | `3` | CSR配置 | 硬件 |
 | `Buses` | String[] | ["I2c_2","I2c_4"] | - | - | 下级csr中会用到的总线 | 加载csr | `["I2c_2","I2c_4"]` | CSR配置 | 硬件 |
 
@@ -63,10 +63,10 @@ date: 2025/7/22
 | `Presence` | U8 | 1 | 0或1 | - | 在位状态<br/>只有为1时，才会加载此Connector连接的下一级sr<br/>天池标准组件类型需要指定在位状态获取方式，一般通过同步属性语法通过硬件代理读取指定器件寄存器数据，例如SMC | 加载csr | `1` | 对象同步/组件设置 | 硬件 |
 | `Id` | String | "10000017" | - | - | 下级组件Board id<br/>1、天池标准组件：BoardId通过Chip属性关联的器件对象，调用对应的读写接口获取Eeprom数据中的Board Id信息<br/>2、BoardId不可读类型组件：由多样化硬件上报设置，无需配置（不生效）<br/>3、BoardId可读类型组件：BoardId可读类型需要指定board id获取方式，一般通过引用属性语法通过硬件代理读取指定器件寄存器数据 | 加载csr | `"10000017"` | CSR配置/硬件读取/组件设置 | 硬件 |
 | `AuxId` | String | "10009440" | - | - | 下级组件的额外id信息，用于加载csr | 加载csr | `"10009440"` | CSR配置 | 硬件 |
-| `SystemId` | String | "${SystemId}" | - | - | host ID<br/>单host场景下配置1（鲲鹏主板当前为单host），多host场景下会有多个配置 | 多host场景下咋配，有规则不 | `"${SystemId}"`、`"1"` | CSR配置 | 硬件 |
-| `ManagerId` | String | "${ManagerId}" | - | - | BMC ID<br/>单BMC管理场景下配置1，多BMC场景下会有多个配置 | 多BMC场景下咋配，有规则不 | `"${ManagerId}"`、`"1"` | CSR配置 | 硬件 |
-| `ChassisId` | String | "${ChassisId}" | - | - | 机框ID<br/>单机框配置1，多个机框有多个不同的ID | 多机框场景下咋配，有规则不 | `"${ChassisId}"`、`"1"` | CSR配置 | 硬件 |
-| `SilkText` | String | "SEU" | - | - | 丝印信息 | 丝印信息主要用在哪里，能否举例说明一下？ | `"SEU"` | CSR配置 | 硬件 |
+| `SystemId` | String | "${SystemId}" | - | - | host ID<br/>单host场景下配置1（鲲鹏主板当前为单host），多host场景下会有多个配置 | 单host或多host | `"${SystemId}"`、`"1"` | CSR配置 | 硬件 |
+| `ManagerId` | String | "${ManagerId}" | - | - | BMC ID<br/>单BMC管理场景下配置1，多BMC场景下会有多个配置 | 单BMC或多BMC | `"${ManagerId}"`、`"1"` | CSR配置 | 硬件 |
+| `ChassisId` | String | "${ChassisId}" | - | - | 机框ID<br/>单机框配置1，多个机框有多个不同的ID | 单机框或多机框 | `"${ChassisId}"`、`"1"` | CSR配置 | 硬件 |
+| `SilkText` | String | "SEU" | - | - | 丝印信息 | 部件身份标识和故障诊断 | `"SEU"` | CSR配置 | 硬件 |
 | `Type` | String | "DiskBackplane" | - | - | 连接器后端设备类型<br/>如PCIeSlot，PCIeRiser，NVMe，PSU，BCU，SEU等 | 不是必须配置项，但在以下场景必须显示配置；FRU ID动态生成场景、PCIe设备加载场景、硬件类型区分场景。缺少配置可能会导致BMC无法筛选目标Connector的问题 | `"DiskBackplane"` | CSR配置 | 硬件 |
 
 ---

@@ -48,7 +48,7 @@ date: 2025/7/22
 
 | 属性名 | 类型 | 默认值 | 取值范围 | 动态关联 | 描述 | 使用场景 | 举例 | 来源 | 分类 |
 |--------|------|--------|----------|----------|------|----------|------|------|------|
-| `Name` | String | N/A | - | - | SMC的命名<br/>1、基础板-CpuBrdSMC<br/>2、扩展板-ExpBoardSMC | SMC对象能否做成固定的模板配置？ | `"ExpBoardSMC"` | CSR配置 | 硬件 |
+| `Name` | String | N/A | - | - | SMC的命名<br/>1、基础板-CpuBrdSMC<br/>2、扩展板-ExpBoardSMC | 配置Smc器件实现Smc命令字读写 | `"ExpBoardSMC"` | CSR配置 | 硬件 |
 | `Address` | U32 | N/A | - | - | 器件总线地址<br/>十进制，如0x60的地址对应十进制96 | 配置Smc器件实现Smc命令字读写 | `96` | CSR配置 | 硬件 |
 | `AddrWidth` | U8 | N/A | - | - | 地址位宽<br/>单位Byte | 配置Smc器件实现Smc命令字读写 | `1` | CSR配置 | 硬件 |
 | `OffsetWidth` | U8 | N/A | - | - | 偏移宽度 | 配置Smc器件实现Smc命令字读写 | `1` | CSR配置 | 硬件 |
