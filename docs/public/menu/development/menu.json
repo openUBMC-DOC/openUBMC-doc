@@ -286,6 +286,13 @@
               "zh": "MDS模型插件机制",
               "en": "MDS plugin"
             }
+          },
+          {
+            "id": "active_standby_mgmt",
+            "label": {
+              "zh": "主备管理",
+              "en": "Active Standby BMC Management"
+            }
           }
         ]
       }
