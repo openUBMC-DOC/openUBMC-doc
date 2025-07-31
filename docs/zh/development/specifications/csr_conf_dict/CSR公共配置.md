@@ -102,7 +102,7 @@ CSR公共配置为基础配置，不涉及动态关联。
 {
   "FormatVersion": "3.00",
   "DataVersion": "3.00",
-  "Components": {
+  "Objects": {
     "Scanner": {
       // Scanner配置
     },
