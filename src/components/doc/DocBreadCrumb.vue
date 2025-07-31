@@ -17,9 +17,6 @@ const menuStore = useMenuStore();
 const { breadCrumbParams } = storeToRefs(menuStore);
 const router = useRouter();
 
-
-
-
 const handleClick = (item: DocMenuNodeT, index: number) => {
   let node = item;
   if (node) {
@@ -47,13 +44,17 @@ const handleClick = (item: DocMenuNodeT, index: number) => {
     <!-- 文档聚合页 -->
     <OBreadcrumbItem href="/docs">{{ $t('docs.documentCenter') }}</OBreadcrumbItem>
     <!-- 模块 -->
-<!--    <OBreadcrumbItem v-if="tree?.root?.children?.[0]?.children?.[0]?.href"-->
-<!--                     @click="handleClick(tree.root.children[0], 0)">{{ docType }}-->
-<!--    </OBreadcrumbItem>-->
+    <!--    <OBreadcrumbItem v-if="tree?.root?.children?.[0]?.children?.[0]?.href"-->
+    <!--                     @click="handleClick(tree.root.children[0], 0)">{{ docType }}-->
+    <!--    </OBreadcrumbItem>-->
     <template v-if="!searchStore.isSearching">
       <!-- 其余节点 -->
-      <OBreadcrumbItem v-for="(node, i) in breadCrumbParams" @click="handleClick(node, i)" :key="node.id">{{ node.label
-        }}
+      <OBreadcrumbItem
+        v-analytics.addUrl="{ service: 'docs', properties: { type: 'breadcrumb', target: node.href } }"
+        v-for="(node, i) in breadCrumbParams"
+        @click="handleClick(node, i)"
+        :key="node.id"
+        >{{ node.label }}
       </OBreadcrumbItem>
     </template>
     <template v-else>

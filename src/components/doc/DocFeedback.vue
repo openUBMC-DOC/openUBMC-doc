@@ -92,7 +92,7 @@ const clickBtnOutside = () => {
         <slot></slot>
       </div>
     </template>
-    <ODropdownItem @click="submitFeedback('pr')">
+    <ODropdownItem v-analytics.addUrl="{ service: 'docs', properties: { type: 'button', module: 'feedback', target: 'Pull Request反馈' } }" @click="submitFeedback('pr')">
       <OLink color="primary">
         <span>Pull Request反馈&nbsp;</span>
         <OIcon>
@@ -101,7 +101,7 @@ const clickBtnOutside = () => {
       </OLink>
       <div class="item-desc" v-if="from === 'floating'">用于直接修改代码更改，包括改进文档、修复错误等</div>
     </ODropdownItem>
-    <ODropdownItem @click="submitFeedback('issue')">
+    <ODropdownItem v-analytics.addUrl="{ service: 'docs', properties: { type: 'button', target: 'Issue反馈' } }" @click="submitFeedback('issue')">
       <OLink color="primary">
         <span>Issue反馈&nbsp;</span>
         <OIcon>

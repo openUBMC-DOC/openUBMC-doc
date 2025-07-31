@@ -222,7 +222,7 @@ watch([() => userId.value, () => route.path], () => {
   <div class="doc-tools">
     <OPopover trigger="hover">
       <template #target>
-        <OIcon @click="downloadDoc2" class="">
+        <OIcon v-analytics.addUrl="{ service: 'docs', properties: { target: '下载文档', type: 'button' } }" @click="downloadDoc2" class="">
           <IconDownload />
         </OIcon>
       </template>
@@ -230,7 +230,7 @@ watch([() => userId.value, () => route.path], () => {
     </OPopover>
     <OPopover trigger="hover">
       <template #target>
-        <OIcon @click="toggleDocCollect" class="">
+        <OIcon v-analytics.addUrl="{ service: 'docs', properties: { target: collectText, type: 'button' } }" @click="toggleDocCollect" class="">
           <IconCollect v-if="!isCollected" />
           <IconCollected v-else />
         </OIcon>
@@ -239,7 +239,7 @@ watch([() => userId.value, () => route.path], () => {
     </OPopover>
     <OPopover trigger="hover">
       <template #target>
-        <OIcon @click="share">
+        <OIcon v-analytics.addUrl="{ service: 'docs', properties: { target: '复制链接', type: 'button' } }" @click="share">
           <IconShare2 />
         </OIcon>
       </template>
