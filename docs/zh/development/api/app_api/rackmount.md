@@ -246,7 +246,7 @@ Interfaces中除Type外其他字段按需配置
 }
 ```
 
-例如上述声明，请求体为`{"PropA": 1}`或者`{"PropA": 1, "PropB": 2}`是符合要求的（PropC对象不存在时，不需要对PropC/Prop1做完整性校验）；请求体为`{"PropA": 1}, "PropC": {}`或者`"PropB": 2}`是不符合要求的，前者缺少PropC/Prop1，后者缺少PropA。
+例如上述声明，请求体为`{"PropA": 1}`或者`{"PropA": 1, "PropB": 2}`是符合要求的（PropC对象不存在时，不需要对PropC/Prop1做完整性校验）；请求体为`{"PropA": 1}, "PropC": {}`或者`{"PropB": 2}`是不符合要求的，前者缺少PropC/Prop1，后者缺少PropA。
 
 ### 数据类型校验
 
@@ -435,7 +435,7 @@ IP格式校验，，可用于string数据类型，取值`"127.0.0.1"`符合要�
 ```json
 {
     "Type": "Script",
-    "Formula"： "if Input % 5 == 0 then local err = base_messages.PropertyValueFormatError(Input, PropertyName) err.RelatedProperties = {'#/' .. PropertyName} error(err) end return true"
+    "Formula": "if Input % 5 == 0 then local err = base_messages.PropertyValueFormatError(Input, PropertyName) err.RelatedProperties = {'#/' .. PropertyName} error(err) end return true"
 }
 ```
 
@@ -978,7 +978,7 @@ busctl --user call bmc.kepler.event /bmc/kepler/Systems/Events bmc.kepler.System
 Formula指明转换的类型，当前支持的取值有：
 
 * `NumberToBool`：数字转换为布尔值（0转换为false，非0转换为true）
-* `BoolToNumber`: 布尔值转换为数字（false转换为0，true转换为1）
+* `BoolToNumber`：布尔值转换为数字（false转换为0，true转换为1）
 * `NumberToString`：数字转换为字符串
 * `StringToNumber`：字符串转换为数字
 * `FloatToInteger`：浮点型整数转换为整数。小数点后不为0，转化为nil，例如输入3.1，输出nil
@@ -1385,7 +1385,7 @@ interface_config目录下的主配置文件为`config.json`，其配置格式为
     * `Rename`:  接口重命名
 * `Property.Actions`:  属性层级的定制
     * `Target`:  目标文件
-    * `Uri`:    目标Uri
+    * `Uri`:  目标Uri
     * `Method`:  目标方法
     * `Remove`:  属性裁剪
     * `Modify`:  属性拓展

@@ -93,10 +93,10 @@ bmc.kepler.MicroComponent.ConfigManage interface -         -               -
 ```json
 {
     "GeneralInfo": {
-        "BMCVersion"："5.10.00.01",
+        "BMCVersion": "5.10.00.01",
         "ProductName": "openUBMC 1.0.0",
         "ProductUniqueID": "0x0207BE00",
-        "ProductSN": "xxxxxxxx"
+        "ProductSN": "xxxxxxxx",
         "TimeStamp": "xxxx-xx-xx xx:xx:xx"
     },
     "Components": {

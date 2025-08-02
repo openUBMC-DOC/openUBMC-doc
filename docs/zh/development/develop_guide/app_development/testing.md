@@ -52,7 +52,7 @@ openUBMC采用`LuaUnit`开源软件作为单元测试的基础测试框架。它
 ```lua
 luaunit = require('luaunit')
 ```
-`LuaUnit`提供了`assertXX()`系列断言函数，比如`assertNotNil()`, `assertEquals()`等，可以提供更丰富的提示信息等。因此，在openUBM中，不直接使用`assert()`函数。下面简要介绍常用的几种断言函数：
+`LuaUnit`提供了`assertXX()`系列断言函数，比如`assertNotNil()`, `assertEquals()`等，可以提供更丰富的提示信息等。因此，在openUBMC中，不直接使用`assert()`函数。下面简要介绍常用的几种断言函数：
 
 **相等性断言：**
 

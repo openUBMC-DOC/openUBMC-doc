@@ -168,10 +168,10 @@ thermal_mgmt负责散热器件管理，提供散热器件状态监测、调速�
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | ExpectedPWM                                     | property                | Double                 | 预期的PWM值       |
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | ActualPWM                                       | property                | Double                 | 实际PWM值        |
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | MaxSupportedPWM                                 | property                | U32                    | 泵全速额定PWM值     |
-  | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | SpeedRPM                                        | property                | U16                    | 泵转速(转/分钟）     |
+  | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | SpeedRPM                                        | property                | U16                    | 泵转速（转/分钟）     |
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | Presence                                        | property                | U8                     | 在位信息：1在位，0不在位 |
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | Status                                          | property                | U8                     | 泵状态           |
-  | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | MaxSpeedRPM                                     | property                | U32                    | 泵全速额定转速(转/分钟） |
+  | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | MaxSpeedRPM                                     | property                | U32                    | 泵全速额定转速（转/分钟） |
   | /bmc/kepler/Systems/:SystemId/Thermal/Pumps/:Id | bmc.kepler.Systems.Pump | PartNumber                                      | property                | String                 | 部件号           |
 
 

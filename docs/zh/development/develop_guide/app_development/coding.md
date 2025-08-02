@@ -9,7 +9,7 @@ openUBMC各个组件对外的接口统一由资源协作接口定义。组件是
 
 除了统一管理各组件对外的接口。openUBMC通过引入错误引擎框架，也建立了一套通用的错误处理机制，将各组件的错误定义统一管理。利用错误引擎框架，各组件只需自动动态将错误信息注册到错误引擎，后续由错误引擎框架接管各组件的错误处理流程。
 
-openUBMC将资源协作接口和错误引擎统一由`mdb_interface`组件仓管理。开发者可以通过依赖`mdb_interface`组件仓，使用资源协作接口和错误引擎。也可以通过`mdb_interface`组件仓将自定义的错误机制添加到错误引擎中，或将自己所开发组件的对外接口添加到资源协作接口中，暴露给其他组件使用。开发者可参考[《mdb_interface》](../../api/mdb_interface.md) 快速了解`mdb_interface`组件仓。
+openUBMC将资源协作接口和错误引擎统一由`mdb_interface`组件仓管理。开发者可以通过依赖`mdb_interface`组件仓，使用资源协作接口和错误引擎。也可以通过`mdb_interface`组件仓将自定义的错误机制添加到错误引擎中，或将自己所开发组件的对外接口添加到资源协作接口中，暴露给其他组件使用。开发者可参考[《mdb_interface》](../../api/mdb_interface.md)快速了解`mdb_interface`组件仓。
 
 下面简单介绍组件开发过程中，如何利用`mdb_interface`组件仓实现查看、新增和调用资源协作接口。以及组件开发过程中，错误引擎的使用。
 
@@ -18,7 +18,7 @@ openUBMC将资源协作接口和错误引擎统一由`mdb_interface`组件仓管
 与`D-Bus`总线进行交互的命令行工具`busctl`，提供了许多管理和控制`D-Bus`总线的功能。使用`busctl`命令，可以查看和控制`D-Bus`总线上的所有对象，接口和方法。因此，开发者可以在支持openUBMC的环境中，使用`busctl`命令查看资源协作接口信息。
 
 > [!NOTE]
-> 若环境中使用的是`build_type`为`release`类型的制品包，则不支持`busctl`命令，需`build_type`指定为`debug`类型构建的制品包才支持上环境使用`busctl`命令。
+> 若环境中使用的是`build_type`为`release`类型的制品包，则不支持`busctl`命令，需`build_type`指定为`debug`类型构建的制品包才支持环境使用`busctl`命令。
 
 
 常用`busctl`命令如下：
@@ -78,7 +78,7 @@ bmc.kepler.MicroComponent.ConfigManage interface -           -                  
 .Recover                               method    a{ss}a{sb}  -                              -
 .Verify                                method    a{ss}s      s                              -
 ```
-如上述返回信息所示，表头信息NAME表示此列为接口名、属性或方法名；表头信息`TYPE`表示数据类型；表头信息`SIGNATURE`表示属性的数据类型或方法的入参数据类型，`SIGNATURE`类型定义可参考[D-Bus Specification官方文档](https://www.freedesktop.org/software/systemd/man/latest/sd_bus_message_read_basic.html)；表头信息`RESULT/VALUE`表示属性值数或方法的返回值；表头信息`FLAGS`表示是否可读写。
+如上述返回信息所示，表头信息NAME表示此列为接口名、属性或方法名；表头信息`TYPE`表示数据类型；表头信息`SIGNATURE`表示属性的数据类型或方法的入参数据类型，`SIGNATURE`类型定义可参考[D-Bus Specification官方文档](https://www.freedesktop.org/software/systemd/man/latest/sd_bus_message_read_basic.html)；表头信息`RESULT/VALUE`表示属性值或方法的返回值；表头信息`FLAGS`表示是否可读写。
 
 # 新增资源协作接口
 
@@ -120,7 +120,7 @@ openUBMC采用数据模型的方式定义资源协作接口。此数据模型在
                 "GetRepoURL": {
                     "description": "获取OpenUBMC代码仓的URL",
                     "req": {
-                        "SercretNumber": {
+                        "SecretNumber": {
                             "baseType": "U32",
                             "description": "OpenUBMC的神秘代码"
                         }
@@ -144,7 +144,7 @@ openUBMC采用数据模型的方式定义资源协作接口。此数据模型在
 
 ## 步骤二：自动生成代码
 
-openUBMC采用的模型定义文件简化了开发任务，只需要在组件中的模型描述文件中依赖与组件所需实现的接口定义，便可通过代码自动生成实现相关代码的实现。模型描述文件的详细代码编写可参考[《MDS》](../../design_reference/key_feature/MDS.md)。这里以`my_app`组件为例，实现`bmc.demo.OpenUBMC.Community`接口:
+openUBMC采用的模型定义文件简化了开发任务，只需要在组件中的模型描述文件中依赖与组件所需实现的接口定义，便可通过代码自动生成相关代码的实现。模型描述文件的详细代码编写可参考[《MDS》](../../design_reference/key_feature/MDS.md)。这里以`my_app`组件为例，实现`bmc.demo.OpenUBMC.Community`接口:
 1. 首先，需要在`my_app`组件的`mds/service.json`文件中引用`mdb_interface`组件依赖：
 
     ```json

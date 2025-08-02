@@ -15,9 +15,9 @@ openUBMC组件构建由`CMake`脚本`cmakelists.txt`和`Conan`脚本`conaninfo.p
 
 # CMake基本使用
 
-`CMake`是一个开源的跨平台自动化建构系统，用来管理软件建置的程序，并不依赖于某特定编译器，并可支持多层目录、多个应用程序与多个函数库。
+`CMake`是一个开源的跨平台自动化建构系统，用来管理软件构建的程序，并不依赖于某特定编译器，并可支持多层目录、多个应用程序与多个函数库。
 
-`CMake`的所有语句都写在一个`CMakeLists.txt`的文件中。`CMakeLists.txt`文件确定后，直接使用Cmake命令运行`CMakeLists.txt`所在的目录，Cmake之后就会自动生成makefile文件，然后再直接make就可以编译出构建结果。
+`CMake`的所有语句都写在一个`CMakeLists.txt`的文件中。`CMakeLists.txt`文件确定后，直接使用Cmake命令运行`CMakeLists.txt`所在的目录，CMake之后就会自动生成makefile文件，然后再直接make就可以编译出构建结果。
 
 更简单的解释就是`CMake`是为了生成`Makefile`而存在，开发者不需要自己去写`Makefile`，只需要写简单的`CMakeLists.txt`即可。开发者可以在`CMakeLists.txt`中添加引用所需的`C`/`C++`库。
 

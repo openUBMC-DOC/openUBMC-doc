@@ -70,7 +70,7 @@ subsys_startup_components = [
 ```
 
 ##  skynet配置
-skynet配置文件及入口代码存放在 [manifest](https://gitcode.com/openUBMC/manifest)/build/product/对应产品/rootfs/opt/bmc/apps/hica/subsys/子系统名/ 目录下
+skynet配置文件及入口代码存放在 [manifest](https://gitcode.com/openUBMC/manifest)/build/product/对应产品/rootfs/opt/bmc/apps/hica/subsys/子系统名/目录下
 
 ### config.cfg
 skynet程序的配置文件，用于初始化Skynet的运行环境，包括设置工作线程数、日志输出、服务地址等关键参数
